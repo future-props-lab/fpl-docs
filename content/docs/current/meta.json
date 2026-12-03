@@ -1,0 +1,11 @@
+{
+  "title": "当前版本",
+  "root": "version",
+  "pages": [
+    "index",
+    "guides",
+    "workshops",
+    "development",
+    "api"
+  ]
+}

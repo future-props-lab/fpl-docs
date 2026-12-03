@@ -1,0 +1,13 @@
+{
+  "title": "使用指南",
+  "root": true,
+  "defaultOpen": true,
+  "pages": [
+    "index",
+    "---开始使用---",
+    "quick-start",
+    "core",
+    "faq",
+    "workflows"
+  ]
+}

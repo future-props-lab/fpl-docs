@@ -1,0 +1,119 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+
+/* Palette mirrored from FPL Core web/src/shared/ui/theme.css.
+   Keep independent: the docs site must build without the Core checkout. */
+:root {
+  --core-bg: #f7f4ef;
+  --core-surface: #fffdfa;
+  --core-surface-soft: #f1ece4;
+  --core-text: #39342e;
+  --core-text-strong: #17130f;
+  --core-muted: #7d766c;
+  --core-border: #e6ddd2;
+  --core-accent: #d96342;
+  --core-accent-text: #9c3b24;
+  --core-accent-soft: #fde9df;
+  --color-fd-background: var(--core-surface);
+  --color-fd-foreground: var(--core-text);
+  --color-fd-muted: var(--core-bg);
+  --color-fd-muted-foreground: var(--core-muted);
+  --color-fd-popover: var(--core-surface);
+  --color-fd-popover-foreground: var(--core-text);
+  --color-fd-card: var(--core-surface);
+  --color-fd-card-foreground: var(--core-text);
+  --color-fd-border: var(--core-border);
+  --color-fd-primary: var(--core-accent-text);
+  --color-fd-primary-foreground: var(--core-surface);
+  --color-fd-secondary: var(--core-surface-soft);
+  --color-fd-secondary-foreground: var(--core-text);
+  --color-fd-accent: var(--core-accent-soft);
+  --color-fd-accent-foreground: var(--core-accent-text);
+  --color-fd-ring: var(--core-accent);
+}
+.dark {
+  --core-bg: #121413;
+  --core-surface: #1a1d1b;
+  --core-surface-soft: #222723;
+  --core-text: #ebe5db;
+  --core-text-strong: #fff8f0;
+  --core-muted: #c2b9ab;
+  --core-border: #343b35;
+  --core-accent: #ee805a;
+  --core-accent-text: #ee805a;
+  --core-accent-soft: #42271f;
+  --color-fd-primary-foreground: #17130f;
+  --color-fd-background: var(--core-surface);
+  --color-fd-foreground: var(--core-text);
+  --color-fd-muted: var(--core-bg);
+  --color-fd-muted-foreground: var(--core-muted);
+  --color-fd-popover: var(--core-surface);
+  --color-fd-popover-foreground: var(--core-text);
+  --color-fd-card: var(--core-surface);
+  --color-fd-card-foreground: var(--core-text);
+  --color-fd-border: var(--core-border);
+  --color-fd-primary: var(--core-accent-text);
+  --color-fd-secondary: var(--core-surface-soft);
+  --color-fd-secondary-foreground: var(--core-text);
+  --color-fd-accent: var(--core-accent-soft);
+  --color-fd-accent-foreground: var(--core-accent-text);
+  --color-fd-ring: var(--core-accent);
+}
+body { font-family: Inter, 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--core-accent-soft); color: var(--core-text-strong); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--core-accent); outline-offset: 4px; }
+.docs-brand { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; line-height: 1.4; color: var(--core-text-strong); }
+.docs-brand small { display: block; font-size: 12px; font-weight: 400; color: var(--core-muted); margin-top: 2px; }
+#nd-sidebar { background: var(--core-bg); }
+.dark #nd-sidebar { --color-fd-muted: var(--core-surface-soft); --color-fd-secondary: var(--core-surface-soft); --color-fd-muted-foreground: var(--core-muted); }
+#nd-sidebar a[data-active='true'] { color: var(--core-accent-text); background: var(--core-accent-soft); }
+#nd-page { padding-top: 36px; }
+.article-tools { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 12px; color: var(--core-muted); margin-bottom: 8px; }
+.prose { font-size: 16px; line-height: 1.85; }
+.prose h1, .prose h2, .prose h3 { color: var(--core-text-strong); letter-spacing: -.025em; }
+.prose h2 { font-size: 23px; margin-top: 2.1em; }
+.prose > h2:first-child { margin-top: 0; }
+.prose table { font-size: 14px; }
+.prose thead { background: var(--core-bg); }
+.prose th, .prose td { padding: 12px 16px; }
+.docs-welcome { max-width: 1120px; width: calc(100% - 48px); margin: 64px auto 28px; }
+.welcome-label { font-size: 14px; color: var(--core-accent-text); margin-bottom: 22px; }
+.docs-welcome h1 { color: var(--core-text-strong); font-size: clamp(32px, 4.2vw, 48px); line-height: 1.3; letter-spacing: -.045em; font-weight: 650; }
+.welcome-description { color: var(--core-muted); font-size: 16px; line-height: 1.85; margin-top: 20px; }
+.entry-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 40px; border: 1px solid var(--core-border); border-radius: 14px; overflow: hidden; }
+.entry { padding: 26px 28px; background: var(--core-bg); }
+.entry + .entry { border-left: 1px solid var(--core-border); }
+.entry > svg { color: var(--core-accent-text); stroke-width: 1.6; }
+.entry h2 { font-size: 20px; color: var(--core-text-strong); font-weight: 600; margin: 16px 0 10px; }
+.entry p { font-size: 16px; line-height: 1.75; color: var(--core-muted); min-height: 3.5em; }
+.entry ul { margin: 20px 0 0; display: grid; gap: 10px; font-size: 14px; }
+.entry a:hover, .product-directory a:hover strong, .welcome-footer a:hover { color: var(--core-accent-text); text-decoration: underline; text-underline-offset: 4px; }
+.workflow-entry { margin: 28px 0 44px; border-bottom: 1px solid var(--core-border); padding: 0 0 28px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 30px; }
+.workflow-entry > div { display: flex; gap: 10px; align-items: center; }
+.workflow-entry svg { color: var(--core-accent-text); }
+.workflow-entry h2, .directory-heading h2 { font-size: 18px; font-weight: 600; color: var(--core-text-strong); }
+.workflow-entry p { color: var(--core-muted); font-size: 16px; line-height: 1.8; }
+.workflow-entry > a { grid-row: 1 / 3; grid-column: 2; color: var(--core-accent-text); font-size: 14px; border: 1px solid var(--core-border); border-radius: 8px; padding: 10px 14px; }
+.workflow-entry > a:hover { background: var(--core-accent-soft); }
+.directory-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.directory-heading a { font-size: 14px; color: var(--core-accent-text); }
+.product-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 30px; }
+.product-links a { padding: 18px 0; border-bottom: 1px solid var(--core-border); }
+.product-links strong { font-size: 16px; font-weight: 550; }
+.product-links span { display: block; font-size: 14px; color: var(--core-muted); margin-top: 5px; }
+.welcome-footer { margin-top: 36px; display: flex; justify-content: space-between; gap: 16px; font-size: 12px; color: var(--core-muted); }
+@media (max-width: 760px) {
+  .docs-welcome { margin-top: 32px; width: calc(100% - 36px); }
+  .entry-grid { grid-template-columns: 1fr; margin-top: 28px; }
+  .entry { padding: 24px; }
+  .entry + .entry { border-left: 0; border-top: 1px solid var(--core-border); }
+  .entry p { min-height: 0; }
+  .entry ul { display: flex; flex-wrap: wrap; gap: 12px 18px; }
+  .workflow-entry { grid-template-columns: 1fr; }
+  .workflow-entry > a { grid-row: auto; grid-column: auto; justify-self: start; margin-top: 8px; }
+  .product-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+  .directory-heading, .welcome-footer { flex-direction: column; align-items: flex-start; }
+  #nd-page { padding-top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }

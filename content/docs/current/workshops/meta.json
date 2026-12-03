@@ -1,0 +1,13 @@
+{
+  "title": "产品指南",
+  "defaultOpen": true,
+  "pages": [
+    "index",
+    "visual-workshop",
+    "video-editor",
+    "presentation-workshop",
+    "thought-workshop",
+    "galgame-workshop",
+    "audio-annotation"
+  ]
+}

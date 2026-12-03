@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+.source/
+.fumadocs/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.DS_Store
+.local/
