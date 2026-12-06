@@ -1,0 +1,56 @@
+---
+title: 视频剪辑工坊：编辑与接口
+description: 沿一次写入理解调用链、请求与版本校验。
+---
+
+编辑规则不直接操作 SQL。`VideoEditorTimelines` 实现 `TimelineEdits`，素材组件实现 `TimelineAssets`；规则通过这两个端口取得上下文并提交。
+
+```mermaid
+sequenceDiagram
+    accTitle: 视频剪辑工坊的实际写入链
+    accDescr: 正常写入路径；原操作重放与失败处理见图后说明。
+    participant H as timeline HTTP
+    participant S as VideoEditorTimelines
+    participant E as EditTimeline
+    participant A as TimelineAssets
+    participant D as 剪辑数据库
+    H->>S: apply
+    S->>E: execute
+    E->>S: get、replay、contexts
+    E->>E: apply_operations、validate_timeline
+    E->>A: describe、guard_write
+    E->>S: commit
+    S->>D: CAS 更新时间线并写操作批次
+    S-->>H: VideoEditorTimelineOut
+```
+
+`python/fpl_video/editor/timeline.py` 中的实际代码：
+
+```python
+async def apply(self, project_id, body, *, assets):
+    return await EditTimeline(self, assets).execute(project_id, body)
+```
+
+## 关键接口
+
+先看业务对象和版本字段，再查完整请求类型。路径中的 ID 是占位符，字段名保持接口原样。
+
+| 接口 | 输入或用途 |
+| --- | --- |
+| `GET /v1/video-editor/projects/{project_id}/timeline` | 读取时间线 |
+| `POST /v1/video-editor/projects/{project_id}/timeline/operations` | 使用 expectedRevision、requestId、operations |
+| `POST /v1/video-editor/projects/{project_id}/renders/preflight` | 核对成片输入并取得预检指纹 |
+| `POST /v1/video-editor/projects/{project_id}/renders` | 提交时间线版本、预检指纹及请求标识 |
+
+完整 HTTP 参考见[视频剪辑工坊 API](../../../../api/video-editor/index.mdx)。该参考采用页内标注的契约基线；Go 路由占位符可能写作 `{project}`，与 `{project_id}` 表示同一类路径参数。
+
+## 修改时核对什么
+
+- HTTP 文档字段使用驼峰，不能照抄 Python 属性名。
+- 同一 requestId 改变命令内容会被拒绝。
+- 预检后修改时间线，需要重新预检。
+
+<div className="document-link-list">
+<Card title="返回视频剪辑工坊" href="./index.mdx" description="时间线、预览与成片。" />
+<Card title="源码依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
+</div>

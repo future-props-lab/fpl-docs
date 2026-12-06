@@ -1,0 +1,10 @@
+{
+  "title": "视觉创作工坊 API",
+  "pages": [
+    "index",
+    "projects",
+    "storyboards",
+    "assets",
+    "generation"
+  ]
+}

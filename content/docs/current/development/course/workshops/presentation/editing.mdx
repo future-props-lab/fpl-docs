@@ -1,0 +1,60 @@
+---
+title: 演示工坊：编辑与接口
+description: 沿一次写入理解调用链、请求与版本校验。
+---
+
+`Store.Edit` 先重放原操作，再检查文稿版本并执行 `Document.Apply`。`save` 在真正写入时再次检查版本，防止准备素材期间发生并发修改。
+
+```mermaid
+sequenceDiagram
+    accTitle: 演示工坊的实际写入链
+    accDescr: 正常写入路径；原操作重放与失败处理见图后说明。
+    participant H as httpapi.Projects
+    participant S as storage.Store
+    participant V as document.Document
+    participant R as retention.Source
+    participant D as 演示数据库
+    H->>S: Edit(owner, project, batch)
+    S->>D: replay、load
+    S->>S: 检查 expected revision
+    S->>V: Apply(batch)
+    S->>S: save、检查模板来源与素材
+    S->>R: Prepare
+    S->>D: 事务 CAS 更新、引用决策和回执
+    S->>R: Deliver
+    S-->>H: Project
+```
+
+`internal/storage/writes.go` 中的实际代码：
+
+```go
+candidate, err := doc.Apply(batch)
+if err != nil {
+	return Project{}, err
+}
+return s.save(ctx, scope, current.Title, batch.Expected, candidate)
+```
+
+## 关键接口
+
+先看业务对象和版本字段，再查完整请求类型。路径中的 ID 是占位符，字段名保持接口原样。
+
+| 接口 | 输入或用途 |
+| --- | --- |
+| `POST /v1/presentation-workshop/projects` | title、document；返回项目与 revision |
+| `PUT /v1/presentation-workshop/projects/{project_id}` | 保存文稿，要求 expected_revision |
+| `POST /v1/presentation-workshop/projects/{project_id}/operations` | expected_revision、request_id 与操作列表 |
+| `POST /v1/presentation-workshop/projects/{project_id}/export` | 按当前配置执行导出 |
+
+完整 HTTP 参考见[演示工坊 API](../../../../api/presentation-workshop/index.mdx)。该参考采用页内标注的契约基线；Go 路由占位符可能写作 `{project}`，与 `{project_id}` 表示同一类路径参数。
+
+## 修改时核对什么
+
+- X-FPL-Operation-ID 标识创建或保存请求；操作批次另有 request_id。
+- retention_unconfirmed 可能发生在文稿已保存之后，应核对原操作。
+- Codec 未配置会返回 codec_unavailable，不能宣称所有格式都可导出。
+
+<div className="document-link-list">
+<Card title="返回演示工坊" href="./index.mdx" description="文稿、页面元素与模板。" />
+<Card title="源码依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
+</div>

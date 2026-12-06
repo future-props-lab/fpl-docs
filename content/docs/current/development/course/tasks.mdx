@@ -1,0 +1,70 @@
+---
+title: 模型与任务
+description: 从片段转录理解模型选择、持久任务和未知结果。
+---
+
+标注工坊负责选择片段和准备音频，Core 负责公共模型配置与执行。转录返回文本后，是否写入文档仍由工坊编辑流程决定。
+
+## 片段怎样送去转录
+
+已保存片段使用 `POST .../projects/{project}/segments/{segment}/transcribe-saved`。接口检查文档版本、截取 WAV 音频，再调用 `Transcription.execute`。
+
+```mermaid
+sequenceDiagram
+    accTitle: 已保存片段的转录调用
+    accDescr: 标注服务读取片段并裁剪音频，经 dispatch 保存调用阶段、上传资源和提交 Core 任务，完成后返回识别结果。
+    participant A as Annotation
+    participant T as Transcription
+    participant R as dispatch.Runner
+    participant C as Core
+    A->>A: 校验文档 revision，裁剪片段
+    A->>T: execute(operationID, input, audio)
+    T->>C: ModelOptions、TranscriptionParameters
+    C-->>T: 可用模型与解析后的参数
+    T->>R: Start(固定输入与请求)
+    R->>R: 保存调用记录
+    R->>C: PutResource、Submit
+    C-->>R: 资源和任务 ID
+    T->>R: Wait(原任务)
+    R->>C: 查询 Task
+    C-->>R: completed 与结果
+    T->>R: Complete(识别结果)
+    T-->>A: text、model_id、log_id
+```
+
+图展开首次调用的正常路径。重放时优先读取原调用记录，不重新选择一份模型配置。该接口返回识别结果，**不会直接修改字幕文档**。
+
+## 模型配置怎样固定
+
+工坊用模型 ID 向 Core 查询选项与参数。Core 的 `Broker.Submit` 解析配置、调用驱动校验，然后把执行请求和连接快照持久化。
+
+运行时从任务中读取这份快照，避免用户改配置后，已经受理的任务悄悄换用另一套连接。对外 `protocol.Task` 不包含私有连接快照和上游下载地址。
+
+## 任务状态
+
+下面是 `Broker.run / settle / Cancel` 的主要状态，不包含恢复扫描分支：
+
+```mermaid
+stateDiagram-v2
+    accTitle: Core 执行任务的主要状态
+    accDescr: queued 进入 running，执行可完成、明确失败或结果未确认；排队和运行时均可本地取消。
+    [*] --> queued: 受理并持久化
+    queued --> running: 获得执行名额
+    running --> completed: 确认结果
+    running --> failed: 明确失败
+    running --> interrupted: 结果未确认
+    queued --> cancelled: 取消
+    running --> cancelled: 本地取消
+```
+
+`cancelled` 表示本地停止，不保证远端已撤销。运行中取消会记录 `remote_result_unconfirmed`，供调用方核对。
+
+## 为什么还需要工坊调用记录
+
+Core 任务和工坊调用位于不同数据库。上传或提交时断线，工坊可能不知道 Core 是否已经收到。
+
+`dispatch.Runner` 记录 `prepared → uploading → prepared → sending → bound → completed` 阶段。停在 `uploading` 或 `sending` 时，先查询原资源或原任务；查不到也不自动重复付费提交。
+
+Core 重启恢复则检查遗留任务：有上游任务号或结果地址的标为 `recoverable`，否则标为 `interrupted`。恢复扫描本身不重新提交任务。
+
+源码：录音标注 `internal/httpapi/transcription.go`；Core `apphost/dispatch/runner.go`、`internal/execution/broker.go`、`internal/taskstore/recovery.go`。

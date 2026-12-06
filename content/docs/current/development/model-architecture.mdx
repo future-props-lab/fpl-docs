@@ -1,0 +1,135 @@
+---
+title: 模型架构与执行链
+description: 从目录模型 ID 到 Execution、供应商适配与结果回执的代码路径。
+---
+
+模型相关开发分为目录管理、执行调度、协议适配、产品使用四部分。目录决定“可以选什么”，Runtime 决定“这个请求能否执行”，适配器决定“怎样调用供应商”，产品决定“结果写入哪项业务”。
+
+<Tabs items={["标识与请求", "执行链路", "开发分工"]} updateAnchor>
+
+<Tab value="标识与请求" id="reading-1" keepMounted>
+
+## 先区分四类标识
+
+| 标识 | 出现位置 | 用途 |
+| --- | --- | --- |
+| 目录模型 `id` | `Catalog` 的模型条目 | Core 目录内稳定标识；不等于供应商模型字符串 |
+| 模型 `slug` | 供应商下的目录模型 | 转成执行请求中的 `model` |
+| `connection_id` | `Execution` | 选择连接及其协议和配置 |
+| `request_id` / task `id` | 请求 / 返回任务 | 前者用于幂等，后者用于查询、取消和事件 |
+
+[Catalog.execution(identity, **values)](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/catalog.py#L85) 根据目录 ID 找到 provider / model，把连接 ID、slug 和执行 kind 转成执行参数。视觉工坊还在 [model_id(connection, model)](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/core_models.py#L35) 中由连接与模型名构造自己的目录投影标识；不要混用这几个 ID。
+
+
+## 目录与参数能力组件
+
+| 组件 | 具体入口 | 负责内容 |
+| --- | --- | --- |
+| 目录读写 | [Catalog.view / save / mutate](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/catalog.py#L22) | provider、model、默认选择与修订检查 |
+| 参数目录 | [generation_options](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/generation_catalog.py#L16) | 按可用协议、模型能力和上传条件给出生成选项 |
+| 应用目录接口 | [Bridges.invoke](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/bridges.py#L100) | `capabilities`、`model.options` 等消费者入口 |
+| 产品投影 | [catalog](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/core_models.py#L93) | 将 Core 的生成能力转换成视觉工坊模型选项 |
+
+参数支持应从目录返回，不应在各产品重复维护“供应商名 → 可用参数”的硬编码表。目录变化后，已准备的业务计划仍需要校验原选择，而不是悄悄替换为新模型。
+
+
+## 执行请求的数据结构
+
+下面仅摘出协作中最关键的字段，完整类型见 [Python Execution](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/contracts.py#L87) 与 [TypeScript Execution](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/src/contracts.ts#L28)。
+
+```typescript
+// 字段摘要，不是替代正式 schema 的 SDK 类型。
+type ExecutionOutline = {
+  request_id: string;
+  application_id: string;
+  session_id?: string;
+  kind?: "model" | "agent" | "local" | "integration";
+  capability?: string;
+  connection_id?: string;
+  model?: string;
+  prompt?: string;
+  parameters?: Record<string, unknown>;
+  resource_ids?: string[];
+};
+```
+
+`kind` 类型包含 integration，但普通 `task.submit` 会拒绝该值，集成执行须走专门的集成调用接口。
+
+`application_id` 和 `session_id` 构成幂等范围的一部分；同一范围内同一个 `request_id` 不允许更换请求内容。`parameters` 虽然是字典，也会按能力做白名单和具体模型校验。`resource_ids` 引用 Core 已接收的输入资源，不是本机文件路径。
+
+</Tab>
+
+<Tab value="执行链路" id="reading-2" keepMounted>
+
+## 从提交到执行的调用链
+
+```text
+产品适配层 / DSH
+  → CoreHost.call 或连接器 RPC
+  → Bridges.invoke("task.submit", params)
+      应用登记、作用域转换、已登记工具
+  → Runtime.dispatch
+      Execution 校验 → Store.replay → resolve
+      → validate_parameters → Models.prepare
+      → Store.admit → schedule
+  → Runtime.execute
+      分派 model / agent / local
+      → 执行结果、事件与持久化状态
+  → 产品查询原任务，接收并写入业务结果
+```
+
+代码入口：[task.submit 分支](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/runtime.py#L199)、[Runtime.resolve](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/runtime.py#L359)、[Runtime.execute](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/runtime.py#L410)。
+
+### 1. 准入与幂等
+
+Runtime 先尝试从原请求找到已存在任务，再解析连接与能力。`Store.admit()` 在事务中再次检查请求指纹，返回 `(task, created)`；只有新任务需要调度。模型连接和准备好的 payload 被保存为任务快照，防止排队过程中配置改变导致含义漂移。
+
+源码：[Store.replay](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/store.py#L70)、[Store.admit](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/store.py#L83)。
+
+### 2. 能力选择与参数校验
+
+`Runtime.resolve()` 处理默认选择、远端模型、本地模型和 agent 等分支；校验连接可用及能力匹配。`validate_parameters()` 再检查能力对应的参数集合，图像 / 视频 / 音频生成还关联其请求 schema。
+
+新增一个表单控件并不等于支持了新参数：必须同步目录输出、执行校验和适配器转换。调用链上的任一层缺失都可能产生“页面能选、提交被拒绝”。
+
+### 3. 协议准备与执行
+
+[Models.prepare](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/models.py#L73) 在准入阶段准备生成参数、检查引用资源；[Models.execute](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/models.py#L122) 进入具体执行分支；[Models.generate](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/models.py#L242) 处理生成执行。
+
+适配器负责供应商字段、流式事件、远端任务回执及结果语义。Runtime 负责公共任务的生命周期，产品负责业务意义。供应商返回“已接单”不能直接变成画布“已写入结果”。
+
+
+## 视觉工坊怎样转换请求
+
+[prepare](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/core_models.py#L258) 接收不可变 `GenerationPlan`，验证计划路径、owner、digest 和模型选择，再解析输入资源。每项计划任务转换为：
+
+| Core 字段 | 视觉工坊来源 |
+| --- | --- |
+| `request_id` | `str(task.task_id)` |
+| `application_id` | 当前 Core port 的产品标识 |
+| `session_id` | `body.project_id` |
+| `connection_id` / `model` | `body.model.provider_id` / `model_slug` |
+| `capability` | image / video / audio 对应的生成能力 |
+| `parameters` | 仅显式选择的参数；素材 ID 转换为 Core 资源 ID |
+| `resource_ids` | 已上传输入资源的去重引用 |
+
+随后 `ModelLedger.prepare()` 保存计划与执行请求，等待激活；`CoreDispatch` 才提交 Core 任务。业务审批、Core 接单与结果发布是不同阶段，详见[工坊调用链](./application-components.mdx)。
+
+</Tab>
+
+<Tab value="开发分工" id="reading-3" keepMounted>
+
+## 新增模型能力如何分工
+
+| 开发项 | 修改点 | 必须向下一层交付 |
+| --- | --- | --- |
+| 目录与参数 | `Catalog`、`generation_catalog.py` | 能力字段、默认值、可选值、不可用条件 |
+| 请求契约 | Python / TS 契约、生成 API 类型 | 可接受请求、明确拒绝的请求、错误含义 |
+| 执行适配 | `Runtime`、`Models` 及协议实现 | 请求转换、远端回执、取消 / 恢复限制 |
+| 产品消费 | 产品模型投影、参数面板、计划转换 | 能力驱动 UI、固定的计划输入、原任务关联 |
+
+验证入口：[应用模型选项](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/tests/test_application_model_options.py)、[供应商适配](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/tests/test_provider_adapters.py)、[流式失败](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/tests/test_provider_stream_failures.py)、[视觉生成适配](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/tests/test_core_generation.py)、[内嵌生成](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/tests/test_embedded_generation.py)。真实供应商可用性还需要独立的运行验证，静态测试不能证明远端服务成功。
+
+</Tab>
+
+</Tabs>

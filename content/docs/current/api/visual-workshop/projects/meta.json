@@ -1,0 +1,29 @@
+{
+  "title": "项目、节点与快照",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-get-v1-visual-workshop-projects",
+    "endpoint-post-v1-visual-workshop-projects",
+    "endpoint-get-v1-visual-workshop-projects-project-id",
+    "endpoint-patch-v1-visual-workshop-projects-project-id",
+    "endpoint-delete-v1-visual-workshop-projects-project-id",
+    "endpoint-get-v1-visual-workshop-projects-project-id-deletion-impact",
+    "endpoint-get-v1-visual-workshop-projects-project-id-canvas",
+    "endpoint-put-v1-visual-workshop-projects-project-id-canvas",
+    "endpoint-post-v1-visual-workshop-projects-project-id-canvas-operations",
+    "endpoint-post-v1-visual-workshop-projects-project-id-open-folder",
+    "endpoint-post-v1-visual-workshop-projects-project-id-reference-images",
+    "endpoint-get-v1-visual-workshop-projects-project-id-script",
+    "endpoint-put-v1-visual-workshop-projects-project-id-script",
+    "endpoint-get-v1-visual-workshop-projects-project-id-settings",
+    "endpoint-post-v1-visual-workshop-projects-project-id-settings",
+    "endpoint-put-v1-visual-workshop-projects-project-id-settings-setting-id",
+    "endpoint-get-v1-visual-workshop-projects-project-id-settings-setting-id-impact",
+    "endpoint-post-v1-visual-workshop-projects-project-id-settings-setting-id-association",
+    "endpoint-get-v1-visual-workshop-projects-project-id-creation-links",
+    "endpoint-put-v1-visual-workshop-projects-project-id-creation-links",
+    "endpoint-post-v1-visual-workshop-projects-project-id-copies",
+    "endpoint-get-v1-visual-workshop-projects-project-id-snapshot",
+    "endpoint-post-v1-visual-workshop-projects-snapshot-imports"
+  ]
+}

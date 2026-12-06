@@ -1,0 +1,194 @@
+---
+title: 视觉创作工坊 API
+description: 视觉创作工坊的业务路由、请求参数、响应字段与调用顺序。
+---
+
+业务前缀：`/v1/visual-workshop`。本页包含 **69 项操作**，对应[源码基线](/docs/current/development/architecture/#源码基线)中的 `11a81eccff38`。先阅读[鉴权、修订与错误约定](/docs/current/api/conventions/)，再按下面的业务能力查阅接口。
+
+## 调用顺序与状态
+
+生成请求进入工坊自己的生成任务，再交给 Core 执行；Core 完成和素材落入项目是两个阶段。
+
+```text
+读取项目 / 节点 / 模型参数
+  → 创建 generation-task 或 generation-batch
+  → 保存任务 ID 并查询 generation-task
+  → Core 执行完成 → materialization
+  → 工坊输出与素材引用就绪
+```
+
+取消使用任务修订；`retry-materialization` 只恢复结果落库，不表示重新调用供应商生成。项目、节点、卡片和任务有各自的修订字段，以该接口请求体为准。合成、分镜和预演各自维护状态，不应把一份项目快照当成所有命令的输入。
+
+本页仅列网关操作目录登记的业务接口。已退役的 acceptance 路由未列入支持范围。组件职责与恢复路径见[视觉工坊组件](/docs/current/development/application-components/)。
+
+## 接口目录
+
+按业务分组选择接口，进入后查看参数、必填项、嵌套结构和调用示例。字段取自固定提交的已挂载路由，并与公开操作目录核对；运行时仍执行鉴权、修订及业务校验。
+
+OpenAPI 自动声明的 422 响应不代表所有业务错误；错误包装见[调用约定](/docs/current/api/conventions/#错误处理)。
+
+{/* API-INDEX:START */}
+
+## 项目、节点与快照
+
+<div className="api-operation-list">
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-projects" href="/docs/current/api/visual-workshop/projects/endpoint-get-v1-visual-workshop-projects/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/projects</code><span className="api-operation-summary">列出视觉创作项目。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-projects" href="/docs/current/api/visual-workshop/projects/endpoint-post-v1-visual-workshop-projects/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/projects</code><span className="api-operation-summary">创建视觉创作项目。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-projects-project-id" href="/docs/current/api/visual-workshop/projects/endpoint-get-v1-visual-workshop-projects-project-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;</code><span className="api-operation-summary">读取项目详情。</span></a>
+
+<a className="api-operation-link" id="endpoint-patch-v1-visual-workshop-projects-project-id" href="/docs/current/api/visual-workshop/projects/endpoint-patch-v1-visual-workshop-projects-project-id/"><span className="http-method" data-method="PATCH">PATCH</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;</code><span className="api-operation-summary">修改项目基本信息。</span></a>
+
+<a className="api-operation-link" id="endpoint-delete-v1-visual-workshop-projects-project-id" href="/docs/current/api/visual-workshop/projects/endpoint-delete-v1-visual-workshop-projects-project-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;</code><span className="api-operation-summary">删除指定项目。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-projects-project-id-deletion-impact" href="/docs/current/api/visual-workshop/projects/endpoint-get-v1-visual-workshop-projects-project-id-deletion-impact/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/deletion-impact</code><span className="api-operation-summary">预览删除项目对关联内容的影响。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-projects-project-id-canvas" href="/docs/current/api/visual-workshop/projects/endpoint-get-v1-visual-workshop-projects-project-id-canvas/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/canvas</code><span className="api-operation-summary">读取项目画布及节点布局。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-visual-workshop-projects-project-id-canvas" href="/docs/current/api/visual-workshop/projects/endpoint-put-v1-visual-workshop-projects-project-id-canvas/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/canvas</code><span className="api-operation-summary">保存项目画布。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-projects-project-id-canvas-operations" href="/docs/current/api/visual-workshop/projects/endpoint-post-v1-visual-workshop-projects-project-id-canvas-operations/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/canvas/operations</code><span className="api-operation-summary">批量执行画布节点与连线编辑。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-projects-project-id-open-folder" href="/docs/current/api/visual-workshop/projects/endpoint-post-v1-visual-workshop-projects-project-id-open-folder/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/open-folder</code><span className="api-operation-summary">在本机文件管理器中打开项目目录。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-projects-project-id-reference-images" href="/docs/current/api/visual-workshop/projects/endpoint-post-v1-visual-workshop-projects-project-id-reference-images/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/reference-images</code><span className="api-operation-summary">为项目登记参考图片。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-projects-project-id-script" href="/docs/current/api/visual-workshop/projects/endpoint-get-v1-visual-workshop-projects-project-id-script/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/script</code><span className="api-operation-summary">读取项目剧本。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-visual-workshop-projects-project-id-script" href="/docs/current/api/visual-workshop/projects/endpoint-put-v1-visual-workshop-projects-project-id-script/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/script</code><span className="api-operation-summary">保存项目剧本。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-projects-project-id-settings" href="/docs/current/api/visual-workshop/projects/endpoint-get-v1-visual-workshop-projects-project-id-settings/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/settings</code><span className="api-operation-summary">列出项目中的创作设定。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-projects-project-id-settings" href="/docs/current/api/visual-workshop/projects/endpoint-post-v1-visual-workshop-projects-project-id-settings/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/settings</code><span className="api-operation-summary">创建项目创作设定。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-visual-workshop-projects-project-id-settings-setting-id" href="/docs/current/api/visual-workshop/projects/endpoint-put-v1-visual-workshop-projects-project-id-settings-setting-id/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/settings/&#123;setting_id&#125;</code><span className="api-operation-summary">修改指定创作设定。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-projects-project-id-settings-setting-id-impact" href="/docs/current/api/visual-workshop/projects/endpoint-get-v1-visual-workshop-projects-project-id-settings-setting-id-impact/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/settings/&#123;setting_id&#125;/impact</code><span className="api-operation-summary">查询创作设定的关联影响。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-projects-project-id-settings-setting-id-association" href="/docs/current/api/visual-workshop/projects/endpoint-post-v1-visual-workshop-projects-project-id-settings-setting-id-association/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/settings/&#123;setting_id&#125;/association</code><span className="api-operation-summary">建立创作设定与内容的关联。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-projects-project-id-creation-links" href="/docs/current/api/visual-workshop/projects/endpoint-get-v1-visual-workshop-projects-project-id-creation-links/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/creation-links</code><span className="api-operation-summary">读取项目中的创作关联关系。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-visual-workshop-projects-project-id-creation-links" href="/docs/current/api/visual-workshop/projects/endpoint-put-v1-visual-workshop-projects-project-id-creation-links/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/creation-links</code><span className="api-operation-summary">保存项目中的创作关联关系。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-projects-project-id-copies" href="/docs/current/api/visual-workshop/projects/endpoint-post-v1-visual-workshop-projects-project-id-copies/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/copies</code><span className="api-operation-summary">复制已有项目。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-projects-project-id-snapshot" href="/docs/current/api/visual-workshop/projects/endpoint-get-v1-visual-workshop-projects-project-id-snapshot/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/snapshot</code><span className="api-operation-summary">导出项目快照。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-projects-snapshot-imports" href="/docs/current/api/visual-workshop/projects/endpoint-post-v1-visual-workshop-projects-snapshot-imports/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/projects/snapshot-imports</code><span className="api-operation-summary">从快照导入项目。</span></a>
+
+</div>
+
+## 分镜、预演与合成
+
+<div className="api-operation-list">
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-projects-project-id-previs-scenes" href="/docs/current/api/visual-workshop/storyboards/endpoint-get-v1-visual-workshop-projects-project-id-previs-scenes/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/previs-scenes</code><span className="api-operation-summary">列出项目预演场景。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-projects-project-id-previs-scenes" href="/docs/current/api/visual-workshop/storyboards/endpoint-post-v1-visual-workshop-projects-project-id-previs-scenes/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/previs-scenes</code><span className="api-operation-summary">创建预演场景。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-projects-project-id-previs-scenes-scene-id" href="/docs/current/api/visual-workshop/storyboards/endpoint-get-v1-visual-workshop-projects-project-id-previs-scenes-scene-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/previs-scenes/&#123;scene_id&#125;</code><span className="api-operation-summary">读取预演场景详情。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-visual-workshop-projects-project-id-previs-scenes-scene-id" href="/docs/current/api/visual-workshop/storyboards/endpoint-put-v1-visual-workshop-projects-project-id-previs-scenes-scene-id/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/previs-scenes/&#123;scene_id&#125;</code><span className="api-operation-summary">保存预演场景。</span></a>
+
+<a className="api-operation-link" id="endpoint-delete-v1-visual-workshop-projects-project-id-previs-scenes-scene-id" href="/docs/current/api/visual-workshop/storyboards/endpoint-delete-v1-visual-workshop-projects-project-id-previs-scenes-scene-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/previs-scenes/&#123;scene_id&#125;</code><span className="api-operation-summary">删除预演场景。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-projects-project-id-storyboard" href="/docs/current/api/visual-workshop/storyboards/endpoint-get-v1-visual-workshop-projects-project-id-storyboard/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/storyboard</code><span className="api-operation-summary">读取项目分镜。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-visual-workshop-projects-project-id-storyboard" href="/docs/current/api/visual-workshop/storyboards/endpoint-put-v1-visual-workshop-projects-project-id-storyboard/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/storyboard</code><span className="api-operation-summary">保存项目分镜。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-projects-project-id-image-compositions" href="/docs/current/api/visual-workshop/storyboards/endpoint-post-v1-visual-workshop-projects-project-id-image-compositions/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/image-compositions</code><span className="api-operation-summary">创建图像合成操作。</span></a>
+
+</div>
+
+## 素材卡片与结果
+
+<div className="api-operation-list">
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-asset-card-links" href="/docs/current/api/visual-workshop/assets/endpoint-post-v1-visual-workshop-asset-card-links/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/asset-card-links</code><span className="api-operation-summary">检查素材卡片的关联关系。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-material-usage" href="/docs/current/api/visual-workshop/assets/endpoint-get-v1-visual-workshop-material-usage/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/material-usage</code><span className="api-operation-summary">查询素材的使用情况。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-asset-cards-archive" href="/docs/current/api/visual-workshop/assets/endpoint-post-v1-visual-workshop-asset-cards-archive/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/asset-cards/archive</code><span className="api-operation-summary">归档选定的素材卡片。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-asset-cards-deletion-impact" href="/docs/current/api/visual-workshop/assets/endpoint-post-v1-visual-workshop-asset-cards-deletion-impact/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/asset-cards/deletion-impact</code><span className="api-operation-summary">预览删除素材卡片的影响。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-asset-cards-deletions" href="/docs/current/api/visual-workshop/assets/endpoint-post-v1-visual-workshop-asset-cards-deletions/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/asset-cards/deletions</code><span className="api-operation-summary">删除选定的素材卡片。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-asset-cards-cleanups" href="/docs/current/api/visual-workshop/assets/endpoint-get-v1-visual-workshop-asset-cards-cleanups/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/asset-cards/cleanups</code><span className="api-operation-summary">列出素材卡片清理记录。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-asset-cards-cleanups-request-id" href="/docs/current/api/visual-workshop/assets/endpoint-get-v1-visual-workshop-asset-cards-cleanups-request-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/asset-cards/cleanups/&#123;request_id&#125;</code><span className="api-operation-summary">查询指定清理请求的状态。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-asset-cards-cleanups-request-id-retry" href="/docs/current/api/visual-workshop/assets/endpoint-post-v1-visual-workshop-asset-cards-cleanups-request-id-retry/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/asset-cards/cleanups/&#123;request_id&#125;/retry</code><span className="api-operation-summary">重试素材卡片清理。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-projects-project-id-asset-cards" href="/docs/current/api/visual-workshop/assets/endpoint-get-v1-visual-workshop-projects-project-id-asset-cards/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/asset-cards</code><span className="api-operation-summary">列出项目中的素材卡片。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-projects-project-id-asset-cards" href="/docs/current/api/visual-workshop/assets/endpoint-post-v1-visual-workshop-projects-project-id-asset-cards/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/asset-cards</code><span className="api-operation-summary">为项目创建素材卡片。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-projects-project-id-asset-cards-card-id" href="/docs/current/api/visual-workshop/assets/endpoint-get-v1-visual-workshop-projects-project-id-asset-cards-card-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/asset-cards/&#123;card_id&#125;</code><span className="api-operation-summary">读取项目素材卡片详情。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-visual-workshop-projects-project-id-asset-cards-card-id" href="/docs/current/api/visual-workshop/assets/endpoint-put-v1-visual-workshop-projects-project-id-asset-cards-card-id/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/asset-cards/&#123;card_id&#125;</code><span className="api-operation-summary">保存项目素材卡片。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-asset-cards" href="/docs/current/api/visual-workshop/assets/endpoint-get-v1-visual-workshop-asset-cards/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/asset-cards</code><span className="api-operation-summary">列出当前账号的素材卡片。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-asset-cards" href="/docs/current/api/visual-workshop/assets/endpoint-post-v1-visual-workshop-asset-cards/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/asset-cards</code><span className="api-operation-summary">创建账号级素材卡片。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-asset-cards-regroup" href="/docs/current/api/visual-workshop/assets/endpoint-post-v1-visual-workshop-asset-cards-regroup/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/asset-cards/regroup</code><span className="api-operation-summary">调整账号素材卡片的分组。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-asset-cards-card-id" href="/docs/current/api/visual-workshop/assets/endpoint-get-v1-visual-workshop-asset-cards-card-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/asset-cards/&#123;card_id&#125;</code><span className="api-operation-summary">读取账号素材卡片详情。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-visual-workshop-asset-cards-card-id" href="/docs/current/api/visual-workshop/assets/endpoint-put-v1-visual-workshop-asset-cards-card-id/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/visual-workshop/asset-cards/&#123;card_id&#125;</code><span className="api-operation-summary">保存账号素材卡片。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-asset-cards-card-id-setting-impact" href="/docs/current/api/visual-workshop/assets/endpoint-get-v1-visual-workshop-asset-cards-card-id-setting-impact/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/asset-cards/&#123;card_id&#125;/setting-impact</code><span className="api-operation-summary">查询素材卡片对创作设定的影响。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-projects-project-id-nodes-node-id-outputs-output-id-input-candidates" href="/docs/current/api/visual-workshop/assets/endpoint-get-v1-visual-workshop-projects-project-id-nodes-node-id-outputs-output-id-input-candidates/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/nodes/&#123;node_id&#125;/outputs/&#123;output_id&#125;/input-candidates</code><span className="api-operation-summary">列出节点结果可绑定的输入候选。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-visual-workshop-projects-project-id-nodes-node-id-outputs-output-id-input-binding" href="/docs/current/api/visual-workshop/assets/endpoint-put-v1-visual-workshop-projects-project-id-nodes-node-id-outputs-output-id-input-binding/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/nodes/&#123;node_id&#125;/outputs/&#123;output_id&#125;/input-binding</code><span className="api-operation-summary">设置节点结果的输入绑定。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-projects-project-id-nodes-node-id-outputs" href="/docs/current/api/visual-workshop/assets/endpoint-get-v1-visual-workshop-projects-project-id-nodes-node-id-outputs/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/nodes/&#123;node_id&#125;/outputs</code><span className="api-operation-summary">列出节点的已有结果。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-projects-project-id-nodes-node-id-outputs-output-id" href="/docs/current/api/visual-workshop/assets/endpoint-get-v1-visual-workshop-projects-project-id-nodes-node-id-outputs-output-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/nodes/&#123;node_id&#125;/outputs/&#123;output_id&#125;</code><span className="api-operation-summary">读取指定节点结果。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-projects-project-id-nodes-node-id-outputs" href="/docs/current/api/visual-workshop/assets/endpoint-post-v1-visual-workshop-projects-project-id-nodes-node-id-outputs/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/nodes/&#123;node_id&#125;/outputs</code><span className="api-operation-summary">为节点添加结果。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-visual-workshop-projects-project-id-nodes-node-id-final-output" href="/docs/current/api/visual-workshop/assets/endpoint-put-v1-visual-workshop-projects-project-id-nodes-node-id-final-output/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/nodes/&#123;node_id&#125;/final-output</code><span className="api-operation-summary">选定节点的最终结果。</span></a>
+
+<a className="api-operation-link" id="endpoint-delete-v1-visual-workshop-projects-project-id-nodes-node-id-outputs-output-id" href="/docs/current/api/visual-workshop/assets/endpoint-delete-v1-visual-workshop-projects-project-id-nodes-node-id-outputs-output-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/nodes/&#123;node_id&#125;/outputs/&#123;output_id&#125;</code><span className="api-operation-summary">删除指定节点结果。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-projects-project-id-nodes-node-id-output-uploads" href="/docs/current/api/visual-workshop/assets/endpoint-post-v1-visual-workshop-projects-project-id-nodes-node-id-output-uploads/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/nodes/&#123;node_id&#125;/output-uploads</code><span className="api-operation-summary">上传文件作为节点结果。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-projects-project-id-node-uploads" href="/docs/current/api/visual-workshop/assets/endpoint-post-v1-visual-workshop-projects-project-id-node-uploads/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/node-uploads</code><span className="api-operation-summary">上传素材并创建素材节点。</span></a>
+
+</div>
+
+## 生成任务与批次
+
+<div className="api-operation-list">
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-generation-batches-batch-id-retry-composition" href="/docs/current/api/visual-workshop/generation/endpoint-post-v1-visual-workshop-generation-batches-batch-id-retry-composition/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/generation-batches/&#123;batch_id&#125;/retry-composition</code><span className="api-operation-summary">重试生成批次的图像合成。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-generation-options" href="/docs/current/api/visual-workshop/generation/endpoint-get-v1-visual-workshop-generation-options/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/generation-options</code><span className="api-operation-summary">读取生成任务的模型与参数选项。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-projects-project-id-generation-tasks" href="/docs/current/api/visual-workshop/generation/endpoint-post-v1-visual-workshop-projects-project-id-generation-tasks/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/generation-tasks</code><span className="api-operation-summary">在项目中提交生成任务。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-projects-project-id-asset-cards-card-id-generations" href="/docs/current/api/visual-workshop/generation/endpoint-post-v1-visual-workshop-projects-project-id-asset-cards-card-id-generations/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/asset-cards/&#123;card_id&#125;/generations</code><span className="api-operation-summary">为指定素材卡片提交生成。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-projects-project-id-generation-batches" href="/docs/current/api/visual-workshop/generation/endpoint-post-v1-visual-workshop-projects-project-id-generation-batches/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/projects/&#123;project_id&#125;/generation-batches</code><span className="api-operation-summary">创建项目生成批次。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-generation-tasks-task-id-cancel" href="/docs/current/api/visual-workshop/generation/endpoint-post-v1-visual-workshop-generation-tasks-task-id-cancel/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/generation-tasks/&#123;task_id&#125;/cancel</code><span className="api-operation-summary">取消指定生成任务。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-visual-workshop-generation-tasks-task-id-retry-materialization" href="/docs/current/api/visual-workshop/generation/endpoint-post-v1-visual-workshop-generation-tasks-task-id-retry-materialization/"><span className="http-method" data-method="POST">POST</span><code>/v1/visual-workshop/generation-tasks/&#123;task_id&#125;/retry-materialization</code><span className="api-operation-summary">重试将生成结果保存为本地素材。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-generation-tasks" href="/docs/current/api/visual-workshop/generation/endpoint-get-v1-visual-workshop-generation-tasks/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/generation-tasks</code><span className="api-operation-summary">列出生成任务及其状态。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-generation-tasks-task-id" href="/docs/current/api/visual-workshop/generation/endpoint-get-v1-visual-workshop-generation-tasks-task-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/generation-tasks/&#123;task_id&#125;</code><span className="api-operation-summary">读取指定生成任务的详情。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-generation-batches-batch-id" href="/docs/current/api/visual-workshop/generation/endpoint-get-v1-visual-workshop-generation-batches-batch-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/generation-batches/&#123;batch_id&#125;</code><span className="api-operation-summary">读取生成批次及其执行情况。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-visual-workshop-generation-batches" href="/docs/current/api/visual-workshop/generation/endpoint-get-v1-visual-workshop-generation-batches/"><span className="http-method" data-method="GET">GET</span><code>/v1/visual-workshop/generation-batches</code><span className="api-operation-summary">列出生成批次。</span></a>
+
+</div>
+
+{/* API-INDEX:END */}

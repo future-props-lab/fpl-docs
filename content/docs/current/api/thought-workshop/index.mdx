@@ -1,0 +1,254 @@
+---
+title: 思绪工坊 API
+description: 思绪工坊的业务路由、请求参数、响应字段与调用顺序。
+---
+
+业务前缀：`/v1/thought-workshop`。本页包含 **93 项操作**，对应[源码基线](/docs/current/development/architecture/#源码基线)中的 `0c46a0fac83f`。先阅读[鉴权、修订与错误约定](/docs/current/api/conventions/)，再按下面的业务能力查阅接口。
+
+## 调用顺序与状态
+
+- 创建内容：先读取知识库及其修订，再创建笔记；`expected_knowledge_revision` 属于知识库，不能填笔记的 `revision`。
+- 正文编辑：读取笔记 → 提交 `operations` → 保存响应修订。正文操作带 `request_id`，多维表 `BatchIn` 不带该字段，不能按正文协议重放多维表写入。
+- 外部同步：读取绑定 → 生成 preview → 提交同步任务 → 按任务 ID 查询；结果未知时使用 reconcile 核对远端。预览绑定文章、目标与远端版本，变化后应重新预览。
+- 社区接口同时检查发布物与逐篇笔记的权限。能读知识库不等于能修改社区文章；社区引用与原件下载也经过授权。
+- assistant 返回写作事件流，文本生成与笔记保存是两步。客户端消费事件后仍通过笔记编辑接口保存。
+
+并发冲突保留本地输入，读取当前快照后处理；素材引用、笔记写入和回执由服务端协调。具体端口与事务见[编辑与同步调用链](/docs/current/development/thought-components/)。
+
+## 接口目录
+
+按业务分组选择接口，进入后查看参数、必填项、嵌套结构和调用示例。字段取自固定提交的已挂载路由，并与公开操作目录核对；运行时仍执行鉴权、修订及业务校验。
+
+OpenAPI 自动声明的 422 响应不代表所有业务错误；错误包装见[调用约定](/docs/current/api/conventions/#错误处理)。
+
+{/* API-INDEX:START */}
+
+## 笔记与修订
+
+<div className="api-operation-list">
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-notes" href="/docs/current/api/thought-workshop/notes/endpoint-get-v1-thought-workshop-notes/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/notes</code><span className="api-operation-summary">列出笔记。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-notes-note-id" href="/docs/current/api/thought-workshop/notes/endpoint-get-v1-thought-workshop-notes-note-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;</code><span className="api-operation-summary">读取笔记内容。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-notes-note-id-history" href="/docs/current/api/thought-workshop/notes/endpoint-get-v1-thought-workshop-notes-note-id-history/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/history</code><span className="api-operation-summary">列出笔记的历史修订。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-notes-note-id-history-history-id" href="/docs/current/api/thought-workshop/notes/endpoint-get-v1-thought-workshop-notes-note-id-history-history-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/history/&#123;history_id&#125;</code><span className="api-operation-summary">读取笔记的指定历史修订。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes" href="/docs/current/api/thought-workshop/notes/endpoint-post-v1-thought-workshop-notes/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes</code><span className="api-operation-summary">创建笔记。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-duplicate" href="/docs/current/api/thought-workshop/notes/endpoint-post-v1-thought-workshop-notes-note-id-duplicate/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/duplicate</code><span className="api-operation-summary">复制已有笔记文档。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-thought-workshop-notes-note-id" href="/docs/current/api/thought-workshop/notes/endpoint-put-v1-thought-workshop-notes-note-id/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;</code><span className="api-operation-summary">保存完整笔记内容。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-operations" href="/docs/current/api/thought-workshop/notes/endpoint-post-v1-thought-workshop-notes-note-id-operations/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/operations</code><span className="api-operation-summary">批量执行笔记编辑操作。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-history-history-id-restore" href="/docs/current/api/thought-workshop/notes/endpoint-post-v1-thought-workshop-notes-note-id-history-history-id-restore/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/history/&#123;history_id&#125;/restore</code><span className="api-operation-summary">将笔记恢复到指定历史修订。</span></a>
+
+<a className="api-operation-link" id="endpoint-delete-v1-thought-workshop-notes-note-id" href="/docs/current/api/thought-workshop/notes/endpoint-delete-v1-thought-workshop-notes-note-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;</code><span className="api-operation-summary">删除指定笔记。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-restore" href="/docs/current/api/thought-workshop/notes/endpoint-post-v1-thought-workshop-notes-note-id-restore/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/restore</code><span className="api-operation-summary">恢复已删除的笔记。</span></a>
+
+</div>
+
+## 知识库、检索与复用
+
+<div className="api-operation-list">
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-link-preview" href="/docs/current/api/thought-workshop/knowledge/endpoint-get-v1-thought-workshop-link-preview/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/link-preview</code><span className="api-operation-summary">获取链接的预览信息。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-knowledge-bases" href="/docs/current/api/thought-workshop/knowledge/endpoint-get-v1-thought-workshop-knowledge-bases/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/knowledge-bases</code><span className="api-operation-summary">列出知识库。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-knowledge-bases-project-id" href="/docs/current/api/thought-workshop/knowledge/endpoint-get-v1-thought-workshop-knowledge-bases-project-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/knowledge-bases/&#123;project_id&#125;</code><span className="api-operation-summary">读取知识库详情。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-knowledge-bases-project-id-directory" href="/docs/current/api/thought-workshop/knowledge/endpoint-get-v1-thought-workshop-knowledge-bases-project-id-directory/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/knowledge-bases/&#123;project_id&#125;/directory</code><span className="api-operation-summary">读取知识库中的文档目录。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-templates" href="/docs/current/api/thought-workshop/knowledge/endpoint-get-v1-thought-workshop-templates/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/templates</code><span className="api-operation-summary">列出可用笔记模板。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-search" href="/docs/current/api/thought-workshop/knowledge/endpoint-get-v1-thought-workshop-search/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/search</code><span className="api-operation-summary">搜索知识库与笔记内容。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-references-resolve" href="/docs/current/api/thought-workshop/knowledge/endpoint-post-v1-thought-workshop-references-resolve/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/references/resolve</code><span className="api-operation-summary">解析笔记中的引用目标。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-notes-note-id-backlinks" href="/docs/current/api/thought-workshop/knowledge/endpoint-get-v1-thought-workshop-notes-note-id-backlinks/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/backlinks</code><span className="api-operation-summary">查询指向当前笔记的反向链接。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-notes-note-id-copy-snapshot" href="/docs/current/api/thought-workshop/knowledge/endpoint-get-v1-thought-workshop-notes-note-id-copy-snapshot/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/copy-snapshot</code><span className="api-operation-summary">读取用于复制笔记的内容快照。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-notes-note-id-checkpoints" href="/docs/current/api/thought-workshop/knowledge/endpoint-get-v1-thought-workshop-notes-note-id-checkpoints/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/checkpoints</code><span className="api-operation-summary">列出笔记检查点。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-checkpoints" href="/docs/current/api/thought-workshop/knowledge/endpoint-post-v1-thought-workshop-notes-note-id-checkpoints/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/checkpoints</code><span className="api-operation-summary">创建笔记检查点。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-thought-workshop-notes-note-id-checkpoints-checkpoint-id" href="/docs/current/api/thought-workshop/knowledge/endpoint-put-v1-thought-workshop-notes-note-id-checkpoints-checkpoint-id/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/checkpoints/&#123;checkpoint_id&#125;</code><span className="api-operation-summary">重命名笔记检查点。</span></a>
+
+<a className="api-operation-link" id="endpoint-delete-v1-thought-workshop-notes-note-id-checkpoints-checkpoint-id" href="/docs/current/api/thought-workshop/knowledge/endpoint-delete-v1-thought-workshop-notes-note-id-checkpoints-checkpoint-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/checkpoints/&#123;checkpoint_id&#125;</code><span className="api-operation-summary">删除笔记检查点。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-preferences-filters" href="/docs/current/api/thought-workshop/knowledge/endpoint-get-v1-thought-workshop-preferences-filters/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/preferences/filters</code><span className="api-operation-summary">读取已保存的筛选条件。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-preferences-filters" href="/docs/current/api/thought-workshop/knowledge/endpoint-post-v1-thought-workshop-preferences-filters/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/preferences/filters</code><span className="api-operation-summary">保存新的筛选条件。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-thought-workshop-preferences-filters-filter-id" href="/docs/current/api/thought-workshop/knowledge/endpoint-put-v1-thought-workshop-preferences-filters-filter-id/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/thought-workshop/preferences/filters/&#123;filter_id&#125;</code><span className="api-operation-summary">修改已有筛选条件。</span></a>
+
+<a className="api-operation-link" id="endpoint-delete-v1-thought-workshop-preferences-filters-filter-id" href="/docs/current/api/thought-workshop/knowledge/endpoint-delete-v1-thought-workshop-preferences-filters-filter-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/thought-workshop/preferences/filters/&#123;filter_id&#125;</code><span className="api-operation-summary">删除已保存的筛选条件。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-preferences-recent" href="/docs/current/api/thought-workshop/knowledge/endpoint-get-v1-thought-workshop-preferences-recent/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/preferences/recent</code><span className="api-operation-summary">列出最近访问的内容。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-preferences-reading" href="/docs/current/api/thought-workshop/knowledge/endpoint-get-v1-thought-workshop-preferences-reading/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/preferences/reading</code><span className="api-operation-summary">读取保存的阅读位置。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-preferences-reading" href="/docs/current/api/thought-workshop/knowledge/endpoint-post-v1-thought-workshop-preferences-reading/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/preferences/reading</code><span className="api-operation-summary">记录当前阅读位置。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-knowledge-bases" href="/docs/current/api/thought-workshop/knowledge/endpoint-post-v1-thought-workshop-knowledge-bases/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/knowledge-bases</code><span className="api-operation-summary">创建知识库。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-knowledge-bases-project-id-documents" href="/docs/current/api/thought-workshop/knowledge/endpoint-post-v1-thought-workshop-knowledge-bases-project-id-documents/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/knowledge-bases/&#123;project_id&#125;/documents</code><span className="api-operation-summary">在知识库中创建文档。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-templates" href="/docs/current/api/thought-workshop/knowledge/endpoint-post-v1-thought-workshop-templates/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/templates</code><span className="api-operation-summary">创建笔记模板。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-templates-template-id-apply" href="/docs/current/api/thought-workshop/knowledge/endpoint-post-v1-thought-workshop-templates-template-id-apply/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/templates/&#123;template_id&#125;/apply</code><span className="api-operation-summary">应用指定笔记模板。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-thought-workshop-templates-template-id" href="/docs/current/api/thought-workshop/knowledge/endpoint-put-v1-thought-workshop-templates-template-id/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/thought-workshop/templates/&#123;template_id&#125;</code><span className="api-operation-summary">保存笔记模板。</span></a>
+
+<a className="api-operation-link" id="endpoint-delete-v1-thought-workshop-templates-template-id" href="/docs/current/api/thought-workshop/knowledge/endpoint-delete-v1-thought-workshop-templates-template-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/thought-workshop/templates/&#123;template_id&#125;</code><span className="api-operation-summary">删除笔记模板。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-thought-workshop-knowledge-bases-project-id" href="/docs/current/api/thought-workshop/knowledge/endpoint-put-v1-thought-workshop-knowledge-bases-project-id/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/thought-workshop/knowledge-bases/&#123;project_id&#125;</code><span className="api-operation-summary">修改知识库信息。</span></a>
+
+<a className="api-operation-link" id="endpoint-delete-v1-thought-workshop-knowledge-bases-project-id" href="/docs/current/api/thought-workshop/knowledge/endpoint-delete-v1-thought-workshop-knowledge-bases-project-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/thought-workshop/knowledge-bases/&#123;project_id&#125;</code><span className="api-operation-summary">将知识库移入回收站。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-knowledge-bases-project-id-restore" href="/docs/current/api/thought-workshop/knowledge/endpoint-post-v1-thought-workshop-knowledge-bases-project-id-restore/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/knowledge-bases/&#123;project_id&#125;/restore</code><span className="api-operation-summary">恢复回收站中的知识库。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-knowledge-bases-project-id-move" href="/docs/current/api/thought-workshop/knowledge/endpoint-post-v1-thought-workshop-knowledge-bases-project-id-move/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/knowledge-bases/&#123;project_id&#125;/move</code><span className="api-operation-summary">移动知识库中的目录条目。</span></a>
+
+</div>
+
+## 多维表与 CSV
+
+<div className="api-operation-list">
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-notes-note-id-multitable" href="/docs/current/api/thought-workshop/tables/endpoint-get-v1-thought-workshop-notes-note-id-multitable/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/multitable</code><span className="api-operation-summary">读取多维表的数据表与字段结构。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-multitable-tables-table-id-query" href="/docs/current/api/thought-workshop/tables/endpoint-post-v1-thought-workshop-notes-note-id-multitable-tables-table-id-query/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/multitable/tables/&#123;table_id&#125;/query</code><span className="api-operation-summary">按条件查询指定数据表的记录。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-notes-note-id-multitable-history" href="/docs/current/api/thought-workshop/tables/endpoint-get-v1-thought-workshop-notes-note-id-multitable-history/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/multitable/history</code><span className="api-operation-summary">列出多维表历史修订。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-notes-note-id-multitable-history-revision" href="/docs/current/api/thought-workshop/tables/endpoint-get-v1-thought-workshop-notes-note-id-multitable-history-revision/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/multitable/history/&#123;revision&#125;</code><span className="api-operation-summary">读取多维表的指定历史修订。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-multitable-conversion-preview" href="/docs/current/api/thought-workshop/tables/endpoint-post-v1-thought-workshop-notes-note-id-multitable-conversion-preview/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/multitable/conversion-preview</code><span className="api-operation-summary">预览多维表字段类型转换。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-multitable-csv-preview" href="/docs/current/api/thought-workshop/tables/endpoint-post-v1-thought-workshop-notes-note-id-multitable-csv-preview/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/multitable/csv-preview</code><span className="api-operation-summary">预览 CSV 数据的导入结果。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-multitable-tables-table-id-csv-export" href="/docs/current/api/thought-workshop/tables/endpoint-post-v1-thought-workshop-notes-note-id-multitable-tables-table-id-csv-export/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/multitable/tables/&#123;table_id&#125;/csv-export</code><span className="api-operation-summary">将指定数据表导出为 CSV。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-multitable-operations" href="/docs/current/api/thought-workshop/tables/endpoint-post-v1-thought-workshop-notes-note-id-multitable-operations/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/multitable/operations</code><span className="api-operation-summary">批量执行多维表编辑操作。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-multitable-history-revision-restore" href="/docs/current/api/thought-workshop/tables/endpoint-post-v1-thought-workshop-notes-note-id-multitable-history-revision-restore/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/multitable/history/&#123;revision&#125;/restore</code><span className="api-operation-summary">将多维表恢复到指定修订。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-multitable-tables-table-id-csv-import" href="/docs/current/api/thought-workshop/tables/endpoint-post-v1-thought-workshop-notes-note-id-multitable-tables-table-id-csv-import/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/multitable/tables/&#123;table_id&#125;/csv-import</code><span className="api-operation-summary">将 CSV 数据导入指定数据表。</span></a>
+
+</div>
+
+## 导入、导出与素材
+
+<div className="api-operation-list">
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-backup" href="/docs/current/api/thought-workshop/transfer/endpoint-get-v1-thought-workshop-backup/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/backup</code><span className="api-operation-summary">导出思绪工坊备份。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-imports" href="/docs/current/api/thought-workshop/transfer/endpoint-post-v1-thought-workshop-imports/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/imports</code><span className="api-operation-summary">导入备份或文档内容。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-markdown-convert" href="/docs/current/api/thought-workshop/transfer/endpoint-post-v1-thought-workshop-markdown-convert/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/markdown/convert</code><span className="api-operation-summary">转换 Markdown 文档内容。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-notes-note-id-export" href="/docs/current/api/thought-workshop/transfer/endpoint-get-v1-thought-workshop-notes-note-id-export/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/export</code><span className="api-operation-summary">导出指定笔记的内容。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-knowledge-bases-project-id-export-snapshot" href="/docs/current/api/thought-workshop/transfer/endpoint-get-v1-thought-workshop-knowledge-bases-project-id-export-snapshot/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/knowledge-bases/&#123;project_id&#125;/export-snapshot</code><span className="api-operation-summary">导出知识库快照。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-images" href="/docs/current/api/thought-workshop/transfer/endpoint-post-v1-thought-workshop-images/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/images</code><span className="api-operation-summary">上传笔记图片。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-attachments" href="/docs/current/api/thought-workshop/transfer/endpoint-post-v1-thought-workshop-attachments/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/attachments</code><span className="api-operation-summary">上传笔记附件。</span></a>
+
+</div>
+
+## 写作模型与事件流
+
+<div className="api-operation-list">
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-models" href="/docs/current/api/thought-workshop/writing/endpoint-get-v1-thought-workshop-models/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/models</code><span className="api-operation-summary">列出写作助手可用的模型。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-assistant" href="/docs/current/api/thought-workshop/writing/endpoint-post-v1-thought-workshop-notes-note-id-assistant/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/assistant</code><span className="api-operation-summary">调用笔记写作助手。</span></a>
+
+</div>
+
+## 外部同步与核对
+
+<div className="api-operation-list">
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-notes-note-id-external-sync" href="/docs/current/api/thought-workshop/sync/endpoint-get-v1-thought-workshop-notes-note-id-external-sync/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/external-sync</code><span className="api-operation-summary">读取笔记与外部服务的同步状态。</span></a>
+
+<a className="api-operation-link" id="endpoint-delete-v1-thought-workshop-notes-note-id-external-sync-binding" href="/docs/current/api/thought-workshop/sync/endpoint-delete-v1-thought-workshop-notes-note-id-external-sync-binding/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/external-sync/binding</code><span className="api-operation-summary">解除笔记的外部同步绑定。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-notes-note-id-external-sync-tasks-task-id" href="/docs/current/api/thought-workshop/sync/endpoint-get-v1-thought-workshop-notes-note-id-external-sync-tasks-task-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/external-sync/tasks/&#123;task_id&#125;</code><span className="api-operation-summary">查询外部同步任务状态。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-thought-workshop-notes-note-id-external-sync-binding" href="/docs/current/api/thought-workshop/sync/endpoint-put-v1-thought-workshop-notes-note-id-external-sync-binding/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/external-sync/binding</code><span className="api-operation-summary">设置笔记的外部同步绑定。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-external-sync-preview" href="/docs/current/api/thought-workshop/sync/endpoint-post-v1-thought-workshop-notes-note-id-external-sync-preview/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/external-sync/preview</code><span className="api-operation-summary">预览外部同步将产生的变更。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-external-sync-tasks" href="/docs/current/api/thought-workshop/sync/endpoint-post-v1-thought-workshop-notes-note-id-external-sync-tasks/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/external-sync/tasks</code><span className="api-operation-summary">提交笔记外部同步任务。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-external-sync-tasks-task-id-reconcile" href="/docs/current/api/thought-workshop/sync/endpoint-post-v1-thought-workshop-notes-note-id-external-sync-tasks-task-id-reconcile/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/external-sync/tasks/&#123;task_id&#125;/reconcile</code><span className="api-operation-summary">核对外部同步任务的执行结果。</span></a>
+
+</div>
+
+## 社区、发布与权限
+
+<div className="api-operation-list">
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-community-publications-publication-id-cover" href="/docs/current/api/thought-workshop/community/endpoint-get-v1-thought-workshop-community-publications-publication-id-cover/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/community/publications/&#123;publication_id&#125;/cover</code><span className="api-operation-summary">读取社区发布内容的封面。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-community-publications-publication-id-assets-asset-id-content" href="/docs/current/api/thought-workshop/community/endpoint-get-v1-thought-workshop-community-publications-publication-id-assets-asset-id-content/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/community/publications/&#123;publication_id&#125;/assets/&#123;asset_id&#125;/content</code><span className="api-operation-summary">读取社区发布内容的素材文件。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-community-publications" href="/docs/current/api/thought-workshop/community/endpoint-get-v1-thought-workshop-community-publications/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/community/publications</code><span className="api-operation-summary">浏览社区发布内容。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-community-libraries-library-id-publication" href="/docs/current/api/thought-workshop/community/endpoint-get-v1-thought-workshop-community-libraries-library-id-publication/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/community/libraries/&#123;library_id&#125;/publication</code><span className="api-operation-summary">读取知识库的社区发布配置。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-community-publications-publication-id" href="/docs/current/api/thought-workshop/community/endpoint-get-v1-thought-workshop-community-publications-publication-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/community/publications/&#123;publication_id&#125;</code><span className="api-operation-summary">读取社区发布内容的目录。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-community-publications-publication-id-notes-note-id" href="/docs/current/api/thought-workshop/community/endpoint-get-v1-thought-workshop-community-publications-publication-id-notes-note-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/community/publications/&#123;publication_id&#125;/notes/&#123;note_id&#125;</code><span className="api-operation-summary">读取社区发布的笔记。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-community-publications-publication-id-permissions" href="/docs/current/api/thought-workshop/community/endpoint-get-v1-thought-workshop-community-publications-publication-id-permissions/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/community/publications/&#123;publication_id&#125;/permissions</code><span className="api-operation-summary">读取社区发布内容的权限设置。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-community-publications-publication-id-export-snapshot" href="/docs/current/api/thought-workshop/community/endpoint-get-v1-thought-workshop-community-publications-publication-id-export-snapshot/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/community/publications/&#123;publication_id&#125;/export-snapshot</code><span className="api-operation-summary">导出社区发布内容的快照。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-community-publications-publication-id-notes-note-id-backlinks" href="/docs/current/api/thought-workshop/community/endpoint-get-v1-thought-workshop-community-publications-publication-id-notes-note-id-backlinks/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/community/publications/&#123;publication_id&#125;/notes/&#123;note_id&#125;/backlinks</code><span className="api-operation-summary">查询社区笔记的反向链接。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-community-favorites" href="/docs/current/api/thought-workshop/community/endpoint-get-v1-thought-workshop-community-favorites/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/community/favorites</code><span className="api-operation-summary">列出社区收藏。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-community-publications-publication-id-notes-note-id-multitable" href="/docs/current/api/thought-workshop/community/endpoint-get-v1-thought-workshop-community-publications-publication-id-notes-note-id-multitable/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/community/publications/&#123;publication_id&#125;/notes/&#123;note_id&#125;/multitable</code><span className="api-operation-summary">读取社区笔记的多维表结构。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-community-publications-publication-id-notes-note-id-multitable-tables-table-id-query" href="/docs/current/api/thought-workshop/community/endpoint-post-v1-thought-workshop-community-publications-publication-id-notes-note-id-multitable-tables-table-id-query/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/community/publications/&#123;publication_id&#125;/notes/&#123;note_id&#125;/multitable/tables/&#123;table_id&#125;/query</code><span className="api-operation-summary">查询社区多维表的数据记录。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-community-publications-publication-id-notes-note-id-multitable-conversion-preview" href="/docs/current/api/thought-workshop/community/endpoint-post-v1-thought-workshop-community-publications-publication-id-notes-note-id-multitable-conversion-preview/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/community/publications/&#123;publication_id&#125;/notes/&#123;note_id&#125;/multitable/conversion-preview</code><span className="api-operation-summary">预览社区多维表的字段类型转换。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-thought-workshop-community-publications-publication-id-notes-note-id" href="/docs/current/api/thought-workshop/community/endpoint-put-v1-thought-workshop-community-publications-publication-id-notes-note-id/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/thought-workshop/community/publications/&#123;publication_id&#125;/notes/&#123;note_id&#125;</code><span className="api-operation-summary">保存社区笔记的修改。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-community-publications-publication-id-notes-note-id-multitable-operations" href="/docs/current/api/thought-workshop/community/endpoint-post-v1-thought-workshop-community-publications-publication-id-notes-note-id-multitable-operations/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/community/publications/&#123;publication_id&#125;/notes/&#123;note_id&#125;/multitable/operations</code><span className="api-operation-summary">批量执行社区多维表编辑。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-community-publications-publication-id-notes-note-id-uploads" href="/docs/current/api/thought-workshop/community/endpoint-post-v1-thought-workshop-community-publications-publication-id-notes-note-id-uploads/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/community/publications/&#123;publication_id&#125;/notes/&#123;note_id&#125;/uploads</code><span className="api-operation-summary">向社区笔记上传素材。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-community-official-import" href="/docs/current/api/thought-workshop/community/endpoint-post-v1-thought-workshop-community-official-import/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/community/official-import</code><span className="api-operation-summary">导入官方知识库内容。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-thought-workshop-community-libraries-library-id-publication" href="/docs/current/api/thought-workshop/community/endpoint-put-v1-thought-workshop-community-libraries-library-id-publication/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/thought-workshop/community/libraries/&#123;library_id&#125;/publication</code><span className="api-operation-summary">设置知识库的社区发布状态。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-thought-workshop-community-publications-publication-id-management" href="/docs/current/api/thought-workshop/community/endpoint-put-v1-thought-workshop-community-publications-publication-id-management/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/thought-workshop/community/publications/&#123;publication_id&#125;/management</code><span className="api-operation-summary">修改社区发布内容的管理配置。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-thought-workshop-community-favorites-namespace-resource-id" href="/docs/current/api/thought-workshop/community/endpoint-put-v1-thought-workshop-community-favorites-namespace-resource-id/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/thought-workshop/community/favorites/&#123;namespace&#125;/&#123;resource_id&#125;</code><span className="api-operation-summary">设置指定社区资源的收藏状态。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-community-publications-publication-id-management" href="/docs/current/api/thought-workshop/community/endpoint-get-v1-thought-workshop-community-publications-publication-id-management/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/community/publications/&#123;publication_id&#125;/management</code><span className="api-operation-summary">读取社区发布内容的管理配置。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-thought-workshop-community-publications-publication-id-permissions" href="/docs/current/api/thought-workshop/community/endpoint-put-v1-thought-workshop-community-publications-publication-id-permissions/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/thought-workshop/community/publications/&#123;publication_id&#125;/permissions</code><span className="api-operation-summary">修改社区发布内容的访问权限。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-community-official-import-preview" href="/docs/current/api/thought-workshop/community/endpoint-get-v1-thought-workshop-community-official-import-preview/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/community/official-import/preview</code><span className="api-operation-summary">预览官方知识库导入。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-community-official-import-request-id" href="/docs/current/api/thought-workshop/community/endpoint-get-v1-thought-workshop-community-official-import-request-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/community/official-import/&#123;request_id&#125;</code><span className="api-operation-summary">查询官方知识库导入回执。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-community-official-links-library-key" href="/docs/current/api/thought-workshop/community/endpoint-get-v1-thought-workshop-community-official-links-library-key/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/community/official-links/&#123;library_key&#125;</code><span className="api-operation-summary">解析官方知识库的旧版链接。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-community-publications-publication-id-references" href="/docs/current/api/thought-workshop/community/endpoint-post-v1-thought-workshop-community-publications-publication-id-references/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/community/publications/&#123;publication_id&#125;/references</code><span className="api-operation-summary">解析社区发布内容中的引用目标。</span></a>
+
+</div>
+
+{/* API-INDEX:END */}

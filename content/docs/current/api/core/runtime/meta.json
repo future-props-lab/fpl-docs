@@ -1,0 +1,12 @@
+{
+  "title": "运行与配置",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-post-v1-rpc",
+    "endpoint-post-v1-platform-local-models-model-id-actions",
+    "endpoint-post-v1-setup-authorizations",
+    "endpoint-get-v1-setup-authorizations-identity",
+    "endpoint-post-v1-setup-authorizations-identity-approve",
+    "endpoint-post-v1-setup-authorizations-identity-exchange"
+  ]
+}

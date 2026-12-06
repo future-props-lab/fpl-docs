@@ -1,0 +1,16 @@
+{
+  "title": "项目与快照",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-get-v1-video-editor-projects",
+    "endpoint-post-v1-video-editor-projects",
+    "endpoint-get-v1-video-editor-projects-project-id",
+    "endpoint-patch-v1-video-editor-projects-project-id",
+    "endpoint-delete-v1-video-editor-projects-project-id",
+    "endpoint-get-v1-video-editor-import-sources",
+    "endpoint-get-v1-video-editor-projects-project-id-text-clips-clip-id-layer",
+    "endpoint-get-v1-video-editor-projects-project-id-snapshot",
+    "endpoint-post-v1-video-editor-projects-snapshot-imports",
+    "endpoint-post-v1-video-editor-projects-project-id-open-folder"
+  ]
+}

@@ -1,0 +1,78 @@
+---
+title: Core 任务与资源
+description: Core 看板的任务提交、事件流、取消、资源上传与内容读取。
+---
+
+## 调用边界
+
+本页对应固定源码基线的 Core `/v1` 看板接口。独立 Core 的会话和 CSRF 规则见[Core API](./core/index.mdx)，工坊内嵌入口由产品网关保护。
+
+**HTTP `POST /v1/tasks` 会把 application_id 固定为 core，并清空 tools。** 它用于 Core 看板，不用于让任意应用冒充另一个 application_id。应用通过受绑定的公开 Python / DSH 接口调用；参见[Core 组件](../development/core-components.mdx)和[连接器](./connectors.mdx)。
+
+## 提交与恢复
+
+```text
+检查能力目录与模型参数
+  → 固定 request_id / session_id / 输入
+  → 提交任务，保存 Task.id
+  → events 或 stream 消费事件
+  → 读取 task 的持久结果
+  → 按资源 ID 读取内容
+```
+
+同一应用与会话中，相同 request_id 和输入返回原回执；输入变化返回 `idempotency_conflict`。默认模型与连接在入队时冻结。`Execution.kind` 的类型含 integration，但通用 task.submit 不接受这种提交；集成任务走对应集成调用入口。
+
+状态包括 `queued`、`running`、`processing`、`completed`、`failed`、`cancelled`、`recoverable`、`interrupted`。客户端不能仅以 HTTP 200 判断任务执行成功，必须检查持久任务状态与 error。`can_resume` 和供应商回执决定恢复路径；不能因浏览器关闭或网络断开创建新付费任务。
+
+## 任务接口
+
+<a id="endpoint-get-v1-tasks" href="/docs/current/api/core/tasks/endpoint-get-v1-tasks/">查看 <code>GET /v1/tasks</code> 的参数与响应 →</a>
+
+<a id="endpoint-post-v1-tasks" href="/docs/current/api/core/tasks/endpoint-post-v1-tasks/">查看 <code>POST /v1/tasks</code> 的参数与响应 →</a>
+
+<a id="endpoint-get-v1-tasks-identity" href="/docs/current/api/core/tasks/endpoint-get-v1-tasks-identity/">查看 <code>GET /v1/tasks/&#123;identity&#125;</code> 的参数与响应 →</a>
+
+<a id="endpoint-post-v1-tasks-identity-cancel" href="/docs/current/api/core/tasks/endpoint-post-v1-tasks-identity-cancel/">查看 <code>POST /v1/tasks/&#123;identity&#125;/cancel</code> 的参数与响应 →</a>
+
+<a id="endpoint-get-v1-tasks-identity-events" href="/docs/current/api/core/tasks/endpoint-get-v1-tasks-identity-events/">查看 <code>GET /v1/tasks/&#123;identity&#125;/events</code> 的参数与响应 →</a>
+
+<a id="endpoint-get-v1-tasks-identity-stream" href="/docs/current/api/core/tasks/endpoint-get-v1-tasks-identity-stream/">查看 <code>GET /v1/tasks/&#123;identity&#125;/stream</code> 的参数与响应 →</a>
+
+### 事件格式
+
+`GET /v1/tasks/{identity}/events?after=0` 返回 `{items: TaskEvent[]}`。按事件的 `seq` 保存游标；下一次传最后消费的序号。`after` 是序号，不是时间戳或数组偏移。
+
+`GET /v1/tasks/{identity}/stream?after=0` 返回 `text/event-stream`。每条普通事件的 SSE `id` 是 seq，`event` 是事件 kind，`data` 是完整事件 JSON；到达终态且已发出积存事件后，发送 `event: settled`，data 为当前持久任务快照。重连复用游标；客户端仍可通过单任务 GET 校验最终状态。
+
+## 资源接口
+
+`POST /v1/resources` 手动读取 multipart 文件表单，所以 OpenAPI 没有声明请求模型。表单最多接收 30 个文件字段，逐文件调用资源存储，返回 `{items: ResourceOut[]}`。不要将其请求体误写成 JSON base64；base64 与分块传输是另一组 DSH / RPC 接口。
+
+内容读取返回文件。图片（SVG 除外）、音频、视频可内联，其余类型按附件；`download=true` 强制下载。资源 ID 不是本机路径，原件内容与 SHA-256 由 Core 管理。
+
+<a id="endpoint-get-v1-resources" href="/docs/current/api/core/tasks/endpoint-get-v1-resources/">查看 <code>GET /v1/resources</code> 的参数与响应 →</a>
+
+<a id="endpoint-post-v1-resources" href="/docs/current/api/core/tasks/endpoint-post-v1-resources/">查看 <code>POST /v1/resources</code> 的参数与响应 →</a>
+
+<a id="endpoint-get-v1-resources-identity-content" href="/docs/current/api/core/tasks/endpoint-get-v1-resources-identity-content/">查看 <code>GET /v1/resources/&#123;identity&#125;/content</code> 的参数与响应 →</a>
+
+### 资源元信息
+
+[`ResourceOut`](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/http_schemas.py#L22)
+
+| 字段 | 类型 / 定义 | 必填 | 约束与默认值 |
+| --- | --- | --- | --- |
+| `id` | `string` | 是 | — |
+| `name` | `string` | 是 | — |
+| `mime_type` | `string` | 是 | — |
+| `byte_size` | `integer` | 是 | — |
+| `application_id` | `string` | 是 | — |
+| `sha256` | `string` | 是 | — |
+
+## 定义与实现
+
+- [提供方生成的 OpenAPI](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/web/src/generated/openapi.json)。
+- [任务、事件和资源 HTTP 处理器](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/service.py#L252)。
+- [任务与恢复约定](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/docs/api.md)。
+
+文件管理的目录、显示名和导入回执属于 `/v1/file-library/*`；它与原件资源列表不同，见 [Core API](./core/index.mdx)。

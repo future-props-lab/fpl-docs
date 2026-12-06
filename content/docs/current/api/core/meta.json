@@ -1,0 +1,22 @@
+{
+  "title": "FPL Core API",
+  "pages": [
+    "index",
+    "identity",
+    "session",
+    "applications",
+    "models",
+    "tasks",
+    "files",
+    "integrations",
+    "resources",
+    "connections",
+    "bridges",
+    "creative",
+    "agents",
+    "storage",
+    "logs",
+    "imports",
+    "runtime"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "分镜、预演与合成",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-get-v1-visual-workshop-projects-project-id-previs-scenes",
+    "endpoint-post-v1-visual-workshop-projects-project-id-previs-scenes",
+    "endpoint-get-v1-visual-workshop-projects-project-id-previs-scenes-scene-id",
+    "endpoint-put-v1-visual-workshop-projects-project-id-previs-scenes-scene-id",
+    "endpoint-delete-v1-visual-workshop-projects-project-id-previs-scenes-scene-id",
+    "endpoint-get-v1-visual-workshop-projects-project-id-storyboard",
+    "endpoint-put-v1-visual-workshop-projects-project-id-storyboard",
+    "endpoint-post-v1-visual-workshop-projects-project-id-image-compositions"
+  ]
+}

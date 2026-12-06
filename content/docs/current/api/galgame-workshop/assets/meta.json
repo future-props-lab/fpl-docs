@@ -1,0 +1,16 @@
+{
+  "title": "素材与原件",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-post-v1-galgame-workshop-projects-project-id-assets-repair",
+    "endpoint-get-v1-galgame-workshop-projects-project-id-assets",
+    "endpoint-get-v1-galgame-workshop-projects-project-id-assets-overview",
+    "endpoint-post-v1-galgame-workshop-projects-project-id-assets-import-preview",
+    "endpoint-get-v1-galgame-workshop-projects-project-id-assets-package-manifest",
+    "endpoint-post-v1-galgame-workshop-projects-project-id-assets-metadata-scan",
+    "endpoint-patch-v1-galgame-workshop-projects-project-id-assets-asset-id",
+    "endpoint-delete-v1-galgame-workshop-projects-project-id-assets-asset-id",
+    "endpoint-post-v1-galgame-workshop-projects-project-id-assets",
+    "endpoint-post-v1-galgame-workshop-projects-project-id-assets-batch"
+  ]
+}

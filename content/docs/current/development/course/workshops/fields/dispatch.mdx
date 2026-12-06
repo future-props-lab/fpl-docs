@@ -1,0 +1,41 @@
+---
+title: Core 任务派发库字段参考
+description: 按实际迁移核对字段、默认值、键、约束和索引。
+---
+
+共 **2 张表、9 个字段**。依据 `fpl-core/apphost/dispatch/migrations.json`，将迁移顺序应用到临时 SQLite 后提取，不读取用户业务数据。
+
+<div className="document-link-list">
+<Card title="返回设计说明" href="../shared-data.mdx" description="区分业务数据、素材引用、渲染任务和 Core 任务派发。" />
+<Card title="源码与版本依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
+</div>
+
+<DocumentNote title="字段阅读约定">
+
+下表的“声明”只列 SQL 中的约束。未声明默认值不等于默认空字符串；SQLite 的非整数主键也不能一律推断为 `NOT NULL`。JSON 内部字段由文档 schema 约束，不是独立 SQL 列。
+
+</DocumentNote>
+
+## 表索引
+
+- [dispatch](#dispatch)
+- [integration_intent](#integration_intent)
+
+## dispatch
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `id` | `TEXT` | 主键第 1 列 | 未声明 |
+| `owner` | `TEXT` | NOT NULL | 未声明 |
+| `fingerprint` | `TEXT` | NOT NULL | 未声明 |
+| `status` | `TEXT` | NOT NULL | 未声明 |
+| `task_id` | `TEXT` | — | 未声明 |
+| `result` | `TEXT` | — | 未声明 |
+
+## integration_intent
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `id` | `TEXT` | 主键第 1 列 | 未声明 |
+| `owner` | `TEXT` | NOT NULL | 未声明 |
+| `actor` | `TEXT` | NOT NULL | 未声明 |

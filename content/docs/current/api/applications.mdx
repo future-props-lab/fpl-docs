@@ -1,0 +1,30 @@
+---
+title: 工坊业务接口
+description: 六个工坊的业务 API、组件文档及跨应用调用边界。
+---
+
+## 按产品查找
+
+每个产品页包含调用顺序、按能力分组的路由、请求参数、响应字段与固定提交的源码定义。六个工坊合计 299 项网关登记的业务操作；数量不包含产品登录、内嵌 Core 和内部 peer 路由。
+
+| 产品 | 操作数 | 能力范围 | 开发分工 |
+| --- | --- | --- | --- |
+| [思绪工坊 API](./thought-workshop/index.mdx) | 93 | 笔记、知识库、多维表、社区、写作与外部同步 | [组件与调用链](../development/thought-components.mdx) |
+| [视觉创作工坊 API](./visual-workshop/index.mdx) | 69 | 项目、素材卡片、分镜、预演与生成任务 | [组件与调用链](../development/application-components.mdx) |
+| [视频剪辑工坊 API](./video-editor/index.mdx) | 43 | 时间线、素材、渲染、帧与处理任务 | [组件与调用链](../development/video-components.mdx) |
+| [演示工坊 API](./presentation-workshop/index.mdx) | 26 | 文档、模板、导入与原生导出 | [组件与调用链](../development/presentation-components.mdx) |
+| [Galgame 工坊 API](./galgame-workshop/index.mdx) | 52 | 剧情、资源、转录、标注导入与视频交接 | [组件与调用链](../development/galgame-components.mdx) |
+| [录音标注工坊 API](./audio-annotation/index.mdx) | 16 | 标注文档、片段转录、波形与导出 | [组件与调用链](../development/annotation-components.mdx) |
+
+## 从实现到联调
+
+1. 阅读[调用、修订与错误约定](./conventions.mdx)，确认调用方、鉴权和修订单位。
+2. 在产品 API 中进入目标方法与路径，核对必填、默认值、枚举与响应类型；展开嵌套结构查看字段。
+3. 在组件页找到负责该操作的 HTTP 处理器、业务用例、端口和存储，按这些边界分工。
+4. 联调至少覆盖成功、版本冲突、权限拒绝和结果未知；下载与事件流单独验证。
+
+## 跨应用调用
+
+应用间交接使用公开协议和授权流程，不读取对方数据库或私有路径。Core 提供身份、公共任务与资源能力；目标应用拥有自己的业务权限、状态与回执。
+
+保留来源资源 ID、请求 ID、目标任务 ID 和最终结果。目标请求超时后先查原任务；不要仅凭来源导出成功就宣布交接完成。恢复原则见[任务与资源协作](../development/resources-and-tasks.mdx)。

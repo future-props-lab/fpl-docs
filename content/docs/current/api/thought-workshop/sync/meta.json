@@ -1,0 +1,13 @@
+{
+  "title": "外部同步与核对",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-get-v1-thought-workshop-notes-note-id-external-sync",
+    "endpoint-delete-v1-thought-workshop-notes-note-id-external-sync-binding",
+    "endpoint-get-v1-thought-workshop-notes-note-id-external-sync-tasks-task-id",
+    "endpoint-put-v1-thought-workshop-notes-note-id-external-sync-binding",
+    "endpoint-post-v1-thought-workshop-notes-note-id-external-sync-preview",
+    "endpoint-post-v1-thought-workshop-notes-note-id-external-sync-tasks",
+    "endpoint-post-v1-thought-workshop-notes-note-id-external-sync-tasks-task-id-reconcile"
+  ]
+}

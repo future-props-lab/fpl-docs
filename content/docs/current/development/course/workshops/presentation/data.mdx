@@ -1,0 +1,46 @@
+---
+title: 演示工坊：数据设计
+description: 核心表关系、字段用途与完整字段参考。
+---
+
+| 数据 | 为什么这样保存 |
+| --- | --- |
+| `presentation_projects.document` | 页面和元素保存在 JSON 文稿中，没有单独的 slides SQL 表 |
+| `revision` | 项目文稿的乐观锁；UPDATE 同时匹配账号、项目 ID 和旧版本 |
+| `presentation_templates.definition` | 模板定义，与用户项目文稿分开保存 |
+| `presentation_examples` | 示例数据，独立于项目和模板 |
+| `presentation_reference_mutations`、`project_operation_receipts` | 分别记录素材引用决策与已接受操作的结果 |
+
+项目、模板、示例之间没有声明 SQL 外键。模板来源和素材引用由文档规则与业务组件校验，不能从 ID 字段名推断数据库会自动约束。
+
+```mermaid
+erDiagram
+    accTitle: 演示工坊核心表关系
+    accDescr: 只展示所选表中真实声明的 SQL 外键，JSON 引用不画为外键。
+    presentation_projects {
+        string id PK
+        string title
+        json document
+        int revision
+    }
+    presentation_templates {
+        string id PK
+        string title
+        int revision
+    }
+    presentation_examples {
+        string id PK
+        string title
+        json document
+        int revision
+    }
+```
+
+图只画实际 SQL 外键；可空声明见字段参考。没有连线不代表没有业务联系。
+
+演示工坊业务库有 **7 张表、54 个字段**。完整的字段、默认值、外键、检查约束和索引见[字段参考](../fields/presentation.mdx)。素材、渲染及派发数据见[公共数据组件](../shared-data.mdx)。
+
+<div className="document-link-list">
+<Card title="返回演示工坊" href="./index.mdx" description="文稿、页面元素与模板。" />
+<Card title="源码依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
+</div>

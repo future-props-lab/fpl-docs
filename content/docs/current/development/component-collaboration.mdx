@@ -1,0 +1,109 @@
+---
+title: 组件协作开发
+description: 用接口、状态所有权和可复核验收把功能拆成可并行开发的组件任务。
+---
+
+## 用组件交付物拆任务
+
+先确定用户动作和最终结果，再列出涉及的组件。一个任务至少写清：入口、输入输出、拥有的状态、允许调用的依赖、错误行为和验收证据。人员可按下面的责任拆分；这是建议的协作方式，不是仓库已经登记的人员分配。
+
+| 责任 | 主要交付 | 依赖谁 | 不能独自决定的内容 |
+| --- | --- | --- | --- |
+| 契约维护 | 请求 / 响应、权限、默认值、错误、兼容策略 | 功能需求和数据所有者 | 不能仅为某个页面临时增加不明确字段 |
+| Core 组件 | 目录、执行校验、适配器或持久化 | 已确认契约、供应商协议 | 产品的业务状态和画布保存语义 |
+| 产品后端 | 业务计划、接口、Core 适配、结果入库 | 契约和 Core 的公开能力 | Core 私有任务表、凭据与内部数据库 |
+| 产品前端 | 能力驱动表单、交互、查询及错误状态 | API 类型、权限和可观察状态 | 不能用本地 UI 状态代替执行确认 |
+| 联调维护 | 固定版本组合、完整链路证据 | 各组件可独立验收的产物 | 不能把单仓库测试成功记成跨仓库验收成功 |
+
+## 示例：增加一种生成参数
+
+假设某模型新增一个可选参数，先确认参数语义与支持范围，再拆任务。这里描述开发步骤，不宣称当前已支持某个新参数。
+
+### 契约任务
+
+- 定义参数类型、默认值、可选值和是否允许省略，明确不支持时的行为。
+- 确认它是 Core 通用参数还是仅供应商内部参数，决定公开契约是否需要变化。
+- 给出有效输入、错误输入与旧请求三个例子；明确旧产品不发送该字段时仍怎样执行。
+
+查阅 [Execution](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/contracts.py#L87)、[validate_parameters](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/runtime.py#L272)。具体生成能力的 schema 由提供方维护，不另建文档专用 schema。
+
+### Core 实现任务
+
+修改目录输出、参数校验和供应商转换，必要时更新请求快照。交付可用选项、成功转换与拒绝路径，而不是只展示一个能填写参数的设置页。
+
+入口：[generation_options](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/generation_catalog.py#L16)、[Models.prepare](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/models.py#L73)。已有测试线索：[模型选项测试](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/tests/test_application_model_options.py)、[适配器测试](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/tests/test_provider_adapters.py)。
+
+### 产品后端任务
+
+核对产品生成 schema、模型投影和 `prepare()` 参数转换。只把用户明确选择的参数写入计划，并保持原 request ID 对应的输入不变。目录变化后，已经准备的计划应明确冲突或遵循原快照，不能静默换模型。
+
+入口：[GenerationPlan 契约](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/contracts/visual_workshop/visual_generation_plan.py)、[产品 prepare](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/core_models.py#L258)、[账本 prepare](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/model_ledger.py#L52)。
+
+### 产品前端任务
+
+依据能力目录显示参数控件，处理模型切换、选项不可用、提交拒绝和刷新后的原任务。前端可用已确认的契约样例独立开发，但联调必须替换成真实提供方响应。
+
+入口：[产品 API](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/web/src/features/visual-workshop/api.ts)，以及生成面板目录 `web/src/features/visual-workshop/generation/`。公共模型设置改动遵循[前端组件边界](./frontend-components.mdx)。
+
+### 联调任务
+
+| 场景 | 核对结果 |
+| --- | --- |
+| 新产品 + 新 Core | 选项可见、参数被接收、供应商 payload 正确、结果回写 |
+| 旧产品 + 新 Core | 未传新字段时原行为仍符合约定 |
+| 新产品 + 不支持该能力的 Core / 模型 | 根据目录隐藏或禁用，服务端明确拒绝非法请求 |
+| 同请求重复提交 | 返回原回执，不产生第二次执行 |
+| 已发送但断连 | 保留未知状态，用原请求核对，避免自动重复执行 |
+| 生成完成、业务入库失败 | 保留 Core 回执，单独恢复业务发布 |
+
+此表是该类改动建议的验收范围；需要实现和测试证据后才能标为完成。
+
+## 合并顺序与共享文件
+
+1. 先确认契约与样例，写明兼容策略。跨仓库调整优先让提供方兼容已有消费者。
+2. Core 与产品各自在自己的仓库实现，使用已确认输入输出完成局部验证。
+3. schema、生成类型、公共导出和迁移文件指定一名维护者合并，避免多人手工修改同一生成文件。
+4. 固定候选提交，做消费者与实际链路验证；通过后再由工作区维护版本组合。
+5. 更新组件文档的源码基线和验收记录，区分已经通过、尚未运行和需要外部环境的检查。
+
+业务接口变化归提供方仓库；工作区只维护组合关系。不能为了让本地联调通过而把另一仓库的私有代码复制进消费者。
+
+## 组件任务单模板
+
+```text
+目标动作与可观察结果：
+所属仓库 / 组件：
+源码基线 / 入口符号：
+上游调用者 / 下游依赖：
+输入、输出、权限、默认值与错误：
+拥有的数据 / 不可修改的外部状态：
+新增或修改的契约 / 兼容方案：
+并行任务依赖 / 共享文件维护者：
+局部验证命令 / 预期结果：
+联调版本组合 / 成功与失败证据：
+未覆盖行为 / 恢复与回退方式：
+```
+
+把“做模型功能”拆成这样的任务后，开发者可以独立交付组件，并且知道何时需要等待接口确认、何时可以开始联调。
+
+## 验证入口按改动选择
+
+| 改动范围 | 仓库 / 已有命令 | 额外检查 |
+| --- | --- | --- |
+| Core Python | Core：`pnpm test:python` | 相关任务、资源或适配测试；真实供应商另行验证 |
+| DSH 连接器 | Core：`pnpm typecheck`、`pnpm test:consumer`、`pnpm test:connector` | 消费者与协议兼容 |
+| Core UI | Core：`pnpm build:dashboard`；UI 包构建见[前端页](./frontend-components.mdx) | 至少一个产品中的嵌入配置 |
+| 视觉工坊 | Visual：`pnpm test:python`、`pnpm test:plugin`、`pnpm build:web` | 原输入、回执、输出发布与恢复 |
+| 文档 | Docs：`pnpm check`、`pnpm build`、`pnpm check:links` | 导航、生产搜索、源码链接对应版本 |
+
+这些命令来自 [Core package.json](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/package.json) 和 [Visual package.json](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/package.json)；先按各仓库准备环境，执行范围以该任务实际影响为准。
+
+## 图文同步评审
+
+- 组件图中的箭头说明具体调用、协议或数据流，避免只有“依赖”二字。
+- 同一张图只表达一种视图；不能把仓库、独立进程和内部类都当成同类部署单元。
+- 实际 HTTP 路径与用于测试的可替换用例分别标注，不因为类名相似就连接成调用链。
+- 接口变动时同时更新类型说明、关键场景、组件映射及源码基线；图不能只改名称而保留旧关系。
+- 重要设计取舍单独记录“背景、选择、原因、后果、替代方案”，并链接相关组件；尚未实现的方案明确标为设计提议。
+
+本站采用 C4 的分层视图思路及 arc42 的静态 / 运行视图区分，按实际源码裁剪，未宣称完整覆盖所有类和运行分支。方法参考：[C4 图例规范](https://c4model.com/diagrams/notation)、[arc42 组件视图](https://docs.arc42.org/section-5/)、[arc42 运行视图](https://docs.arc42.org/section-6/)。

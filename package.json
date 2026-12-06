@@ -4,21 +4,28 @@
   "private": true,
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1 --port 4322",
-    "check": "next typegen && tsc --noEmit",
+    "check": "next typegen && tsc --noEmit && pnpm check:navigation",
     "build": "next build",
     "preview": "serve out --listen tcp://127.0.0.1:4322",
     "docs:version": "node scripts/create-version.mjs",
-    "check:links": "node scripts/check-links.mjs"
+    "check:links": "node scripts/check-links.mjs",
+    "docs:api": "node scripts/generate-api-reference.mjs",
+    "check:api": "node scripts/check-api-reference.mjs",
+    "check:navigation": "node --experimental-strip-types scripts/check-navigation.mjs"
   },
   "dependencies": {
     "cn": "^0.5.2",
     "fumadocs-core": "16.19.9",
     "fumadocs-mdx": "15.6.5",
+    "fumadocs-openapi": "12.6.10",
     "fumadocs-ui": "npm:@fumadocs/base-ui@16.19.9",
     "lucide-react": "^1.71.0",
+    "mermaid": "^12.4.1",
     "next": "16.5.0",
+    "next-themes": "^0.4.6",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "shiki": "^4.6.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",

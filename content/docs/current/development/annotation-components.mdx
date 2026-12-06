@@ -1,0 +1,119 @@
+---
+title: 录音标注工坊组件与调用链
+description: 通过明确端口拆分标注文档、源录音、片段转录、导出和 Galgame 交接。
+---
+
+对应 `audio-annotation` 的[固定源码基线](./architecture.mdx#源码基线)。完整业务接口见[录音标注 API](../api/audio-annotation/index.mdx)。时间范围以毫秒表达，源录音、标注文档和波形缓存分别管理。
+
+<Tabs items={["组件与职责", "接口与调用链", "协作与验证"]} updateAnchor>
+
+<Tab value="组件与职责" id="dev-1" keepMounted>
+
+## 组件依赖图
+
+<ArchitectureDiagram id="annotation-components" />
+
+
+
+## 组件地图
+
+| 组件 | 实现 | 责任 |
+| --- | --- | --- |
+| HTTP 路由 | [business/routes](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/routes/__init__.py) | 请求解析、依赖注入、错误与响应 |
+| 产品装配 | [assembly/annotation.py](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/assembly/annotation.py) | 将 use case、存储和素材 / 模型端口绑定 |
+| 项目与快照 | [ProjectRecords](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/storage/projects.py#L33) | 项目、文档、波形的账户隔离与 CAS |
+| 创建 / 导入 | [CreateProject](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/use_cases/create_project.py#L72) | 源素材检查、时长、初始文档和引用提交 |
+| 文档编辑 | [EditDocument](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/use_cases/edit_document.py#L36) | 原请求重放、规则变换和原子提交 |
+| 标注规则 | [transform](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/rules/editing.py#L10)、[documents.py](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/rules/documents.py) | 片段、说话人、切分 / 合并和文档一致性 |
+| 受控源音频 | [Inputs](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/clients/asset_library.py#L26) | 原件描述、读取上下文、引用和发布 |
+| 转录用例 | [TranscribeSegment](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/use_cases/transcribe_segment.py#L47) | 先检查账号和片段范围，再做一次模型尝试 |
+| 已保存片段 | [SavedAudio](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/use_cases/saved_audio.py#L49)、[LocalClips](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/clients/saved_audio.py#L12) | 从原件裁切、导出与已保存片段转录 |
+| Galgame 来源 | [galgame_source.py](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/transport/galgame_source.py) | 向授权目标提供标注来源；不是任意文件读取入口 |
+
+</Tab>
+
+<Tab value="接口与调用链" id="dev-2" keepMounted>
+
+## 可替换端口与交付接口
+
+查看[标注端口 UML 类图与编辑时序](./uml.mdx#录音标注业务端口与存储边界)，按接口和适配器划分开发任务。
+
+[ports.py](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/ports.py) 提供请求级操作协议，[编辑端口](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/use_cases/edit_document.py) 与 [转录端口](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/use_cases/transcribe_segment.py) 将业务规则与 SQL / HTTP 适配分开。
+
+| 端口 | 输入 / 输出 | 实现者约束 |
+| --- | --- | --- |
+| `AudioSources.describe / describe_many` | asset ID → `AnnotationAudio` | 校验归属、版本、格式与长度 |
+| `AudioSources.open(audio)` | 描述 → `AbstractAsyncContextManager[Path]` | 路径仅在上下文中有效，适配器负责关闭和清理 |
+| `ProjectOperations` | 项目 / 文档 / 波形读写 → 脱离 ORM 的快照 | 版本检查与写入必须原子化 |
+| `DocumentEdits.load / replay / commit` | `AnnotationOperationsIn` → `AudioAnnotationDocumentOut` | 操作回执与 CAS 一起提交，重复请求返回原结果 |
+| `TranscriptionProjects.load` | project ID → owner / duration_ms | 返回前释放读取事务 |
+| `TranscriptionExecutor.__call__` | 授权 owner、输入流、模型、片段范围 → 转录结果 | 模型授权和输入限制；未知结果不自动再发 |
+| `CreationInputs / CreationStore` | 素材描述 / 转录来源 → 创建快照 | 来源借用与业务提交责任分离 |
+
+
+## 文档编辑链
+
+<ArchitectureDiagram id="annotation-edit" />
+
+```text
+POST /projects/{project_id}/document/operations
+  → apply_annotation_operations → EditDocument.execute
+  → apply_revisioned_command
+      load → replay → revision 检查
+      → rules.editing.transform → commit
+  → AudioAnnotationDocumentOut
+```
+
+`AnnotationOperationsIn` 包含 `expected_revision`、`request_id` 和操作列表；以 `action` 区分普通实体编辑、`split` 和 `merge_next`。完整定义见 [操作 schema](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/schemas/operations.py)。切分和合并应保持时间范围、文本、说话人与情绪的对应，不能仅改页面上的片段数量。
+
+`DocumentEdits` 的实现保存原操作结果，CAS 竞争失败时先重新检查回执再报冲突。这与视频时间线的“确认原命令、返回当前快照”不同，公共客户端不要强行套用同一种重放语义。
+
+
+## 转录链与资源生命周期
+
+```text
+上传片段：segment-transcriptions（multipart）
+  → TranscribeSegment
+      load project → owner 校验 → 范围至少 100ms 且在源时长内
+      → TranscriptionExecutor → SegmentTranscription → Core
+      → 标准化结果；finally 关闭上传流
+
+已保存片段：segments/{segment_id}/transcribe-saved
+  → SavedAudio.snapshot（expected_revision）
+  → LocalClips.read（借用原件、生成临时 WAV）
+  → SegmentRecognition → 同一转录用例
+```
+
+`segment_too_short` 和 `segment_out_of_range` 在模型请求前返回。裁切失败为 `clip_failed`。数据库读取事务不应覆盖整个远端识别过程；临时文件和输入流在成功、异常与取消时都需释放。
+
+模型实现位于 [SegmentTranscription](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/clients/model_service.py#L22)。转录返回值不等于已经保存了用户的最终校对，文档保存仍走版本化编辑入口。
+
+
+## 导出与跨工坊读取
+
+`SavedAudio.export(project_id, expected_revision, format)` 导出 JSON / SRT；`clip()` 从源录音按已保存片段切出 WAV。[render_document](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/rules/export_document.py#L16) 维护字幕时间格式，不能在导出时重新推算一套不同的片段时间。
+
+Galgame 使用受授权来源接口取得项目和片段信息，并在自己的导入任务中裁切 / 发布。标注工坊继续拥有源录音和标注文档；原件不因导出、识别或导入 Galgame 被覆盖。
+
+</Tab>
+
+<Tab value="协作与验证" id="dev-3" keepMounted>
+
+## 前端与分工验证
+
+[AnnotationApplication](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/web/src/app/entries/AnnotationApplication.tsx) 装配项目和编辑器，[api.ts](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/web/src/features/audio-annotation/api.ts) 封装业务请求；`web/src/features/audio-annotation/model/` 负责前端标注模型，`module.ts` 声明页面入口。
+
+| 分工 | 可独立交付 | 联调重点 |
+| --- | --- | --- |
+| 标注规则 | transform 与操作 schema | 切分、合并、说话人、时间范围 |
+| 存储 | DocumentEdits / ProjectOperations | CAS、幂等、账户隔离与快照 |
+| 音频适配 | AudioSources / LocalClips | 原件不可变、清理、裁切与导出 |
+| 模型接入 | TranscriptionExecutor | 授权、100ms 下限、超范围拒绝、未知结果 |
+| 编辑器 | 命令、版本与校对状态 | 冲突后保留输入，转录结果显式保存 |
+
+已有端口测试 [editing ports](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/tests/upstream/test_annotation_editing_ports.py)、[transcribe ports](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/tests/upstream/test_annotation_transcribe_ports.py)，产品边界测试 [boundary](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/tests/test_boundary.py)。根目录运行 `pnpm test:python`、`pnpm test:plugin`、`pnpm build:web`；真实音频识别与 Galgame 交接另外记录输入、两端版本和结果。
+
+
+</Tab>
+
+</Tabs>

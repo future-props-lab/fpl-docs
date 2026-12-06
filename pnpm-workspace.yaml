@@ -16,3 +16,5 @@ minimumReleaseAgeExclude:
   - fumadocs-core@16.19.9
   - fumadocs-mdx@15.6.5
   - next@16.5.0
+  - '@fumadocs/json-schema@0.3.7'
+  - fumadocs-openapi@12.6.10

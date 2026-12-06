@@ -1,0 +1,13 @@
+{
+  "title": "素材与交付",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-get-v1-video-editor-projects-project-id-assets",
+    "endpoint-post-v1-video-editor-projects-project-id-assets",
+    "endpoint-post-v1-video-editor-projects-project-id-assets-import",
+    "endpoint-patch-v1-video-editor-projects-project-id-assets-asset-id",
+    "endpoint-delete-v1-video-editor-projects-project-id-assets-asset-id",
+    "endpoint-post-v1-video-editor-projects-project-id-assets-asset-id-proxy-retry",
+    "endpoint-get-v1-video-editor-projects-project-id-assets-asset-id-variant"
+  ]
+}

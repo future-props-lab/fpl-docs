@@ -1,0 +1,10 @@
+{
+  "title": "演示工坊",
+  "pages": [
+    "index",
+    "architecture",
+    "editing",
+    "data",
+    "runtime"
+  ]
+}

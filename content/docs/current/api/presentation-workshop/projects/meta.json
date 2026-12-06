@@ -1,0 +1,18 @@
+{
+  "title": "项目文档与编辑",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-get-v1-presentation-workshop-examples",
+    "endpoint-post-v1-presentation-workshop-examples",
+    "endpoint-get-v1-presentation-workshop-examples-example-id",
+    "endpoint-put-v1-presentation-workshop-examples-example-id",
+    "endpoint-delete-v1-presentation-workshop-examples-example-id",
+    "endpoint-post-v1-presentation-workshop-examples-example-id-documents",
+    "endpoint-get-v1-presentation-workshop-projects",
+    "endpoint-post-v1-presentation-workshop-projects",
+    "endpoint-get-v1-presentation-workshop-projects-project-id",
+    "endpoint-put-v1-presentation-workshop-projects-project-id",
+    "endpoint-delete-v1-presentation-workshop-projects-project-id",
+    "endpoint-post-v1-presentation-workshop-projects-project-id-operations"
+  ]
+}

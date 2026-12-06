@@ -1,0 +1,30 @@
+{
+  "title": "渲染、处理任务与回执",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-get-v1-video-editor-projects-project-id-asset-bakes-task-id",
+    "endpoint-get-v1-video-editor-projects-project-id-renders",
+    "endpoint-get-v1-video-editor-projects-project-id-renders-task-id",
+    "endpoint-get-v1-video-editor-projects-project-id-segment-exports",
+    "endpoint-get-v1-video-editor-projects-project-id-segment-exports-task-id",
+    "endpoint-get-v1-video-editor-projects-project-id-clip-merges",
+    "endpoint-get-v1-video-editor-projects-project-id-clip-merges-task-id",
+    "endpoint-get-v1-video-editor-projects-project-id-preview-frame",
+    "endpoint-post-v1-video-editor-projects-project-id-audio-seams-candidates",
+    "endpoint-post-v1-video-editor-projects-project-id-renders-preflight",
+    "endpoint-post-v1-video-editor-projects-project-id-renders",
+    "endpoint-post-v1-video-editor-projects-project-id-renders-task-id-cancel",
+    "endpoint-delete-v1-video-editor-projects-project-id-renders-task-id",
+    "endpoint-post-v1-video-editor-projects-project-id-preview-renders",
+    "endpoint-get-v1-video-editor-projects-project-id-preview-renders",
+    "endpoint-delete-v1-video-editor-projects-project-id-preview-renders",
+    "endpoint-post-v1-video-editor-projects-project-id-preview-renders-task-id-cancel",
+    "endpoint-get-v1-video-editor-projects-project-id-preview-renders-task-id-media",
+    "endpoint-post-v1-video-editor-projects-project-id-clip-merges",
+    "endpoint-post-v1-video-editor-projects-project-id-clip-merges-task-id-cancel",
+    "endpoint-post-v1-video-editor-projects-project-id-assets-asset-id-bakes",
+    "endpoint-post-v1-video-editor-projects-project-id-segment-exports",
+    "endpoint-post-v1-video-editor-projects-project-id-segment-exports-task-id-cancel",
+    "endpoint-get-v1-video-editor-projects-project-id-segment-exports-task-id-download"
+  ]
+}

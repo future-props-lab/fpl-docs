@@ -1,0 +1,12 @@
+{
+  "title": "调用日志",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-get-v1-llm-call-logs",
+    "endpoint-get-v1-llm-call-logs-stats",
+    "endpoint-post-v1-llm-call-logs-batch-delete",
+    "endpoint-get-v1-llm-call-logs-log-id",
+    "endpoint-delete-v1-llm-call-logs-log-id",
+    "endpoint-get-v1-llm-call-logs-log-id-reproduction-bundle"
+  ]
+}

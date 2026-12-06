@@ -2,13 +2,6 @@
   "title": "开发指南",
   "root": true,
   "pages": [
-    "index",
-    "---构建与接入---",
-    "workspace",
-    "application",
-    "architecture",
-    "resources-and-tasks",
-    "---参与开发---",
-    "contributing"
+    "course"
   ]
 }

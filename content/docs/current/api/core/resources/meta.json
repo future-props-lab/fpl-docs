@@ -1,0 +1,15 @@
+{
+  "title": "资源库",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-get-v1-resource-sources",
+    "endpoint-post-v1-resource-sources",
+    "endpoint-delete-v1-resource-sources-source-id",
+    "endpoint-get-v1-resource-sources-source-id-catalog",
+    "endpoint-post-v1-resource-sources-source-id-refresh",
+    "endpoint-get-v1-resource-sources-source-id-items-resource-key",
+    "endpoint-get-v1-resource-sources-source-id-items-resource-key-file",
+    "endpoint-get-v1-resource-library-imports",
+    "endpoint-post-v1-resource-library-imports"
+  ]
+}

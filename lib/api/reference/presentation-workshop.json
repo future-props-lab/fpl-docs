@@ -1,0 +1,5401 @@
+{
+  "owner": "presentation-workshop",
+  "title": "演示工坊",
+  "revision": "2de3cf8270fd7fc7719d2f1acf36e09dedd63d22",
+  "source": "https://github.com/future-props-lab/presentation-workshop/tree/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22",
+  "entries": [
+    {
+      "method": "post",
+      "path": "/v1/presentation-workshop/imports/preview",
+      "id": "endpoint-post-v1-presentation-workshop-imports-preview",
+      "group": "导入与导出",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/exchange.py#L24"
+    },
+    {
+      "method": "post",
+      "path": "/v1/presentation-workshop/imports",
+      "id": "endpoint-post-v1-presentation-workshop-imports",
+      "group": "导入与导出",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/exchange.py#L32"
+    },
+    {
+      "method": "post",
+      "path": "/v1/presentation-workshop/projects/{project_id}/export",
+      "id": "endpoint-post-v1-presentation-workshop-projects-project-id-export",
+      "group": "导入与导出",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/exports.py#L30"
+    },
+    {
+      "method": "post",
+      "path": "/v1/presentation-workshop/projects/{project_id}/export/preview",
+      "id": "endpoint-post-v1-presentation-workshop-projects-project-id-export-preview",
+      "group": "导入与导出",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/exports.py#L60"
+    },
+    {
+      "method": "post",
+      "path": "/v1/presentation-workshop/projects/{project_id}/export/{format}",
+      "id": "endpoint-post-v1-presentation-workshop-projects-project-id-export-format",
+      "group": "导入与导出",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/exports.py#L65"
+    },
+    {
+      "method": "get",
+      "path": "/v1/presentation-workshop/templates",
+      "id": "endpoint-get-v1-presentation-workshop-templates",
+      "group": "模板库与应用",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/templates.py#L37"
+    },
+    {
+      "method": "post",
+      "path": "/v1/presentation-workshop/templates",
+      "id": "endpoint-post-v1-presentation-workshop-templates",
+      "group": "模板库与应用",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/templates.py#L47"
+    },
+    {
+      "method": "get",
+      "path": "/v1/presentation-workshop/templates/{template_id}",
+      "id": "endpoint-get-v1-presentation-workshop-templates-template-id",
+      "group": "模板库与应用",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/templates.py#L52"
+    },
+    {
+      "method": "put",
+      "path": "/v1/presentation-workshop/templates/{template_id}",
+      "id": "endpoint-put-v1-presentation-workshop-templates-template-id",
+      "group": "模板库与应用",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/templates.py#L57"
+    },
+    {
+      "method": "delete",
+      "path": "/v1/presentation-workshop/templates/{template_id}",
+      "id": "endpoint-delete-v1-presentation-workshop-templates-template-id",
+      "group": "模板库与应用",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/templates.py#L62"
+    },
+    {
+      "method": "post",
+      "path": "/v1/presentation-workshop/templates/{template_id}/documents",
+      "id": "endpoint-post-v1-presentation-workshop-templates-template-id-documents",
+      "group": "模板库与应用",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/templates.py#L72"
+    },
+    {
+      "method": "post",
+      "path": "/v1/presentation-workshop/projects/{project_id}/template/preview",
+      "id": "endpoint-post-v1-presentation-workshop-projects-project-id-template-preview",
+      "group": "模板库与应用",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/templates.py#L121"
+    },
+    {
+      "method": "post",
+      "path": "/v1/presentation-workshop/projects/{project_id}/template/apply",
+      "id": "endpoint-post-v1-presentation-workshop-projects-project-id-template-apply",
+      "group": "模板库与应用",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/templates.py#L131"
+    },
+    {
+      "method": "post",
+      "path": "/v1/presentation-workshop/library/import",
+      "id": "endpoint-post-v1-presentation-workshop-library-import",
+      "group": "模板库与应用",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/templates.py#L138"
+    },
+    {
+      "method": "get",
+      "path": "/v1/presentation-workshop/examples",
+      "id": "endpoint-get-v1-presentation-workshop-examples",
+      "group": "项目文档与编辑",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/templates.py#L79"
+    },
+    {
+      "method": "post",
+      "path": "/v1/presentation-workshop/examples",
+      "id": "endpoint-post-v1-presentation-workshop-examples",
+      "group": "项目文档与编辑",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/templates.py#L89"
+    },
+    {
+      "method": "get",
+      "path": "/v1/presentation-workshop/examples/{example_id}",
+      "id": "endpoint-get-v1-presentation-workshop-examples-example-id",
+      "group": "项目文档与编辑",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/templates.py#L94"
+    },
+    {
+      "method": "put",
+      "path": "/v1/presentation-workshop/examples/{example_id}",
+      "id": "endpoint-put-v1-presentation-workshop-examples-example-id",
+      "group": "项目文档与编辑",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/templates.py#L99"
+    },
+    {
+      "method": "delete",
+      "path": "/v1/presentation-workshop/examples/{example_id}",
+      "id": "endpoint-delete-v1-presentation-workshop-examples-example-id",
+      "group": "项目文档与编辑",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/templates.py#L104"
+    },
+    {
+      "method": "post",
+      "path": "/v1/presentation-workshop/examples/{example_id}/documents",
+      "id": "endpoint-post-v1-presentation-workshop-examples-example-id-documents",
+      "group": "项目文档与编辑",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/templates.py#L114"
+    },
+    {
+      "method": "get",
+      "path": "/v1/presentation-workshop/projects",
+      "id": "endpoint-get-v1-presentation-workshop-projects",
+      "group": "项目文档与编辑",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/projects.py#L36"
+    },
+    {
+      "method": "post",
+      "path": "/v1/presentation-workshop/projects",
+      "id": "endpoint-post-v1-presentation-workshop-projects",
+      "group": "项目文档与编辑",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/projects.py#L46"
+    },
+    {
+      "method": "get",
+      "path": "/v1/presentation-workshop/projects/{project_id}",
+      "id": "endpoint-get-v1-presentation-workshop-projects-project-id",
+      "group": "项目文档与编辑",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/projects.py#L54"
+    },
+    {
+      "method": "put",
+      "path": "/v1/presentation-workshop/projects/{project_id}",
+      "id": "endpoint-put-v1-presentation-workshop-projects-project-id",
+      "group": "项目文档与编辑",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/projects.py#L62"
+    },
+    {
+      "method": "delete",
+      "path": "/v1/presentation-workshop/projects/{project_id}",
+      "id": "endpoint-delete-v1-presentation-workshop-projects-project-id",
+      "group": "项目文档与编辑",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/projects.py#L70"
+    },
+    {
+      "method": "post",
+      "path": "/v1/presentation-workshop/projects/{project_id}/operations",
+      "id": "endpoint-post-v1-presentation-workshop-projects-project-id-operations",
+      "group": "项目文档与编辑",
+      "source": "https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/projects.py#L83"
+    }
+  ],
+  "document": {
+    "openapi": "3.1.0",
+    "info": {
+      "title": "FastAPI",
+      "version": "0.1.0"
+    },
+    "paths": {
+      "/v1/presentation-workshop/imports/preview": {
+        "post": {
+          "summary": "Preview Import",
+          "operationId": "preview_import_v1_presentation_workshop_imports_preview_post",
+          "requestBody": {
+            "content": {
+              "multipart/form-data": {
+                "schema": {
+                  "$ref": "#/components/schemas/Body_preview_import_v1_presentation_workshop_imports_preview_post"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ImportPreview"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/presentation-workshop/imports": {
+        "post": {
+          "summary": "Create Import",
+          "operationId": "create_import_v1_presentation_workshop_imports_post",
+          "requestBody": {
+            "content": {
+              "multipart/form-data": {
+                "schema": {
+                  "$ref": "#/components/schemas/Body_create_import_v1_presentation_workshop_imports_post"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PresentationProjectOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/presentation-workshop/projects/{project_id}/export": {
+        "post": {
+          "summary": "Export Pptx",
+          "operationId": "export_pptx_v1_presentation_workshop_projects__project_id__export_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PresentationExportIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/vnd.openxmlformats-officedocument.presentationml.presentation": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/presentation-workshop/projects/{project_id}/export/preview": {
+        "post": {
+          "summary": "Preview Export",
+          "operationId": "preview_export_v1_presentation_workshop_projects__project_id__export_preview_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PresentationExportIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ExportPreview"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/presentation-workshop/projects/{project_id}/export/{format}": {
+        "post": {
+          "summary": "Export File",
+          "operationId": "export_file_v1_presentation_workshop_projects__project_id__export__format__post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "format",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "enum": [
+                  "json",
+                  "fplppt"
+                ],
+                "type": "string",
+                "title": "Format"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PresentationExportIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "application/zip": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/presentation-workshop/templates": {
+        "get": {
+          "summary": "List Templates",
+          "operationId": "list_templates_v1_presentation_workshop_templates_get",
+          "parameters": [
+            {
+              "name": "query",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "maxLength": 120,
+                "default": "",
+                "title": "Query"
+              }
+            },
+            {
+              "name": "offset",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "minimum": 0,
+                "default": 0,
+                "title": "Offset"
+              }
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "maximum": 100,
+                "minimum": 1,
+                "default": 24,
+                "title": "Limit"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PresentationTemplateList"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "summary": "Create Template",
+          "operationId": "create_template_v1_presentation_workshop_templates_post",
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PresentationTemplateIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PresentationTemplateOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/presentation-workshop/templates/{template_id}": {
+        "get": {
+          "summary": "Get Template",
+          "operationId": "get_template_v1_presentation_workshop_templates__template_id__get",
+          "parameters": [
+            {
+              "name": "template_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Template Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PresentationTemplateOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "summary": "Put Template",
+          "operationId": "put_template_v1_presentation_workshop_templates__template_id__put",
+          "parameters": [
+            {
+              "name": "template_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Template Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PresentationTemplatePut"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PresentationTemplateOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "summary": "Delete Template",
+          "operationId": "delete_template_v1_presentation_workshop_templates__template_id__delete",
+          "parameters": [
+            {
+              "name": "template_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Template Id"
+              }
+            },
+            {
+              "name": "expected_revision",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "minimum": 0,
+                "title": "Expected Revision"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "boolean"
+                    },
+                    "title": "Response Delete Template V1 Presentation Workshop Templates  Template Id  Delete"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/presentation-workshop/templates/{template_id}/documents": {
+        "post": {
+          "summary": "Create From Template",
+          "operationId": "create_from_template_v1_presentation_workshop_templates__template_id__documents_post",
+          "parameters": [
+            {
+              "name": "template_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Template Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateCreateDocument"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PresentationProjectOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/presentation-workshop/projects/{project_id}/template/preview": {
+        "post": {
+          "summary": "Preview Template Change",
+          "operationId": "preview_template_change_v1_presentation_workshop_projects__project_id__template_preview_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateChangeIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TemplateChangePreview"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/presentation-workshop/projects/{project_id}/template/apply": {
+        "post": {
+          "summary": "Apply Template Change",
+          "operationId": "apply_template_change_v1_presentation_workshop_projects__project_id__template_apply_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateChangeApply"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PresentationProjectOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/presentation-workshop/library/import": {
+        "post": {
+          "summary": "Import Template Bundle",
+          "operationId": "import_template_bundle_v1_presentation_workshop_library_import_post",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateBundleIn"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TemplateBundleOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/presentation-workshop/examples": {
+        "get": {
+          "summary": "List Examples",
+          "operationId": "list_examples_v1_presentation_workshop_examples_get",
+          "parameters": [
+            {
+              "name": "query",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "maxLength": 120,
+                "default": "",
+                "title": "Query"
+              }
+            },
+            {
+              "name": "offset",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "minimum": 0,
+                "default": 0,
+                "title": "Offset"
+              }
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "maximum": 100,
+                "minimum": 1,
+                "default": 24,
+                "title": "Limit"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PresentationExampleList"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "summary": "Create Example",
+          "operationId": "create_example_v1_presentation_workshop_examples_post",
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PresentationExampleIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PresentationExampleOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/presentation-workshop/examples/{example_id}": {
+        "get": {
+          "summary": "Get Example",
+          "operationId": "get_example_v1_presentation_workshop_examples__example_id__get",
+          "parameters": [
+            {
+              "name": "example_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Example Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PresentationExampleOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "summary": "Put Example",
+          "operationId": "put_example_v1_presentation_workshop_examples__example_id__put",
+          "parameters": [
+            {
+              "name": "example_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Example Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PresentationExamplePut"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PresentationExampleOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "summary": "Delete Example",
+          "operationId": "delete_example_v1_presentation_workshop_examples__example_id__delete",
+          "parameters": [
+            {
+              "name": "example_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Example Id"
+              }
+            },
+            {
+              "name": "expected_revision",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "minimum": 0,
+                "title": "Expected Revision"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "boolean"
+                    },
+                    "title": "Response Delete Example V1 Presentation Workshop Examples  Example Id  Delete"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/presentation-workshop/examples/{example_id}/documents": {
+        "post": {
+          "summary": "Create From Example",
+          "operationId": "create_from_example_v1_presentation_workshop_examples__example_id__documents_post",
+          "parameters": [
+            {
+              "name": "example_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Example Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateCreateDocument"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PresentationProjectOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/presentation-workshop/projects": {
+        "get": {
+          "summary": "List Projects",
+          "operationId": "list_projects_v1_presentation_workshop_projects_get",
+          "parameters": [
+            {
+              "name": "query",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "maxLength": 120,
+                "default": "",
+                "title": "Query"
+              }
+            },
+            {
+              "name": "offset",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "minimum": 0,
+                "default": 0,
+                "title": "Offset"
+              }
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "maximum": 100,
+                "minimum": 1,
+                "default": 30,
+                "title": "Limit"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PresentationProjectList"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "summary": "Create Project",
+          "operationId": "create_project_v1_presentation_workshop_projects_post",
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PresentationProjectIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PresentationProjectOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/presentation-workshop/projects/{project_id}": {
+        "get": {
+          "summary": "Get Project",
+          "operationId": "get_project_v1_presentation_workshop_projects__project_id__get",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PresentationProjectOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "summary": "Put Project",
+          "operationId": "put_project_v1_presentation_workshop_projects__project_id__put",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PresentationProjectPut"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PresentationProjectOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "summary": "Delete Project",
+          "operationId": "delete_project_v1_presentation_workshop_projects__project_id__delete",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "expected_revision",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "minimum": 0,
+                "title": "Expected Revision"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "boolean"
+                    },
+                    "title": "Response Delete Project V1 Presentation Workshop Projects  Project Id  Delete"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/presentation-workshop/projects/{project_id}/operations": {
+        "post": {
+          "summary": "Apply Presentation Operations",
+          "operationId": "apply_presentation_operations_v1_presentation_workshop_projects__project_id__operations_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PresentationOperationsIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PresentationProjectOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "Body_create_import_v1_presentation_workshop_imports_post": {
+          "properties": {
+            "upload": {
+              "type": "string",
+              "contentMediaType": "application/octet-stream",
+              "title": "Upload"
+            },
+            "allow_lossy": {
+              "type": "boolean",
+              "title": "Allow Lossy",
+              "default": false
+            }
+          },
+          "type": "object",
+          "required": [
+            "upload"
+          ],
+          "title": "Body_create_import_v1_presentation_workshop_imports_post"
+        },
+        "Body_preview_import_v1_presentation_workshop_imports_preview_post": {
+          "properties": {
+            "upload": {
+              "type": "string",
+              "contentMediaType": "application/octet-stream",
+              "title": "Upload"
+            }
+          },
+          "type": "object",
+          "required": [
+            "upload"
+          ],
+          "title": "Body_preview_import_v1_presentation_workshop_imports_preview_post"
+        },
+        "ConversionIssue": {
+          "properties": {
+            "slide_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Slide Id"
+            },
+            "element_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Element Id"
+            },
+            "code": {
+              "type": "string",
+              "title": "Code"
+            },
+            "message": {
+              "type": "string",
+              "title": "Message"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "ConversionIssue"
+        },
+        "ExportPreview": {
+          "properties": {
+            "revision": {
+              "type": "integer",
+              "title": "Revision"
+            },
+            "issues": {
+              "items": {
+                "$ref": "#/components/schemas/ConversionIssue"
+              },
+              "type": "array",
+              "title": "Issues"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "revision",
+            "issues"
+          ],
+          "title": "ExportPreview"
+        },
+        "HTTPValidationError": {
+          "properties": {
+            "detail": {
+              "items": {
+                "$ref": "#/components/schemas/ValidationError"
+              },
+              "type": "array",
+              "title": "Detail"
+            }
+          },
+          "type": "object",
+          "title": "HTTPValidationError"
+        },
+        "ImportPreview": {
+          "properties": {
+            "title": {
+              "type": "string",
+              "title": "Title"
+            },
+            "document": {
+              "$ref": "#/components/schemas/PresentationDocument"
+            },
+            "issues": {
+              "items": {
+                "$ref": "#/components/schemas/ConversionIssue"
+              },
+              "type": "array",
+              "title": "Issues"
+            },
+            "preview_assets": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object",
+              "title": "Preview Assets"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "title",
+            "document"
+          ],
+          "title": "ImportPreview"
+        },
+        "LayoutObjectLink": {
+          "properties": {
+            "element_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Element Id"
+            },
+            "default_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Default Id"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "element_id",
+            "default_id"
+          ],
+          "title": "LayoutObjectLink"
+        },
+        "PresentationAnimation": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Id"
+            },
+            "element_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Element Id"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "in",
+                "out",
+                "emphasis"
+              ],
+              "title": "Type",
+              "default": "in"
+            },
+            "effect": {
+              "type": "string",
+              "enum": [
+                "fade",
+                "slide",
+                "zoom",
+                "rotate",
+                "bounce",
+                "flip",
+                "back",
+                "lightSpeed",
+                "pulse",
+                "shake",
+                "swing",
+                "tada",
+                "wobble",
+                "heartBeat"
+              ],
+              "title": "Effect",
+              "default": "fade"
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "none",
+                "left",
+                "right",
+                "top",
+                "bottom"
+              ],
+              "title": "Direction",
+              "default": "none"
+            },
+            "trigger": {
+              "type": "string",
+              "enum": [
+                "click",
+                "with_previous",
+                "after_previous"
+              ],
+              "title": "Trigger",
+              "default": "click"
+            },
+            "duration": {
+              "type": "integer",
+              "maximum": 10000.0,
+              "minimum": 50.0,
+              "title": "Duration",
+              "default": 800
+            },
+            "delay": {
+              "type": "integer",
+              "maximum": 30000.0,
+              "minimum": 0.0,
+              "title": "Delay",
+              "default": 0
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "id",
+            "element_id"
+          ],
+          "title": "PresentationAnimation"
+        },
+        "PresentationAnnotation": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Id"
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 20000,
+              "minLength": 1,
+              "title": "Text"
+            },
+            "element_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Element Id"
+            },
+            "replies": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationReply"
+              },
+              "type": "array",
+              "maxItems": 100,
+              "title": "Replies"
+            },
+            "resolved": {
+              "type": "boolean",
+              "title": "Resolved",
+              "default": false
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "id",
+            "text"
+          ],
+          "title": "PresentationAnnotation"
+        },
+        "PresentationCell": {
+          "properties": {
+            "text": {
+              "type": "string",
+              "maxLength": 20000,
+              "title": "Text",
+              "default": ""
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Fill",
+              "default": "#FFFFFF"
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Color",
+              "default": "#17334A"
+            },
+            "bold": {
+              "type": "boolean",
+              "title": "Bold",
+              "default": false
+            },
+            "italic": {
+              "type": "boolean",
+              "title": "Italic",
+              "default": false
+            },
+            "underline": {
+              "type": "boolean",
+              "title": "Underline",
+              "default": false
+            },
+            "strike": {
+              "type": "boolean",
+              "title": "Strike",
+              "default": false
+            },
+            "align": {
+              "type": "string",
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ],
+              "title": "Align",
+              "default": "left"
+            },
+            "row_span": {
+              "type": "integer",
+              "maximum": 100.0,
+              "minimum": 1.0,
+              "title": "Row Span",
+              "default": 1
+            },
+            "col_span": {
+              "type": "integer",
+              "maximum": 30.0,
+              "minimum": 1.0,
+              "title": "Col Span",
+              "default": 1
+            },
+            "covered": {
+              "type": "boolean",
+              "title": "Covered",
+              "default": false
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "title": "PresentationCell"
+        },
+        "PresentationChapter": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Id"
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Title"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "id",
+            "title"
+          ],
+          "title": "PresentationChapter"
+        },
+        "PresentationChart": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "column",
+                "bar",
+                "line",
+                "area",
+                "scatter",
+                "pie",
+                "ring",
+                "radar"
+              ],
+              "title": "Type"
+            },
+            "categories": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "maxItems": 200,
+              "minItems": 1,
+              "title": "Categories"
+            },
+            "series": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationSeries"
+              },
+              "type": "array",
+              "maxItems": 20,
+              "minItems": 1,
+              "title": "Series"
+            },
+            "colors": {
+              "items": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "type": "array",
+              "maxItems": 20,
+              "minItems": 1,
+              "title": "Colors",
+              "default": [
+                "#5474E5",
+                "#18A999",
+                "#F0AD4E"
+              ]
+            },
+            "stacked": {
+              "type": "boolean",
+              "title": "Stacked",
+              "default": false
+            },
+            "smooth": {
+              "type": "boolean",
+              "title": "Smooth",
+              "default": false
+            },
+            "axis_color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Axis Color",
+              "default": "#56677A"
+            },
+            "grid_color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Grid Color",
+              "default": "#DDE4EB"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "type",
+            "categories",
+            "series"
+          ],
+          "title": "PresentationChart"
+        },
+        "PresentationConnection": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Id"
+            },
+            "source_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Id"
+            },
+            "target_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Target Id"
+            },
+            "source_point": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PresentationPoint"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "target_point": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PresentationPoint"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "source_anchor": {
+              "type": "string",
+              "enum": [
+                "left",
+                "right",
+                "top",
+                "bottom"
+              ],
+              "title": "Source Anchor",
+              "default": "right"
+            },
+            "target_anchor": {
+              "type": "string",
+              "enum": [
+                "left",
+                "right",
+                "top",
+                "bottom"
+              ],
+              "title": "Target Anchor",
+              "default": "left"
+            },
+            "source_offset": {
+              "type": "number",
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Source Offset",
+              "description": "沿起点所在边的位置比例；左右边从上到下，上下边从左到右",
+              "default": 0.5
+            },
+            "target_offset": {
+              "type": "number",
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Target Offset",
+              "description": "沿终点所在边的位置比例；左右边从上到下，上下边从左到右",
+              "default": 0.5
+            },
+            "style": {
+              "type": "string",
+              "enum": [
+                "straight",
+                "step"
+              ],
+              "title": "Style",
+              "default": "step"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 500,
+              "title": "Label",
+              "default": ""
+            },
+            "label_position": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 1.0,
+                  "minimum": 0.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Label Position"
+            },
+            "label_offset": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PresentationPoint"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "label_font_size": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 72.0,
+                  "minimum": 6.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Label Font Size"
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Color",
+              "default": "#365F62"
+            },
+            "width": {
+              "type": "number",
+              "maximum": 30.0,
+              "minimum": 0.5,
+              "title": "Width",
+              "default": 2
+            },
+            "arrow": {
+              "type": "boolean",
+              "title": "Arrow",
+              "default": true
+            },
+            "arrow_size": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "small",
+                    "medium",
+                    "large"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Arrow Size"
+            },
+            "layer": {
+              "type": "integer",
+              "maximum": 300.0,
+              "minimum": 0.0,
+              "title": "Layer",
+              "default": 0
+            },
+            "waypoints": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationPoint"
+              },
+              "type": "array",
+              "maxItems": 32,
+              "title": "Waypoints"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "id"
+          ],
+          "title": "PresentationConnection"
+        },
+        "PresentationCrop": {
+          "properties": {
+            "left": {
+              "type": "number",
+              "exclusiveMaximum": 1.0,
+              "minimum": 0.0,
+              "title": "Left"
+            },
+            "top": {
+              "type": "number",
+              "exclusiveMaximum": 1.0,
+              "minimum": 0.0,
+              "title": "Top"
+            },
+            "right": {
+              "type": "number",
+              "exclusiveMaximum": 1.0,
+              "minimum": 0.0,
+              "title": "Right"
+            },
+            "bottom": {
+              "type": "number",
+              "exclusiveMaximum": 1.0,
+              "minimum": 0.0,
+              "title": "Bottom"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "left",
+            "top",
+            "right",
+            "bottom"
+          ],
+          "title": "PresentationCrop"
+        },
+        "PresentationDocument": {
+          "properties": {
+            "version": {
+              "type": "integer",
+              "enum": [
+                2,
+                3,
+                4,
+                5
+              ],
+              "title": "Version"
+            },
+            "width": {
+              "type": "integer",
+              "maximum": 4096.0,
+              "minimum": 320.0,
+              "title": "Width"
+            },
+            "height": {
+              "type": "integer",
+              "maximum": 4096.0,
+              "minimum": 240.0,
+              "title": "Height"
+            },
+            "slides": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationSlide"
+              },
+              "type": "array",
+              "maxItems": 100,
+              "minItems": 1,
+              "title": "Slides"
+            },
+            "template": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/TemplateBinding"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "template_overrides": {
+              "$ref": "#/components/schemas/TemplateOverrides"
+            },
+            "chapters": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationChapter"
+              },
+              "type": "array",
+              "maxItems": 100,
+              "title": "Chapters"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "version",
+            "width",
+            "height",
+            "slides"
+          ],
+          "title": "PresentationDocument"
+        },
+        "PresentationElement": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Id"
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 120,
+              "title": "Name",
+              "default": ""
+            },
+            "hidden": {
+              "type": "boolean",
+              "title": "Hidden",
+              "default": false
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "text",
+                "image",
+                "vector",
+                "rect",
+                "roundRect",
+                "ellipse",
+                "triangle",
+                "diamond",
+                "arrow",
+                "line",
+                "rightTriangle",
+                "pentagon",
+                "hexagon",
+                "star",
+                "parallelogram",
+                "trapezoid",
+                "leftArrow",
+                "upArrow",
+                "downArrow",
+                "doubleArrow",
+                "callout",
+                "roundCallout",
+                "ellipseCallout",
+                "table",
+                "chart",
+                "formula",
+                "video",
+                "audio",
+                "path"
+              ],
+              "title": "Kind"
+            },
+            "x": {
+              "type": "number",
+              "maximum": 10000.0,
+              "minimum": -10000.0,
+              "title": "X"
+            },
+            "y": {
+              "type": "number",
+              "maximum": 10000.0,
+              "minimum": -10000.0,
+              "title": "Y"
+            },
+            "width": {
+              "type": "number",
+              "maximum": 10000.0,
+              "minimum": 1.0,
+              "title": "Width"
+            },
+            "height": {
+              "type": "number",
+              "maximum": 10000.0,
+              "minimum": 1.0,
+              "title": "Height"
+            },
+            "rotation": {
+              "type": "number",
+              "maximum": 360.0,
+              "minimum": -360.0,
+              "title": "Rotation"
+            },
+            "opacity": {
+              "type": "number",
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Opacity",
+              "default": 1
+            },
+            "flip_x": {
+              "type": "boolean",
+              "title": "Flip X",
+              "default": false
+            },
+            "flip_y": {
+              "type": "boolean",
+              "title": "Flip Y",
+              "default": false
+            },
+            "vector_color": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Vector Color"
+            },
+            "image_border": {
+              "type": "boolean",
+              "title": "Image Border",
+              "default": false
+            },
+            "locked": {
+              "type": "boolean",
+              "title": "Locked"
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Fill"
+            },
+            "stroke": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Stroke"
+            },
+            "stroke_width": {
+              "type": "number",
+              "maximum": 30.0,
+              "minimum": 0.0,
+              "title": "Stroke Width"
+            },
+            "fill_opacity": {
+              "type": "number",
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Fill Opacity",
+              "default": 1
+            },
+            "stroke_dash": {
+              "type": "string",
+              "enum": [
+                "solid",
+                "dash",
+                "dot"
+              ],
+              "title": "Stroke Dash",
+              "default": "solid"
+            },
+            "start_arrow": {
+              "type": "string",
+              "enum": [
+                "none",
+                "triangle",
+                "open",
+                "circle"
+              ],
+              "title": "Start Arrow",
+              "default": "none"
+            },
+            "end_arrow": {
+              "type": "string",
+              "enum": [
+                "none",
+                "triangle",
+                "open",
+                "circle"
+              ],
+              "title": "End Arrow",
+              "default": "none"
+            },
+            "corner_radius": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 5000.0,
+                  "minimum": 0.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Corner Radius"
+            },
+            "paragraphs": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationParagraph"
+              },
+              "type": "array",
+              "maxItems": 200,
+              "title": "Paragraphs"
+            },
+            "asset_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Asset Id"
+            },
+            "crop": {
+              "$ref": "#/components/schemas/PresentationCrop"
+            },
+            "table": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PresentationTable"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "chart": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PresentationChart"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "formula": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PresentationFormula"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "media": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PresentationMedia"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "paint": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PresentationPaint"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "shadow": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PresentationShadow"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "text_layout": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PresentationTextLayout"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "image_effects": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PresentationImageEffects"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "path": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PresentationPath"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "link": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PresentationLink"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "id",
+            "kind",
+            "x",
+            "y",
+            "width",
+            "height",
+            "rotation",
+            "locked",
+            "fill",
+            "stroke",
+            "stroke_width",
+            "paragraphs",
+            "asset_id",
+            "crop"
+          ],
+          "title": "PresentationElement"
+        },
+        "PresentationEntityOperation": {
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "insert",
+                "update",
+                "remove",
+                "move",
+                "duplicate"
+              ],
+              "title": "Action"
+            },
+            "id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Id"
+            },
+            "parent_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Parent Id"
+            },
+            "index": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Index"
+            },
+            "value": {
+              "additionalProperties": true,
+              "type": "object",
+              "title": "Value"
+            },
+            "entity": {
+              "type": "string",
+              "enum": [
+                "slide",
+                "element",
+                "group",
+                "connection",
+                "infographic",
+                "fragment"
+              ],
+              "title": "Entity"
+            },
+            "fragment": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PresentationFragment"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "action",
+            "id",
+            "entity"
+          ],
+          "title": "PresentationEntityOperation"
+        },
+        "PresentationExampleIn": {
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Title"
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 1000,
+              "title": "Description",
+              "default": ""
+            },
+            "document": {
+              "$ref": "#/components/schemas/PresentationDocument"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "title",
+            "document"
+          ],
+          "title": "PresentationExampleIn"
+        },
+        "PresentationExampleList": {
+          "properties": {
+            "items": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationExampleOut"
+              },
+              "type": "array",
+              "title": "Items"
+            },
+            "total": {
+              "type": "integer",
+              "title": "Total"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "items",
+            "total"
+          ],
+          "title": "PresentationExampleList"
+        },
+        "PresentationExampleOut": {
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Title"
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 1000,
+              "title": "Description",
+              "default": ""
+            },
+            "document": {
+              "$ref": "#/components/schemas/PresentationDocument"
+            },
+            "id": {
+              "type": "string",
+              "title": "Id"
+            },
+            "revision": {
+              "type": "integer",
+              "title": "Revision"
+            },
+            "created_at": {
+              "type": "string",
+              "format": "date-time",
+              "title": "Created At"
+            },
+            "updated_at": {
+              "type": "string",
+              "format": "date-time",
+              "title": "Updated At"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "title",
+            "document",
+            "id",
+            "revision",
+            "created_at",
+            "updated_at"
+          ],
+          "title": "PresentationExampleOut"
+        },
+        "PresentationExamplePut": {
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Title"
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 1000,
+              "title": "Description",
+              "default": ""
+            },
+            "document": {
+              "$ref": "#/components/schemas/PresentationDocument"
+            },
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Expected Revision"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "title",
+            "document",
+            "expected_revision"
+          ],
+          "title": "PresentationExamplePut"
+        },
+        "PresentationExportIn": {
+          "properties": {
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Expected Revision"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "expected_revision"
+          ],
+          "title": "PresentationExportIn"
+        },
+        "PresentationFormula": {
+          "properties": {
+            "latex": {
+              "type": "string",
+              "maxLength": 20000,
+              "minLength": 1,
+              "title": "Latex"
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Color",
+              "default": "#17334A"
+            },
+            "size": {
+              "type": "number",
+              "maximum": 240.0,
+              "minimum": 6.0,
+              "title": "Size",
+              "default": 36
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "latex"
+          ],
+          "title": "PresentationFormula"
+        },
+        "PresentationFragment": {
+          "properties": {
+            "layout_source": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PresentationLayoutSource"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Id"
+            },
+            "background": {
+              "type": "string",
+              "title": "Background",
+              "default": "#FFFFFF"
+            },
+            "notes": {
+              "type": "string",
+              "title": "Notes",
+              "default": ""
+            },
+            "elements": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationElement"
+              },
+              "type": "array",
+              "maxItems": 300,
+              "title": "Elements"
+            },
+            "groups": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationGroup"
+              },
+              "type": "array",
+              "maxItems": 200,
+              "title": "Groups"
+            },
+            "connections": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationConnection"
+              },
+              "type": "array",
+              "maxItems": 200,
+              "title": "Connections"
+            },
+            "infographics": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationInfographic"
+              },
+              "type": "array",
+              "maxItems": 50,
+              "title": "Infographics"
+            },
+            "reference": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PresentationReference"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "image_asset_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Image Asset Id",
+              "description": "Archived account image; excluded from slide rendering and PPTX."
+            },
+            "animations": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationAnimation"
+              },
+              "type": "array",
+              "maxItems": 600,
+              "title": "Animations"
+            },
+            "transition": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PresentationTransition"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "background_style": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PresentationPaint"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "section": {
+              "type": "string",
+              "maxLength": 120,
+              "title": "Section"
+            },
+            "page_type": {
+              "type": "string",
+              "enum": [
+                "cover",
+                "toc",
+                "section",
+                "content",
+                "ending"
+              ],
+              "title": "Page Type"
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 500,
+              "title": "Title"
+            },
+            "chapter_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Chapter Id"
+            },
+            "template_hidden": {
+              "items": {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              },
+              "type": "array",
+              "maxItems": 110,
+              "title": "Template Hidden"
+            },
+            "toc_offset": {
+              "type": "integer",
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "title": "Toc Offset"
+            },
+            "notes_rich": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/components/schemas/PresentationParagraph"
+                  },
+                  "type": "array",
+                  "maxItems": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Notes Rich"
+            },
+            "annotations": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationAnnotation"
+              },
+              "type": "array",
+              "maxItems": 200,
+              "title": "Annotations"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "id",
+            "elements"
+          ],
+          "title": "PresentationFragment",
+          "description": "Native fragment rooted at id; reference and archived slide image must be empty."
+        },
+        "PresentationGroup": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Id"
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 120,
+              "title": "Name",
+              "default": "分组"
+            },
+            "element_ids": {
+              "items": {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              },
+              "type": "array",
+              "maxItems": 200,
+              "title": "Element Ids"
+            },
+            "parent_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Parent Id"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "id"
+          ],
+          "title": "PresentationGroup"
+        },
+        "PresentationImageEffects": {
+          "properties": {
+            "brightness": {
+              "type": "number",
+              "maximum": 3.0,
+              "minimum": 0.0,
+              "title": "Brightness",
+              "default": 1
+            },
+            "contrast": {
+              "type": "number",
+              "maximum": 3.0,
+              "minimum": 0.0,
+              "title": "Contrast",
+              "default": 1
+            },
+            "saturation": {
+              "type": "number",
+              "maximum": 3.0,
+              "minimum": 0.0,
+              "title": "Saturation",
+              "default": 1
+            },
+            "grayscale": {
+              "type": "number",
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Grayscale",
+              "default": 0
+            },
+            "blur": {
+              "type": "number",
+              "maximum": 30.0,
+              "minimum": 0.0,
+              "title": "Blur",
+              "default": 0
+            },
+            "tint": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tint"
+            },
+            "crop_shape": {
+              "type": "string",
+              "enum": [
+                "rect",
+                "ellipse",
+                "triangle",
+                "diamond"
+              ],
+              "title": "Crop Shape",
+              "default": "rect"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "title": "PresentationImageEffects"
+        },
+        "PresentationInfographic": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Id"
+            },
+            "group_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Group Id"
+            },
+            "format": {
+              "type": "string",
+              "enum": [
+                "antv",
+                "scene"
+              ],
+              "title": "Format"
+            },
+            "template": {
+              "type": "string",
+              "maxLength": 120,
+              "title": "Template",
+              "default": ""
+            },
+            "source": {
+              "type": "string",
+              "maxLength": 50000,
+              "title": "Source"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "id",
+            "group_id",
+            "format",
+            "source"
+          ],
+          "title": "PresentationInfographic"
+        },
+        "PresentationLayoutSource": {
+          "properties": {
+            "template_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Template Id"
+            },
+            "template_revision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Template Revision"
+            },
+            "page_type": {
+              "type": "string",
+              "enum": [
+                "cover",
+                "toc",
+                "section",
+                "content",
+                "ending"
+              ],
+              "title": "Page Type"
+            },
+            "objects": {
+              "items": {
+                "$ref": "#/components/schemas/LayoutObjectLink"
+              },
+              "type": "array",
+              "maxItems": 200,
+              "title": "Objects"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "template_revision",
+            "page_type"
+          ],
+          "title": "PresentationLayoutSource"
+        },
+        "PresentationLink": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "web",
+                "slide"
+              ],
+              "title": "Type"
+            },
+            "target": {
+              "type": "string",
+              "maxLength": 2048,
+              "minLength": 1,
+              "title": "Target"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "type",
+            "target"
+          ],
+          "title": "PresentationLink"
+        },
+        "PresentationMedia": {
+          "properties": {
+            "poster_asset_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Poster Asset Id"
+            },
+            "autoplay": {
+              "type": "boolean",
+              "title": "Autoplay",
+              "default": false
+            },
+            "loop": {
+              "type": "boolean",
+              "title": "Loop",
+              "default": false
+            },
+            "icon_color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Icon Color",
+              "default": "#5474E5"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "title": "PresentationMedia"
+        },
+        "PresentationOperationsIn": {
+          "properties": {
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Expected Revision"
+            },
+            "request_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Request Id"
+            },
+            "operations": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationEntityOperation"
+              },
+              "type": "array",
+              "maxItems": 1000,
+              "minItems": 1,
+              "title": "Operations"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "expected_revision",
+            "request_id",
+            "operations"
+          ],
+          "title": "PresentationOperationsIn"
+        },
+        "PresentationPaint": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "solid",
+                "linear",
+                "radial",
+                "image"
+              ],
+              "title": "Type",
+              "default": "solid"
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Color",
+              "default": "#FFFFFF"
+            },
+            "end_color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "End Color",
+              "default": "#5474E5"
+            },
+            "angle": {
+              "type": "number",
+              "maximum": 360.0,
+              "minimum": 0.0,
+              "title": "Angle",
+              "default": 90
+            },
+            "asset_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Asset Id"
+            },
+            "fit": {
+              "type": "string",
+              "enum": [
+                "cover",
+                "contain",
+                "repeat"
+              ],
+              "title": "Fit",
+              "default": "cover"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "title": "PresentationPaint"
+        },
+        "PresentationParagraph": {
+          "properties": {
+            "runs": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationRun"
+              },
+              "type": "array",
+              "maxItems": 1000,
+              "title": "Runs"
+            },
+            "align": {
+              "type": "string",
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ],
+              "title": "Align"
+            },
+            "line_height": {
+              "type": "number",
+              "maximum": 3.0,
+              "minimum": 1.0,
+              "title": "Line Height"
+            },
+            "bullet": {
+              "type": "boolean",
+              "title": "Bullet"
+            },
+            "numbered": {
+              "type": "boolean",
+              "title": "Numbered",
+              "description": "Decimal list item; mutually exclusive with bullet.",
+              "default": false
+            },
+            "indent": {
+              "type": "integer",
+              "maximum": 8.0,
+              "minimum": 0.0,
+              "title": "Indent"
+            },
+            "first_line_indent": {
+              "type": "number",
+              "maximum": 100.0,
+              "minimum": -100.0,
+              "title": "First Line Indent"
+            },
+            "space_before": {
+              "type": "number",
+              "maximum": 120.0,
+              "minimum": 0.0,
+              "title": "Space Before"
+            },
+            "space_after": {
+              "type": "number",
+              "maximum": 120.0,
+              "minimum": 0.0,
+              "title": "Space After"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "runs",
+            "align",
+            "line_height",
+            "bullet"
+          ],
+          "title": "PresentationParagraph"
+        },
+        "PresentationPath": {
+          "properties": {
+            "points": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationPathPoint"
+              },
+              "type": "array",
+              "maxItems": 512,
+              "minItems": 2,
+              "title": "Points"
+            },
+            "closed": {
+              "type": "boolean",
+              "title": "Closed",
+              "default": false
+            },
+            "smooth": {
+              "type": "boolean",
+              "title": "Smooth",
+              "default": false
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "points"
+          ],
+          "title": "PresentationPath"
+        },
+        "PresentationPathPoint": {
+          "properties": {
+            "x": {
+              "type": "number",
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "X"
+            },
+            "y": {
+              "type": "number",
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Y"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "x",
+            "y"
+          ],
+          "title": "PresentationPathPoint"
+        },
+        "PresentationPoint": {
+          "properties": {
+            "x": {
+              "type": "number",
+              "maximum": 10000.0,
+              "minimum": -10000.0,
+              "title": "X"
+            },
+            "y": {
+              "type": "number",
+              "maximum": 10000.0,
+              "minimum": -10000.0,
+              "title": "Y"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "x",
+            "y"
+          ],
+          "title": "PresentationPoint"
+        },
+        "PresentationProjectIn": {
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Title"
+            },
+            "document": {
+              "$ref": "#/components/schemas/PresentationDocument"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "title",
+            "document"
+          ],
+          "title": "PresentationProjectIn"
+        },
+        "PresentationProjectList": {
+          "properties": {
+            "items": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationProjectSummary"
+              },
+              "type": "array",
+              "title": "Items"
+            },
+            "total": {
+              "type": "integer",
+              "title": "Total"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "items",
+            "total"
+          ],
+          "title": "PresentationProjectList"
+        },
+        "PresentationProjectOut": {
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Title"
+            },
+            "document": {
+              "$ref": "#/components/schemas/PresentationDocument"
+            },
+            "id": {
+              "type": "string",
+              "title": "Id"
+            },
+            "revision": {
+              "type": "integer",
+              "title": "Revision"
+            },
+            "created_at": {
+              "type": "string",
+              "format": "date-time",
+              "title": "Created At"
+            },
+            "updated_at": {
+              "type": "string",
+              "format": "date-time",
+              "title": "Updated At"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "title",
+            "document",
+            "id",
+            "revision",
+            "created_at",
+            "updated_at"
+          ],
+          "title": "PresentationProjectOut"
+        },
+        "PresentationProjectPut": {
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Title"
+            },
+            "document": {
+              "$ref": "#/components/schemas/PresentationDocument"
+            },
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Expected Revision"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "title",
+            "document",
+            "expected_revision"
+          ],
+          "title": "PresentationProjectPut"
+        },
+        "PresentationProjectSummary": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "title": "Id"
+            },
+            "title": {
+              "type": "string",
+              "title": "Title"
+            },
+            "revision": {
+              "type": "integer",
+              "title": "Revision"
+            },
+            "updated_at": {
+              "type": "string",
+              "format": "date-time",
+              "title": "Updated At"
+            },
+            "slide_count": {
+              "type": "integer",
+              "title": "Slide Count"
+            },
+            "first_slide": {
+              "$ref": "#/components/schemas/PresentationSlide"
+            },
+            "width": {
+              "type": "integer",
+              "title": "Width",
+              "default": 1280
+            },
+            "height": {
+              "type": "integer",
+              "title": "Height",
+              "default": 720
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "revision",
+            "updated_at",
+            "slide_count",
+            "first_slide"
+          ],
+          "title": "PresentationProjectSummary"
+        },
+        "PresentationReference": {
+          "properties": {
+            "asset_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Asset Id"
+            },
+            "opacity": {
+              "type": "number",
+              "maximum": 1.0,
+              "minimum": 0.05,
+              "title": "Opacity",
+              "default": 0.35
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "side",
+                "overlay"
+              ],
+              "title": "Mode",
+              "default": "side"
+            },
+            "visible": {
+              "type": "boolean",
+              "title": "Visible",
+              "default": true
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "asset_id"
+          ],
+          "title": "PresentationReference"
+        },
+        "PresentationReply": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Id"
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 20000,
+              "minLength": 1,
+              "title": "Text"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "id",
+            "text"
+          ],
+          "title": "PresentationReply"
+        },
+        "PresentationRun": {
+          "properties": {
+            "text": {
+              "type": "string",
+              "maxLength": 20000,
+              "title": "Text"
+            },
+            "font": {
+              "type": "string",
+              "enum": [
+                "Microsoft YaHei",
+                "Arial",
+                "Consolas"
+              ],
+              "title": "Font"
+            },
+            "size": {
+              "type": "number",
+              "maximum": 240.0,
+              "minimum": 6.0,
+              "title": "Size"
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Color"
+            },
+            "bold": {
+              "type": "boolean",
+              "title": "Bold"
+            },
+            "italic": {
+              "type": "boolean",
+              "title": "Italic"
+            },
+            "underline": {
+              "type": "boolean",
+              "title": "Underline"
+            },
+            "strike": {
+              "type": "boolean",
+              "title": "Strike"
+            },
+            "highlight": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Highlight"
+            },
+            "script": {
+              "type": "string",
+              "enum": [
+                "normal",
+                "sup",
+                "sub"
+              ],
+              "title": "Script"
+            },
+            "code": {
+              "type": "boolean",
+              "title": "Code"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "text",
+            "font",
+            "size",
+            "color",
+            "bold",
+            "italic",
+            "underline"
+          ],
+          "title": "PresentationRun"
+        },
+        "PresentationSeries": {
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 120,
+              "title": "Name"
+            },
+            "values": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array",
+              "maxItems": 200,
+              "minItems": 1,
+              "title": "Values"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "name",
+            "values"
+          ],
+          "title": "PresentationSeries"
+        },
+        "PresentationShadow": {
+          "properties": {
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Color",
+              "default": "#000000"
+            },
+            "x": {
+              "type": "number",
+              "maximum": 100.0,
+              "minimum": -100.0,
+              "title": "X",
+              "default": 4
+            },
+            "y": {
+              "type": "number",
+              "maximum": 100.0,
+              "minimum": -100.0,
+              "title": "Y",
+              "default": 4
+            },
+            "blur": {
+              "type": "number",
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "title": "Blur",
+              "default": 8
+            },
+            "opacity": {
+              "type": "number",
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Opacity",
+              "default": 0.25
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "title": "PresentationShadow"
+        },
+        "PresentationSlide": {
+          "properties": {
+            "layout_source": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PresentationLayoutSource"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Id"
+            },
+            "background": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Background"
+            },
+            "notes": {
+              "type": "string",
+              "maxLength": 20000,
+              "title": "Notes"
+            },
+            "elements": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationElement"
+              },
+              "type": "array",
+              "maxItems": 300,
+              "title": "Elements"
+            },
+            "groups": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationGroup"
+              },
+              "type": "array",
+              "maxItems": 200,
+              "title": "Groups"
+            },
+            "connections": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationConnection"
+              },
+              "type": "array",
+              "maxItems": 200,
+              "title": "Connections"
+            },
+            "infographics": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationInfographic"
+              },
+              "type": "array",
+              "maxItems": 50,
+              "title": "Infographics"
+            },
+            "reference": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PresentationReference"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "image_asset_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Image Asset Id",
+              "description": "Archived account image; excluded from slide rendering and PPTX."
+            },
+            "animations": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationAnimation"
+              },
+              "type": "array",
+              "maxItems": 600,
+              "title": "Animations"
+            },
+            "transition": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PresentationTransition"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "background_style": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PresentationPaint"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "section": {
+              "type": "string",
+              "maxLength": 120,
+              "title": "Section"
+            },
+            "page_type": {
+              "type": "string",
+              "enum": [
+                "cover",
+                "toc",
+                "section",
+                "content",
+                "ending"
+              ],
+              "title": "Page Type"
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 500,
+              "title": "Title"
+            },
+            "chapter_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Chapter Id"
+            },
+            "template_hidden": {
+              "items": {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              },
+              "type": "array",
+              "maxItems": 110,
+              "title": "Template Hidden"
+            },
+            "toc_offset": {
+              "type": "integer",
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "title": "Toc Offset"
+            },
+            "notes_rich": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/components/schemas/PresentationParagraph"
+                  },
+                  "type": "array",
+                  "maxItems": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Notes Rich"
+            },
+            "annotations": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationAnnotation"
+              },
+              "type": "array",
+              "maxItems": 200,
+              "title": "Annotations"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "id",
+            "background",
+            "notes",
+            "elements"
+          ],
+          "title": "PresentationSlide"
+        },
+        "PresentationTable": {
+          "properties": {
+            "rows": {
+              "items": {
+                "items": {
+                  "$ref": "#/components/schemas/PresentationCell"
+                },
+                "type": "array"
+              },
+              "type": "array",
+              "maxItems": 100,
+              "minItems": 1,
+              "title": "Rows"
+            },
+            "column_widths": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array",
+              "maxItems": 30,
+              "minItems": 1,
+              "title": "Column Widths"
+            },
+            "font_size": {
+              "type": "number",
+              "maximum": 240.0,
+              "minimum": 6.0,
+              "title": "Font Size",
+              "default": 20
+            },
+            "border_color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Border Color",
+              "default": "#CDD5DE"
+            },
+            "border_width": {
+              "type": "number",
+              "maximum": 10.0,
+              "minimum": 0.0,
+              "title": "Border Width",
+              "default": 1
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "rows",
+            "column_widths"
+          ],
+          "title": "PresentationTable"
+        },
+        "PresentationTemplateIn": {
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Title"
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 1000,
+              "title": "Description",
+              "default": ""
+            },
+            "definition": {
+              "$ref": "#/components/schemas/TemplateDefinition"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "title",
+            "definition"
+          ],
+          "title": "PresentationTemplateIn"
+        },
+        "PresentationTemplateList": {
+          "properties": {
+            "items": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationTemplateOut"
+              },
+              "type": "array",
+              "title": "Items"
+            },
+            "total": {
+              "type": "integer",
+              "title": "Total"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "items",
+            "total"
+          ],
+          "title": "PresentationTemplateList"
+        },
+        "PresentationTemplateOut": {
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Title"
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 1000,
+              "title": "Description",
+              "default": ""
+            },
+            "definition": {
+              "$ref": "#/components/schemas/TemplateDefinition"
+            },
+            "id": {
+              "type": "string",
+              "title": "Id"
+            },
+            "revision": {
+              "type": "integer",
+              "title": "Revision"
+            },
+            "created_at": {
+              "type": "string",
+              "format": "date-time",
+              "title": "Created At"
+            },
+            "updated_at": {
+              "type": "string",
+              "format": "date-time",
+              "title": "Updated At"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "title",
+            "definition",
+            "id",
+            "revision",
+            "created_at",
+            "updated_at"
+          ],
+          "title": "PresentationTemplateOut"
+        },
+        "PresentationTemplatePut": {
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Title"
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 1000,
+              "title": "Description",
+              "default": ""
+            },
+            "definition": {
+              "$ref": "#/components/schemas/TemplateDefinition"
+            },
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Expected Revision"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "title",
+            "definition",
+            "expected_revision"
+          ],
+          "title": "PresentationTemplatePut"
+        },
+        "PresentationTextLayout": {
+          "properties": {
+            "vertical": {
+              "type": "boolean",
+              "title": "Vertical",
+              "default": false
+            },
+            "align": {
+              "type": "string",
+              "enum": [
+                "top",
+                "middle",
+                "bottom"
+              ],
+              "title": "Align",
+              "default": "top"
+            },
+            "padding": {
+              "type": "number",
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "title": "Padding",
+              "default": 8
+            },
+            "letter_spacing": {
+              "type": "number",
+              "maximum": 100.0,
+              "minimum": -10.0,
+              "title": "Letter Spacing",
+              "default": 0
+            },
+            "auto_fit": {
+              "type": "boolean",
+              "title": "Auto Fit",
+              "default": false
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "title": "PresentationTextLayout"
+        },
+        "PresentationTransition": {
+          "properties": {
+            "effect": {
+              "type": "string",
+              "enum": [
+                "none",
+                "fade",
+                "slideX",
+                "slideY",
+                "slideX3D",
+                "slideY3D",
+                "rotate",
+                "scaleX",
+                "scaleY",
+                "scale",
+                "scaleReverse",
+                "random"
+              ],
+              "title": "Effect",
+              "default": "none"
+            },
+            "duration": {
+              "type": "integer",
+              "maximum": 10000.0,
+              "minimum": 50.0,
+              "title": "Duration",
+              "default": 600
+            },
+            "advance_after": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 3600.0,
+                  "minimum": 1.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Advance After"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "title": "PresentationTransition"
+        },
+        "TemplateBinding": {
+          "properties": {
+            "template_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Template Id"
+            },
+            "template_revision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Template Revision",
+              "default": 0
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Name"
+            },
+            "snapshot": {
+              "$ref": "#/components/schemas/TemplateDefinition"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "name",
+            "snapshot"
+          ],
+          "title": "TemplateBinding"
+        },
+        "TemplateBundleIn": {
+          "properties": {
+            "template": {
+              "$ref": "#/components/schemas/PresentationTemplateIn"
+            },
+            "example": {
+              "$ref": "#/components/schemas/PresentationExampleIn"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "template",
+            "example"
+          ],
+          "title": "TemplateBundleIn"
+        },
+        "TemplateBundleOut": {
+          "properties": {
+            "template": {
+              "$ref": "#/components/schemas/PresentationTemplateOut"
+            },
+            "example": {
+              "$ref": "#/components/schemas/PresentationExampleOut"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "template",
+            "example"
+          ],
+          "title": "TemplateBundleOut"
+        },
+        "TemplateChangeApply": {
+          "properties": {
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Expected Revision"
+            },
+            "template_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Template Id"
+            },
+            "template_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Template Revision"
+            },
+            "action": {
+              "type": "string",
+              "enum": [
+                "bind",
+                "update",
+                "unbind",
+                "layout"
+              ],
+              "title": "Action",
+              "default": "bind"
+            },
+            "layout_mappings": {
+              "items": {
+                "$ref": "#/components/schemas/TemplateLayoutMapping"
+              },
+              "type": "array",
+              "maxItems": 100,
+              "title": "Layout Mappings"
+            },
+            "apply_text_style": {
+              "type": "boolean",
+              "title": "Apply Text Style"
+            },
+            "mappings": {
+              "items": {
+                "$ref": "#/components/schemas/TemplatePageMapping"
+              },
+              "type": "array",
+              "maxItems": 100,
+              "title": "Mappings"
+            },
+            "chapters": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/components/schemas/PresentationChapter"
+                  },
+                  "type": "array",
+                  "maxItems": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Chapters"
+            },
+            "preview_token": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 64,
+              "title": "Preview Token"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "expected_revision",
+            "preview_token"
+          ],
+          "title": "TemplateChangeApply"
+        },
+        "TemplateChangeIn": {
+          "properties": {
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Expected Revision"
+            },
+            "template_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Template Id"
+            },
+            "template_revision": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Template Revision"
+            },
+            "action": {
+              "type": "string",
+              "enum": [
+                "bind",
+                "update",
+                "unbind",
+                "layout"
+              ],
+              "title": "Action",
+              "default": "bind"
+            },
+            "layout_mappings": {
+              "items": {
+                "$ref": "#/components/schemas/TemplateLayoutMapping"
+              },
+              "type": "array",
+              "maxItems": 100,
+              "title": "Layout Mappings"
+            },
+            "apply_text_style": {
+              "type": "boolean",
+              "title": "Apply Text Style"
+            },
+            "mappings": {
+              "items": {
+                "$ref": "#/components/schemas/TemplatePageMapping"
+              },
+              "type": "array",
+              "maxItems": 100,
+              "title": "Mappings"
+            },
+            "chapters": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/components/schemas/PresentationChapter"
+                  },
+                  "type": "array",
+                  "maxItems": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Chapters"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "expected_revision"
+          ],
+          "title": "TemplateChangeIn"
+        },
+        "TemplateChangePreview": {
+          "properties": {
+            "document_revision": {
+              "type": "integer",
+              "title": "Document Revision"
+            },
+            "template_revision": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Template Revision"
+            },
+            "preview_token": {
+              "type": "string",
+              "title": "Preview Token"
+            },
+            "changes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "title": "Changes"
+            },
+            "affected_slides": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "title": "Affected Slides"
+            },
+            "issues": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array",
+              "title": "Issues"
+            },
+            "document": {
+              "$ref": "#/components/schemas/PresentationDocument"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "document_revision",
+            "template_revision",
+            "preview_token",
+            "changes",
+            "affected_slides",
+            "issues",
+            "document"
+          ],
+          "title": "TemplateChangePreview"
+        },
+        "TemplateCreateDocument": {
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Title"
+            },
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Expected Revision"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "title",
+            "expected_revision"
+          ],
+          "title": "TemplateCreateDocument"
+        },
+        "TemplateDefinition": {
+          "properties": {
+            "version": {
+              "type": "integer",
+              "enum": [
+                1,
+                2
+              ],
+              "title": "Version",
+              "default": 1
+            },
+            "global_scene": {
+              "$ref": "#/components/schemas/TemplateScene"
+            },
+            "width": {
+              "type": "integer",
+              "maximum": 4096.0,
+              "minimum": 320.0,
+              "title": "Width",
+              "default": 1280
+            },
+            "height": {
+              "type": "integer",
+              "maximum": 4096.0,
+              "minimum": 240.0,
+              "title": "Height",
+              "default": 720
+            },
+            "font": {
+              "type": "string",
+              "enum": [
+                "Microsoft YaHei",
+                "Arial",
+                "Consolas"
+              ],
+              "title": "Font",
+              "default": "Microsoft YaHei"
+            },
+            "foreground": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Foreground",
+              "default": "#142B45"
+            },
+            "accent": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Accent",
+              "default": "#EC805B"
+            },
+            "number_start": {
+              "type": "integer",
+              "maximum": 9999.0,
+              "minimum": 0.0,
+              "title": "Number Start",
+              "default": 1
+            },
+            "number_total": {
+              "type": "boolean",
+              "title": "Number Total",
+              "default": false
+            },
+            "number_hidden_types": {
+              "items": {
+                "type": "string",
+                "enum": [
+                  "cover",
+                  "toc",
+                  "section",
+                  "content",
+                  "ending"
+                ]
+              },
+              "type": "array",
+              "maxItems": 5,
+              "title": "Number Hidden Types"
+            },
+            "layouts": {
+              "additionalProperties": {
+                "$ref": "#/components/schemas/TemplatePageLayout"
+              },
+              "propertyNames": {
+                "enum": [
+                  "cover",
+                  "toc",
+                  "section",
+                  "content",
+                  "ending"
+                ]
+              },
+              "type": "object",
+              "title": "Layouts"
+            },
+            "fixed": {
+              "items": {
+                "$ref": "#/components/schemas/TemplateFixedElement"
+              },
+              "type": "array",
+              "maxItems": 40,
+              "title": "Fixed"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "title": "TemplateDefinition"
+        },
+        "TemplateFixedElement": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Id"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "text",
+                "image",
+                "rect"
+              ],
+              "title": "Kind",
+              "default": "text"
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 2000,
+              "title": "Text",
+              "default": ""
+            },
+            "asset_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Asset Id"
+            },
+            "x": {
+              "type": "number",
+              "maximum": 4096.0,
+              "minimum": 0.0,
+              "title": "X",
+              "default": 64
+            },
+            "y": {
+              "type": "number",
+              "maximum": 4096.0,
+              "minimum": 0.0,
+              "title": "Y",
+              "default": 640
+            },
+            "width": {
+              "type": "number",
+              "maximum": 4096.0,
+              "minimum": 1.0,
+              "title": "Width",
+              "default": 160
+            },
+            "height": {
+              "type": "number",
+              "maximum": 4096.0,
+              "minimum": 1.0,
+              "title": "Height",
+              "default": 40
+            },
+            "style": {
+              "$ref": "#/components/schemas/TemplateTextStyle"
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Fill",
+              "default": "#FFFFFF"
+            },
+            "opacity": {
+              "type": "number",
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Opacity",
+              "default": 1
+            },
+            "layer": {
+              "type": "string",
+              "enum": [
+                "behind",
+                "front"
+              ],
+              "title": "Layer",
+              "default": "front"
+            },
+            "page_types": {
+              "items": {
+                "type": "string",
+                "enum": [
+                  "cover",
+                  "toc",
+                  "section",
+                  "content",
+                  "ending"
+                ]
+              },
+              "type": "array",
+              "maxItems": 5,
+              "title": "Page Types"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "id"
+          ],
+          "title": "TemplateFixedElement"
+        },
+        "TemplateLayoutMapping": {
+          "properties": {
+            "slide_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Slide Id"
+            },
+            "page_type": {
+              "type": "string",
+              "enum": [
+                "cover",
+                "toc",
+                "section",
+                "content",
+                "ending"
+              ],
+              "title": "Page Type"
+            },
+            "objects": {
+              "items": {
+                "$ref": "#/components/schemas/LayoutObjectLink"
+              },
+              "type": "array",
+              "maxItems": 200,
+              "minItems": 1,
+              "title": "Objects"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "slide_id",
+            "page_type",
+            "objects"
+          ],
+          "title": "TemplateLayoutMapping"
+        },
+        "TemplateOverrides": {
+          "properties": {
+            "font": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "Microsoft YaHei",
+                    "Arial",
+                    "Consolas"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Font"
+            },
+            "foreground": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Foreground"
+            },
+            "accent": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Accent"
+            },
+            "number_start": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 9999.0,
+                  "minimum": 0.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Number Start"
+            },
+            "number_total": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Number Total"
+            },
+            "number_hidden_types": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "cover",
+                      "toc",
+                      "section",
+                      "content",
+                      "ending"
+                    ]
+                  },
+                  "type": "array",
+                  "maxItems": 5
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Number Hidden Types"
+            },
+            "layouts": {
+              "additionalProperties": {
+                "$ref": "#/components/schemas/TemplatePageLayout"
+              },
+              "propertyNames": {
+                "enum": [
+                  "cover",
+                  "toc",
+                  "section",
+                  "content",
+                  "ending"
+                ]
+              },
+              "type": "object",
+              "title": "Layouts"
+            },
+            "fixed": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/components/schemas/TemplateFixedElement"
+                  },
+                  "type": "array",
+                  "maxItems": 40
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Fixed"
+            },
+            "global_scene": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/TemplateScene"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "title": "TemplateOverrides",
+          "description": "Explicit replacement fields; absence follows the pinned template."
+        },
+        "TemplatePageLayout": {
+          "properties": {
+            "scene": {
+              "$ref": "#/components/schemas/TemplateScene"
+            },
+            "defaults": {
+              "$ref": "#/components/schemas/TemplateScene"
+            },
+            "background": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Background",
+              "default": "#FAF8F3"
+            },
+            "background_asset_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Background Asset Id"
+            },
+            "chapter": {
+              "$ref": "#/components/schemas/TemplateSlot"
+            },
+            "title": {
+              "$ref": "#/components/schemas/TemplateSlot"
+            },
+            "number": {
+              "$ref": "#/components/schemas/TemplateSlot"
+            },
+            "toc": {
+              "$ref": "#/components/schemas/TemplateSlot"
+            },
+            "toc_capacity": {
+              "type": "integer",
+              "maximum": 20.0,
+              "minimum": 1.0,
+              "title": "Toc Capacity",
+              "default": 7
+            },
+            "body_top": {
+              "type": "number",
+              "maximum": 4096.0,
+              "minimum": 0.0,
+              "title": "Body Top",
+              "default": 176
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "title": "TemplatePageLayout"
+        },
+        "TemplatePageMapping": {
+          "properties": {
+            "slide_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Slide Id"
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 500,
+              "title": "Title",
+              "default": ""
+            },
+            "chapter_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Chapter Id"
+            },
+            "page_type": {
+              "type": "string",
+              "enum": [
+                "cover",
+                "toc",
+                "section",
+                "content",
+                "ending"
+              ],
+              "title": "Page Type",
+              "default": "content"
+            },
+            "title_element_ids": {
+              "items": {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              },
+              "type": "array",
+              "maxItems": 30,
+              "title": "Title Element Ids"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "slide_id"
+          ],
+          "title": "TemplatePageMapping"
+        },
+        "TemplateScene": {
+          "properties": {
+            "page_types": {
+              "additionalProperties": {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "cover",
+                    "toc",
+                    "section",
+                    "content",
+                    "ending"
+                  ]
+                },
+                "type": "array",
+                "maxItems": 5
+              },
+              "propertyNames": {
+                "maxLength": 64,
+                "minLength": 1
+              },
+              "type": "object",
+              "maxProperties": 100,
+              "title": "Page Types"
+            },
+            "elements": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationElement"
+              },
+              "type": "array",
+              "maxItems": 100,
+              "title": "Elements"
+            },
+            "groups": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationGroup"
+              },
+              "type": "array",
+              "maxItems": 100,
+              "title": "Groups"
+            },
+            "connections": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationConnection"
+              },
+              "type": "array",
+              "maxItems": 100,
+              "title": "Connections"
+            },
+            "infographics": {
+              "items": {
+                "$ref": "#/components/schemas/PresentationInfographic"
+              },
+              "type": "array",
+              "maxItems": 30,
+              "title": "Infographics"
+            },
+            "semantics": {
+              "items": {
+                "$ref": "#/components/schemas/TemplateSemantic"
+              },
+              "type": "array",
+              "maxItems": 4,
+              "title": "Semantics"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "title": "TemplateScene"
+        },
+        "TemplateSemantic": {
+          "properties": {
+            "element_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Element Id"
+            },
+            "role": {
+              "type": "string",
+              "enum": [
+                "chapter",
+                "title",
+                "number",
+                "toc"
+              ],
+              "title": "Role"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "element_id",
+            "role"
+          ],
+          "title": "TemplateSemantic"
+        },
+        "TemplateSlot": {
+          "properties": {
+            "x": {
+              "type": "number",
+              "maximum": 4096.0,
+              "minimum": 0.0,
+              "title": "X",
+              "default": 64
+            },
+            "y": {
+              "type": "number",
+              "maximum": 4096.0,
+              "minimum": 0.0,
+              "title": "Y",
+              "default": 88
+            },
+            "width": {
+              "type": "number",
+              "maximum": 4096.0,
+              "minimum": 1.0,
+              "title": "Width",
+              "default": 1152
+            },
+            "height": {
+              "type": "number",
+              "maximum": 4096.0,
+              "minimum": 1.0,
+              "title": "Height",
+              "default": 64
+            },
+            "style": {
+              "$ref": "#/components/schemas/TemplateTextStyle"
+            },
+            "visible": {
+              "type": "boolean",
+              "title": "Visible",
+              "default": true
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "title": "TemplateSlot"
+        },
+        "TemplateTextStyle": {
+          "properties": {
+            "font": {
+              "type": "string",
+              "enum": [
+                "Microsoft YaHei",
+                "Arial",
+                "Consolas"
+              ],
+              "title": "Font",
+              "default": "Microsoft YaHei"
+            },
+            "size": {
+              "type": "number",
+              "maximum": 240.0,
+              "minimum": 6.0,
+              "title": "Size",
+              "default": 32
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Color",
+              "default": "#142B45"
+            },
+            "bold": {
+              "type": "boolean",
+              "title": "Bold",
+              "default": false
+            },
+            "align": {
+              "type": "string",
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ],
+              "title": "Align",
+              "default": "left"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "title": "TemplateTextStyle"
+        },
+        "ValidationError": {
+          "properties": {
+            "loc": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              "type": "array",
+              "title": "Location"
+            },
+            "msg": {
+              "type": "string",
+              "title": "Message"
+            },
+            "type": {
+              "type": "string",
+              "title": "Error Type"
+            },
+            "input": {
+              "title": "Input"
+            },
+            "ctx": {
+              "type": "object",
+              "title": "Context"
+            }
+          },
+          "type": "object",
+          "required": [
+            "loc",
+            "msg",
+            "type"
+          ],
+          "title": "ValidationError"
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://api.example.invalid",
+        "description": "替换为对应 Core 或工坊的实际服务地址"
+      }
+    ]
+  }
+}

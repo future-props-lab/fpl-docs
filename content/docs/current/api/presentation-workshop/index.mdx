@@ -1,0 +1,98 @@
+---
+title: 演示工坊 API
+description: 演示工坊的业务路由、请求参数、响应字段与调用顺序。
+---
+
+业务前缀：`/v1/presentation-workshop`。本页包含 **26 项操作**，对应[源码基线](/docs/current/development/architecture/#源码基线)中的 `2de3cf8270fd`。先阅读[鉴权、修订与错误约定](/docs/current/api/conventions/)，再按下面的业务能力查阅接口。
+
+## 调用顺序与状态
+
+项目文档保留可编辑的页面、元素、母版与章节。编辑命令按 `expected_revision` 检查快照，`request_id` 关联批次回执。
+
+- 模板：读取模板库 → preview → apply。应用时重新校验文档版本与模板绑定。
+- 导入：先读取 preview 中的问题，再导入项目；跨项目素材需要重新映射，不能复制源项目私有路径。
+- 导出：提交带修订的导出请求 → 服务冻结文档及素材 → 解析母版 → 输出原生文件。PPTX 的文本与对象应保持可编辑。
+
+`element_locked` / `connection_route_limit` 属于编辑规则拒绝；`revision_conflict` 要求处理版本冲突。导出可能返回 `export_busy`（429）、`export_too_large`（413）和 `toc_overflow`（422）；按对应问题调整工程，不循环重放请求。导出响应是文件，不能一律调用 `response.json()`。
+
+实现分工见[演示工坊组件与调用链](/docs/current/development/presentation-components/)。
+
+## 接口目录
+
+按业务分组选择接口，进入后查看参数、必填项、嵌套结构和调用示例。字段取自固定提交的已挂载路由，并与公开操作目录核对；运行时仍执行鉴权、修订及业务校验。
+
+OpenAPI 自动声明的 422 响应不代表所有业务错误；错误包装见[调用约定](/docs/current/api/conventions/#错误处理)。
+
+{/* API-INDEX:START */}
+
+## 项目文档与编辑
+
+<div className="api-operation-list">
+
+<a className="api-operation-link" id="endpoint-get-v1-presentation-workshop-examples" href="/docs/current/api/presentation-workshop/projects/endpoint-get-v1-presentation-workshop-examples/"><span className="http-method" data-method="GET">GET</span><code>/v1/presentation-workshop/examples</code><span className="api-operation-summary">列出演示示例。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-presentation-workshop-examples" href="/docs/current/api/presentation-workshop/projects/endpoint-post-v1-presentation-workshop-examples/"><span className="http-method" data-method="POST">POST</span><code>/v1/presentation-workshop/examples</code><span className="api-operation-summary">创建演示示例。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-presentation-workshop-examples-example-id" href="/docs/current/api/presentation-workshop/projects/endpoint-get-v1-presentation-workshop-examples-example-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/presentation-workshop/examples/&#123;example_id&#125;</code><span className="api-operation-summary">读取示例详情。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-presentation-workshop-examples-example-id" href="/docs/current/api/presentation-workshop/projects/endpoint-put-v1-presentation-workshop-examples-example-id/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/presentation-workshop/examples/&#123;example_id&#125;</code><span className="api-operation-summary">保存演示示例。</span></a>
+
+<a className="api-operation-link" id="endpoint-delete-v1-presentation-workshop-examples-example-id" href="/docs/current/api/presentation-workshop/projects/endpoint-delete-v1-presentation-workshop-examples-example-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/presentation-workshop/examples/&#123;example_id&#125;</code><span className="api-operation-summary">删除演示示例。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-presentation-workshop-examples-example-id-documents" href="/docs/current/api/presentation-workshop/projects/endpoint-post-v1-presentation-workshop-examples-example-id-documents/"><span className="http-method" data-method="POST">POST</span><code>/v1/presentation-workshop/examples/&#123;example_id&#125;/documents</code><span className="api-operation-summary">使用示例创建演示文稿。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-presentation-workshop-projects" href="/docs/current/api/presentation-workshop/projects/endpoint-get-v1-presentation-workshop-projects/"><span className="http-method" data-method="GET">GET</span><code>/v1/presentation-workshop/projects</code><span className="api-operation-summary">列出演示项目。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-presentation-workshop-projects" href="/docs/current/api/presentation-workshop/projects/endpoint-post-v1-presentation-workshop-projects/"><span className="http-method" data-method="POST">POST</span><code>/v1/presentation-workshop/projects</code><span className="api-operation-summary">创建演示项目。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-presentation-workshop-projects-project-id" href="/docs/current/api/presentation-workshop/projects/endpoint-get-v1-presentation-workshop-projects-project-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/presentation-workshop/projects/&#123;project_id&#125;</code><span className="api-operation-summary">读取演示项目及其文档。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-presentation-workshop-projects-project-id" href="/docs/current/api/presentation-workshop/projects/endpoint-put-v1-presentation-workshop-projects-project-id/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/presentation-workshop/projects/&#123;project_id&#125;</code><span className="api-operation-summary">保存演示项目文档。</span></a>
+
+<a className="api-operation-link" id="endpoint-delete-v1-presentation-workshop-projects-project-id" href="/docs/current/api/presentation-workshop/projects/endpoint-delete-v1-presentation-workshop-projects-project-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/presentation-workshop/projects/&#123;project_id&#125;</code><span className="api-operation-summary">删除演示项目。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-presentation-workshop-projects-project-id-operations" href="/docs/current/api/presentation-workshop/projects/endpoint-post-v1-presentation-workshop-projects-project-id-operations/"><span className="http-method" data-method="POST">POST</span><code>/v1/presentation-workshop/projects/&#123;project_id&#125;/operations</code><span className="api-operation-summary">批量执行幻灯片与元素编辑。</span></a>
+
+</div>
+
+## 模板库与应用
+
+<div className="api-operation-list">
+
+<a className="api-operation-link" id="endpoint-get-v1-presentation-workshop-templates" href="/docs/current/api/presentation-workshop/templates/endpoint-get-v1-presentation-workshop-templates/"><span className="http-method" data-method="GET">GET</span><code>/v1/presentation-workshop/templates</code><span className="api-operation-summary">列出演示模板。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-presentation-workshop-templates" href="/docs/current/api/presentation-workshop/templates/endpoint-post-v1-presentation-workshop-templates/"><span className="http-method" data-method="POST">POST</span><code>/v1/presentation-workshop/templates</code><span className="api-operation-summary">创建演示模板。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-presentation-workshop-templates-template-id" href="/docs/current/api/presentation-workshop/templates/endpoint-get-v1-presentation-workshop-templates-template-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/presentation-workshop/templates/&#123;template_id&#125;</code><span className="api-operation-summary">读取模板详情。</span></a>
+
+<a className="api-operation-link" id="endpoint-put-v1-presentation-workshop-templates-template-id" href="/docs/current/api/presentation-workshop/templates/endpoint-put-v1-presentation-workshop-templates-template-id/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/presentation-workshop/templates/&#123;template_id&#125;</code><span className="api-operation-summary">保存演示模板。</span></a>
+
+<a className="api-operation-link" id="endpoint-delete-v1-presentation-workshop-templates-template-id" href="/docs/current/api/presentation-workshop/templates/endpoint-delete-v1-presentation-workshop-templates-template-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/presentation-workshop/templates/&#123;template_id&#125;</code><span className="api-operation-summary">删除指定模板。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-presentation-workshop-templates-template-id-documents" href="/docs/current/api/presentation-workshop/templates/endpoint-post-v1-presentation-workshop-templates-template-id-documents/"><span className="http-method" data-method="POST">POST</span><code>/v1/presentation-workshop/templates/&#123;template_id&#125;/documents</code><span className="api-operation-summary">使用模板创建演示文稿。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-presentation-workshop-projects-project-id-template-preview" href="/docs/current/api/presentation-workshop/templates/endpoint-post-v1-presentation-workshop-projects-project-id-template-preview/"><span className="http-method" data-method="POST">POST</span><code>/v1/presentation-workshop/projects/&#123;project_id&#125;/template/preview</code><span className="api-operation-summary">预览更换项目模板的影响。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-presentation-workshop-projects-project-id-template-apply" href="/docs/current/api/presentation-workshop/templates/endpoint-post-v1-presentation-workshop-projects-project-id-template-apply/"><span className="http-method" data-method="POST">POST</span><code>/v1/presentation-workshop/projects/&#123;project_id&#125;/template/apply</code><span className="api-operation-summary">为项目应用选定模板。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-presentation-workshop-library-import" href="/docs/current/api/presentation-workshop/templates/endpoint-post-v1-presentation-workshop-library-import/"><span className="http-method" data-method="POST">POST</span><code>/v1/presentation-workshop/library/import</code><span className="api-operation-summary">将模板包导入模板库。</span></a>
+
+</div>
+
+## 导入与导出
+
+<div className="api-operation-list">
+
+<a className="api-operation-link" id="endpoint-post-v1-presentation-workshop-imports-preview" href="/docs/current/api/presentation-workshop/transfer/endpoint-post-v1-presentation-workshop-imports-preview/"><span className="http-method" data-method="POST">POST</span><code>/v1/presentation-workshop/imports/preview</code><span className="api-operation-summary">预览导入文件可转换的内容。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-presentation-workshop-imports" href="/docs/current/api/presentation-workshop/transfer/endpoint-post-v1-presentation-workshop-imports/"><span className="http-method" data-method="POST">POST</span><code>/v1/presentation-workshop/imports</code><span className="api-operation-summary">导入文件并创建演示文稿。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-presentation-workshop-projects-project-id-export" href="/docs/current/api/presentation-workshop/transfer/endpoint-post-v1-presentation-workshop-projects-project-id-export/"><span className="http-method" data-method="POST">POST</span><code>/v1/presentation-workshop/projects/&#123;project_id&#125;/export</code><span className="api-operation-summary">将项目导出为 PPTX 文件。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-presentation-workshop-projects-project-id-export-preview" href="/docs/current/api/presentation-workshop/transfer/endpoint-post-v1-presentation-workshop-projects-project-id-export-preview/"><span className="http-method" data-method="POST">POST</span><code>/v1/presentation-workshop/projects/&#123;project_id&#125;/export/preview</code><span className="api-operation-summary">预览演示文稿的导出结果。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-presentation-workshop-projects-project-id-export-format" href="/docs/current/api/presentation-workshop/transfer/endpoint-post-v1-presentation-workshop-projects-project-id-export-format/"><span className="http-method" data-method="POST">POST</span><code>/v1/presentation-workshop/projects/&#123;project_id&#125;/export/&#123;format&#125;</code><span className="api-operation-summary">按指定格式导出演示文稿。</span></a>
+
+</div>
+
+{/* API-INDEX:END */}

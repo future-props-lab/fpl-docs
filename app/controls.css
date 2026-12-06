@@ -1,0 +1,70 @@
+/* Shared controls, including menus mounted outside the document by Base UI.
+   Search has its own result layout; never treat its input as a select trigger. */
+:root { --docs-control-radius: 6px; --docs-menu-radius: 9px; --docs-popup-shadow: 0 8px 24px #0003; }
+
+button[role='combobox'], .documentation-switches button[aria-haspopup] {
+  min-height: 30px; padding: 4px 9px; gap: 8px;
+  border: 1px solid var(--core-border); border-radius: var(--docs-control-radius);
+  background: var(--core-bg); color: var(--core-text); font-size: 12px;
+  transition: background .15s, border-color .15s;
+}
+.documentation-switches button[aria-haspopup] p { font-size: 12px; }
+button[role='combobox']:hover, .documentation-switches button[aria-haspopup]:hover {
+  background: var(--core-surface-soft); border-color: var(--core-muted);
+}
+button[role='combobox'][aria-expanded='true'], .documentation-switches button[aria-expanded='true'] {
+  border-color: var(--core-accent); background: var(--core-accent-soft); color: var(--core-accent-text);
+}
+button[role='combobox']:focus-visible, .documentation-switches button:focus-visible,
+.docs-menu-item:focus-visible, .diagram-toolbar button:focus-visible {
+  outline: 2px solid var(--core-accent); outline-offset: 2px;
+}
+div:has(> [role='listbox']:not(#fd-search-list)), div:has(> .docs-menu-item) {
+  border: 1px solid var(--core-border); border-radius: var(--docs-menu-radius);
+  background: var(--core-bg); color: var(--core-text);
+  box-shadow: var(--docs-popup-shadow); backdrop-filter: none;
+}
+div:has(> .docs-menu-item) { min-width: 180px; padding: 5px; gap: 2px; }
+[role='listbox']:not(#fd-search-list) { min-width: 150px; padding: 5px; }
+[role='listbox']:not(#fd-search-list) [role='option'], .docs-menu-item {
+  min-height: 32px; padding: 7px 9px; border-radius: 5px; font-size: 12px; cursor: pointer;
+}
+.docs-menu-item p { font-size: 12px; line-height: 1.5; }
+[role='listbox']:not(#fd-search-list) [role='option'][aria-selected='true'], .docs-menu-item[aria-current='page'] {
+  color: var(--core-accent-text); background: var(--core-accent-soft);
+}
+[role='listbox']:not(#fd-search-list) [role='option']:is(:hover, [data-highlighted]), .docs-menu-item:hover {
+  background: var(--core-surface-soft);
+}
+
+/* Filter inputs keep one frame around the icon and field, including focus. */
+.openapi-reference label:has(> input[placeholder]) {
+  min-height: 30px; background: var(--core-bg); border: 1px solid var(--core-border);
+  border-radius: var(--docs-control-radius); color: var(--core-muted); box-shadow: none;
+}
+.openapi-reference label:has(> input[placeholder]):focus-within { border-color: var(--core-accent); outline: 2px solid var(--core-accent-soft); }
+.openapi-reference label > input[placeholder] { appearance: none; border: 0; border-radius: 0; box-shadow: none; outline: none; font: inherit; font-size: 12px; }
+
+#fd-search-dialog-content {
+  border-color: var(--core-border); border-radius: var(--docs-menu-radius);
+  background: var(--core-bg); box-shadow: var(--docs-popup-shadow);
+}
+#fd-search-dialog-content input { appearance: none; box-shadow: none; font-size: 16px; caret-color: var(--core-accent); }
+#fd-search-dialog-content button { border-radius: var(--docs-control-radius); background: var(--core-surface-soft); font-size: 12px; }
+#fd-search-dialog-content [role='option'] { border-radius: 5px; }
+#fd-search-dialog-content [role='option'][aria-selected='true'] { background: var(--core-accent-soft); }
+
+.document-copy, .diagram-toolbar button, .documentation-mobile-buttons button { border-radius: var(--docs-control-radius); }
+.document-copy:hover, .diagram-toolbar button:not(:disabled):hover, .documentation-mobile-buttons button:hover { background: var(--core-surface-soft); color: var(--core-text-strong); }
+.mermaid-placeholder button { padding: 6px 10px; border: 1px solid var(--core-border); border-radius: var(--docs-control-radius); background: var(--core-surface-soft); }
+.prose pre, .openapi-reference pre, #nd-sidebar, #fd-search-dialog-content { scrollbar-width: thin; scrollbar-color: var(--core-border) transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  button[role='combobox'], .documentation-switches button[aria-haspopup] { transition: none; }
+}
+
+/* Search excerpts are compact summaries, not full document paragraphs. */
+#fd-search-list .prose { font-size: 14px; line-height: 1.55; }
+#fd-search-list .prose p { margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+#fd-search-list > [role='option'] > div:first-child:not(:empty) { display: flex; white-space: nowrap; overflow: hidden; font-size: 11px; margin-bottom: 3px; }
+#fd-search-list > [role='option'] > div:first-child > svg { flex-shrink: 0; }

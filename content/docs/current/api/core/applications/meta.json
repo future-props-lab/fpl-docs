@@ -1,0 +1,7 @@
+{
+  "title": "应用目录",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-get-v1-applications"
+  ]
+}

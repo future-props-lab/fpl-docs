@@ -1,0 +1,21 @@
+---
+title: 思绪工坊：架构与组件
+description: 组件职责、源码入口与依赖边界。
+---
+
+下表路径均相对 `thought-workshop`。每个组件只拥有自己的状态，通过明确接口协作。
+
+| 组件 | 代码入口 | 职责 |
+| --- | --- | --- |
+| 界面与请求 | `web/src/features/thought-workshop/api.ts` | 组织笔记与多维表请求 |
+| 写入协调 | `python/fpl_thought/business/note_retention.py` | 把正文、回执和素材引用放入同一提交 |
+| 正文规则 | `python/fpl_thought/business/operations.py` | 按路径变换内容节点 |
+| 笔记存储 | `python/fpl_thought/business/notes.py` | 账号过滤、修订与笔记持久化 |
+| 外部同步 | `python/fpl_thought/business/synchronization/sync_runner.py` | 持久化同步步骤并核对远端结果 |
+
+更细的组件端口和既有验证入口见[组件参考](../../../thought-components.mdx)。
+
+<div className="document-link-list">
+<Card title="返回思绪工坊" href="./index.mdx" description="笔记、知识库与多维表。" />
+<Card title="源码依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
+</div>

@@ -1,0 +1,31 @@
+---
+title: 录音标注工坊
+description: 音频片段、说话人与字幕。
+---
+
+录音标注把源音频、标注文档与波形分开管理。项目指向原音频，文档保存说话人和片段，波形是可重建数据。
+
+本文组依据当前 **Go 开发实现**，不代表已发布版本。 数据结构依据 2026-12-04 源码快照，具体文件见[源码依据](../sources.mdx)。
+
+## 详细介绍
+
+<Cards>
+<Card title="架构与组件" href="./architecture.mdx" description="组件职责、源码入口与依赖边界。" />
+<Card title="编辑与接口" href="./editing.mdx" description="沿一次写入理解调用链、请求与版本校验。" />
+<Card title="数据设计" href="./data.mdx" description="核心表关系、字段用途与完整字段参考。" />
+<Card title="转录与导出" href="./runtime.mdx" description="Core 转录、派发记录、字幕与跨工坊交接。" />
+</Cards>
+
+查字段：[完整字段参考](../fields/annotation.mdx)。公共素材和任务数据见[公共数据组件](../shared-data.mdx)。
+
+<div className="document-link-list">
+<Card title="返回目录" href="../../index.mdx" description="FPL 总体设计与各工坊详细文档。" />
+<Card title="全部工坊" href="../index.mdx" description="按应用查架构、接口、保存流程和数据库设计。" />
+</div>
+
+<span id="从源码找到组件" />
+<span id="读懂一次写入" />
+<span id="关键接口" />
+<span id="数据怎样组织" />
+<span id="后台任务与外部能力" />
+<span id="修改时核对什么" />

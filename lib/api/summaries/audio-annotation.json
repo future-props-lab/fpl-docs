@@ -1,0 +1,18 @@
+{
+  "GET /v1/audio-annotation/projects": "列出录音标注项目。",
+  "POST /v1/audio-annotation/projects": "创建录音标注项目。",
+  "POST /v1/audio-annotation/imports": "导入录音标注项目。",
+  "GET /v1/audio-annotation/projects/{project_id}": "读取项目详情。",
+  "PATCH /v1/audio-annotation/projects/{project_id}": "修改项目基本信息。",
+  "DELETE /v1/audio-annotation/projects/{project_id}": "删除录音标注项目。",
+  "GET /v1/audio-annotation/projects/{project_id}/document": "读取说话人与音频片段标注文档。",
+  "PUT /v1/audio-annotation/projects/{project_id}/document": "保存完整标注文档。",
+  "POST /v1/audio-annotation/projects/{project_id}/document/operations": "批量执行标注编辑、片段切分或合并。",
+  "POST /v1/audio-annotation/transcription-imports": "导入已有语音转录结果。",
+  "POST /v1/audio-annotation/projects/{project_id}/segments/{segment_id}/transcribe-saved": "转录项目中已保存的音频片段。",
+  "POST /v1/audio-annotation/projects/{project_id}/segment-transcriptions": "上传音频片段并执行转录。",
+  "GET /v1/audio-annotation/projects/{project_id}/export": "将标注导出为 JSON 或 SRT。",
+  "GET /v1/audio-annotation/projects/{project_id}/segments/{segment_id}/audio": "下载指定片段的音频。",
+  "GET /v1/audio-annotation/projects/{project_id}/waveform": "读取项目音频的波形数据。",
+  "PUT /v1/audio-annotation/projects/{project_id}/waveform": "保存项目音频的波形数据。"
+}

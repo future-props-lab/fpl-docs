@@ -1,0 +1,9 @@
+{
+  "title": "连接与交接",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-get-v1-bridges",
+    "endpoint-post-v1-bridges",
+    "endpoint-delete-v1-bridges-identity"
+  ]
+}

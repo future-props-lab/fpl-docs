@@ -1,0 +1,39 @@
+---
+title: 目录
+description: FPL 总体设计与各工坊详细文档。
+---
+
+FPL 由 Core 和六个独立工坊组成。先了解整体结构与公共机制，再进入具体工坊查看实现细节。
+
+## 总体介绍
+
+以下章节以录音标注为例，解释各工坊共用的请求、数据、权限和任务机制。
+
+<Cards>
+<Card title="简介" href="./introduction.mdx" description="项目用途与技术栈。" />
+<Card title="项目结构" href="./structure.mdx" description="仓库、目录与依赖。" />
+<Card title="系统架构" href="./architecture.mdx" description="服务边界与组件装配。" />
+<Card title="应用启动" href="./startup.mdx" description="初始化、启动与退出。" />
+<Card title="请求处理" href="./requests.mdx" description="追踪一次创建项目。" />
+<Card title="数据存储" href="./storage/index.mdx" description="表、字段、关联与索引。" />
+<Card title="项目编辑" href="./editing.mdx" description="规则、版本、事务与回执。" />
+<Card title="账号与权限" href="./identity.mdx" description="身份、授权与数据隔离。" />
+<Card title="模型与任务" href="./tasks.mdx" description="转录、执行与恢复。" />
+<Card title="素材与引擎" href="./resources.mdx" description="文件、引用与交接。" />
+<Card title="开发实践" href="./practice.mdx" description="接口、字段、模型与测试。" />
+</Cards>
+
+## 工坊详细介绍
+
+点击工坊进入概览，再按主题查看架构、接口、数据和后台流程。
+
+<Cards>
+<Card title="思绪工坊" href="./workshops/thought/index.mdx" description="笔记、知识库与多维表。" />
+<Card title="视觉工坊" href="./workshops/visual/index.mdx" description="画布、分镜与生成结果。" />
+<Card title="视频剪辑工坊" href="./workshops/video/index.mdx" description="时间线、预览与成片。" />
+<Card title="演示工坊" href="./workshops/presentation/index.mdx" description="文稿、页面元素与模板。" />
+<Card title="Galgame 工坊" href="./workshops/galgame/index.mdx" description="剧情、角色、分支与快照。" />
+<Card title="录音标注工坊" href="./workshops/annotation/index.mdx" description="音频片段、说话人与字幕。" />
+</Cards>
+
+教程采用 **2026-12-04 Go 开发快照**，不代表全部工坊已完成迁移。详见[源码依据](./source-baseline.mdx)；查询字段可直接打开[标注字段参考](./schema-reference.mdx)。

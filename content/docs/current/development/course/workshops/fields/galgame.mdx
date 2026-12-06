@@ -1,0 +1,414 @@
+---
+title: Galgame 工坊字段参考
+description: 按实际迁移核对字段、默认值、键、约束和索引。
+---
+
+共 **20 张表、190 个字段**。依据 `galgame-workshop/internal/schema/legacy.json`，将迁移顺序应用到临时 SQLite 后提取，不读取用户业务数据。
+
+<div className="document-link-list">
+<Card title="返回设计说明" href="../galgame/index.mdx" description="剧情、角色、分支与快照。" />
+<Card title="源码与版本依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
+</div>
+
+<DocumentNote title="字段阅读约定">
+
+下表的“声明”只列 SQL 中的约束。未声明默认值不等于默认空字符串；SQLite 的非整数主键也不能一律推断为 `NOT NULL`。JSON 内部字段由文档 schema 约束，不是独立 SQL 列。
+
+</DocumentNote>
+
+## 表索引
+
+- [galgame_annotation_authorizations](#galgame_annotation_authorizations)
+- [galgame_annotation_import_tasks](#galgame_annotation_import_tasks)
+- [galgame_asr_dispatches](#galgame_asr_dispatches)
+- [galgame_asset_metadata](#galgame_asset_metadata)
+- [galgame_asset_settings](#galgame_asset_settings)
+- [galgame_asset_transcription_tasks](#galgame_asset_transcription_tasks)
+- [galgame_certification_receipts](#galgame_certification_receipts)
+- [galgame_handoff_dispatches](#galgame_handoff_dispatches)
+- [galgame_migration_receipts](#galgame_migration_receipts)
+- [galgame_project_asset_references](#galgame_project_asset_references)
+- [galgame_snapshot_import_batches](#galgame_snapshot_import_batches)
+- [galgame_story_documents](#galgame_story_documents)
+- [galgame_story_reference_mutations](#galgame_story_reference_mutations)
+- [galgame_story_snapshots](#galgame_story_snapshots)
+- [galgame_upload_intakes](#galgame_upload_intakes)
+- [galgame_video_dispatches](#galgame_video_dispatches)
+- [galgame_video_editor_handoffs](#galgame_video_editor_handoffs)
+- [galgame_video_export_tasks](#galgame_video_export_tasks)
+- [galgame_workshop_projects](#galgame_workshop_projects)
+- [project_operation_receipts](#project_operation_receipts)
+
+## galgame_annotation_authorizations
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `task_id` | `VARCHAR(36)` | 主键第 1 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `assertion` | `TEXT` | NOT NULL | 未声明 |
+
+外键：`task_id` → `galgame_annotation_import_tasks.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+
+## galgame_annotation_import_tasks
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `source_project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `request_id` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `expected_source_revision` | `INTEGER` | NOT NULL | 未声明 |
+| `expected_story_revision` | `INTEGER` | NOT NULL | 未声明 |
+| `request_payload` | `JSON` | NOT NULL | 未声明 |
+| `status` | `VARCHAR(24)` | NOT NULL | 未声明 |
+| `progress` | `INTEGER` | NOT NULL | 未声明 |
+| `result_detail` | `JSON` | NOT NULL | 未声明 |
+| `error` | `TEXT` | — | 未声明 |
+| `revision` | `INTEGER` | NOT NULL | 未声明 |
+| `created_at` | `DATETIME` | NOT NULL | 未声明 |
+| `updated_at` | `DATETIME` | NOT NULL | 未声明 |
+| `started_at` | `DATETIME` | — | 未声明 |
+| `finished_at` | `DATETIME` | — | 未声明 |
+
+外键：`project_id` → `galgame_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+
+索引：`CREATE INDEX ix_galgame_annotation_import_tasks_project_status ON galgame_annotation_import_tasks     (project_id, status, created_at)`。
+
+索引：`CREATE INDEX ix_galgame_annotation_import_tasks_owner_user_id ON galgame_annotation_import_tasks     (owner_user_id)`。
+
+唯一约束：`owner_user_id, project_id, request_id`。
+
+## galgame_asr_dispatches
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `task_id` | `VARCHAR(36)` | 主键第 1 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `assertion` | `TEXT` | NOT NULL | 未声明 |
+| `asset_revision` | `INTEGER` | NOT NULL | 未声明 |
+| `transcript_revision` | `INTEGER` | NOT NULL | 未声明 |
+| `byte_limit` | `INTEGER` | NOT NULL | 未声明 |
+| `input` | `JSON` | — | 未声明 |
+| `checked_at` | `DATETIME` | NOT NULL | 未声明 |
+
+外键：`task_id` → `galgame_asset_transcription_tasks.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+
+索引：`CREATE INDEX ix_galgame_asr_dispatches_checked_at ON galgame_asr_dispatches(checked_at)`。
+
+## galgame_asset_metadata
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `asset_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `category` | `VARCHAR(32)` | NOT NULL | 未声明 |
+| `virtual_path` | `VARCHAR(512)` | NOT NULL | 未声明 |
+| `packaging_policy` | `VARCHAR(16)` | NOT NULL | 未声明 |
+| `checksum_sha256` | `VARCHAR(64)` | — | 未声明 |
+| `width` | `INTEGER` | — | 未声明 |
+| `height` | `INTEGER` | — | 未声明 |
+| `duration_ms` | `INTEGER` | — | 未声明 |
+| `transcript` | `TEXT` | — | 未声明 |
+| `transcript_language` | `VARCHAR(16)` | — | 未声明 |
+| `transcript_status` | `VARCHAR(16)` | NOT NULL | 未声明 |
+| `transcript_source` | `VARCHAR(16)` | — | 未声明 |
+| `transcript_revision` | `INTEGER` | NOT NULL | 未声明 |
+| `transcript_segments` | `JSON` | NOT NULL | 未声明 |
+| `updated_at` | `DATETIME` | NOT NULL | 未声明 |
+
+外键：`project_id` → `galgame_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+
+索引：`CREATE INDEX ix_galgame_asset_metadata_project_path ON galgame_asset_metadata (project_id,     virtual_path)`。
+
+## galgame_asset_settings
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `project_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `asr_model_id` | `VARCHAR(36)` | — | 未声明 |
+| `default_language` | `VARCHAR(16)` | NOT NULL | 未声明 |
+| `concurrency` | `INTEGER` | NOT NULL | 未声明 |
+| `revision` | `INTEGER` | NOT NULL | 未声明 |
+| `updated_at` | `DATETIME` | NOT NULL | 未声明 |
+
+外键：`project_id` → `galgame_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+
+## galgame_asset_transcription_tasks
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `asset_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `provider_id` | `VARCHAR(36)` | — | 未声明 |
+| `provider_name` | `VARCHAR(120)` | NOT NULL | 未声明 |
+| `model_id` | `VARCHAR(36)` | — | 未声明 |
+| `model_slug` | `VARCHAR(160)` | NOT NULL | 未声明 |
+| `language` | `VARCHAR(16)` | NOT NULL | 未声明 |
+| `force` | `BOOLEAN` | NOT NULL | 未声明 |
+| `status` | `VARCHAR(16)` | NOT NULL | 未声明 |
+| `result_text` | `TEXT` | — | 未声明 |
+| `result_segments` | `JSON` | NOT NULL | 未声明 |
+| `error` | `TEXT` | — | 未声明 |
+| `revision` | `INTEGER` | NOT NULL | 未声明 |
+| `created_at` | `DATETIME` | NOT NULL | 未声明 |
+| `started_at` | `DATETIME` | — | 未声明 |
+| `finished_at` | `DATETIME` | — | 未声明 |
+
+外键：`project_id` → `galgame_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+
+索引：`CREATE INDEX ix_galgame_asset_transcription_tasks_project_status ON     galgame_asset_transcription_tasks (project_id, status, created_at)`。
+
+索引：`CREATE INDEX ix_galgame_asset_transcription_tasks_owner_user_id ON     galgame_asset_transcription_tasks (owner_user_id)`。
+
+## galgame_certification_receipts
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | NOT NULL；主键第 2 列 | 未声明 |
+| `fingerprint` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `result` | `JSON` | NOT NULL | 未声明 |
+| `authority` | `VARCHAR(8192)` | — | 未声明 |
+| `audit_event_id` | `VARCHAR(36)` | — | 未声明 |
+| `audit_proof` | `VARCHAR(8192)` | — | 未声明 |
+| `created_at` | `DATETIME` | NOT NULL | 未声明 |
+
+索引：`CREATE INDEX ix_galgame_certification_receipts_pending     ON galgame_certification_receipts (audit_event_id, created_at)`。
+
+## galgame_handoff_dispatches
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `task_id` | `VARCHAR(36)` | 主键第 1 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `assertion` | `TEXT` | NOT NULL | 未声明 |
+| `plan` | `JSON` | NOT NULL | 未声明 |
+| `media` | `JSON` | — | 未声明 |
+| `video_assertion` | `TEXT` | — | 未声明 |
+| `checked_at` | `DATETIME` | NOT NULL | 未声明 |
+
+外键：`task_id` → `galgame_video_editor_handoffs.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+
+索引：`CREATE INDEX ix_galgame_handoff_dispatches_checked_at ON galgame_handoff_dispatches(checked_at)`。
+
+## galgame_migration_receipts
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `run_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `dataset` | `VARCHAR(64)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 3 列 | 未声明 |
+| `batch_id` | `VARCHAR(36)` | NOT NULL；主键第 4 列 | 未声明 |
+| `receipt` | `JSON` | NOT NULL | 未声明 |
+
+## galgame_project_asset_references
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `asset_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `created_at` | `DATETIME` | NOT NULL | 未声明 |
+
+外键：`project_id` → `galgame_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+
+索引：`CREATE INDEX ix_galgame_project_asset_references_asset ON galgame_project_asset_references     (asset_id)`。
+
+唯一约束：`project_id, asset_id`。
+
+## galgame_snapshot_import_batches
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `batch_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
+| `source_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `manifest_sha256` | `VARCHAR(64)` | — | 未声明 |
+| `result` | `JSON` | — | 未声明 |
+| `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
+| `updated_at` | `DATETIME` | NOT NULL | 未声明 |
+
+检查约束：`state IN ('staging', 'commit', 'published', 'abort', 'discarded')`。
+
+## galgame_story_documents
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `project_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `document` | `JSON` | NOT NULL | 未声明 |
+| `revision` | `INTEGER` | NOT NULL | 未声明 |
+| `updated_at` | `DATETIME` | NOT NULL | 未声明 |
+
+外键：`project_id` → `galgame_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+
+## galgame_story_reference_mutations
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `request_id` | `VARCHAR(128)` | NOT NULL；主键第 2 列 | 未声明 |
+| `change_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `change` | `JSON` | NOT NULL | 未声明 |
+| `authority` | `TEXT` | NOT NULL | 未声明 |
+| `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
+| `asset_intent_id` | `VARCHAR(128)` | — | 未声明 |
+| `resource_revision` | `INTEGER` | — | 未声明 |
+| `deleted` | `BOOLEAN` | NOT NULL | 未声明 |
+| `delivered_result` | `JSON` | — | 未声明 |
+| `created_at` | `DATETIME` | NOT NULL | 未声明 |
+| `updated_at` | `DATETIME` | NOT NULL | 未声明 |
+
+索引：`CREATE INDEX ix_galgame_story_reference_mutations_state     ON galgame_story_reference_mutations (state)`。
+
+## galgame_story_snapshots
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `story_revision` | `INTEGER` | NOT NULL | 未声明 |
+| `reason` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `document` | `JSON` | NOT NULL | 未声明 |
+| `created_at` | `DATETIME` | NOT NULL | 未声明 |
+
+外键：`project_id` → `galgame_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+
+索引：`CREATE INDEX ix_galgame_story_snapshots_project_created ON galgame_story_snapshots (project_id,     created_at)`。
+
+## galgame_upload_intakes
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `id` | `VARCHAR(32)` | 主键第 1 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `target_path` | `VARCHAR(512)` | NOT NULL | 未声明 |
+| `assertion` | `TEXT` | NOT NULL | 未声明 |
+| `category` | `VARCHAR(32)` | NOT NULL | 未声明 |
+| `planned` | `JSON` | NOT NULL | 未声明 |
+| `manifest` | `JSON` | NOT NULL | 未声明 |
+| `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
+| `checked_at` | `DATETIME` | NOT NULL | 未声明 |
+| `receipt` | `JSON` | — | 未声明 |
+
+外键：`project_id` → `galgame_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+
+索引：`CREATE INDEX ix_galgame_upload_intakes_project     ON galgame_upload_intakes(owner_user_id, project_id, state)`。
+
+索引：`CREATE INDEX ix_galgame_upload_intakes_pending ON galgame_upload_intakes(state, checked_at)`。
+
+## galgame_video_dispatches
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `task_id` | `VARCHAR(36)` | 主键第 1 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `assertion` | `TEXT` | NOT NULL | 未声明 |
+| `plan` | `JSON` | NOT NULL | 未声明 |
+| `upload_id` | `VARCHAR(32)` | — | 未声明 |
+| `media` | `JSON` | — | 未声明 |
+| `checked_at` | `DATETIME` | NOT NULL | 未声明 |
+
+外键：`task_id` → `galgame_video_export_tasks.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+
+索引：`CREATE INDEX ix_galgame_video_dispatches_checked_at ON galgame_video_dispatches(checked_at)`。
+
+## galgame_video_editor_handoffs
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `snapshot_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `request_id` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `story_revision` | `INTEGER` | NOT NULL | 未声明 |
+| `request_payload` | `JSON` | NOT NULL | 未声明 |
+| `status` | `VARCHAR(16)` | NOT NULL | 未声明 |
+| `progress` | `INTEGER` | NOT NULL | 未声明 |
+| `result_detail` | `JSON` | NOT NULL | 未声明 |
+| `output_project_id` | `VARCHAR(36)` | — | 未声明 |
+| `cancel_requested` | `BOOLEAN` | NOT NULL | 未声明 |
+| `error` | `TEXT` | — | 未声明 |
+| `revision` | `INTEGER` | NOT NULL | 未声明 |
+| `created_at` | `DATETIME` | NOT NULL | 未声明 |
+| `updated_at` | `DATETIME` | NOT NULL | 未声明 |
+| `started_at` | `DATETIME` | — | 未声明 |
+| `finished_at` | `DATETIME` | — | 未声明 |
+
+外键：`snapshot_id` → `galgame_story_snapshots.id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+
+外键：`project_id` → `galgame_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+
+索引：`CREATE INDEX ix_galgame_video_editor_handoffs_project_status ON galgame_video_editor_handoffs     (project_id, status, created_at)`。
+
+索引：`CREATE INDEX ix_galgame_video_editor_handoffs_owner_user_id ON galgame_video_editor_handoffs     (owner_user_id)`。
+
+唯一约束：`owner_user_id, project_id, request_id`。
+
+## galgame_video_export_tasks
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `snapshot_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `request_id` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `story_revision` | `INTEGER` | NOT NULL | 未声明 |
+| `request_payload` | `JSON` | NOT NULL | 未声明 |
+| `status` | `VARCHAR(16)` | NOT NULL | 未声明 |
+| `progress` | `INTEGER` | NOT NULL | 未声明 |
+| `result_detail` | `JSON` | NOT NULL | 未声明 |
+| `output_asset_id` | `VARCHAR(36)` | — | 未声明 |
+| `cancel_requested` | `BOOLEAN` | NOT NULL | 未声明 |
+| `error` | `TEXT` | — | 未声明 |
+| `revision` | `INTEGER` | NOT NULL | 未声明 |
+| `created_at` | `DATETIME` | NOT NULL | 未声明 |
+| `updated_at` | `DATETIME` | NOT NULL | 未声明 |
+| `started_at` | `DATETIME` | — | 未声明 |
+| `finished_at` | `DATETIME` | — | 未声明 |
+
+外键：`snapshot_id` → `galgame_story_snapshots.id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+
+外键：`project_id` → `galgame_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+
+索引：`CREATE INDEX ix_galgame_video_export_tasks_project_status ON galgame_video_export_tasks     (project_id, status, created_at)`。
+
+索引：`CREATE INDEX ix_galgame_video_export_tasks_owner_user_id ON galgame_video_export_tasks     (owner_user_id)`。
+
+唯一约束：`owner_user_id, project_id, request_id`。
+
+## galgame_workshop_projects
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `is_official` | `BOOLEAN` | NOT NULL | 未声明 |
+| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `title` | `VARCHAR(120)` | NOT NULL | 未声明 |
+| `status` | `VARCHAR(16)` | NOT NULL | 未声明 |
+| `revision` | `INTEGER` | NOT NULL | 未声明 |
+| `created_at` | `DATETIME` | NOT NULL | 未声明 |
+| `updated_at` | `DATETIME` | NOT NULL | 未声明 |
+
+索引：`CREATE INDEX ix_galgame_workshop_projects_updated_at ON galgame_workshop_projects (updated_at,     created_at)`。
+
+索引：`CREATE INDEX ix_galgame_workshop_projects_owner_user_id ON galgame_workshop_projects     (owner_user_id)`。
+
+## project_operation_receipts
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `resource_kind` | `VARCHAR(40)` | NOT NULL；主键第 2 列 | 未声明 |
+| `resource_id` | `VARCHAR(64)` | NOT NULL；主键第 3 列 | 未声明 |
+| `request_id` | `VARCHAR(64)` | NOT NULL；主键第 4 列 | 未声明 |
+| `fingerprint` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `result` | `JSON` | NOT NULL | 未声明 |
+| `created_at` | `DATETIME` | NOT NULL | 未声明 |
+
+检查约束：`resource_kind = 'galgame'`。

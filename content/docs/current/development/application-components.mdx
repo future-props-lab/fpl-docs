@@ -1,0 +1,175 @@
+---
+title: 工坊组件与调用链
+description: 六个工坊的开发入口，以及视觉工坊的组件装配、接口和生成结果链路。
+---
+
+## 按工坊分工
+
+<Cards>
+<Card title="思绪工坊" href="./thought-components.mdx" description="组件职责 · 调用链 · 93 项业务操作" />
+<Card title="视觉创作工坊" href="./application-components.mdx" description="组件职责 · 调用链 · 69 项业务操作" />
+<Card title="视频剪辑工坊" href="./video-components.mdx" description="组件职责 · 调用链 · 43 项业务操作" />
+<Card title="演示工坊" href="./presentation-components.mdx" description="组件职责 · 调用链 · 26 项业务操作" />
+<Card title="Galgame 工坊" href="./galgame-components.mdx" description="组件职责 · 调用链 · 52 项业务操作" />
+<Card title="录音标注工坊" href="./annotation-components.mdx" description="组件职责 · 调用链 · 16 项业务操作" />
+</Cards>
+
+接口入口：[思绪工坊 API](../api/thought-workshop/index.mdx) · [视觉创作工坊 API](../api/visual-workshop/index.mdx) · [视频剪辑工坊 API](../api/video-editor/index.mdx) · [演示工坊 API](../api/presentation-workshop/index.mdx) · [Galgame 工坊 API](../api/galgame-workshop/index.mdx) · [录音标注工坊 API](../api/audio-annotation/index.mdx)。
+
+<Tabs items={["组件与职责", "接口与调用链", "协作与验证"]} updateAnchor>
+
+<Tab value="组件与职责" id="dev-1" keepMounted>
+
+## 组件依赖图
+
+<ArchitectureDiagram id="visual-components" />
+
+
+
+## 六个工坊的代码入口
+
+每个工坊维护自己的业务实现。下表给出已核对的前端应用壳和后端业务装配文件；先从入口找领域模块，再修改对应契约、业务逻辑与存储。
+
+| 产品 / 仓库 | 前端应用壳 | 后端业务装配 |
+| --- | --- | --- |
+| 视觉创作工坊 / `visual-workshop` | [VisualApplication.tsx](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/web/src/app/entries/VisualApplication.tsx) | [fpl_visual.assembly.application](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/assembly/application/application.py#L94) |
+| 思绪工坊 / `thought-workshop` | [ThoughtApplication.tsx](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/web/src/app/entries/ThoughtApplication.tsx) | [fpl_thought.assembly.application](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/assembly/application/application.py#L70) |
+| 视频剪辑工坊 / `video-editor` | [VideoApplication.tsx](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/web/src/app/entries/VideoApplication.tsx) | [fpl_video.assembly.application](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/assembly/application/application.py#L153) |
+| 演示工坊 / `presentation-workshop` | [PresentationApplication.tsx](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/web/src/app/entries/PresentationApplication.tsx) | [fpl_presentation.assembly.application](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/assembly/application/application.py#L92) |
+| Galgame工坊 / `galgame-workshop` | [GalgameApplication.tsx](https://github.com/future-props-lab/galgame-workshop/blob/2493ecc66a1142241300e2014cae98b34e39a759/web/src/app/entries/GalgameApplication.tsx) | [fpl_galgame.assembly.application](https://github.com/future-props-lab/galgame-workshop/blob/2493ecc66a1142241300e2014cae98b34e39a759/python/fpl_galgame/assembly/application/application.py#L61) |
+| 录音标注工坊 / `audio-annotation` | [AnnotationApplication.tsx](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/web/src/app/entries/AnnotationApplication.tsx) | [fpl_annotation.assembly.application](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/assembly/application/application.py#L58) |
+
+这些仓库还各自包含 `gateway.py`、`desktop/main.mjs` 与 `web/src/app/entries/core.tsx`。相似装配结构不能证明业务协议完全相同；本页下面只详细展开视觉工坊，其他产品以各自契约为准。
+
+
+## 视觉工坊组件装配
+
+[create_components(root, run_worker=True, embedded_core=None)](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/service.py#L47) 返回 `access, catalog, transport`，按当前运行方式选择内嵌或独立 Core 适配，再向 `ComponentTransport.components` 注册组件。
+
+| 组件 | 实现入口 | 输入 / 输出 | 持久化归属 |
+| --- | --- | --- | --- |
+| 外部 gateway | [gateway.create_app](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/gateway.py#L17) | 浏览器或 API 请求 → 身份检查、路由、响应 | 产品会话及授权环境 |
+| `identity` | [create_identity](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/internal.py#L47) | 来源断言和窄范围请求授权 → 目标上下文 | 产品身份系统 |
+| `visual` | [业务 create_app](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/assembly/application/application.py#L94) | 项目、画布、分镜、生成业务操作 → 业务记录 | `workshop` 的数据库和迁移 |
+| `assets` | [素材 create_app](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/assembly/media/application.py#L177) | 受控素材请求 → 元数据、原件或保留关系 | 素材组件 |
+| `rendering` | [渲染 create_app](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/assembly/rendering/application.py#L69) | 渲染请求 → 渲染任务与产物 | 渲染组件 |
+| `models` 账户分发 | [account_models.create_models](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/account_models.py#L33) | 当前 Actor / 签名请求 → 该账户的生成适配实例 | 每账户独立的关联账本 |
+| `models` 生成适配 | [core_models.create_models](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/core_models.py#L39) | 计划与资源 → Core 请求、任务投影及结果 | `ModelLedger`；Core 自己保存执行状态 |
+
+### 内部组件调用不是公开网络服务
+
+[ComponentTransport](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/internal.py#L22) 根据请求的逻辑 host 选择已经装配的 ASGI 组件，通过 `httpx.ASGITransport` 调用。找不到组件时尝试已配置 peer，再返回 `component_unavailable`。
+
+[CapabilityClient](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/runtime/http/capability_client.py#L21) 使用 `RequestGrant` 描述来源服务、来源操作与目标请求，交换受限授权。[RouteCatalog](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/contracts/gateway/routing.py#L46) 读取路由归属。
+
+因此，新组件不能只写一个函数然后让所有模块直接访问它的数据库。需要明确入口、路由归属、授权操作和持久化所有者，再接入装配。这里的逻辑 host 也不是应该开放到公网的服务清单。
+
+
+## 视觉业务按什么拆组件
+
+| 业务范围 | 代码入口 | 适合独立交付的内容 |
+| --- | --- | --- |
+| 页面与导航 | [VisualApplication.tsx](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/web/src/app/entries/VisualApplication.tsx)、[module.ts](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/web/src/features/visual-workshop/module.ts) | 页面、路由、权限与懒加载边界 |
+| 分镜 | [storyboard_http.py](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/workshop/transport/storyboard_http.py)、[storyboard/workflow.py](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/workshop/storyboard/workflow.py) | 分镜接口、业务规则及输入输出 |
+| 生成受理 | [GenerationIntake](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/workshop/generation/generation_intake.py#L21) | 创建业务生成任务及冻结输入 |
+| 生成决策 | [GenerationDecisions](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/workshop/generation/generation_decisions.py#L12) | 计划确认、决策及其状态规则 |
+| 生成跟踪 | [GenerationRunner](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/workshop/generation/generation_runner.py#L25) | 业务后台轮询与结果处理 |
+| 结果发布 | [GenerationOutput](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/workshop/generation/generation_output.py#L74) | 校验结果原件、写入产品历史和输出关系 |
+| 输出与恢复 | [outputs/input_recovery.py](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/workshop/outputs/input_recovery.py) | 原输入恢复与业务输出关系；不修改 Core 的任务库 |
+
+对应 schema 位于 [visual_generation_plan.py](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/contracts/visual_workshop/visual_generation_plan.py)、[visual_generation.py](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/contracts/visual_workshop/visual_generation.py)；业务模块应消费这些契约，完整字段不在本站重复维护。
+
+</Tab>
+
+<Tab value="接口与调用链" id="dev-2" keepMounted>
+
+## 可替换接口：生成受理组件
+
+`GenerationIntake` 不是直接绑定数据库和远端请求，而是通过构造函数接收 `GenerationIntakeStore`、`GenerationPreparation` 和 `ReferenceDelivery`。接口位于 [intake_ports.py](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/workshop/generation/intake_ports.py)，适合据此拆分实现和测试替身。
+
+下面摘出准备端口的三个方法；完整类型继续以提供方文件为准：
+
+```python
+class GenerationPreparation(Protocol):
+    async def model(self, body: GenerationTaskCreateIn) -> VisualModelSelection: ...
+    async def assets(
+        self, project: str, identity: str, references: set[str]
+    ) -> GenerationAssets: ...
+    async def prepare(self, plan: GenerationPlan) -> dict[str, dict]: ...
+```
+
+| 接口 | 输入 / 返回 | 谁负责实现 |
+| --- | --- | --- |
+| `GenerationPreparation.model` | 生成输入 → 已选模型及引用规则 | 模型接入组件 |
+| `GenerationPreparation.assets` | 项目、计划标识、引用集合 → 输入素材描述 | 资源交付适配 |
+| `GenerationPreparation.prepare` | 冻结计划 → 各任务的准备回执 | 生成协议适配 |
+| `GenerationIntakeStore.resolve` | 项目、输入、引用规则 → 规范化输入、标题和来源快照 | 产品业务与存储组件 |
+| `GenerationIntakeStore.start / commit / abort` | 计划及准备回执 → 业务任务 / 批次或中止 | 产品事务组件 |
+| `ReferenceDelivery` | 引用记录 ID → 异步完成 | 原输入交付组件 |
+
+[GenerationIntake.create](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/workshop/generation/generation_intake.py#L47) 的顺序为：补交待处理引用 → 选择模型并冻结计划 → `store.start` → `peer.prepare` → `store.commit`。异常时调用 `store.abort`；存储实现必须尊重已经激活的决策，不能因回复丢失而撤销或重复已经发生的提交。
+
+并行开发时，模型接入维护者可实现 `GenerationPreparation`，业务维护者实现 `GenerationIntakeStore`，受理逻辑只依赖这些明确端口。用替身验证调用顺序和失败边界后，再用真实适配器验证整个链路。
+
+
+## 一次生成请求的完整链路
+
+<ArchitectureDiagram id="visual-generation" />
+
+以下链路按已核对的代码说明职责。它不是本轮真实供应商调用的运行记录。
+
+```text
+产品页面 / 生成面板
+  → 产品业务 API 与权限边界
+  → GenerationIntake / GenerationDecisions
+      业务任务、冻结输入、生成计划
+  → models 账户分发 → 当前账户的 core_models
+      prepare(plan) → ModelLedger.prepare
+      settle(activate) → 计划进入 active
+  → CoreDispatch.process_once
+      记录发送意图 → Core task.submit → 保存 Core task.id
+  → Core Runtime / 供应商执行
+  → 产品任务查询 / GenerationRunner
+  → GenerationOutput.publish
+      下载与校验原件 → 产品输出历史、素材与画布关联
+```
+
+### 计划准备与激活
+
+`core_models.prepare()` 核验路径、计划 digest、owner 和原模型选择，把产品素材引用转换成 Core 资源引用，再调用 `ModelLedger.prepare(plan, owner, executions)`。`settle(identity, decision)` 将 prepared 计划激活或中止；准备成功还没有发起供应商执行。
+
+相同计划 ID 不能更换 owner 或 digest。`ModelLedger` 负责产品计划与 Core 请求之间的持久化关系，不负责实现供应商协议。源码：[ModelLedger](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/model_ledger.py#L36)。
+
+### 发出请求与保存回执
+
+`CoreDispatch.process_once()` 只处理已激活、未发送、未取消、未关联 Core 任务的记录。它先调用 `ledger.dispatch()` 持久化发送意图，再调用 `task.submit`，成功后 `bind_task()` 保存 Core 任务 ID。
+
+若连接异常导致结果未知，记录 `uncertain`，不自动把同一业务操作当成新任务再发一次。进程恢复时 `recover_unconfirmed()` 找出已发送但无回执的记录。源码：[CoreDispatch](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/core_models.py#L42)、[recover_unconfirmed](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/model_ledger.py#L168)。
+
+### 结果落到业务对象
+
+`GenerationOutput` 下载准确的结果原件并核对 MIME、长度和 SHA-256，再组织产品自己的历史、素材和画布关联。Core 任务完成和业务结果发布完成是两件事：下载失败、权限撤销或业务版本冲突都不能用“模型完成”掩盖。
+
+源码：[download](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/workshop/generation/generation_output.py#L40)、[GenerationOutput.publish](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/workshop/generation/generation_output.py#L79)。
+
+</Tab>
+
+<Tab value="协作与验证" id="dev-3" keepMounted>
+
+
+## 修改后验证哪些边界
+
+| 改动 | 已有测试入口 | 要观察的行为 |
+| --- | --- | --- |
+| 内嵌 Core / 账户装配 | [test_embedded_core.py](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/tests/test_embedded_core.py) | 产品会话和内嵌运行边界 |
+| 生成协议与 Core 适配 | [test_core_generation.py](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/tests/test_core_generation.py)、[test_embedded_generation.py](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/tests/test_embedded_generation.py) | 计划转换、提交、回执、结果 |
+| 外部请求边界 | [test_boundary.py](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/tests/test_boundary.py) | 身份与权限检查 |
+| 原输入及输出恢复 | [test_input_versions.py](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/tests/test_input_versions.py)、[test_output_input_recovery.py](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/tests/test_output_input_recovery.py) | 输入快照、恢复与业务版本 |
+| 分镜业务 | [test_storyboard_library.py](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/tests/test_storyboard_library.py) | 分镜记录及其关联 |
+
+运行入口见 [视觉工坊 scripts](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/package.json)：`pnpm test:python` 执行产品 Python 测试，`pnpm test:plugin` 验证连接器测试，`pnpm build:web` 构建产品前端。命令需先按该仓库准备依赖；本文不把这些测试名等同于所有行为已经覆盖。
+
+
+</Tab>
+
+</Tabs>

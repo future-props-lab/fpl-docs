@@ -1,0 +1,14 @@
+{
+  "title": "快照与迁移",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-get-v1-galgame-workshop-projects-project-id-snapshot",
+    "endpoint-post-v1-galgame-workshop-projects-snapshot-imports",
+    "endpoint-get-v1-galgame-workshop-projects-project-id-story-snapshots",
+    "endpoint-post-v1-galgame-workshop-projects-project-id-story-snapshots-snapshot-id-restore",
+    "endpoint-get-v1-galgame-workshop-projects-project-id-story-portrait-upgrade",
+    "endpoint-post-v1-galgame-workshop-projects-project-id-story-portrait-upgrade",
+    "endpoint-get-v1-galgame-workshop-story-migrations-status",
+    "endpoint-post-v1-galgame-workshop-story-migrations-run"
+  ]
+}

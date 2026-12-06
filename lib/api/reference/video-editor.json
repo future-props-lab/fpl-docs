@@ -1,0 +1,5531 @@
+{
+  "owner": "video-editor",
+  "title": "视频剪辑工坊",
+  "revision": "85685fd2690684e650018776dfaf4d67dfb6d147",
+  "source": "https://github.com/future-props-lab/video-editor/tree/85685fd2690684e650018776dfaf4d67dfb6d147",
+  "entries": [
+    {
+      "method": "get",
+      "path": "/v1/video-editor/projects",
+      "id": "endpoint-get-v1-video-editor-projects",
+      "group": "项目与快照",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/website/projects.py#L25"
+    },
+    {
+      "method": "post",
+      "path": "/v1/video-editor/projects",
+      "id": "endpoint-post-v1-video-editor-projects",
+      "group": "项目与快照",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/website/projects.py#L30"
+    },
+    {
+      "method": "get",
+      "path": "/v1/video-editor/projects/{project_id}",
+      "id": "endpoint-get-v1-video-editor-projects-project-id",
+      "group": "项目与快照",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/website/projects.py#L45"
+    },
+    {
+      "method": "patch",
+      "path": "/v1/video-editor/projects/{project_id}",
+      "id": "endpoint-patch-v1-video-editor-projects-project-id",
+      "group": "项目与快照",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/website/projects.py#L55"
+    },
+    {
+      "method": "delete",
+      "path": "/v1/video-editor/projects/{project_id}",
+      "id": "endpoint-delete-v1-video-editor-projects-project-id",
+      "group": "项目与快照",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/website/projects.py#L78"
+    },
+    {
+      "method": "get",
+      "path": "/v1/video-editor/import-sources",
+      "id": "endpoint-get-v1-video-editor-import-sources",
+      "group": "项目与快照",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/media_routes.py#L38"
+    },
+    {
+      "method": "get",
+      "path": "/v1/video-editor/projects/{project_id}/text-clips/{clip_id}/layer",
+      "id": "endpoint-get-v1-video-editor-projects-project-id-text-clips-clip-id-layer",
+      "group": "项目与快照",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/frame_routes.py#L52"
+    },
+    {
+      "method": "get",
+      "path": "/v1/video-editor/projects/{project_id}/snapshot",
+      "id": "endpoint-get-v1-video-editor-projects-project-id-snapshot",
+      "group": "项目与快照",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/snapshot_routes.py#L19"
+    },
+    {
+      "method": "post",
+      "path": "/v1/video-editor/projects/snapshot-imports",
+      "id": "endpoint-post-v1-video-editor-projects-snapshot-imports",
+      "group": "项目与快照",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/snapshot_routes.py#L50"
+    },
+    {
+      "method": "post",
+      "path": "/v1/video-editor/projects/{project_id}/open-folder",
+      "id": "endpoint-post-v1-video-editor-projects-project-id-open-folder",
+      "group": "项目与快照",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/project_reveal_routes.py#L18"
+    },
+    {
+      "method": "get",
+      "path": "/v1/video-editor/projects/{project_id}/timeline",
+      "id": "endpoint-get-v1-video-editor-projects-project-id-timeline",
+      "group": "时间线与批次编辑",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/website/projects.py#L68"
+    },
+    {
+      "method": "post",
+      "path": "/v1/video-editor/projects/{project_id}/timeline/operations",
+      "id": "endpoint-post-v1-video-editor-projects-project-id-timeline-operations",
+      "group": "时间线与批次编辑",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/website/timeline.py#L18"
+    },
+    {
+      "method": "get",
+      "path": "/v1/video-editor/projects/{project_id}/assets",
+      "id": "endpoint-get-v1-video-editor-projects-project-id-assets",
+      "group": "素材与交付",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/media_routes.py#L50"
+    },
+    {
+      "method": "post",
+      "path": "/v1/video-editor/projects/{project_id}/assets",
+      "id": "endpoint-post-v1-video-editor-projects-project-id-assets",
+      "group": "素材与交付",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/media_routes.py#L83"
+    },
+    {
+      "method": "post",
+      "path": "/v1/video-editor/projects/{project_id}/assets/import",
+      "id": "endpoint-post-v1-video-editor-projects-project-id-assets-import",
+      "group": "素材与交付",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/media_routes.py#L115"
+    },
+    {
+      "method": "patch",
+      "path": "/v1/video-editor/projects/{project_id}/assets/{asset_id}",
+      "id": "endpoint-patch-v1-video-editor-projects-project-id-assets-asset-id",
+      "group": "素材与交付",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/media_routes.py#L136"
+    },
+    {
+      "method": "delete",
+      "path": "/v1/video-editor/projects/{project_id}/assets/{asset_id}",
+      "id": "endpoint-delete-v1-video-editor-projects-project-id-assets-asset-id",
+      "group": "素材与交付",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/media_routes.py#L156"
+    },
+    {
+      "method": "post",
+      "path": "/v1/video-editor/projects/{project_id}/assets/{asset_id}/proxy/retry",
+      "id": "endpoint-post-v1-video-editor-projects-project-id-assets-asset-id-proxy-retry",
+      "group": "素材与交付",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/media_routes.py#L176"
+    },
+    {
+      "method": "get",
+      "path": "/v1/video-editor/projects/{project_id}/assets/{asset_id}/{variant}",
+      "id": "endpoint-get-v1-video-editor-projects-project-id-assets-asset-id-variant",
+      "group": "素材与交付",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/media_routes.py#L188"
+    },
+    {
+      "method": "get",
+      "path": "/v1/video-editor/projects/{project_id}/asset-bakes/{task_id}",
+      "id": "endpoint-get-v1-video-editor-projects-project-id-asset-bakes-task-id",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/website/tasks.py#L14"
+    },
+    {
+      "method": "get",
+      "path": "/v1/video-editor/projects/{project_id}/renders",
+      "id": "endpoint-get-v1-video-editor-projects-project-id-renders",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/website/tasks.py#L26"
+    },
+    {
+      "method": "get",
+      "path": "/v1/video-editor/projects/{project_id}/renders/{task_id}",
+      "id": "endpoint-get-v1-video-editor-projects-project-id-renders-task-id",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/website/tasks.py#L36"
+    },
+    {
+      "method": "get",
+      "path": "/v1/video-editor/projects/{project_id}/segment-exports",
+      "id": "endpoint-get-v1-video-editor-projects-project-id-segment-exports",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/website/tasks.py#L48"
+    },
+    {
+      "method": "get",
+      "path": "/v1/video-editor/projects/{project_id}/segment-exports/{task_id}",
+      "id": "endpoint-get-v1-video-editor-projects-project-id-segment-exports-task-id",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/website/tasks.py#L58"
+    },
+    {
+      "method": "get",
+      "path": "/v1/video-editor/projects/{project_id}/clip-merges",
+      "id": "endpoint-get-v1-video-editor-projects-project-id-clip-merges",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/website/tasks.py#L73"
+    },
+    {
+      "method": "get",
+      "path": "/v1/video-editor/projects/{project_id}/clip-merges/{task_id}",
+      "id": "endpoint-get-v1-video-editor-projects-project-id-clip-merges-task-id",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/website/tasks.py#L83"
+    },
+    {
+      "method": "get",
+      "path": "/v1/video-editor/projects/{project_id}/preview/frame",
+      "id": "endpoint-get-v1-video-editor-projects-project-id-preview-frame",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/frame_routes.py#L18"
+    },
+    {
+      "method": "post",
+      "path": "/v1/video-editor/projects/{project_id}/audio-seams/candidates",
+      "id": "endpoint-post-v1-video-editor-projects-project-id-audio-seams-candidates",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/audio_seam_routes.py#L21"
+    },
+    {
+      "method": "post",
+      "path": "/v1/video-editor/projects/{project_id}/renders/preflight",
+      "id": "endpoint-post-v1-video-editor-projects-project-id-renders-preflight",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/website/render_preflight.py#L14"
+    },
+    {
+      "method": "post",
+      "path": "/v1/video-editor/projects/{project_id}/renders",
+      "id": "endpoint-post-v1-video-editor-projects-project-id-renders",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/render_routes.py#L21"
+    },
+    {
+      "method": "post",
+      "path": "/v1/video-editor/projects/{project_id}/renders/{task_id}/cancel",
+      "id": "endpoint-post-v1-video-editor-projects-project-id-renders-task-id-cancel",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/render_routes.py#L37"
+    },
+    {
+      "method": "delete",
+      "path": "/v1/video-editor/projects/{project_id}/renders/{task_id}",
+      "id": "endpoint-delete-v1-video-editor-projects-project-id-renders-task-id",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/render_routes.py#L47"
+    },
+    {
+      "method": "post",
+      "path": "/v1/video-editor/projects/{project_id}/preview/renders",
+      "id": "endpoint-post-v1-video-editor-projects-project-id-preview-renders",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/preview_render_routes.py#L36"
+    },
+    {
+      "method": "get",
+      "path": "/v1/video-editor/projects/{project_id}/preview/renders",
+      "id": "endpoint-get-v1-video-editor-projects-project-id-preview-renders",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/preview_render_routes.py#L50"
+    },
+    {
+      "method": "delete",
+      "path": "/v1/video-editor/projects/{project_id}/preview/renders",
+      "id": "endpoint-delete-v1-video-editor-projects-project-id-preview-renders",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/preview_render_routes.py#L58"
+    },
+    {
+      "method": "post",
+      "path": "/v1/video-editor/projects/{project_id}/preview/renders/{task_id}/cancel",
+      "id": "endpoint-post-v1-video-editor-projects-project-id-preview-renders-task-id-cancel",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/preview_render_routes.py#L69"
+    },
+    {
+      "method": "get",
+      "path": "/v1/video-editor/projects/{project_id}/preview/renders/{task_id}/media",
+      "id": "endpoint-get-v1-video-editor-projects-project-id-preview-renders-task-id-media",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/preview_render_routes.py#L79"
+    },
+    {
+      "method": "post",
+      "path": "/v1/video-editor/projects/{project_id}/clip-merges",
+      "id": "endpoint-post-v1-video-editor-projects-project-id-clip-merges",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/clip_merge_routes.py#L20"
+    },
+    {
+      "method": "post",
+      "path": "/v1/video-editor/projects/{project_id}/clip-merges/{task_id}/cancel",
+      "id": "endpoint-post-v1-video-editor-projects-project-id-clip-merges-task-id-cancel",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/clip_merge_routes.py#L43"
+    },
+    {
+      "method": "post",
+      "path": "/v1/video-editor/projects/{project_id}/assets/{asset_id}/bakes",
+      "id": "endpoint-post-v1-video-editor-projects-project-id-assets-asset-id-bakes",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/bake_routes.py#L18"
+    },
+    {
+      "method": "post",
+      "path": "/v1/video-editor/projects/{project_id}/segment-exports",
+      "id": "endpoint-post-v1-video-editor-projects-project-id-segment-exports",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/segment_routes.py#L22"
+    },
+    {
+      "method": "post",
+      "path": "/v1/video-editor/projects/{project_id}/segment-exports/{task_id}/cancel",
+      "id": "endpoint-post-v1-video-editor-projects-project-id-segment-exports-task-id-cancel",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/segment_routes.py#L45"
+    },
+    {
+      "method": "get",
+      "path": "/v1/video-editor/projects/{project_id}/segment-exports/{task_id}/download",
+      "id": "endpoint-get-v1-video-editor-projects-project-id-segment-exports-task-id-download",
+      "group": "渲染、处理任务与回执",
+      "source": "https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/segment_routes.py#L55"
+    }
+  ],
+  "document": {
+    "openapi": "3.1.0",
+    "info": {
+      "title": "FastAPI",
+      "version": "0.1.0"
+    },
+    "paths": {
+      "/v1/video-editor/projects": {
+        "get": {
+          "summary": "List Projects",
+          "operationId": "list_projects_v1_video_editor_projects_get",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorProjectListOut"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "summary": "Create Project",
+          "operationId": "create_project_v1_video_editor_projects_post",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoEditorProjectCreateIn"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorProjectOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}": {
+        "get": {
+          "summary": "Get Project",
+          "operationId": "get_project_v1_video_editor_projects__project_id__get",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorProjectOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "patch": {
+          "summary": "Patch Project",
+          "operationId": "patch_project_v1_video_editor_projects__project_id__patch",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoEditorProjectPatchIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorProjectOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "summary": "Delete Project",
+          "operationId": "delete_project_v1_video_editor_projects__project_id__delete",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "expected_revision",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "minimum": 0,
+                "title": "Expected Revision"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "boolean"
+                    },
+                    "title": "Response Delete Project V1 Video Editor Projects  Project Id  Delete"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/import-sources": {
+        "get": {
+          "summary": "Import Sources",
+          "operationId": "import_sources_v1_video_editor_import_sources_get",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorAvailableAssetListOut"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/text-clips/{clip_id}/layer": {
+        "get": {
+          "summary": "Text Clip Layer",
+          "operationId": "text_clip_layer_v1_video_editor_projects__project_id__text_clips__clip_id__layer_get",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "clip_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Clip Id"
+              }
+            },
+            {
+              "name": "revision",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "minimum": 0,
+                "title": "Revision"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "image/png": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/snapshot": {
+        "get": {
+          "summary": "Export Project Snapshot",
+          "operationId": "export_project_snapshot_v1_video_editor_projects__project_id__snapshot_get",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/zip": {}
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/snapshot-imports": {
+        "post": {
+          "summary": "Import Project Snapshot",
+          "operationId": "import_project_snapshot_v1_video_editor_projects_snapshot_imports_post",
+          "requestBody": {
+            "content": {
+              "multipart/form-data": {
+                "schema": {
+                  "$ref": "#/components/schemas/Body_import_project_snapshot_v1_video_editor_projects_snapshot_imports_post"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorProjectSnapshotImportOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/open-folder": {
+        "post": {
+          "summary": "Reveal Project Folder",
+          "operationId": "reveal_project_folder_v1_video_editor_projects__project_id__open_folder_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProjectFolderOpenOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/timeline": {
+        "get": {
+          "summary": "Get Timeline",
+          "operationId": "get_timeline_v1_video_editor_projects__project_id__timeline_get",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorTimelineOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/timeline/operations": {
+        "post": {
+          "summary": "Apply Timeline Operations",
+          "operationId": "apply_timeline_operations_v1_video_editor_projects__project_id__timeline_operations_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoEditorTimelineBatchIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorTimelineOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/assets": {
+        "get": {
+          "summary": "List Assets",
+          "operationId": "list_assets_v1_video_editor_projects__project_id__assets_get",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorAssetListOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "summary": "Upload Asset",
+          "operationId": "upload_asset_v1_video_editor_projects__project_id__assets_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "multipart/form-data": {
+                "schema": {
+                  "$ref": "#/components/schemas/Body_upload_asset_v1_video_editor_projects__project_id__assets_post"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorAssetOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/assets/import": {
+        "post": {
+          "summary": "Import Assets",
+          "operationId": "import_assets_v1_video_editor_projects__project_id__assets_import_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoEditorAssetImportIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorAssetListOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/assets/{asset_id}": {
+        "patch": {
+          "summary": "Patch Asset",
+          "operationId": "patch_asset_v1_video_editor_projects__project_id__assets__asset_id__patch",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "asset_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Asset Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoEditorAssetPatchIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorAssetOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "summary": "Delete Asset",
+          "operationId": "delete_asset_v1_video_editor_projects__project_id__assets__asset_id__delete",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "asset_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Asset Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "boolean"
+                    },
+                    "title": "Response Delete Asset V1 Video Editor Projects  Project Id  Assets  Asset Id  Delete"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/assets/{asset_id}/proxy/retry": {
+        "post": {
+          "summary": "Retry Proxy",
+          "operationId": "retry_proxy_v1_video_editor_projects__project_id__assets__asset_id__proxy_retry_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "asset_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Asset Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorAssetOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/assets/{asset_id}/{variant}": {
+        "get": {
+          "summary": "Asset Variant",
+          "operationId": "asset_variant_v1_video_editor_projects__project_id__assets__asset_id___variant__get",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "asset_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Asset Id"
+              }
+            },
+            {
+              "name": "variant",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Variant"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/asset-bakes/{task_id}": {
+        "get": {
+          "summary": "Get Asset Bake",
+          "operationId": "get_asset_bake_v1_video_editor_projects__project_id__asset_bakes__task_id__get",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "task_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Task Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorTaskOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/renders": {
+        "get": {
+          "summary": "List Renders",
+          "operationId": "list_renders_v1_video_editor_projects__project_id__renders_get",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorTaskListOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "summary": "Create Render",
+          "operationId": "create_render_v1_video_editor_projects__project_id__renders_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoEditorRenderCreateIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorTaskOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/renders/{task_id}": {
+        "get": {
+          "summary": "Get Render",
+          "operationId": "get_render_v1_video_editor_projects__project_id__renders__task_id__get",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "task_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Task Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorTaskOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "summary": "Delete Render",
+          "operationId": "delete_render_v1_video_editor_projects__project_id__renders__task_id__delete",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "task_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Task Id"
+              }
+            },
+            {
+              "name": "expected_revision",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "minimum": 0,
+                "title": "Expected Revision"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "boolean"
+                    },
+                    "title": "Response Delete Render V1 Video Editor Projects  Project Id  Renders  Task Id  Delete"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/segment-exports": {
+        "get": {
+          "summary": "List Segment Exports",
+          "operationId": "list_segment_exports_v1_video_editor_projects__project_id__segment_exports_get",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorTaskListOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "summary": "Create Segment Export",
+          "operationId": "create_segment_export_v1_video_editor_projects__project_id__segment_exports_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoEditorSegmentExportCreateIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorTaskOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/segment-exports/{task_id}": {
+        "get": {
+          "summary": "Get Segment Export",
+          "operationId": "get_segment_export_v1_video_editor_projects__project_id__segment_exports__task_id__get",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "task_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Task Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorTaskOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/clip-merges": {
+        "get": {
+          "summary": "List Clip Merges",
+          "operationId": "list_clip_merges_v1_video_editor_projects__project_id__clip_merges_get",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorTaskListOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "summary": "Create Clip Merge",
+          "operationId": "create_clip_merge_v1_video_editor_projects__project_id__clip_merges_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoEditorClipMergeCreateIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorTaskOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/clip-merges/{task_id}": {
+        "get": {
+          "summary": "Get Clip Merge",
+          "operationId": "get_clip_merge_v1_video_editor_projects__project_id__clip_merges__task_id__get",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "task_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Task Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorTaskOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/preview/frame": {
+        "get": {
+          "summary": "Exact Frame",
+          "operationId": "exact_frame_v1_video_editor_projects__project_id__preview_frame_get",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "revision",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "minimum": 0,
+                "title": "Revision"
+              }
+            },
+            {
+              "name": "timeUs",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "minimum": 0,
+                "title": "Timeus"
+              }
+            },
+            {
+              "name": "width",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "maximum": 1920,
+                "minimum": 320,
+                "default": 960,
+                "title": "Width"
+              }
+            },
+            {
+              "name": "withoutChromaClipId",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Withoutchromaclipid"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/audio-seams/candidates": {
+        "post": {
+          "summary": "Audio Seam Candidates",
+          "operationId": "audio_seam_candidates_v1_video_editor_projects__project_id__audio_seams_candidates_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AudioSeamCandidatesIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AudioSeamCandidatesOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/renders/preflight": {
+        "post": {
+          "summary": "Render Preflight",
+          "operationId": "render_preflight_v1_video_editor_projects__project_id__renders_preflight_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoEditorRenderPreviewIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorRenderPreviewOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/renders/{task_id}/cancel": {
+        "post": {
+          "summary": "Cancel Render",
+          "operationId": "cancel_render_v1_video_editor_projects__project_id__renders__task_id__cancel_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "task_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Task Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorTaskOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/preview/renders": {
+        "post": {
+          "summary": "Create Preview",
+          "operationId": "create_preview_v1_video_editor_projects__project_id__preview_renders_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoEditorPreviewRenderCreateIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorPreviewRenderOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "get": {
+          "summary": "List Previews",
+          "operationId": "list_previews_v1_video_editor_projects__project_id__preview_renders_get",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorPreviewRenderListOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "summary": "Clear Previews",
+          "operationId": "clear_previews_v1_video_editor_projects__project_id__preview_renders_delete",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "boolean"
+                    },
+                    "title": "Response Clear Previews V1 Video Editor Projects  Project Id  Preview Renders Delete"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/preview/renders/{task_id}/cancel": {
+        "post": {
+          "summary": "Cancel Preview",
+          "operationId": "cancel_preview_v1_video_editor_projects__project_id__preview_renders__task_id__cancel_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "task_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Task Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorPreviewRenderOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/preview/renders/{task_id}/media": {
+        "get": {
+          "summary": "Preview Media",
+          "operationId": "preview_media_v1_video_editor_projects__project_id__preview_renders__task_id__media_get",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "task_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Task Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "video/mp4": {}
+              }
+            },
+            "206": {
+              "content": {
+                "video/mp4": {}
+              },
+              "description": "Partial Content"
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/clip-merges/{task_id}/cancel": {
+        "post": {
+          "summary": "Cancel Clip Merge",
+          "operationId": "cancel_clip_merge_v1_video_editor_projects__project_id__clip_merges__task_id__cancel_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "task_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Task Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorTaskOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/assets/{asset_id}/bakes": {
+        "post": {
+          "summary": "Create Asset Bake",
+          "operationId": "create_asset_bake_v1_video_editor_projects__project_id__assets__asset_id__bakes_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "asset_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Asset Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoEditorAssetBakeCreateIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorTaskOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/segment-exports/{task_id}/cancel": {
+        "post": {
+          "summary": "Cancel Segment Export",
+          "operationId": "cancel_segment_export_v1_video_editor_projects__project_id__segment_exports__task_id__cancel_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "task_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Task Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/VideoEditorTaskOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/video-editor/projects/{project_id}/segment-exports/{task_id}/download": {
+        "get": {
+          "summary": "Download Segment Export",
+          "operationId": "download_segment_export_v1_video_editor_projects__project_id__segment_exports__task_id__download_get",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "task_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Task Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/zip": {}
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "AddClipOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "addClip",
+              "title": "Type"
+            },
+            "clip": {
+              "$ref": "#/components/schemas/VideoEditorClip"
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "clip"
+          ],
+          "title": "AddClipOperation"
+        },
+        "AddTrackOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "addTrack",
+              "title": "Type"
+            },
+            "track": {
+              "$ref": "#/components/schemas/VideoEditorTrack"
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "track"
+          ],
+          "title": "AddTrackOperation"
+        },
+        "AddTransitionOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "addTransition",
+              "title": "Type"
+            },
+            "transition": {
+              "$ref": "#/components/schemas/VideoEditorTimelineTransition"
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "transition"
+          ],
+          "title": "AddTransitionOperation"
+        },
+        "AlignAudioSeamOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "alignAudioSeam",
+              "title": "Type"
+            },
+            "fromClipId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Fromclipid"
+            },
+            "toClipId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Toclipid"
+            },
+            "sourceInUs": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Sourceinus"
+            },
+            "fadeDurationUs": {
+              "type": "integer",
+              "maximum": 1000000.0,
+              "minimum": 50000.0,
+              "title": "Fadedurationus"
+            },
+            "transitionId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Transitionid"
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "fromClipId",
+            "toClipId",
+            "sourceInUs",
+            "fadeDurationUs",
+            "transitionId"
+          ],
+          "title": "AlignAudioSeamOperation"
+        },
+        "AudioSeamCandidateOut": {
+          "properties": {
+            "sourceInUs": {
+              "type": "integer",
+              "title": "Sourceinus"
+            },
+            "suggestedFadeUs": {
+              "type": "integer",
+              "title": "Suggestedfadeus"
+            },
+            "matchReasons": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "title": "Matchreasons"
+            },
+            "peaks": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array",
+              "title": "Peaks"
+            }
+          },
+          "type": "object",
+          "required": [
+            "sourceInUs",
+            "suggestedFadeUs",
+            "matchReasons",
+            "peaks"
+          ],
+          "title": "AudioSeamCandidateOut"
+        },
+        "AudioSeamCandidatesIn": {
+          "properties": {
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Expectedrevision"
+            },
+            "fromClipId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Fromclipid"
+            },
+            "toClipId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Toclipid"
+            }
+          },
+          "type": "object",
+          "required": [
+            "expectedRevision",
+            "fromClipId",
+            "toClipId"
+          ],
+          "title": "AudioSeamCandidatesIn"
+        },
+        "AudioSeamCandidatesOut": {
+          "properties": {
+            "assetId": {
+              "type": "string",
+              "title": "Assetid"
+            },
+            "referenceStartUs": {
+              "type": "integer",
+              "title": "Referencestartus"
+            },
+            "referencePeaks": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array",
+              "title": "Referencepeaks"
+            },
+            "candidates": {
+              "items": {
+                "$ref": "#/components/schemas/AudioSeamCandidateOut"
+              },
+              "type": "array",
+              "title": "Candidates"
+            }
+          },
+          "type": "object",
+          "required": [
+            "assetId",
+            "referenceStartUs",
+            "referencePeaks",
+            "candidates"
+          ],
+          "title": "AudioSeamCandidatesOut"
+        },
+        "Body_import_project_snapshot_v1_video_editor_projects_snapshot_imports_post": {
+          "properties": {
+            "file": {
+              "type": "string",
+              "contentMediaType": "application/octet-stream",
+              "title": "File"
+            }
+          },
+          "type": "object",
+          "required": [
+            "file"
+          ],
+          "title": "Body_import_project_snapshot_v1_video_editor_projects_snapshot_imports_post"
+        },
+        "Body_upload_asset_v1_video_editor_projects__project_id__assets_post": {
+          "properties": {
+            "upload": {
+              "type": "string",
+              "contentMediaType": "application/octet-stream",
+              "title": "Upload"
+            }
+          },
+          "type": "object",
+          "required": [
+            "upload"
+          ],
+          "title": "Body_upload_asset_v1_video_editor_projects__project_id__assets_post"
+        },
+        "ClipIdOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "removeClip",
+                "duplicateClip",
+                "rippleDelete",
+                "unlinkClips"
+              ],
+              "title": "Type"
+            },
+            "clipId": {
+              "type": "string",
+              "title": "Clipid"
+            },
+            "newClipId": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Newclipid"
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "clipId"
+          ],
+          "title": "ClipIdOperation"
+        },
+        "ClipMergeOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "applyClipMerge",
+                "undoClipMerge"
+              ],
+              "title": "Type"
+            },
+            "taskId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Taskid"
+            },
+            "newClipId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Newclipid"
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "taskId",
+            "newClipId"
+          ],
+          "title": "ClipMergeOperation"
+        },
+        "HTTPValidationError": {
+          "properties": {
+            "detail": {
+              "items": {
+                "$ref": "#/components/schemas/ValidationError"
+              },
+              "type": "array",
+              "title": "Detail"
+            }
+          },
+          "type": "object",
+          "title": "HTTPValidationError"
+        },
+        "KeyframeOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "addKeyframe",
+                "updateKeyframe",
+                "removeKeyframe"
+              ],
+              "title": "Type"
+            },
+            "clipId": {
+              "type": "string",
+              "title": "Clipid"
+            },
+            "keyframe": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/VideoEditorKeyframe"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "keyframeId": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Keyframeid"
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "clipId"
+          ],
+          "title": "KeyframeOperation"
+        },
+        "LinkClipsOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "linkClips",
+              "title": "Type"
+            },
+            "clipIds": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "minItems": 2,
+              "title": "Clipids"
+            },
+            "linkGroupId": {
+              "type": "string",
+              "title": "Linkgroupid"
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "clipIds",
+            "linkGroupId"
+          ],
+          "title": "LinkClipsOperation"
+        },
+        "MoveClipOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "moveClip",
+              "title": "Type"
+            },
+            "clipId": {
+              "type": "string",
+              "title": "Clipid"
+            },
+            "trackId": {
+              "type": "string",
+              "title": "Trackid"
+            },
+            "timelineStartUs": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Timelinestartus"
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "clipId",
+            "trackId",
+            "timelineStartUs"
+          ],
+          "title": "MoveClipOperation"
+        },
+        "PreviewCell": {
+          "properties": {
+            "text": {
+              "type": "string",
+              "maxLength": 120,
+              "title": "Text"
+            },
+            "color": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Color"
+            },
+            "background": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Background"
+            },
+            "bold": {
+              "type": "boolean",
+              "title": "Bold",
+              "default": false
+            }
+          },
+          "type": "object",
+          "required": [
+            "text"
+          ],
+          "title": "PreviewCell"
+        },
+        "ProjectFolderOpenOut": {
+          "properties": {
+            "opened": {
+              "type": "boolean",
+              "const": true,
+              "title": "Opened",
+              "default": true
+            }
+          },
+          "type": "object",
+          "title": "ProjectFolderOpenOut"
+        },
+        "ProjectPreview": {
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "image",
+                "text",
+                "waveform",
+                "table",
+                "scene",
+                "empty"
+              ],
+              "title": "Kind"
+            },
+            "source_revision": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Revision"
+            },
+            "source_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Id"
+            },
+            "source_time": {
+              "type": "integer",
+              "title": "Source Time",
+              "default": 0
+            },
+            "version": {
+              "type": "string",
+              "title": "Version"
+            },
+            "urls": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "maxItems": 4,
+              "title": "Urls"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 160,
+              "title": "Label",
+              "default": ""
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 400,
+              "title": "Text",
+              "default": ""
+            },
+            "peaks": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array",
+              "maxItems": 96,
+              "title": "Peaks"
+            },
+            "cells": {
+              "items": {
+                "items": {
+                  "$ref": "#/components/schemas/PreviewCell"
+                },
+                "type": "array"
+              },
+              "type": "array",
+              "maxItems": 6,
+              "title": "Cells"
+            }
+          },
+          "type": "object",
+          "required": [
+            "kind",
+            "version"
+          ],
+          "title": "ProjectPreview"
+        },
+        "ProjectSnapshotImportWarning": {
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "model_binding_unavailable",
+                "storyboard_cards_detached"
+              ],
+              "title": "Code"
+            },
+            "field": {
+              "type": "string",
+              "title": "Field"
+            },
+            "message": {
+              "type": "string",
+              "title": "Message"
+            }
+          },
+          "type": "object",
+          "required": [
+            "code",
+            "field",
+            "message"
+          ],
+          "title": "ProjectSnapshotImportWarning"
+        },
+        "RemoveTrackOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "removeTrack",
+              "title": "Type"
+            },
+            "trackId": {
+              "type": "string",
+              "title": "Trackid"
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "trackId"
+          ],
+          "title": "RemoveTrackOperation"
+        },
+        "RemoveTransitionOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "removeTransition",
+              "title": "Type"
+            },
+            "transitionId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Transitionid"
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "transitionId"
+          ],
+          "title": "RemoveTransitionOperation"
+        },
+        "ReorderTrackOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "reorderTrack",
+              "title": "Type"
+            },
+            "trackId": {
+              "type": "string",
+              "title": "Trackid"
+            },
+            "order": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Order"
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "trackId",
+            "order"
+          ],
+          "title": "ReorderTrackOperation"
+        },
+        "RestoreClipStatesOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "restoreClipStates",
+              "title": "Type"
+            },
+            "clips": {
+              "items": {
+                "$ref": "#/components/schemas/VideoEditorClip"
+              },
+              "type": "array",
+              "minItems": 1,
+              "title": "Clips"
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "clips"
+          ],
+          "title": "RestoreClipStatesOperation"
+        },
+        "SeparateClipOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "separateClip",
+              "title": "Type"
+            },
+            "clipId": {
+              "type": "string",
+              "title": "Clipid"
+            },
+            "visualTrackId": {
+              "type": "string",
+              "title": "Visualtrackid"
+            },
+            "audioTrackId": {
+              "type": "string",
+              "title": "Audiotrackid"
+            },
+            "audioClipId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Audioclipid"
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "clipId",
+            "visualTrackId",
+            "audioTrackId",
+            "audioClipId"
+          ],
+          "title": "SeparateClipOperation"
+        },
+        "SetAssetOrganizationOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "setAssetOrganization",
+              "title": "Type"
+            },
+            "organization": {
+              "$ref": "#/components/schemas/VideoEditorAssetOrganization"
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "organization"
+          ],
+          "title": "SetAssetOrganizationOperation"
+        },
+        "SetAudioTransitionOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "setAudioTransition",
+              "title": "Type"
+            },
+            "fromClipId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Fromclipid"
+            },
+            "toClipId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Toclipid"
+            },
+            "transitionId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Transitionid"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "audio-crossfade",
+                "audio-equal-power",
+                "audio-dip",
+                "audio-filter-sweep"
+              ],
+              "title": "Kind"
+            },
+            "durationUs": {
+              "type": "integer",
+              "maximum": 10000000.0,
+              "minimum": 50000.0,
+              "title": "Durationus"
+            },
+            "easing": {
+              "type": "string",
+              "enum": [
+                "linear",
+                "ease-in",
+                "ease-out",
+                "ease-in-out"
+              ],
+              "title": "Easing",
+              "default": "ease-in-out"
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "fromClipId",
+            "toClipId",
+            "transitionId",
+            "kind",
+            "durationUs"
+          ],
+          "title": "SetAudioTransitionOperation"
+        },
+        "SetClipSpeedOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "setClipSpeed",
+              "title": "Type"
+            },
+            "clipId": {
+              "type": "string",
+              "title": "Clipid"
+            },
+            "playbackRate": {
+              "type": "number",
+              "maximum": 4.0,
+              "minimum": 0.25,
+              "title": "Playbackrate"
+            },
+            "ripple": {
+              "type": "boolean",
+              "title": "Ripple",
+              "default": false
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "clipId",
+            "playbackRate"
+          ],
+          "title": "SetClipSpeedOperation"
+        },
+        "SetTransitionOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "setTransition",
+              "title": "Type"
+            },
+            "clipId": {
+              "type": "string",
+              "title": "Clipid"
+            },
+            "edge": {
+              "type": "string",
+              "enum": [
+                "in",
+                "out"
+              ],
+              "title": "Edge"
+            },
+            "transition": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/VideoEditorTransition"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "clipId",
+            "edge"
+          ],
+          "title": "SetTransitionOperation"
+        },
+        "SplitClipOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "splitClip",
+              "title": "Type"
+            },
+            "clipId": {
+              "type": "string",
+              "title": "Clipid"
+            },
+            "atUs": {
+              "type": "integer",
+              "exclusiveMinimum": 0.0,
+              "title": "Atus"
+            },
+            "newClipId": {
+              "type": "string",
+              "title": "Newclipid"
+            },
+            "linkedNewClipIds": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object",
+              "title": "Linkednewclipids"
+            },
+            "newLinkGroupId": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Newlinkgroupid"
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "clipId",
+            "atUs",
+            "newClipId"
+          ],
+          "title": "SplitClipOperation"
+        },
+        "TrimClipOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "trimClip",
+              "title": "Type"
+            },
+            "clipId": {
+              "type": "string",
+              "title": "Clipid"
+            },
+            "timelineStartUs": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Timelinestartus"
+            },
+            "durationUs": {
+              "type": "integer",
+              "exclusiveMinimum": 0.0,
+              "title": "Durationus"
+            },
+            "sourceInUs": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Sourceinus"
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "clipId",
+            "timelineStartUs",
+            "durationUs",
+            "sourceInUs"
+          ],
+          "title": "TrimClipOperation"
+        },
+        "UpdateClipOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "updateClip",
+              "title": "Type"
+            },
+            "clipId": {
+              "type": "string",
+              "title": "Clipid"
+            },
+            "patch": {
+              "additionalProperties": true,
+              "type": "object",
+              "title": "Patch"
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "clipId",
+            "patch"
+          ],
+          "title": "UpdateClipOperation"
+        },
+        "UpdateSettingsOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "updateSettings",
+              "title": "Type"
+            },
+            "patch": {
+              "additionalProperties": true,
+              "type": "object",
+              "title": "Patch"
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "patch"
+          ],
+          "title": "UpdateSettingsOperation"
+        },
+        "UpdateTrackOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "updateTrack",
+              "title": "Type"
+            },
+            "trackId": {
+              "type": "string",
+              "title": "Trackid"
+            },
+            "patch": {
+              "additionalProperties": true,
+              "type": "object",
+              "title": "Patch"
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "trackId",
+            "patch"
+          ],
+          "title": "UpdateTrackOperation"
+        },
+        "UpdateTransitionOperation": {
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "updateTransition",
+              "title": "Type"
+            },
+            "transitionId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Transitionid"
+            },
+            "patch": {
+              "additionalProperties": true,
+              "type": "object",
+              "title": "Patch"
+            }
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "transitionId",
+            "patch"
+          ],
+          "title": "UpdateTransitionOperation"
+        },
+        "ValidationError": {
+          "properties": {
+            "loc": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              "type": "array",
+              "title": "Location"
+            },
+            "msg": {
+              "type": "string",
+              "title": "Message"
+            },
+            "type": {
+              "type": "string",
+              "title": "Error Type"
+            },
+            "input": {
+              "title": "Input"
+            },
+            "ctx": {
+              "type": "object",
+              "title": "Context"
+            }
+          },
+          "type": "object",
+          "required": [
+            "loc",
+            "msg",
+            "type"
+          ],
+          "title": "ValidationError"
+        },
+        "VideoEditorAssetBakeCreateIn": {
+          "properties": {
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Expectedrevision"
+            },
+            "requestId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 8,
+              "title": "Requestid"
+            },
+            "effects": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/VideoEditorDefaultEffects"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "type": "object",
+          "required": [
+            "expectedRevision",
+            "requestId"
+          ],
+          "title": "VideoEditorAssetBakeCreateIn"
+        },
+        "VideoEditorAssetFolder": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Id"
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 80,
+              "minLength": 1,
+              "title": "Name"
+            },
+            "assetIds": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "maxItems": 10000,
+              "title": "Assetids"
+            }
+          },
+          "type": "object",
+          "required": [
+            "id",
+            "name"
+          ],
+          "title": "VideoEditorAssetFolder"
+        },
+        "VideoEditorAssetImportIn": {
+          "properties": {
+            "assetIds": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "maxItems": 100,
+              "minItems": 1,
+              "title": "Assetids"
+            }
+          },
+          "type": "object",
+          "required": [
+            "assetIds"
+          ],
+          "title": "VideoEditorAssetImportIn"
+        },
+        "VideoEditorAssetListOut": {
+          "properties": {
+            "items": {
+              "items": {
+                "$ref": "#/components/schemas/VideoEditorAssetOut"
+              },
+              "type": "array",
+              "title": "Items"
+            }
+          },
+          "type": "object",
+          "required": [
+            "items"
+          ],
+          "title": "VideoEditorAssetListOut"
+        },
+        "VideoEditorAssetOrganization": {
+          "properties": {
+            "folders": {
+              "items": {
+                "$ref": "#/components/schemas/VideoEditorAssetFolder"
+              },
+              "type": "array",
+              "maxItems": 100,
+              "title": "Folders"
+            },
+            "rootAssetIds": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "maxItems": 10000,
+              "title": "Rootassetids"
+            }
+          },
+          "type": "object",
+          "title": "VideoEditorAssetOrganization"
+        },
+        "VideoEditorAssetOut": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "title": "Id"
+            },
+            "displayName": {
+              "type": "string",
+              "title": "Displayname"
+            },
+            "originalFilename": {
+              "type": "string",
+              "title": "Originalfilename"
+            },
+            "mediaKind": {
+              "type": "string",
+              "title": "Mediakind"
+            },
+            "mimeType": {
+              "type": "string",
+              "title": "Mimetype"
+            },
+            "byteSize": {
+              "type": "integer",
+              "title": "Bytesize"
+            },
+            "processingStatus": {
+              "type": "string",
+              "title": "Processingstatus"
+            },
+            "probe": {
+              "additionalProperties": true,
+              "type": "object",
+              "title": "Probe"
+            },
+            "proxyUrl": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Proxyurl"
+            },
+            "thumbnailUrl": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Thumbnailurl"
+            },
+            "waveformUrl": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Waveformurl"
+            },
+            "error": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Error"
+            },
+            "defaultEffects": {
+              "$ref": "#/components/schemas/VideoEditorDefaultEffects"
+            },
+            "revision": {
+              "type": "integer",
+              "title": "Revision",
+              "default": 0
+            },
+            "createdAt": {
+              "type": "string",
+              "title": "Createdat"
+            }
+          },
+          "type": "object",
+          "required": [
+            "id",
+            "displayName",
+            "originalFilename",
+            "mediaKind",
+            "mimeType",
+            "byteSize",
+            "processingStatus",
+            "createdAt"
+          ],
+          "title": "VideoEditorAssetOut"
+        },
+        "VideoEditorAssetPatchIn": {
+          "properties": {
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Expectedrevision"
+            },
+            "defaultEffects": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/VideoEditorDefaultEffects"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "displayName": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 255,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Displayname"
+            }
+          },
+          "type": "object",
+          "required": [
+            "expectedRevision"
+          ],
+          "title": "VideoEditorAssetPatchIn"
+        },
+        "VideoEditorAvailableAssetListOut": {
+          "properties": {
+            "items": {
+              "items": {
+                "$ref": "#/components/schemas/VideoEditorAvailableAssetOut"
+              },
+              "type": "array",
+              "title": "Items"
+            }
+          },
+          "type": "object",
+          "required": [
+            "items"
+          ],
+          "title": "VideoEditorAvailableAssetListOut"
+        },
+        "VideoEditorAvailableAssetOut": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "title": "Id"
+            },
+            "displayName": {
+              "type": "string",
+              "title": "Displayname"
+            },
+            "mediaKind": {
+              "type": "string",
+              "title": "Mediakind"
+            },
+            "mimeType": {
+              "type": "string",
+              "title": "Mimetype"
+            },
+            "sourceApplication": {
+              "type": "string",
+              "title": "Sourceapplication"
+            }
+          },
+          "type": "object",
+          "required": [
+            "id",
+            "displayName",
+            "mediaKind",
+            "mimeType",
+            "sourceApplication"
+          ],
+          "title": "VideoEditorAvailableAssetOut"
+        },
+        "VideoEditorChromaKey": {
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "title": "Enabled",
+              "default": false
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Color",
+              "default": "#00ff00"
+            },
+            "similarity": {
+              "type": "number",
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "title": "Similarity",
+              "default": 42
+            },
+            "softness": {
+              "type": "number",
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "title": "Softness",
+              "default": 18
+            },
+            "despill": {
+              "type": "number",
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "title": "Despill",
+              "default": 30
+            }
+          },
+          "type": "object",
+          "title": "VideoEditorChromaKey"
+        },
+        "VideoEditorClip": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Id"
+            },
+            "trackId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Trackid"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "video",
+                "image",
+                "audio",
+                "text",
+                "color"
+              ],
+              "title": "Kind"
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 255,
+              "minLength": 1,
+              "title": "Name"
+            },
+            "timelineStartUs": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Timelinestartus"
+            },
+            "durationUs": {
+              "type": "integer",
+              "exclusiveMinimum": 0.0,
+              "title": "Durationus"
+            },
+            "sourceInUs": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Sourceinus",
+              "default": 0
+            },
+            "playbackRate": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 4.0,
+                  "minimum": 0.25
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Playbackrate"
+            },
+            "sourceLoop": {
+              "type": "boolean",
+              "title": "Sourceloop",
+              "default": false
+            },
+            "assetId": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Assetid"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 4000
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Text"
+            },
+            "color": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Color"
+            },
+            "fontAssetId": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Fontassetid"
+            },
+            "fontSize": {
+              "type": "integer",
+              "maximum": 400.0,
+              "minimum": 8.0,
+              "title": "Fontsize",
+              "default": 72
+            },
+            "textColor": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Textcolor",
+              "default": "#ffffff"
+            },
+            "textMaxWidth": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 1920.0,
+                  "minimum": 80.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Textmaxwidth"
+            },
+            "textStyle": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/VideoEditorTextStyle"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "chromaKey": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/VideoEditorChromaKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "fitMode": {
+              "type": "string",
+              "enum": [
+                "native",
+                "cover",
+                "contain",
+                "height"
+              ],
+              "title": "Fitmode",
+              "default": "cover"
+            },
+            "heightPercent": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 400.0,
+                  "exclusiveMinimum": 0.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Heightpercent"
+            },
+            "flipX": {
+              "type": "boolean",
+              "title": "Flipx",
+              "default": false
+            },
+            "volume": {
+              "type": "number",
+              "maximum": 4.0,
+              "minimum": 0.0,
+              "title": "Volume",
+              "default": 1
+            },
+            "muted": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Muted"
+            },
+            "transform": {
+              "$ref": "#/components/schemas/VideoEditorTransform"
+            },
+            "keyframes": {
+              "items": {
+                "$ref": "#/components/schemas/VideoEditorKeyframe"
+              },
+              "type": "array",
+              "maxItems": 1000,
+              "title": "Keyframes"
+            },
+            "transitionIn": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/VideoEditorTransition"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "transitionOut": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/VideoEditorTransition"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "timedEffects": {
+              "items": {
+                "$ref": "#/components/schemas/VideoEditorTimedEffect"
+              },
+              "type": "array",
+              "maxItems": 100,
+              "title": "Timedeffects"
+            },
+            "linkGroupId": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Linkgroupid"
+            }
+          },
+          "type": "object",
+          "required": [
+            "id",
+            "trackId",
+            "kind",
+            "name",
+            "timelineStartUs",
+            "durationUs"
+          ],
+          "title": "VideoEditorClip"
+        },
+        "VideoEditorClipMergeCreateIn": {
+          "properties": {
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Expectedrevision"
+            },
+            "requestId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 8,
+              "title": "Requestid"
+            },
+            "clipIds": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "maxItems": 100,
+              "minItems": 2,
+              "title": "Clipids"
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 255,
+              "minLength": 1,
+              "title": "Name"
+            }
+          },
+          "type": "object",
+          "required": [
+            "expectedRevision",
+            "requestId",
+            "clipIds",
+            "name"
+          ],
+          "title": "VideoEditorClipMergeCreateIn"
+        },
+        "VideoEditorDefaultEffects": {
+          "properties": {
+            "chromaKey": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/VideoEditorChromaKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "type": "object",
+          "title": "VideoEditorDefaultEffects"
+        },
+        "VideoEditorKeyframe": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Id"
+            },
+            "property": {
+              "type": "string",
+              "enum": [
+                "x",
+                "y",
+                "scaleX",
+                "scaleY",
+                "rotation",
+                "opacity",
+                "brightness",
+                "volume"
+              ],
+              "title": "Property"
+            },
+            "timeUs": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Timeus"
+            },
+            "value": {
+              "type": "number",
+              "title": "Value"
+            },
+            "interpolation": {
+              "type": "string",
+              "enum": [
+                "linear",
+                "ease-in",
+                "ease-out",
+                "ease-in-out"
+              ],
+              "title": "Interpolation",
+              "default": "linear"
+            }
+          },
+          "type": "object",
+          "required": [
+            "id",
+            "property",
+            "timeUs",
+            "value"
+          ],
+          "title": "VideoEditorKeyframe"
+        },
+        "VideoEditorPreviewRenderCreateIn": {
+          "properties": {
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Expectedrevision"
+            },
+            "requestId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 8,
+              "title": "Requestid"
+            }
+          },
+          "type": "object",
+          "required": [
+            "expectedRevision",
+            "requestId"
+          ],
+          "title": "VideoEditorPreviewRenderCreateIn"
+        },
+        "VideoEditorPreviewRenderListOut": {
+          "properties": {
+            "items": {
+              "items": {
+                "$ref": "#/components/schemas/VideoEditorPreviewRenderOut"
+              },
+              "type": "array",
+              "title": "Items"
+            }
+          },
+          "type": "object",
+          "required": [
+            "items"
+          ],
+          "title": "VideoEditorPreviewRenderListOut"
+        },
+        "VideoEditorPreviewRenderOut": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "title": "Id"
+            },
+            "projectId": {
+              "type": "string",
+              "title": "Projectid"
+            },
+            "requestId": {
+              "type": "string",
+              "title": "Requestid"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "media",
+                "render",
+                "segment_export",
+                "asset_bake",
+                "clip_merge",
+                "preview_render"
+              ],
+              "title": "Kind"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "queued",
+                "running",
+                "completed",
+                "failed",
+                "cancelled"
+              ],
+              "title": "Status"
+            },
+            "progress": {
+              "type": "integer",
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "title": "Progress"
+            },
+            "outputAssetId": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Outputassetid"
+            },
+            "error": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Error"
+            },
+            "resultDetail": {
+              "additionalProperties": true,
+              "type": "object",
+              "title": "Resultdetail"
+            },
+            "revision": {
+              "type": "integer",
+              "title": "Revision"
+            },
+            "createdAt": {
+              "type": "string",
+              "title": "Createdat"
+            },
+            "updatedAt": {
+              "type": "string",
+              "title": "Updatedat"
+            },
+            "valid": {
+              "type": "boolean",
+              "title": "Valid"
+            },
+            "timelineRevision": {
+              "type": "integer",
+              "title": "Timelinerevision"
+            },
+            "mediaUrl": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mediaurl"
+            }
+          },
+          "type": "object",
+          "required": [
+            "id",
+            "projectId",
+            "requestId",
+            "kind",
+            "status",
+            "progress",
+            "revision",
+            "createdAt",
+            "updatedAt",
+            "valid",
+            "timelineRevision"
+          ],
+          "title": "VideoEditorPreviewRenderOut"
+        },
+        "VideoEditorProjectCreateIn": {
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Title"
+            }
+          },
+          "type": "object",
+          "required": [
+            "title"
+          ],
+          "title": "VideoEditorProjectCreateIn"
+        },
+        "VideoEditorProjectListOut": {
+          "properties": {
+            "items": {
+              "items": {
+                "$ref": "#/components/schemas/VideoEditorProjectOut"
+              },
+              "type": "array",
+              "title": "Items"
+            }
+          },
+          "type": "object",
+          "required": [
+            "items"
+          ],
+          "title": "VideoEditorProjectListOut"
+        },
+        "VideoEditorProjectOut": {
+          "properties": {
+            "preview": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ProjectPreview"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "id": {
+              "type": "string",
+              "title": "Id"
+            },
+            "title": {
+              "type": "string",
+              "title": "Title"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "draft",
+                "completed"
+              ],
+              "title": "Status"
+            },
+            "revision": {
+              "type": "integer",
+              "title": "Revision"
+            },
+            "createdAt": {
+              "type": "string",
+              "title": "Createdat"
+            },
+            "updatedAt": {
+              "type": "string",
+              "title": "Updatedat"
+            },
+            "sourceApplication": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sourceapplication"
+            },
+            "sourceProjectId": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sourceprojectid"
+            },
+            "sourceRevision": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sourcerevision"
+            },
+            "sourceCompilerVersion": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sourcecompilerversion"
+            }
+          },
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "status",
+            "revision",
+            "createdAt",
+            "updatedAt"
+          ],
+          "title": "VideoEditorProjectOut"
+        },
+        "VideoEditorProjectPatchIn": {
+          "properties": {
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Expectedrevision"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 120,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Title"
+            },
+            "status": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "draft",
+                    "completed"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          "type": "object",
+          "required": [
+            "expectedRevision"
+          ],
+          "title": "VideoEditorProjectPatchIn"
+        },
+        "VideoEditorProjectSettings": {
+          "properties": {
+            "width": {
+              "type": "integer",
+              "const": 1920,
+              "title": "Width",
+              "default": 1920
+            },
+            "height": {
+              "type": "integer",
+              "const": 1080,
+              "title": "Height",
+              "default": 1080
+            },
+            "fps": {
+              "type": "integer",
+              "enum": [
+                30,
+                60
+              ],
+              "title": "Fps",
+              "default": 30
+            },
+            "backgroundColor": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Backgroundcolor",
+              "default": "#000000"
+            },
+            "videoFitPolicyVersion": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Videofitpolicyversion"
+            }
+          },
+          "type": "object",
+          "title": "VideoEditorProjectSettings"
+        },
+        "VideoEditorProjectSnapshotImportOut": {
+          "properties": {
+            "project": {
+              "$ref": "#/components/schemas/VideoEditorProjectOut"
+            },
+            "warnings": {
+              "items": {
+                "$ref": "#/components/schemas/ProjectSnapshotImportWarning"
+              },
+              "type": "array",
+              "title": "Warnings"
+            }
+          },
+          "type": "object",
+          "required": [
+            "project"
+          ],
+          "title": "VideoEditorProjectSnapshotImportOut"
+        },
+        "VideoEditorRenderCreateIn": {
+          "properties": {
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Expectedrevision"
+            },
+            "requestId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 8,
+              "title": "Requestid"
+            },
+            "preset": {
+              "type": "string",
+              "enum": [
+                "720p30",
+                "1080p30",
+                "720p60",
+                "1080p60"
+              ],
+              "title": "Preset",
+              "default": "1080p30"
+            },
+            "startUs": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Startus",
+              "default": 0
+            },
+            "endUs": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Endus"
+            },
+            "previewFingerprint": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "title": "Previewfingerprint"
+            }
+          },
+          "type": "object",
+          "required": [
+            "expectedRevision",
+            "requestId",
+            "previewFingerprint"
+          ],
+          "title": "VideoEditorRenderCreateIn"
+        },
+        "VideoEditorRenderIssue": {
+          "properties": {
+            "code": {
+              "type": "string",
+              "title": "Code"
+            },
+            "message": {
+              "type": "string",
+              "title": "Message"
+            },
+            "startUs": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Startus"
+            },
+            "endUs": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Endus"
+            }
+          },
+          "type": "object",
+          "required": [
+            "code",
+            "message"
+          ],
+          "title": "VideoEditorRenderIssue"
+        },
+        "VideoEditorRenderPreviewIn": {
+          "properties": {
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Expectedrevision"
+            },
+            "preset": {
+              "type": "string",
+              "enum": [
+                "720p30",
+                "1080p30",
+                "720p60",
+                "1080p60"
+              ],
+              "title": "Preset",
+              "default": "1080p30"
+            },
+            "startUs": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Startus",
+              "default": 0
+            },
+            "endUs": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Endus"
+            }
+          },
+          "type": "object",
+          "required": [
+            "expectedRevision"
+          ],
+          "title": "VideoEditorRenderPreviewIn"
+        },
+        "VideoEditorRenderPreviewOut": {
+          "properties": {
+            "ready": {
+              "type": "boolean",
+              "title": "Ready"
+            },
+            "revision": {
+              "type": "integer",
+              "title": "Revision"
+            },
+            "preset": {
+              "type": "string",
+              "enum": [
+                "720p30",
+                "1080p30",
+                "720p60",
+                "1080p60"
+              ],
+              "title": "Preset"
+            },
+            "durationUs": {
+              "type": "integer",
+              "title": "Durationus"
+            },
+            "frameCount": {
+              "type": "integer",
+              "title": "Framecount"
+            },
+            "fingerprint": {
+              "type": "string",
+              "title": "Fingerprint"
+            },
+            "blockers": {
+              "items": {
+                "$ref": "#/components/schemas/VideoEditorRenderIssue"
+              },
+              "type": "array",
+              "title": "Blockers"
+            },
+            "warnings": {
+              "items": {
+                "$ref": "#/components/schemas/VideoEditorRenderIssue"
+              },
+              "type": "array",
+              "title": "Warnings"
+            }
+          },
+          "type": "object",
+          "required": [
+            "ready",
+            "revision",
+            "preset",
+            "durationUs",
+            "frameCount",
+            "fingerprint"
+          ],
+          "title": "VideoEditorRenderPreviewOut"
+        },
+        "VideoEditorSegmentExportCreateIn": {
+          "properties": {
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Expectedrevision"
+            },
+            "requestId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 8,
+              "title": "Requestid"
+            },
+            "target": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/VideoEditorSegmentExportTarget"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "segments": {
+              "items": {
+                "$ref": "#/components/schemas/VideoEditorSegmentExportItem"
+              },
+              "type": "array",
+              "maxItems": 100,
+              "minItems": 1,
+              "title": "Segments"
+            }
+          },
+          "type": "object",
+          "required": [
+            "expectedRevision",
+            "requestId",
+            "target",
+            "segments"
+          ],
+          "title": "VideoEditorSegmentExportCreateIn"
+        },
+        "VideoEditorSegmentExportItem": {
+          "properties": {
+            "clipId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Clipid"
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Name"
+            },
+            "resolution": {
+              "type": "string",
+              "enum": [
+                "source",
+                "720p",
+                "1080p"
+              ],
+              "title": "Resolution",
+              "default": "source"
+            },
+            "fps": {
+              "enum": [
+                "source",
+                30,
+                60
+              ],
+              "title": "Fps",
+              "default": "source"
+            },
+            "quality": {
+              "type": "string",
+              "enum": [
+                "high",
+                "balanced",
+                "small"
+              ],
+              "title": "Quality",
+              "default": "balanced"
+            },
+            "audioMode": {
+              "type": "string",
+              "enum": [
+                "keep",
+                "mute"
+              ],
+              "title": "Audiomode",
+              "default": "keep"
+            }
+          },
+          "type": "object",
+          "required": [
+            "clipId",
+            "name"
+          ],
+          "title": "VideoEditorSegmentExportItem"
+        },
+        "VideoEditorSegmentExportTarget": {
+          "properties": {
+            "projectId": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Projectid"
+            },
+            "newProjectTitle": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 120,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Newprojecttitle"
+            }
+          },
+          "type": "object",
+          "title": "VideoEditorSegmentExportTarget"
+        },
+        "VideoEditorTaskListOut": {
+          "properties": {
+            "items": {
+              "items": {
+                "$ref": "#/components/schemas/VideoEditorTaskOut"
+              },
+              "type": "array",
+              "title": "Items"
+            }
+          },
+          "type": "object",
+          "required": [
+            "items"
+          ],
+          "title": "VideoEditorTaskListOut"
+        },
+        "VideoEditorTaskOut": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "title": "Id"
+            },
+            "projectId": {
+              "type": "string",
+              "title": "Projectid"
+            },
+            "requestId": {
+              "type": "string",
+              "title": "Requestid"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "media",
+                "render",
+                "segment_export",
+                "asset_bake",
+                "clip_merge",
+                "preview_render"
+              ],
+              "title": "Kind"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "queued",
+                "running",
+                "completed",
+                "failed",
+                "cancelled"
+              ],
+              "title": "Status"
+            },
+            "progress": {
+              "type": "integer",
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "title": "Progress"
+            },
+            "outputAssetId": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Outputassetid"
+            },
+            "error": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Error"
+            },
+            "resultDetail": {
+              "additionalProperties": true,
+              "type": "object",
+              "title": "Resultdetail"
+            },
+            "revision": {
+              "type": "integer",
+              "title": "Revision"
+            },
+            "createdAt": {
+              "type": "string",
+              "title": "Createdat"
+            },
+            "updatedAt": {
+              "type": "string",
+              "title": "Updatedat"
+            }
+          },
+          "type": "object",
+          "required": [
+            "id",
+            "projectId",
+            "requestId",
+            "kind",
+            "status",
+            "progress",
+            "revision",
+            "createdAt",
+            "updatedAt"
+          ],
+          "title": "VideoEditorTaskOut"
+        },
+        "VideoEditorTextStyle": {
+          "properties": {
+            "align": {
+              "type": "string",
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ],
+              "title": "Align",
+              "default": "center"
+            },
+            "strokeColor": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Strokecolor",
+              "default": "#000000"
+            },
+            "strokeWidth": {
+              "type": "integer",
+              "maximum": 20.0,
+              "minimum": 0.0,
+              "title": "Strokewidth",
+              "default": 0
+            },
+            "backgroundColor": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "title": "Backgroundcolor",
+              "default": "#000000"
+            },
+            "backgroundOpacity": {
+              "type": "number",
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Backgroundopacity",
+              "default": 0
+            }
+          },
+          "type": "object",
+          "title": "VideoEditorTextStyle"
+        },
+        "VideoEditorTimedEffect": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Id"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "flash",
+                "whip-pan",
+                "light-leak",
+                "spin-blur",
+                "zoom",
+                "blur"
+              ],
+              "title": "Kind"
+            },
+            "startUs": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Startus"
+            },
+            "durationUs": {
+              "type": "integer",
+              "exclusiveMinimum": 0.0,
+              "title": "Durationus"
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "left",
+                "right",
+                "up",
+                "down"
+              ],
+              "title": "Direction",
+              "default": "left"
+            },
+            "easing": {
+              "type": "string",
+              "enum": [
+                "linear",
+                "ease-in",
+                "ease-out",
+                "ease-in-out"
+              ],
+              "title": "Easing",
+              "default": "linear"
+            },
+            "progressStart": {
+              "type": "number",
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Progressstart",
+              "default": 0
+            },
+            "progressEnd": {
+              "type": "number",
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Progressend",
+              "default": 1
+            }
+          },
+          "type": "object",
+          "required": [
+            "id",
+            "kind",
+            "startUs",
+            "durationUs"
+          ],
+          "title": "VideoEditorTimedEffect",
+          "description": "A single-clip visual pulse, timed without splitting or resampling its source."
+        },
+        "VideoEditorTimelineBatchIn": {
+          "properties": {
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Expectedrevision"
+            },
+            "requestId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 8,
+              "title": "Requestid"
+            },
+            "operations": {
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/AddTrackOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ClipMergeOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/UpdateSettingsOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SetAssetOrganizationOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/UpdateTrackOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RemoveTrackOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ReorderTrackOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AddClipOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/UpdateClipOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ClipIdOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/MoveClipOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/TrimClipOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SplitClipOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SetClipSpeedOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AlignAudioSeamOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SetAudioTransitionOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RestoreClipStatesOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/LinkClipsOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SeparateClipOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/KeyframeOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SetTransitionOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AddTransitionOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/UpdateTransitionOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RemoveTransitionOperation"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "type",
+                  "mapping": {
+                    "addClip": "#/components/schemas/AddClipOperation",
+                    "addKeyframe": "#/components/schemas/KeyframeOperation",
+                    "addTrack": "#/components/schemas/AddTrackOperation",
+                    "addTransition": "#/components/schemas/AddTransitionOperation",
+                    "alignAudioSeam": "#/components/schemas/AlignAudioSeamOperation",
+                    "applyClipMerge": "#/components/schemas/ClipMergeOperation",
+                    "duplicateClip": "#/components/schemas/ClipIdOperation",
+                    "linkClips": "#/components/schemas/LinkClipsOperation",
+                    "moveClip": "#/components/schemas/MoveClipOperation",
+                    "removeClip": "#/components/schemas/ClipIdOperation",
+                    "removeKeyframe": "#/components/schemas/KeyframeOperation",
+                    "removeTrack": "#/components/schemas/RemoveTrackOperation",
+                    "removeTransition": "#/components/schemas/RemoveTransitionOperation",
+                    "reorderTrack": "#/components/schemas/ReorderTrackOperation",
+                    "restoreClipStates": "#/components/schemas/RestoreClipStatesOperation",
+                    "rippleDelete": "#/components/schemas/ClipIdOperation",
+                    "separateClip": "#/components/schemas/SeparateClipOperation",
+                    "setAssetOrganization": "#/components/schemas/SetAssetOrganizationOperation",
+                    "setAudioTransition": "#/components/schemas/SetAudioTransitionOperation",
+                    "setClipSpeed": "#/components/schemas/SetClipSpeedOperation",
+                    "setTransition": "#/components/schemas/SetTransitionOperation",
+                    "splitClip": "#/components/schemas/SplitClipOperation",
+                    "trimClip": "#/components/schemas/TrimClipOperation",
+                    "undoClipMerge": "#/components/schemas/ClipMergeOperation",
+                    "unlinkClips": "#/components/schemas/ClipIdOperation",
+                    "updateClip": "#/components/schemas/UpdateClipOperation",
+                    "updateKeyframe": "#/components/schemas/KeyframeOperation",
+                    "updateSettings": "#/components/schemas/UpdateSettingsOperation",
+                    "updateTrack": "#/components/schemas/UpdateTrackOperation",
+                    "updateTransition": "#/components/schemas/UpdateTransitionOperation"
+                  }
+                }
+              },
+              "type": "array",
+              "maxItems": 200,
+              "minItems": 1,
+              "title": "Operations"
+            }
+          },
+          "type": "object",
+          "required": [
+            "expectedRevision",
+            "requestId",
+            "operations"
+          ],
+          "title": "VideoEditorTimelineBatchIn"
+        },
+        "VideoEditorTimelineDocument": {
+          "properties": {
+            "schemaVersion": {
+              "type": "string",
+              "const": "1.0",
+              "title": "Schemaversion",
+              "default": "1.0"
+            },
+            "settings": {
+              "$ref": "#/components/schemas/VideoEditorProjectSettings"
+            },
+            "assetOrganization": {
+              "$ref": "#/components/schemas/VideoEditorAssetOrganization"
+            },
+            "transitions": {
+              "items": {
+                "$ref": "#/components/schemas/VideoEditorTimelineTransition"
+              },
+              "type": "array",
+              "title": "Transitions"
+            },
+            "tracks": {
+              "items": {
+                "$ref": "#/components/schemas/VideoEditorTrack"
+              },
+              "type": "array",
+              "title": "Tracks"
+            }
+          },
+          "type": "object",
+          "title": "VideoEditorTimelineDocument"
+        },
+        "VideoEditorTimelineOut": {
+          "properties": {
+            "projectId": {
+              "type": "string",
+              "title": "Projectid"
+            },
+            "revision": {
+              "type": "integer",
+              "title": "Revision"
+            },
+            "document": {
+              "$ref": "#/components/schemas/VideoEditorTimelineDocument"
+            },
+            "updatedAt": {
+              "type": "string",
+              "title": "Updatedat"
+            }
+          },
+          "type": "object",
+          "required": [
+            "projectId",
+            "revision",
+            "document",
+            "updatedAt"
+          ],
+          "title": "VideoEditorTimelineOut"
+        },
+        "VideoEditorTimelineTransition": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Id"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "crossfade",
+                "fade-black",
+                "fade-white",
+                "wipe",
+                "wipe-left",
+                "wipe-right",
+                "zoom",
+                "blur",
+                "spin-blur",
+                "whip-pan",
+                "light-leak",
+                "flash",
+                "eyelid",
+                "page-curl",
+                "audio-crossfade",
+                "audio-equal-power",
+                "audio-dip",
+                "audio-filter-sweep"
+              ],
+              "title": "Kind"
+            },
+            "durationUs": {
+              "type": "integer",
+              "maximum": 10000000.0,
+              "exclusiveMinimum": 0.0,
+              "title": "Durationus"
+            },
+            "placement": {
+              "type": "string",
+              "const": "between",
+              "title": "Placement",
+              "default": "between"
+            },
+            "fromClipId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Fromclipid"
+            },
+            "toClipId": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Toclipid"
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "left",
+                "right",
+                "up",
+                "down",
+                "in",
+                "out"
+              ],
+              "title": "Direction",
+              "default": "left"
+            },
+            "easing": {
+              "type": "string",
+              "enum": [
+                "linear",
+                "ease-in",
+                "ease-out",
+                "ease-in-out"
+              ],
+              "title": "Easing",
+              "default": "linear"
+            }
+          },
+          "type": "object",
+          "required": [
+            "id",
+            "kind",
+            "durationUs",
+            "fromClipId",
+            "toClipId"
+          ],
+          "title": "VideoEditorTimelineTransition",
+          "description": "Seam transition between visual clips or overlapping audio clips."
+        },
+        "VideoEditorTrack": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Id"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "visual",
+                "audio",
+                "mixed"
+              ],
+              "title": "Kind"
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Name"
+            },
+            "order": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Order"
+            },
+            "locked": {
+              "type": "boolean",
+              "title": "Locked",
+              "default": false
+            },
+            "hidden": {
+              "type": "boolean",
+              "title": "Hidden",
+              "default": false
+            },
+            "muted": {
+              "type": "boolean",
+              "title": "Muted",
+              "default": false
+            },
+            "clips": {
+              "items": {
+                "$ref": "#/components/schemas/VideoEditorClip"
+              },
+              "type": "array",
+              "title": "Clips"
+            }
+          },
+          "type": "object",
+          "required": [
+            "id",
+            "kind",
+            "name",
+            "order"
+          ],
+          "title": "VideoEditorTrack"
+        },
+        "VideoEditorTransform": {
+          "properties": {
+            "x": {
+              "type": "number",
+              "title": "X",
+              "default": 960
+            },
+            "y": {
+              "type": "number",
+              "title": "Y",
+              "default": 540
+            },
+            "anchor": {
+              "type": "string",
+              "enum": [
+                "center",
+                "topLeft",
+                "bottomCenter"
+              ],
+              "title": "Anchor",
+              "default": "center"
+            },
+            "scaleX": {
+              "type": "number",
+              "maximum": 20.0,
+              "minimum": 0.01,
+              "title": "Scalex",
+              "default": 1
+            },
+            "scaleY": {
+              "type": "number",
+              "maximum": 20.0,
+              "minimum": 0.01,
+              "title": "Scaley",
+              "default": 1
+            },
+            "rotation": {
+              "type": "number",
+              "maximum": 3600.0,
+              "minimum": -3600.0,
+              "title": "Rotation",
+              "default": 0
+            },
+            "opacity": {
+              "type": "number",
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Opacity",
+              "default": 1
+            },
+            "brightness": {
+              "type": "number",
+              "maximum": 2.0,
+              "minimum": 0.0,
+              "title": "Brightness",
+              "default": 1
+            }
+          },
+          "type": "object",
+          "title": "VideoEditorTransform"
+        },
+        "VideoEditorTransition": {
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "cut",
+                "crossfade",
+                "fade-black",
+                "fade-white",
+                "wipe",
+                "wipe-left",
+                "wipe-right",
+                "zoom",
+                "blur",
+                "spin-blur",
+                "whip-pan",
+                "light-leak",
+                "flash",
+                "eyelid",
+                "page-curl",
+                "audio-crossfade"
+              ],
+              "title": "Kind"
+            },
+            "durationUs": {
+              "type": "integer",
+              "maximum": 10000000.0,
+              "minimum": 0.0,
+              "title": "Durationus"
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "left",
+                "right",
+                "up",
+                "down",
+                "in",
+                "out"
+              ],
+              "title": "Direction",
+              "default": "left"
+            },
+            "easing": {
+              "type": "string",
+              "enum": [
+                "linear",
+                "ease-in",
+                "ease-out",
+                "ease-in-out"
+              ],
+              "title": "Easing",
+              "default": "linear"
+            }
+          },
+          "type": "object",
+          "required": [
+            "kind",
+            "durationUs"
+          ],
+          "title": "VideoEditorTransition",
+          "description": "Clip-local edge transition (fade / wipe / flash on a single clip)."
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://api.example.invalid",
+        "description": "替换为对应 Core 或工坊的实际服务地址"
+      }
+    ]
+  }
+}

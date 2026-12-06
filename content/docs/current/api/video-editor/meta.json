@@ -1,0 +1,10 @@
+{
+  "title": "视频剪辑工坊 API",
+  "pages": [
+    "index",
+    "projects",
+    "timeline",
+    "assets",
+    "render"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "会话与状态",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-get-v1-session",
+    "endpoint-post-v1-session",
+    "endpoint-get-v1-state",
+    "endpoint-post-v1-session-local"
+  ]
+}

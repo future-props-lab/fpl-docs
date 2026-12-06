@@ -1,0 +1,187 @@
+---
+title: UML 接口与时序
+description: 用类图划分端口和实现，用时序图约定调用、重放与冲突分支。
+---
+
+图示对应[固定源码基线](./architecture.mdx#源码基线)。
+
+## 什么时候使用 UML
+
+| 要确认的事情 | 图的类型 | 图上需要写清楚 |
+| --- | --- | --- |
+| 哪个类调用哪个接口，谁实现接口 | 类图 `classDiagram` | 类名、关键方法、接口、实现与依赖关系 |
+| 一次请求怎样成功、重放或失败 | 时序图 `sequenceDiagram` | 调用方法、返回值、条件分支和事务边界 |
+| 一个对象允许哪些状态变化 | 状态图 `stateDiagram-v2` | 状态、触发条件和终止状态；对应实际状态枚举 |
+
+系统、仓库和进程关系仍从[架构与代码地图](./architecture.mdx)进入。下面的类图省略不参与当前用例的方法；方法参数名按 Python 源码书写，HTTP 字段别名以 API 参考为准。`<<interface>>` 表示 Python `Protocol`；虚线空心三角表示按结构满足该协议，不表示源码里显式继承了它。
+
+## 视频时间线：接口与实现
+
+`EditTimeline` 接收两个端口：`TimelineEdits` 提供当前文档、回执和原子提交，`TimelineAssets` 提供素材事实与写入准入。规则开发者可以传入内存实现，不必启动数据库或素材服务。
+
+```mermaid
+classDiagram
+    direction TB
+    accTitle: 视频时间线端口与实现
+    accDescr: EditTimeline 依赖 TimelineEdits 和 TimelineAssets。VideoEditorTimelines 满足前者并继承 VideoTimelineRead，TimelineMedia 满足后者。
+    class EditTimeline {
+        +TimelineEdits store
+        +TimelineAssets assets
+        +execute(project, command)
+    }
+    class TimelineEdits {
+        <<interface>>
+        +get(project) VideoEditorTimelineOut
+        +replay(project, command) Optional~VideoEditorTimelineOut~
+        +contexts(project, command, assets) dict
+        +commit(project, command, document) VideoEditorTimelineOut
+    }
+    class TimelineAssets {
+        <<interface>>
+        +describe(project, ids) dict
+        +guard_write(project) None
+    }
+    class VideoTimelineRead {
+        +get(project_id)
+    }
+    class VideoEditorTimelines {
+        +apply(project_id, body, assets)
+        +replay(project_id, body)
+        +contexts(project_id, body, assets)
+        +commit(project_id, body, document)
+    }
+    class TimelineMedia {
+        +describe(project_id, ids)
+        +guard_write(project_id)
+    }
+    EditTimeline --> TimelineEdits : store
+    EditTimeline --> TimelineAssets : assets
+    TimelineEdits <|.. VideoEditorTimelines : 结构实现
+    TimelineAssets <|.. TimelineMedia : 结构实现
+    VideoTimelineRead <|-- VideoEditorTimelines
+```
+
+源码：[端口与用例](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/use_cases/edit_timeline.py)、[时间线写入](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/timeline.py)、[读取基类](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/timeline_read.py)、[素材适配](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/timeline_media.py)。
+
+| 可分配的组件 | 交付接口 | 联调约束 |
+| --- | --- | --- |
+| 时间线规则 | `EditTimeline.execute` | 先重放，再检查版本；规则变换后校验素材事实 |
+| 存储适配 | `TimelineEdits` | CAS 和回执同时提交；重放返回当前快照 |
+| 素材适配 | `TimelineAssets` | 只提供受授权的素材事实；提交前检查写入条件 |
+
+完整组件和渲染链见[视频剪辑工坊](./video-components.mdx)；HTTP 字段见[视频剪辑 API](../api/video-editor/index.mdx)。
+
+## 录音标注：业务端口与存储边界
+
+`EditDocument` 只依赖 `DocumentEdits`。真正实现该端口的是 `SqlDocumentEdits`；它调用 `ProjectRecords` 读写文档，并把操作回执与文档更新放进同一事务。`ProjectRecords` 本身不直接实现这组编辑端口。
+
+```mermaid
+classDiagram
+    direction TB
+    accTitle: 录音标注文档编辑接口
+    accDescr: EditDocument 使用 DocumentEdits 协议；SqlDocumentEdits 实现协议并调用 ProjectRecords，负责同事务回执与提交。
+    class EditDocument {
+        +DocumentEdits store
+        +execute(project_id, command) AudioAnnotationDocumentOut
+    }
+    class DocumentEdits {
+        <<interface>>
+        +load(project_id) AudioAnnotationDocumentOut
+        +replay(project_id, command) Optional~AudioAnnotationDocumentOut~
+        +commit(project_id, command, candidate) AudioAnnotationDocumentOut
+    }
+    class SqlDocumentEdits {
+        +ProjectRecords projects
+        +receipt_key(project_id, command)
+        +load(project_id)
+        +replay(project_id, command)
+        +commit(project_id, command, candidate)
+    }
+    class ProjectRecords {
+        +get_document(project_id)
+        +put_document(project_id, body, commit)
+    }
+    EditDocument --> DocumentEdits : store
+    DocumentEdits <|.. SqlDocumentEdits : 结构实现
+    SqlDocumentEdits --> ProjectRecords : projects
+```
+
+源码：[端口与用例](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/use_cases/edit_document.py)、[SqlDocumentEdits](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/storage/document_edits.py)、[ProjectRecords](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/storage/projects.py)、[装配入口](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/assembly/annotation.py)。
+
+## 录音标注：编辑、重放与冲突
+
+下面展开 `EditDocument.execute` 内部委托的 `apply_revisioned_command`。图中的“编辑协调函数”和“变换函数”是函数参与者，其他参与者是对象；箭头表示实际调用顺序。`request_id` 相同且输入一致时返回保存的**原结果**，与视频时间线返回当前快照的语义不同。
+
+```mermaid
+sequenceDiagram
+    accTitle: 标注文档的版本化编辑时序
+    accDescr: 先读取并查重放，再判断版本；新编辑经过规则变换、CAS 和同事务回执。CAS 竞争失败后再次检查回执。
+    autonumber
+    participant U as EditDocument
+    participant C as apply_revisioned_command
+    participant S as SqlDocumentEdits
+    participant P as ProjectRecords
+    participant R as transform
+    U->>C: store, project_id, command, transform
+    C->>S: load(project_id)
+    S->>P: get_document(project_id)
+    P-->>S: current
+    S-->>C: current
+    C->>S: replay(project_id, command)
+    S-->>C: saved 或 None
+    alt 已有相同请求的回执
+        C-->>U: saved（原结果）
+    else 无回执且版本不匹配
+        C-->>U: RevisionConflictError
+    else 无回执且版本匹配
+        C->>R: transform(current, command)
+        R-->>C: candidate
+        C->>S: commit(project_id, command, candidate)
+        S->>P: put_document(..., commit=False)
+        alt CAS 成功
+            P-->>S: result
+            Note over S,P: 同一 session 中更新文档、记录回执
+            S->>S: record(..., result) + session.commit()
+            S-->>C: result
+            C-->>U: result
+        else CAS 竞争失败
+            P-->>S: RevisionConflictError（已回滚）
+            S->>S: replay(project_id, command)
+            alt 相同请求已被另一调用提交
+                S-->>C: saved
+                C-->>U: saved
+            else 仍无回执
+                S-->>C: RevisionConflictError
+                C-->>U: RevisionConflictError
+            end
+        end
+    end
+```
+
+源码：[协调算法](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/runtime/revisioned_commands.py)、[提交与回执](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/storage/document_edits.py)。
+
+图中省略了失败的展开：读取失败立即退出；复用 `request_id` 但改变输入会产生幂等冲突；规则校验失败不进入提交；存储提交中的其他异常和取消会回滚。测试至少分别覆盖这些分支，不能只以正常路径返回成功作为验收。
+
+进一步阅读[录音标注组件](./annotation-components.mdx)、[录音标注 API](../api/audio-annotation/index.mdx)与[组件任务单模板](./component-collaboration.mdx#组件任务单模板)。
+
+## 在文档中维护 UML
+
+在 MDX 页面直接写 `mermaid` 代码块，Fumadocs 会把它交给本站的 Mermaid 渲染组件。类图、时序图和状态图使用同一个入口；不需要上传截图。
+
+````md
+```mermaid
+classDiagram
+    accTitle: 你的组件名称
+    accDescr: 用一句话说明接口与实现关系
+    class Reader {
+        <<interface>>
+        +read(id) Snapshot
+    }
+    class SqlReader
+    Reader <|.. SqlReader : 结构实现
+```
+````
+
+以上 `Reader` 是编写语法的示例，不属于 FPL 的现有 API。接口变化时，同步更新图和验收条件。
+
+语法参考：[Mermaid 类图](https://mermaid.js.org/syntax/classDiagram.html)、[时序图](https://mermaid.js.org/syntax/sequenceDiagram.html)、[状态图](https://mermaid.js.org/syntax/stateDiagram.html)。

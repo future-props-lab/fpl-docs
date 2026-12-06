@@ -1,0 +1,20 @@
+{
+  "title": "项目与剧情编辑",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-get-v1-galgame-workshop-projects",
+    "endpoint-post-v1-galgame-workshop-projects",
+    "endpoint-get-v1-galgame-workshop-projects-project-id",
+    "endpoint-get-v1-galgame-workshop-projects-project-id-story",
+    "endpoint-put-v1-galgame-workshop-projects-project-id-story",
+    "endpoint-patch-v1-galgame-workshop-projects-project-id-story-edits",
+    "endpoint-patch-v1-galgame-workshop-projects-project-id-story-dialogue",
+    "endpoint-patch-v1-galgame-workshop-projects-project-id-story-stage-expression",
+    "endpoint-post-v1-galgame-workshop-projects-project-id-story-operations",
+    "endpoint-post-v1-galgame-workshop-projects-project-id-open-folder",
+    "endpoint-post-v1-galgame-workshop-projects-project-id-story-import",
+    "endpoint-patch-v1-galgame-workshop-projects-project-id",
+    "endpoint-delete-v1-galgame-workshop-projects-project-id",
+    "endpoint-get-v1-galgame-workshop-projects-project-id-story-report"
+  ]
+}

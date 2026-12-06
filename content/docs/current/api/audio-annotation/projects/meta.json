@@ -1,0 +1,15 @@
+{
+  "title": "项目与标注文档",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-get-v1-audio-annotation-projects",
+    "endpoint-post-v1-audio-annotation-projects",
+    "endpoint-post-v1-audio-annotation-imports",
+    "endpoint-get-v1-audio-annotation-projects-project-id",
+    "endpoint-patch-v1-audio-annotation-projects-project-id",
+    "endpoint-delete-v1-audio-annotation-projects-project-id",
+    "endpoint-get-v1-audio-annotation-projects-project-id-document",
+    "endpoint-put-v1-audio-annotation-projects-project-id-document",
+    "endpoint-post-v1-audio-annotation-projects-project-id-document-operations"
+  ]
+}

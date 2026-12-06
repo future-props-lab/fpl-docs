@@ -1,0 +1,124 @@
+---
+title: 录音标注工坊字段参考
+description: 按实际迁移核对字段、默认值、键、约束和索引。
+---
+
+共 **6 张表、44 个字段**。依据 `audio-annotation/internal/schema/legacy.json`，将迁移顺序应用到临时 SQLite 后提取，不读取用户业务数据。
+
+<div className="document-link-list">
+<Card title="返回设计说明" href="../annotation/index.mdx" description="音频片段、说话人与字幕。" />
+<Card title="源码与版本依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
+</div>
+
+<DocumentNote title="字段阅读约定">
+
+下表的“声明”只列 SQL 中的约束。未声明默认值不等于默认空字符串；SQLite 的非整数主键也不能一律推断为 `NOT NULL`。JSON 内部字段由文档 schema 约束，不是独立 SQL 列。
+
+</DocumentNote>
+
+## 表索引
+
+- [annotation_import_receipts](#annotation_import_receipts)
+- [annotation_reference_mutations](#annotation_reference_mutations)
+- [audio_annotation_documents](#audio_annotation_documents)
+- [audio_annotation_projects](#audio_annotation_projects)
+- [audio_annotation_waveforms](#audio_annotation_waveforms)
+- [project_operation_receipts](#project_operation_receipts)
+
+## annotation_import_receipts
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `run_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `dataset` | `VARCHAR(64)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 3 列 | 未声明 |
+| `batch_id` | `VARCHAR(36)` | NOT NULL；主键第 4 列 | 未声明 |
+| `receipt` | `JSON` | NOT NULL | 未声明 |
+
+## annotation_reference_mutations
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `request_id` | `VARCHAR(128)` | NOT NULL；主键第 2 列 | 未声明 |
+| `change_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `change` | `JSON` | NOT NULL | 未声明 |
+| `authority` | `TEXT` | NOT NULL | 未声明 |
+| `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
+| `asset_intent_id` | `VARCHAR(128)` | — | 未声明 |
+| `resource_revision` | `INTEGER` | — | 未声明 |
+| `deleted` | `BOOLEAN` | NOT NULL | 未声明 |
+| `delivered_result` | `JSON` | — | 未声明 |
+| `created_at` | `DATETIME` | NOT NULL | 未声明 |
+| `updated_at` | `DATETIME` | NOT NULL | 未声明 |
+
+索引：`CREATE INDEX ix_annotation_reference_mutations_state     ON annotation_reference_mutations (state)`。
+
+## audio_annotation_documents
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `project_id` | `VARCHAR(36)` | 主键第 1 列 | 未声明 |
+| `schema_version` | `VARCHAR(16)` | NOT NULL | `'1.0'` |
+| `speakers` | `JSON` | NOT NULL | `'[]'` |
+| `custom_emotions` | `JSON` | NOT NULL | `'[]'` |
+| `segments` | `JSON` | NOT NULL | `'[]'` |
+| `revision` | `INTEGER` | NOT NULL | `0` |
+| `updated_at` | `TIMESTAMP` | NOT NULL | `CURRENT_TIMESTAMP` |
+
+外键：`project_id` → `audio_annotation_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+
+检查约束：`schema_version = '1.0'`。
+
+检查约束：`revision >= 0`。
+
+## audio_annotation_projects
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `id` | `VARCHAR(36)` | 主键第 1 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `asset_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `title` | `VARCHAR(120)` | NOT NULL | 未声明 |
+| `duration_ms` | `INTEGER` | NOT NULL | 未声明 |
+| `revision` | `INTEGER` | NOT NULL | `0` |
+| `created_at` | `TIMESTAMP` | NOT NULL | `CURRENT_TIMESTAMP` |
+| `updated_at` | `TIMESTAMP` | NOT NULL | `CURRENT_TIMESTAMP` |
+
+检查约束：`length(trim(title)) BETWEEN 1 AND 120`。
+
+检查约束：`duration_ms > 0 AND duration_ms <= 3600000`。
+
+检查约束：`revision >= 0`。
+
+索引：`CREATE INDEX ix_audio_annotation_projects_asset   ON audio_annotation_projects(asset_id)`。
+
+索引：`CREATE INDEX ix_audio_annotation_projects_account_updated   ON audio_annotation_projects(owner_user_id, updated_at DESC, created_at DESC)`。
+
+## audio_annotation_waveforms
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `project_id` | `VARCHAR(36)` | 主键第 1 列 | 未声明 |
+| `duration_ms` | `INTEGER` | NOT NULL | 未声明 |
+| `peaks` | `JSON` | NOT NULL | `'[]'` |
+| `revision` | `INTEGER` | NOT NULL | `0` |
+| `updated_at` | `TIMESTAMP` | NOT NULL | `CURRENT_TIMESTAMP` |
+
+外键：`project_id` → `audio_annotation_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+
+检查约束：`duration_ms > 0 AND duration_ms <= 3600000`。
+
+检查约束：`revision >= 0`。
+
+## project_operation_receipts
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `resource_kind` | `VARCHAR(40)` | NOT NULL；主键第 2 列 | 未声明 |
+| `resource_id` | `VARCHAR(64)` | NOT NULL；主键第 3 列 | 未声明 |
+| `request_id` | `VARCHAR(64)` | NOT NULL；主键第 4 列 | 未声明 |
+| `fingerprint` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `result` | `JSON` | NOT NULL | 未声明 |
+| `created_at` | `DATETIME` | NOT NULL | 未声明 |

@@ -1,0 +1,17 @@
+{
+  "title": "笔记与修订",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-get-v1-thought-workshop-notes",
+    "endpoint-get-v1-thought-workshop-notes-note-id",
+    "endpoint-get-v1-thought-workshop-notes-note-id-history",
+    "endpoint-get-v1-thought-workshop-notes-note-id-history-history-id",
+    "endpoint-post-v1-thought-workshop-notes",
+    "endpoint-post-v1-thought-workshop-notes-note-id-duplicate",
+    "endpoint-put-v1-thought-workshop-notes-note-id",
+    "endpoint-post-v1-thought-workshop-notes-note-id-operations",
+    "endpoint-post-v1-thought-workshop-notes-note-id-history-history-id-restore",
+    "endpoint-delete-v1-thought-workshop-notes-note-id",
+    "endpoint-post-v1-thought-workshop-notes-note-id-restore"
+  ]
+}

@@ -1,0 +1,120 @@
+---
+title: 视频剪辑工坊组件与调用链
+description: 时间线编辑端口、素材准备、精确预览、渲染任务与片段交接。
+---
+
+对应 `video-editor` 的[固定源码基线](./architecture.mdx#源码基线)。全部业务操作及字段见[视频剪辑 API](../api/video-editor/index.mdx)。时间线 JSON 使用驼峰字段，文档中的 Python 属性名不能直接拿来构造 HTTP 请求。
+
+<Tabs items={["组件与职责", "接口与调用链", "协作与验证"]} updateAnchor>
+
+<Tab value="组件与职责" id="dev-1" keepMounted>
+
+## 组件依赖图
+
+<ArchitectureDiagram id="video-components" />
+
+
+
+## 组件地图
+
+| 组件 | 入口 | 输入输出 / 状态 |
+| --- | --- | --- |
+| 项目 | [VideoEditorProjects](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/projects.py#L86) | 项目创建、列表、属性及删除 |
+| 时间线规则 | [EditTimeline](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/use_cases/edit_timeline.py#L41) | 批量编辑命令 → 校验后的时间线 |
+| 时间线存储 | [VideoEditorTimelines](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/timeline.py#L21) | CAS、操作回执与 timeline revision |
+| 素材事实 | [TimelineMedia](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/timeline_media.py#L15) | 素材归属、可用性和写入条件 |
+| 素材导入 / 派生 | [AssetIntakes](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/asset_intake.py#L25)、[MediaDelivery](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/media_delivery.py#L17) | 上传意图、原件和派生素材交付 |
+| 精确帧请求 | [FrameRequests](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/frame_requests.py#L35) | 时间线版本、时间点与资源 → 对应预览帧 |
+| 成片准入 | [VideoRenderPreflight](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/render_preflight.py#L23)、[RenderRequests](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/render_requests.py#L23) | 预检指纹、冻结时间线与导出任务 |
+| 渲染交付 | [RenderDelivery](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/render_delivery.py#L26) | 发送、回执、状态与输出入库 |
+| 临时预览 | [PreviewRenders](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/preview_renders.py#L48) | 预览任务及缓存生命周期，独立于正式成片 |
+| 片段交接 | [SegmentRequests](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/handoffs/segment_requests.py#L28)、[SegmentDelivery](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/handoffs/segment_handoff_delivery.py#L32) | 片段选择、目标、交付决策和回执 |
+| 项目快照 | [SnapshotExports](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/snapshot_exports.py#L49)、[SnapshotImports](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/snapshot_imports.py#L87) | 时间线与原件的可校验归档，不共享数据库路径 |
+
+装配由 [create_app](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/assembly/application/application.py#L153) 完成；领域逻辑不应自行启动另一个 Core 或渲染服务。
+
+</Tab>
+
+<Tab value="接口与调用链" id="dev-2" keepMounted>
+
+## 可独立实现的时间线接口
+
+查看[时间线端口 UML 类图](./uml.mdx#视频时间线接口与实现)，按接口和适配器划分开发任务。
+
+[edit_timeline.py](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/use_cases/edit_timeline.py) 定义两个 Protocol：
+
+| 端口 | 方法 | 契约 |
+| --- | --- | --- |
+| `TimelineEdits` | `get(project)` | 返回 `VideoEditorTimelineOut` |
+| `TimelineEdits` | `replay(project, command)` | 核对原命令；已接受时返回当前时间线快照 |
+| `TimelineEdits` | `contexts(project, command, assets)` | 提供合并、剪辑等操作需要的上下文 |
+| `TimelineEdits` | `commit(project, command, document)` | 原子 CAS 与回执写入 |
+| `TimelineAssets` | `describe(project, ids)` | 返回 `dict[str, TimelineAsset]`，含素材事实 |
+| `TimelineAssets` | `guard_write(project)` | 在写入前确认素材与项目允许变化 |
+
+```python
+# 业务规则只依赖端口，测试可替换 store 和 assets。
+editor = EditTimeline(store, assets)
+result = await editor.execute(project_id, command)
+```
+
+HTTP 输入 `VideoEditorTimelineBatchIn` 使用 **`expectedRevision`、`requestId`、`operations`**，操作项以 `type` 区分。完整联合类型见 [timeline schema](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/schemas/timeline.py)。
+
+
+## 编辑调用链
+
+```text
+时间线页面 → POST /projects/{project_id}/timeline/operations
+  → apply_timeline_operations → VideoEditorTimelines.apply
+  → EditTimeline.execute
+      get → replay → revision 检查 → contexts
+      → apply_operations → validate_timeline
+      → 素材事实校验 → guard_write → commit
+  → VideoEditorTimelineOut
+```
+
+重放行为需要特别注意：相同请求确认的是原操作，但返回的是**当前快照**，可能已经包含后续编辑；操作账本的 `result_revision` 与当前返回的 `revision` 不一定相等。复用 `requestId` 改变原输入会产生 `request_id_reused`。
+
+源码：[HTTP handler](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/transport/website/timeline.py#L19)、[replay](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/python/fpl_video/editor/timeline.py#L25)。
+
+
+## 成片预检与交付链
+
+<ArchitectureDiagram id="video-render" />
+
+```text
+renders/preflight → ready + fingerprint + 范围信息
+  → POST renders：expectedRevision + previewFingerprint + requestId
+  → RenderRequests.create
+      再做预检 → 比较 fingerprint
+      → 固定时间线、素材摘要、预设和区间
+      → 同时写业务任务与 VideoRenderDispatch
+  → RenderDelivery → 渲染组件 → 状态 / 输出交付
+  → GET renders/{task_id}
+```
+
+`preview_stale` 表示预检已过期，`render_not_ready` 表示输入未达到导出条件。正式导出不能仅依赖浏览器里缓存的时间线，也不能用临时预览任务代替成片回执。原件、代理素材、精确帧和成片都应沿用同一时间线语义，但拥有不同生命周期。
+
+片段交接则经 `SegmentRequests` 和 `SegmentDelivery` 保存目标与决策，下载入口见 API。Galgame / 其他工坊到 Video 的 peer 路由是受授权的跨应用协议，不是普通浏览器端口。
+
+</Tab>
+
+<Tab value="协作与验证" id="dev-3" keepMounted>
+
+## 前端组件与开发任务
+
+应用壳为 [VideoApplication](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/web/src/app/entries/VideoApplication.tsx)，模块入口 [module.ts](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/web/src/features/video-editor/module.ts)，请求封装 [api.ts](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/web/src/features/video-editor/api.ts)。
+
+| 可分配任务 | 负责范围 | 联调重点 |
+| --- | --- | --- |
+| 时间线交互 | 前端命令构造、选择和撤销；后端编辑规则 | 字段别名、单位、CAS、原请求重放 |
+| 素材导入 | AssetIntakes / MediaDelivery / 素材列表 | 原件接收、代理未就绪、引用仍被使用 |
+| 预览 | FrameRequests / PreviewRenders / 播放器 | 精确时间点、版本变化、缓存清理 |
+| 导出与交接 | RenderRequests / RenderDelivery / SegmentDelivery | 预检失效、断连、取消、输出核对 |
+
+已有回归入口 [test_editor.py](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/tests/test_editor.py)、[test_boundary.py](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/tests/test_boundary.py)、[test_storage.py](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/tests/test_storage.py)。根目录命令：`pnpm test:python`、`pnpm test:plugin`、`pnpm build:web`。真实渲染验收需保留输入时间线、预检指纹与输出文件，不能只检查 HTTP 返回成功。
+
+
+</Tab>
+
+</Tabs>

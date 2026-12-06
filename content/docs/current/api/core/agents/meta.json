@@ -1,0 +1,9 @@
+{
+  "title": "代码智能体",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-get-v1-code-agents",
+    "endpoint-post-v1-code-agents-detect",
+    "endpoint-post-v1-code-agents-agent-id-enable"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "录音标注导入",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-post-v1-galgame-workshop-projects-project-id-annotation-imports-preview",
+    "endpoint-post-v1-galgame-workshop-projects-project-id-annotation-imports",
+    "endpoint-get-v1-galgame-workshop-projects-project-id-annotation-imports-import-id"
+  ]
+}

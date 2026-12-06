@@ -1,0 +1,12 @@
+{
+  "title": "语音转录与对白匹配",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-get-v1-galgame-workshop-projects-project-id-assets-asr-settings",
+    "endpoint-patch-v1-galgame-workshop-projects-project-id-assets-asr-settings",
+    "endpoint-post-v1-galgame-workshop-projects-project-id-assets-asr-transcriptions",
+    "endpoint-get-v1-galgame-workshop-projects-project-id-assets-asr-transcriptions",
+    "endpoint-patch-v1-galgame-workshop-projects-project-id-assets-asset-id-transcript",
+    "endpoint-post-v1-galgame-workshop-projects-project-id-assets-asr-match-dialogue"
+  ]
+}

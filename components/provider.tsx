@@ -3,9 +3,10 @@ import SearchDialog from '@/components/search';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import { type ReactNode } from 'react';
 import { defineTranslations } from 'fumadocs-core/i18n';
+import { openapiTranslations } from 'fumadocs-openapi/i18n';
 import { uiTranslations, i18nProvider } from 'fumadocs-ui/i18n';
 
-const translations = defineTranslations().extend(uiTranslations()).add({
+const translations = defineTranslations().extend(uiTranslations()).extend(openapiTranslations()).add({
   "Back to Home(404 not found page)": "返回首页",
   "Close Search(search dialog)(aria-label)": "关闭搜索",
   "Close Sidebar(aria-label)": "关闭侧栏",
@@ -46,6 +47,49 @@ const translations = defineTranslations().extend(uiTranslations()).add({
   "Toggle Menu(home layout header)(aria-label)": "切换菜单",
   "Toggle Theme(theme switcher)(aria-label)": "切换主题",
   "View as Markdown(page actions)": "查看 Markdown",
+  "Prop(type table)": "字段",
+  "Type(type table)": "类型",
+  "Default(type table)": "默认值",
+  "Parameters(type table)": "参数",
+  "Returns(type table)": "返回值",
+  "Authorization(operation page)": "鉴权",
+  "Path Parameters(operation page)": "路径参数",
+  "Query Parameters(operation page)": "查询参数",
+  "Header Parameters(operation page)": "请求头",
+  "Cookie Parameters(operation page)": "Cookie 参数",
+  "Request Body(operation page)": "请求体",
+  "Response Body(operation page)": "响应体",
+  "Example Request(operation page)": "请求示例",
+  "Example Requests(operation page)": "请求示例",
+  "Example Response(operation page)": "响应示例",
+  "Example request(operation page)": "请求示例",
+  "Example(operation page)": "示例",
+  "Schema(operation page)": "数据结构",
+  "Code language(operation page)": "示例语言",
+  "Response status(operation page)": "响应状态",
+  "Media type(operation page)": "内容类型",
+  "Default(operation page)": "默认",
+  "Empty(operation page)": "无内容",
+  "Deprecated(operation page)": "已弃用",
+  "Security scheme(operation page)": "鉴权方式",
+  "Callbacks(operation page)": "回调",
+  "Properties(schema UI)": "字段",
+  "Filter Properties(schema UI)": "筛选字段",
+  "No property matching(schema UI)": "没有匹配字段",
+  "Default(schema UI)": "默认值",
+  "Example(schema UI)": "示例",
+  "Format(schema UI)": "格式",
+  "Items(schema UI)": "元素",
+  "Length(schema UI)": "长度",
+  "Range(schema UI)": "范围",
+  "Match(schema UI)": "匹配规则",
+  "Multiple Of(schema UI)": "倍数",
+  "Deprecated(schema UI)": "已弃用",
+  "Schema variant(schema UI)": "结构分支",
+  "Show Path(schema UI)(aria-label)": "显示路径",
+  "Copy Link(schema UI)(aria-label)": "复制字段链接",
+  "Copied Link(schema UI)(aria-label)": "已复制字段链接",
+  "Value in(schema UI)": "可选值",
   "displayName": "简体中文"
 });
 

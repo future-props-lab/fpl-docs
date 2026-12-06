@@ -1,0 +1,140 @@
+---
+title: 视频剪辑工坊 API
+description: 视频剪辑工坊的业务路由、请求参数、响应字段与调用顺序。
+---
+
+业务前缀：`/v1/video-editor`。本页包含 **43 项操作**，对应[源码基线](/docs/current/development/architecture/#源码基线)中的 `85685fd26906`。先阅读[鉴权、修订与错误约定](/docs/current/api/conventions/)，再按下面的业务能力查阅接口。
+
+## 调用顺序与状态
+
+时间线批次字段使用 `expectedRevision`、`requestId`，操作按 `type` 区分。不要把其他工坊的 snake_case 命令直接传入。
+
+```text
+读取 timeline → 提交 timeline/operations → 保存当前快照
+  → renders/preflight → 确认后提交 renders
+  → 查询项目 task → 成功后读取结果
+```
+
+原批次重放返回**当前时间线快照**，不保证是原操作当时的快照；同一请求标识换了输入会被拒绝。渲染提交需复核 `expectedRevision` 与 `previewFingerprint`；`preview_stale` 表示预览已过期，`render_not_ready` 表示当前工程仍不具备渲染条件。重新预览并修正问题后再提交。
+
+帧提取、预览渲染、分段任务和正式导出分别查询各自回执。已持久化的任务不因页面断开自动取消。素材引用、时间线规则与渲染冻结过程见[视频组件与调用链](/docs/current/development/video-components/)。
+
+## 接口目录
+
+按业务分组选择接口，进入后查看参数、必填项、嵌套结构和调用示例。字段取自固定提交的已挂载路由，并与公开操作目录核对；运行时仍执行鉴权、修订及业务校验。
+
+OpenAPI 自动声明的 422 响应不代表所有业务错误；错误包装见[调用约定](/docs/current/api/conventions/#错误处理)。
+
+{/* API-INDEX:START */}
+
+## 项目与快照
+
+<div className="api-operation-list">
+
+<a className="api-operation-link" id="endpoint-get-v1-video-editor-projects" href="/docs/current/api/video-editor/projects/endpoint-get-v1-video-editor-projects/"><span className="http-method" data-method="GET">GET</span><code>/v1/video-editor/projects</code><span className="api-operation-summary">列出视频剪辑项目。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-video-editor-projects" href="/docs/current/api/video-editor/projects/endpoint-post-v1-video-editor-projects/"><span className="http-method" data-method="POST">POST</span><code>/v1/video-editor/projects</code><span className="api-operation-summary">创建视频剪辑项目。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-video-editor-projects-project-id" href="/docs/current/api/video-editor/projects/endpoint-get-v1-video-editor-projects-project-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/video-editor/projects/&#123;project_id&#125;</code><span className="api-operation-summary">读取剪辑项目详情。</span></a>
+
+<a className="api-operation-link" id="endpoint-patch-v1-video-editor-projects-project-id" href="/docs/current/api/video-editor/projects/endpoint-patch-v1-video-editor-projects-project-id/"><span className="http-method" data-method="PATCH">PATCH</span><code>/v1/video-editor/projects/&#123;project_id&#125;</code><span className="api-operation-summary">修改剪辑项目基本信息。</span></a>
+
+<a className="api-operation-link" id="endpoint-delete-v1-video-editor-projects-project-id" href="/docs/current/api/video-editor/projects/endpoint-delete-v1-video-editor-projects-project-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/video-editor/projects/&#123;project_id&#125;</code><span className="api-operation-summary">删除剪辑项目。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-video-editor-import-sources" href="/docs/current/api/video-editor/projects/endpoint-get-v1-video-editor-import-sources/"><span className="http-method" data-method="GET">GET</span><code>/v1/video-editor/import-sources</code><span className="api-operation-summary">列出可用于素材导入的来源。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-video-editor-projects-project-id-text-clips-clip-id-layer" href="/docs/current/api/video-editor/projects/endpoint-get-v1-video-editor-projects-project-id-text-clips-clip-id-layer/"><span className="http-method" data-method="GET">GET</span><code>/v1/video-editor/projects/&#123;project_id&#125;/text-clips/&#123;clip_id&#125;/layer</code><span className="api-operation-summary">读取文字片段的图层信息。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-video-editor-projects-project-id-snapshot" href="/docs/current/api/video-editor/projects/endpoint-get-v1-video-editor-projects-project-id-snapshot/"><span className="http-method" data-method="GET">GET</span><code>/v1/video-editor/projects/&#123;project_id&#125;/snapshot</code><span className="api-operation-summary">导出剪辑项目快照。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-video-editor-projects-snapshot-imports" href="/docs/current/api/video-editor/projects/endpoint-post-v1-video-editor-projects-snapshot-imports/"><span className="http-method" data-method="POST">POST</span><code>/v1/video-editor/projects/snapshot-imports</code><span className="api-operation-summary">从快照导入剪辑项目。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-video-editor-projects-project-id-open-folder" href="/docs/current/api/video-editor/projects/endpoint-post-v1-video-editor-projects-project-id-open-folder/"><span className="http-method" data-method="POST">POST</span><code>/v1/video-editor/projects/&#123;project_id&#125;/open-folder</code><span className="api-operation-summary">在本机文件管理器中打开项目目录。</span></a>
+
+</div>
+
+## 时间线与批次编辑
+
+<div className="api-operation-list">
+
+<a className="api-operation-link" id="endpoint-get-v1-video-editor-projects-project-id-timeline" href="/docs/current/api/video-editor/timeline/endpoint-get-v1-video-editor-projects-project-id-timeline/"><span className="http-method" data-method="GET">GET</span><code>/v1/video-editor/projects/&#123;project_id&#125;/timeline</code><span className="api-operation-summary">读取项目时间线。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-video-editor-projects-project-id-timeline-operations" href="/docs/current/api/video-editor/timeline/endpoint-post-v1-video-editor-projects-project-id-timeline-operations/"><span className="http-method" data-method="POST">POST</span><code>/v1/video-editor/projects/&#123;project_id&#125;/timeline/operations</code><span className="api-operation-summary">批量执行轨道与片段编辑。</span></a>
+
+</div>
+
+## 素材与交付
+
+<div className="api-operation-list">
+
+<a className="api-operation-link" id="endpoint-get-v1-video-editor-projects-project-id-assets" href="/docs/current/api/video-editor/assets/endpoint-get-v1-video-editor-projects-project-id-assets/"><span className="http-method" data-method="GET">GET</span><code>/v1/video-editor/projects/&#123;project_id&#125;/assets</code><span className="api-operation-summary">列出项目素材。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-video-editor-projects-project-id-assets" href="/docs/current/api/video-editor/assets/endpoint-post-v1-video-editor-projects-project-id-assets/"><span className="http-method" data-method="POST">POST</span><code>/v1/video-editor/projects/&#123;project_id&#125;/assets</code><span className="api-operation-summary">上传文件作为项目素材。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-video-editor-projects-project-id-assets-import" href="/docs/current/api/video-editor/assets/endpoint-post-v1-video-editor-projects-project-id-assets-import/"><span className="http-method" data-method="POST">POST</span><code>/v1/video-editor/projects/&#123;project_id&#125;/assets/import</code><span className="api-operation-summary">从已有来源导入项目素材。</span></a>
+
+<a className="api-operation-link" id="endpoint-patch-v1-video-editor-projects-project-id-assets-asset-id" href="/docs/current/api/video-editor/assets/endpoint-patch-v1-video-editor-projects-project-id-assets-asset-id/"><span className="http-method" data-method="PATCH">PATCH</span><code>/v1/video-editor/projects/&#123;project_id&#125;/assets/&#123;asset_id&#125;</code><span className="api-operation-summary">修改项目素材信息。</span></a>
+
+<a className="api-operation-link" id="endpoint-delete-v1-video-editor-projects-project-id-assets-asset-id" href="/docs/current/api/video-editor/assets/endpoint-delete-v1-video-editor-projects-project-id-assets-asset-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/video-editor/projects/&#123;project_id&#125;/assets/&#123;asset_id&#125;</code><span className="api-operation-summary">删除项目素材。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-video-editor-projects-project-id-assets-asset-id-proxy-retry" href="/docs/current/api/video-editor/assets/endpoint-post-v1-video-editor-projects-project-id-assets-asset-id-proxy-retry/"><span className="http-method" data-method="POST">POST</span><code>/v1/video-editor/projects/&#123;project_id&#125;/assets/&#123;asset_id&#125;/proxy/retry</code><span className="api-operation-summary">重试生成素材的代理文件。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-video-editor-projects-project-id-assets-asset-id-variant" href="/docs/current/api/video-editor/assets/endpoint-get-v1-video-editor-projects-project-id-assets-asset-id-variant/"><span className="http-method" data-method="GET">GET</span><code>/v1/video-editor/projects/&#123;project_id&#125;/assets/&#123;asset_id&#125;/&#123;variant&#125;</code><span className="api-operation-summary">读取素材的指定文件版本。</span></a>
+
+</div>
+
+## 渲染、处理任务与回执
+
+<div className="api-operation-list">
+
+<a className="api-operation-link" id="endpoint-get-v1-video-editor-projects-project-id-asset-bakes-task-id" href="/docs/current/api/video-editor/render/endpoint-get-v1-video-editor-projects-project-id-asset-bakes-task-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/video-editor/projects/&#123;project_id&#125;/asset-bakes/&#123;task_id&#125;</code><span className="api-operation-summary">查询素材烘焙任务的状态与结果。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-video-editor-projects-project-id-renders" href="/docs/current/api/video-editor/render/endpoint-get-v1-video-editor-projects-project-id-renders/"><span className="http-method" data-method="GET">GET</span><code>/v1/video-editor/projects/&#123;project_id&#125;/renders</code><span className="api-operation-summary">列出项目渲染任务。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-video-editor-projects-project-id-renders-task-id" href="/docs/current/api/video-editor/render/endpoint-get-v1-video-editor-projects-project-id-renders-task-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/video-editor/projects/&#123;project_id&#125;/renders/&#123;task_id&#125;</code><span className="api-operation-summary">读取渲染任务详情。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-video-editor-projects-project-id-segment-exports" href="/docs/current/api/video-editor/render/endpoint-get-v1-video-editor-projects-project-id-segment-exports/"><span className="http-method" data-method="GET">GET</span><code>/v1/video-editor/projects/&#123;project_id&#125;/segment-exports</code><span className="api-operation-summary">列出片段导出任务。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-video-editor-projects-project-id-segment-exports-task-id" href="/docs/current/api/video-editor/render/endpoint-get-v1-video-editor-projects-project-id-segment-exports-task-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/video-editor/projects/&#123;project_id&#125;/segment-exports/&#123;task_id&#125;</code><span className="api-operation-summary">读取片段导出任务详情。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-video-editor-projects-project-id-clip-merges" href="/docs/current/api/video-editor/render/endpoint-get-v1-video-editor-projects-project-id-clip-merges/"><span className="http-method" data-method="GET">GET</span><code>/v1/video-editor/projects/&#123;project_id&#125;/clip-merges</code><span className="api-operation-summary">列出片段合并任务。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-video-editor-projects-project-id-clip-merges-task-id" href="/docs/current/api/video-editor/render/endpoint-get-v1-video-editor-projects-project-id-clip-merges-task-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/video-editor/projects/&#123;project_id&#125;/clip-merges/&#123;task_id&#125;</code><span className="api-operation-summary">读取片段合并任务详情。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-video-editor-projects-project-id-preview-frame" href="/docs/current/api/video-editor/render/endpoint-get-v1-video-editor-projects-project-id-preview-frame/"><span className="http-method" data-method="GET">GET</span><code>/v1/video-editor/projects/&#123;project_id&#125;/preview/frame</code><span className="api-operation-summary">读取时间线指定位置的精确预览帧。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-video-editor-projects-project-id-audio-seams-candidates" href="/docs/current/api/video-editor/render/endpoint-post-v1-video-editor-projects-project-id-audio-seams-candidates/"><span className="http-method" data-method="POST">POST</span><code>/v1/video-editor/projects/&#123;project_id&#125;/audio-seams/candidates</code><span className="api-operation-summary">查找音频可拼接的候选位置。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-video-editor-projects-project-id-renders-preflight" href="/docs/current/api/video-editor/render/endpoint-post-v1-video-editor-projects-project-id-renders-preflight/"><span className="http-method" data-method="POST">POST</span><code>/v1/video-editor/projects/&#123;project_id&#125;/renders/preflight</code><span className="api-operation-summary">检查项目是否满足渲染条件。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-video-editor-projects-project-id-renders" href="/docs/current/api/video-editor/render/endpoint-post-v1-video-editor-projects-project-id-renders/"><span className="http-method" data-method="POST">POST</span><code>/v1/video-editor/projects/&#123;project_id&#125;/renders</code><span className="api-operation-summary">创建项目渲染任务。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-video-editor-projects-project-id-renders-task-id-cancel" href="/docs/current/api/video-editor/render/endpoint-post-v1-video-editor-projects-project-id-renders-task-id-cancel/"><span className="http-method" data-method="POST">POST</span><code>/v1/video-editor/projects/&#123;project_id&#125;/renders/&#123;task_id&#125;/cancel</code><span className="api-operation-summary">取消指定渲染任务。</span></a>
+
+<a className="api-operation-link" id="endpoint-delete-v1-video-editor-projects-project-id-renders-task-id" href="/docs/current/api/video-editor/render/endpoint-delete-v1-video-editor-projects-project-id-renders-task-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/video-editor/projects/&#123;project_id&#125;/renders/&#123;task_id&#125;</code><span className="api-operation-summary">删除指定渲染任务。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-video-editor-projects-project-id-preview-renders" href="/docs/current/api/video-editor/render/endpoint-post-v1-video-editor-projects-project-id-preview-renders/"><span className="http-method" data-method="POST">POST</span><code>/v1/video-editor/projects/&#123;project_id&#125;/preview/renders</code><span className="api-operation-summary">创建预览渲染任务。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-video-editor-projects-project-id-preview-renders" href="/docs/current/api/video-editor/render/endpoint-get-v1-video-editor-projects-project-id-preview-renders/"><span className="http-method" data-method="GET">GET</span><code>/v1/video-editor/projects/&#123;project_id&#125;/preview/renders</code><span className="api-operation-summary">列出预览渲染任务。</span></a>
+
+<a className="api-operation-link" id="endpoint-delete-v1-video-editor-projects-project-id-preview-renders" href="/docs/current/api/video-editor/render/endpoint-delete-v1-video-editor-projects-project-id-preview-renders/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/video-editor/projects/&#123;project_id&#125;/preview/renders</code><span className="api-operation-summary">清理项目预览渲染。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-video-editor-projects-project-id-preview-renders-task-id-cancel" href="/docs/current/api/video-editor/render/endpoint-post-v1-video-editor-projects-project-id-preview-renders-task-id-cancel/"><span className="http-method" data-method="POST">POST</span><code>/v1/video-editor/projects/&#123;project_id&#125;/preview/renders/&#123;task_id&#125;/cancel</code><span className="api-operation-summary">取消指定预览渲染任务。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-video-editor-projects-project-id-preview-renders-task-id-media" href="/docs/current/api/video-editor/render/endpoint-get-v1-video-editor-projects-project-id-preview-renders-task-id-media/"><span className="http-method" data-method="GET">GET</span><code>/v1/video-editor/projects/&#123;project_id&#125;/preview/renders/&#123;task_id&#125;/media</code><span className="api-operation-summary">读取预览渲染的媒体文件。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-video-editor-projects-project-id-clip-merges" href="/docs/current/api/video-editor/render/endpoint-post-v1-video-editor-projects-project-id-clip-merges/"><span className="http-method" data-method="POST">POST</span><code>/v1/video-editor/projects/&#123;project_id&#125;/clip-merges</code><span className="api-operation-summary">创建片段合并任务。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-video-editor-projects-project-id-clip-merges-task-id-cancel" href="/docs/current/api/video-editor/render/endpoint-post-v1-video-editor-projects-project-id-clip-merges-task-id-cancel/"><span className="http-method" data-method="POST">POST</span><code>/v1/video-editor/projects/&#123;project_id&#125;/clip-merges/&#123;task_id&#125;/cancel</code><span className="api-operation-summary">取消指定片段合并任务。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-video-editor-projects-project-id-assets-asset-id-bakes" href="/docs/current/api/video-editor/render/endpoint-post-v1-video-editor-projects-project-id-assets-asset-id-bakes/"><span className="http-method" data-method="POST">POST</span><code>/v1/video-editor/projects/&#123;project_id&#125;/assets/&#123;asset_id&#125;/bakes</code><span className="api-operation-summary">为指定素材创建烘焙任务。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-video-editor-projects-project-id-segment-exports" href="/docs/current/api/video-editor/render/endpoint-post-v1-video-editor-projects-project-id-segment-exports/"><span className="http-method" data-method="POST">POST</span><code>/v1/video-editor/projects/&#123;project_id&#125;/segment-exports</code><span className="api-operation-summary">创建片段导出任务。</span></a>
+
+<a className="api-operation-link" id="endpoint-post-v1-video-editor-projects-project-id-segment-exports-task-id-cancel" href="/docs/current/api/video-editor/render/endpoint-post-v1-video-editor-projects-project-id-segment-exports-task-id-cancel/"><span className="http-method" data-method="POST">POST</span><code>/v1/video-editor/projects/&#123;project_id&#125;/segment-exports/&#123;task_id&#125;/cancel</code><span className="api-operation-summary">取消指定片段导出任务。</span></a>
+
+<a className="api-operation-link" id="endpoint-get-v1-video-editor-projects-project-id-segment-exports-task-id-download" href="/docs/current/api/video-editor/render/endpoint-get-v1-video-editor-projects-project-id-segment-exports-task-id-download/"><span className="http-method" data-method="GET">GET</span><code>/v1/video-editor/projects/&#123;project_id&#125;/segment-exports/&#123;task_id&#125;/download</code><span className="api-operation-summary">下载片段导出的结果文件。</span></a>
+
+</div>
+
+{/* API-INDEX:END */}

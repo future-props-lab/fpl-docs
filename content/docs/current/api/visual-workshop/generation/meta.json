@@ -1,0 +1,17 @@
+{
+  "title": "生成任务与批次",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-post-v1-visual-workshop-generation-batches-batch-id-retry-composition",
+    "endpoint-get-v1-visual-workshop-generation-options",
+    "endpoint-post-v1-visual-workshop-projects-project-id-generation-tasks",
+    "endpoint-post-v1-visual-workshop-projects-project-id-asset-cards-card-id-generations",
+    "endpoint-post-v1-visual-workshop-projects-project-id-generation-batches",
+    "endpoint-post-v1-visual-workshop-generation-tasks-task-id-cancel",
+    "endpoint-post-v1-visual-workshop-generation-tasks-task-id-retry-materialization",
+    "endpoint-get-v1-visual-workshop-generation-tasks",
+    "endpoint-get-v1-visual-workshop-generation-tasks-task-id",
+    "endpoint-get-v1-visual-workshop-generation-batches-batch-id",
+    "endpoint-get-v1-visual-workshop-generation-batches"
+  ]
+}

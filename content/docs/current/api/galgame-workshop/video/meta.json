@@ -1,0 +1,17 @@
+{
+  "title": "视频导出与工坊交接",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-post-v1-galgame-workshop-projects-project-id-video-exports-preview",
+    "endpoint-post-v1-galgame-workshop-projects-project-id-video-exports-frame",
+    "endpoint-post-v1-galgame-workshop-projects-project-id-video-exports",
+    "endpoint-get-v1-galgame-workshop-projects-project-id-video-exports",
+    "endpoint-get-v1-galgame-workshop-projects-project-id-video-exports-export-id",
+    "endpoint-post-v1-galgame-workshop-projects-project-id-video-exports-export-id-cancel",
+    "endpoint-post-v1-galgame-workshop-projects-project-id-video-editor-handoffs",
+    "endpoint-get-v1-galgame-workshop-projects-project-id-video-editor-handoffs",
+    "endpoint-get-v1-galgame-workshop-projects-project-id-video-editor-handoffs-task-id",
+    "endpoint-post-v1-galgame-workshop-projects-project-id-video-editor-handoffs-task-id-cancel",
+    "endpoint-get-v1-galgame-workshop-projects-project-id-video-exports-export-id-download"
+  ]
+}

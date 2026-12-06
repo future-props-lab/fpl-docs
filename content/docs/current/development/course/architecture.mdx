@@ -1,0 +1,76 @@
+---
+title: 系统架构
+description: 区分桌面入口、公共服务、工坊服务与嵌入组件。
+---
+
+录音标注服务管理项目和字幕。需要账号核验、模型配置或任务执行时，通过客户端调用 Core。
+
+## 运行边界
+
+下面是当前 Go 录音标注服务的组件关系，省略静态文件和辅助路由。箭头表示调用或数据访问；方框不都代表独立进程。
+
+```mermaid
+flowchart TB
+    accTitle: 录音标注与 Core 的组件关系
+    accDescr: 标注进程内包含 apphost、业务接口、存储和素材组件。Core 是独立服务，各自持有数据库。
+    UI[录音标注界面] -->|HTTP| Host
+    subgraph W[录音标注 Go 进程]
+        Host[apphost 身份外层] --> API[Annotation 接口]
+        API --> Store[storage.Store]
+        API --> Media[media 与素材组件]
+        API --> Client[Core client]
+        Host --> Client
+    end
+    Client -->|HTTP| Core[Core 服务]
+    Store --> DB[(标注数据库)]
+    Media --> Assets[(工坊素材库与文件)]
+    Core --> CoreDB[(Core 数据)]
+```
+
+`apphost` 和素材组件来自 `fpl-core` 仓库，但运行在工坊进程内。代码归属与数据归属是两回事：复用素材组件，不会把标注素材库变成 Core 数据库。
+
+## 依赖怎样装配
+
+入口创建存储对象，并把依赖交给处理器。下面摘录的是模型路由装配：
+
+```go
+(httpapi.Models{Core: runtime.Core}).Install(mux)
+```
+
+`Core:` 是结构体字段，`Install(mux)` 将路由登记到 HTTP 分发器。处理器拿到现成客户端，这种做法称为**依赖注入**。
+
+UML 类图只保留标注处理器中与本节有关的字段：
+
+```mermaid
+classDiagram
+    accTitle: 标注处理器的结构体依赖
+    accDescr: Annotation 保存 Store、Authority 和 Transcription；这些依赖由入口组装。
+    class Annotation {
+        +Store storage.Store
+        +Authority apphost.Authority
+        +Transcription Transcription
+        +Install(mux)
+    }
+    class Store {
+        +Project()
+        +CreateProject()
+        +EditDocument()
+    }
+    class Authority {
+        <<interface>>
+        +Introspect()
+    }
+    class Transcription {
+        +Store dispatch.Store
+        +Core TranscriptionCore
+    }
+    Annotation --> Store : 使用
+    Annotation --> Authority : 核验会话
+    Annotation --> Transcription : 执行转录
+```
+
+## 桌面入口的位置
+
+统一桌面入口负责应用管理体验；窗口、服务进程、业务数据各有生命周期。关闭窗口不等于删除项目，也不能证明远端任务已停止。Go 服务的启动流程见下一章；完整桌面安装与生命周期链不在本图中展开。
+
+源码：录音标注 `cmd/fpl-annotation/main.go`、`internal/httpapi/annotation.go`；Core `apphost/host.go`。

@@ -1,0 +1,198 @@
+{
+  "date": "2026-12-04",
+  "basis": "working-tree snapshot; migration inventories applied in isolated in-memory SQLite",
+  "files": [
+    {
+      "path": "audio-annotation/cmd/fpl-annotation/main.go",
+      "sha256": "d294606d83469fd0f91f12beea93e289fb19b18a7797cb49f9fb9e25eec2ad5f"
+    },
+    {
+      "path": "audio-annotation/internal/document/edit.go",
+      "sha256": "4b5265dd782edcadb5230deb21e4066e7ee0f3760d7867f7cf80bebd1e08c292"
+    },
+    {
+      "path": "audio-annotation/internal/httpapi/annotation.go",
+      "sha256": "e25a77fe7f6ad07ac0f422b07b1fe01b69c9a6848951ab51bb234652a8e245b6"
+    },
+    {
+      "path": "audio-annotation/internal/httpapi/transcription.go",
+      "sha256": "bf28634066d6631b52a2c0600809c939147a22e98a04025cec2847bd31025749"
+    },
+    {
+      "path": "audio-annotation/internal/schema/legacy.json",
+      "sha256": "330ef2da3190cd45aa5ef261e16640e048e2f6121d9dafb486ea0d83c44c73c1"
+    },
+    {
+      "path": "audio-annotation/internal/schema/registry.go",
+      "sha256": "54ffccfd792f79d4e6f28ea004d173955585498e00e6b025a03d7ff51b654404"
+    },
+    {
+      "path": "audio-annotation/internal/storage/documents.go",
+      "sha256": "1258cb2d1bdac07fe33b2e50ed0839131fd72d4aee4d3627a6b2d0659930739c"
+    },
+    {
+      "path": "fpl-core/apphost/assets/schema.go",
+      "sha256": "aac46724f648a0a5a2396c0222010bd6ff1d8a6f27cb3422512e89db7db48c5d"
+    },
+    {
+      "path": "fpl-core/apphost/assets/schema.json",
+      "sha256": "a3d48afbaa446438afaf5f9eaf07188519af69298091dab9b42e86a19be2c012"
+    },
+    {
+      "path": "fpl-core/apphost/dispatch/migrations.json",
+      "sha256": "c9e0391c9b023527472f73005b13db0dd79ad4b389630f1d4fa06bc394d27ebe"
+    },
+    {
+      "path": "fpl-core/apphost/operations/receipts.go",
+      "sha256": "3f5387bf062472fffcc4dbc9645b619a9f531869dd88190a5eb5daa20b66ab55"
+    },
+    {
+      "path": "fpl-core/apphost/retention/source.go",
+      "sha256": "3c0894c009563affb5816d1248327b8bec2450f45ee7a0c28e52114caa098853"
+    },
+    {
+      "path": "galgame-workshop/internal/schema/legacy.json",
+      "sha256": "7f11f3ccd4b1ee29ecd9d5b36a1c3f8abc012a627a320007174b74796b78f997"
+    },
+    {
+      "path": "galgame-workshop/internal/schema/registry.go",
+      "sha256": "54ffccfd792f79d4e6f28ea004d173955585498e00e6b025a03d7ff51b654404"
+    },
+    {
+      "path": "galgame-workshop/python/fpl_galgame/business/annotation/annotation_runner.py",
+      "sha256": "2df5f86ed3a3c2d3b2c0a0471db59a25d991b4a30373ae4610feb4ce83f85270"
+    },
+    {
+      "path": "galgame-workshop/python/fpl_galgame/business/exports/export_runner.py",
+      "sha256": "2f79dac342c152961118f9f8cb2d7aebab0af2d40b5d034cac24d41e6dd4d5e8"
+    },
+    {
+      "path": "galgame-workshop/python/fpl_galgame/business/handoffs/handoff_runner.py",
+      "sha256": "6032fcceec4841401e49bcf654dd3a4807dd1f8934548d6d7229709642056384"
+    },
+    {
+      "path": "galgame-workshop/python/fpl_galgame/business/projects.py",
+      "sha256": "0693b74175c20b112ff37fd63750b70ca31ca8459179c0a323a3b1e8705a86ca"
+    },
+    {
+      "path": "galgame-workshop/python/fpl_galgame/business/story/operation_values.py",
+      "sha256": "36092184c8fdec31e9cba887b8c2fbb261f888679d7ec8e4d6f6151d9253daeb"
+    },
+    {
+      "path": "galgame-workshop/python/fpl_galgame/business/story_writes.py",
+      "sha256": "8121cad1679f1a316303abe7b4bcc056634becc35dc1694f83ce071668f233b0"
+    },
+    {
+      "path": "presentation-workshop/cmd/fpl-presentation/main.go",
+      "sha256": "af8fe9f3a2fbbcd0581d0403869678799b420fe3ca66a61d25b38e481ec86a0d"
+    },
+    {
+      "path": "presentation-workshop/internal/document/operations.go",
+      "sha256": "7df8bb0e274984704d34629531b838e611cb5b0327bbe728ef5f284fbbadeffc"
+    },
+    {
+      "path": "presentation-workshop/internal/exchange/codec.go",
+      "sha256": "c7bc9239fea1cd4e75dfeac95716ffe5ab602411e3e5e03ff5124159bd795670"
+    },
+    {
+      "path": "presentation-workshop/internal/httpapi/projects.go",
+      "sha256": "b40354310ec49a5fca8a512e4cf8fd8df692c148f0f959d6ae1fed6e76b6da9d"
+    },
+    {
+      "path": "presentation-workshop/internal/schema/legacy.json",
+      "sha256": "548b6215be7c0ce62d30279930f0e5f894b6108c32cf87f8cac841a426169dcf"
+    },
+    {
+      "path": "presentation-workshop/internal/schema/registry.go",
+      "sha256": "54ffccfd792f79d4e6f28ea004d173955585498e00e6b025a03d7ff51b654404"
+    },
+    {
+      "path": "presentation-workshop/internal/storage/writes.go",
+      "sha256": "4e00f50af067d9e61b97111908233f75a079950082536c1216667b57a257a25c"
+    },
+    {
+      "path": "thought-workshop/internal/schema/legacy.json",
+      "sha256": "d0ca5547c53b7ecd1176a13ce9b75742ae0e2875c2bd0da109f8cafe4f6715ae"
+    },
+    {
+      "path": "thought-workshop/internal/schema/registry.go",
+      "sha256": "54ffccfd792f79d4e6f28ea004d173955585498e00e6b025a03d7ff51b654404"
+    },
+    {
+      "path": "thought-workshop/python/fpl_thought/business/note_retention.py",
+      "sha256": "e2ee76ba4f1af56b6224b84d7c352b2ae16951f28b57bca355175434064ad094"
+    },
+    {
+      "path": "thought-workshop/python/fpl_thought/business/notes.py",
+      "sha256": "dc64e4a8fae50ce6b5aa1aad5e682d3d51c001129a465b005190524b67b046de"
+    },
+    {
+      "path": "thought-workshop/python/fpl_thought/business/operations.py",
+      "sha256": "c4c6d7e1297236e63feacad2339654bd31d88179f3566272de6ed96753361f19"
+    },
+    {
+      "path": "thought-workshop/python/fpl_thought/business/synchronization/sync_runner.py",
+      "sha256": "5e416a64a3948db751f5a395adc4a9b4bdc9c14ea99c848a6907fe0eb82d50c7"
+    },
+    {
+      "path": "thought-workshop/web/src/features/thought-workshop/api.ts",
+      "sha256": "a7505ad1d915d156d0c302da7073e5c580933edbfa7d9664a598d65b5542cb54"
+    },
+    {
+      "path": "video-editor/internal/schema/legacy.json",
+      "sha256": "aeebef144325e9cb1675b7397023b35cf400844f2808b3433e782dd17ef5b66c"
+    },
+    {
+      "path": "video-editor/internal/schema/registry.go",
+      "sha256": "54ffccfd792f79d4e6f28ea004d173955585498e00e6b025a03d7ff51b654404"
+    },
+    {
+      "path": "video-editor/python/fpl_video/editor/render_requests.py",
+      "sha256": "de24f32d93840ee319a7f97e07da141dab1dc0da85893393ad099f898234458d"
+    },
+    {
+      "path": "video-editor/python/fpl_video/editor/timeline.py",
+      "sha256": "2e16e3db76f886de7c3c40b131890f8cf7017555cddcda43f6c32b8f5e7c323c"
+    },
+    {
+      "path": "video-editor/python/fpl_video/editor/transport/website/timeline.py",
+      "sha256": "86c7c3df762949966191472383c4459507d18a588fce44ca92a385e4c8602dd5"
+    },
+    {
+      "path": "video-editor/python/fpl_video/editor/use_cases/edit_timeline.py",
+      "sha256": "5e4aa2d037ed15a80b564817d5bfe654195b3a1d8b7ad5ffaf3c4adcde03cc38"
+    },
+    {
+      "path": "video-editor/web/src/features/video-editor/api.ts",
+      "sha256": "668ae217eb07436829d12b8a2ce1cd4c7af2d2df4fa9659b0597199f2fea0ee0"
+    },
+    {
+      "path": "visual-workshop/internal/schema/legacy.json",
+      "sha256": "31d304badc9e6e54a3308d483632c583147d6188831b7659eec7cbe8a0a80529"
+    },
+    {
+      "path": "visual-workshop/internal/schema/registry.go",
+      "sha256": "54ffccfd792f79d4e6f28ea004d173955585498e00e6b025a03d7ff51b654404"
+    },
+    {
+      "path": "visual-workshop/python/fpl_visual/workshop/canvas_writes.py",
+      "sha256": "09f8ce20ac2f1caa97925af6f1b44837f180b76e31f01c8d6e085bedc602ff91"
+    },
+    {
+      "path": "visual-workshop/python/fpl_visual/workshop/generation/generation_intake.py",
+      "sha256": "13359884241243d57a42ebdc610a3b8723af229d7118ad19cf9370d14669a309"
+    },
+    {
+      "path": "visual-workshop/python/fpl_visual/workshop/generation/generation_runner.py",
+      "sha256": "71cea08f938526b8c1f34c6a1535b35c511a591789be69eea8408e2e97cc210e"
+    },
+    {
+      "path": "visual-workshop/python/fpl_visual/workshop/transport/projects_http.py",
+      "sha256": "2729e49e664fb765094279d0a2f23c90c8b09be2cd57ceefac3f9d97d224b073"
+    },
+    {
+      "path": "visual-workshop/web/src/app/entries/VisualApplication.tsx",
+      "sha256": "fe13acb86667a029720eff2edafe16d17e9abd26f08d875515b88866a39e2870"
+    }
+  ]
+}

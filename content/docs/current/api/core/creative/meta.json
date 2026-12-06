@@ -1,0 +1,20 @@
+{
+  "title": "创作能力",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-get-v1-creative-workshop-operations-operation-id",
+    "endpoint-get-v1-creative-workshop-items",
+    "endpoint-post-v1-creative-workshop-items",
+    "endpoint-post-v1-creative-workshop-items-from-integration",
+    "endpoint-get-v1-creative-workshop-items-item-id",
+    "endpoint-patch-v1-creative-workshop-items-item-id",
+    "endpoint-post-v1-creative-workshop-items-item-id-action",
+    "endpoint-get-v1-creative-workshop-items-item-id-cover",
+    "endpoint-get-v1-creative-workshop-releases-release-id",
+    "endpoint-get-v1-creative-workshop-releases-release-id-cover",
+    "endpoint-post-v1-creative-workshop-installations-preview",
+    "endpoint-post-v1-creative-workshop-installations",
+    "endpoint-get-v1-creative-workshop-installations-installation-id",
+    "endpoint-post-v1-creative-workshop-installations-installation-id-stdio"
+  ]
+}

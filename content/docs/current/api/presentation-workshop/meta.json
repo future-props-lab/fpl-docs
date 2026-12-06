@@ -1,0 +1,9 @@
+{
+  "title": "演示工坊 API",
+  "pages": [
+    "index",
+    "projects",
+    "templates",
+    "transfer"
+  ]
+}

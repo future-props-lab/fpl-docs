@@ -1,0 +1,48 @@
+---
+title: 文档与字段
+description: 区分数据库列、JSON 字段和响应中的计算值。
+---
+
+字幕以片段数组保存在 `audio_annotation_documents.segments`。每个片段有起止时间、文字、说话人和审核状态。
+
+## SQL 列与 JSON 字段
+
+下面是一个片段的字段摘录，省略其他字段：
+
+```json
+{
+  "id": "segment-demo",
+  "start_ms": 0,
+  "end_ms": 1500,
+  "text": "你好。",
+  "speaker_ids": [],
+  "status": "draft"
+}
+```
+
+`segments` 是数据库列，`start_ms` 是该列内 JSON 对象的字段。当前模型把一份标注文档整体读取、校验和保存，没有为每个片段单独建 SQL 行。
+
+| 字段 | 保存内容 |
+| --- | --- |
+| `speakers` | 说话人 ID、名称和颜色 |
+| `custom_emotions` | 自定义情绪名称和颜色 |
+| `segments` | 片段数组及其文字、时间和引用 |
+
+JSON 保留结构，但仍要遵守规则。`Content.Normalize` 检查片段至少 100 毫秒、结束时间不超过音频时长、片段按开始时间排序、引用的说话人存在。
+
+## 两种版本
+
+| 字段 | 回答的问题 |
+| --- | --- |
+| `schema_version` | 文档采用哪一种格式？当前为 `1.0` |
+| `revision` | 这份内容已保存到哪一版？ |
+
+项目、文档、波形各自有 `revision`。修改字幕会增加文档版本并更新项目活动时间，不会把项目版本同步改成文档版本。
+
+## 响应不等于数据库行
+
+`storage.Project` 在读取时计算 `segment_count` 和 `reviewed_segment_count`，并从素材库补充文件信息。响应里的字段不一定是持久化列。
+
+这避免了每次编辑都要同步一份片段计数；代价是读取项目时需要读取相关文档。
+
+源码：`audio-annotation/internal/document/model.go`、`internal/storage/documents.go`、`internal/storage/projects.go`。继续：[查询与索引](./queries.mdx)。

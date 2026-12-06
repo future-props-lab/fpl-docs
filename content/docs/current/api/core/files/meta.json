@@ -1,0 +1,18 @@
+{
+  "title": "文件管理",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-get-v1-file-library",
+    "endpoint-get-v1-file-library-folders",
+    "endpoint-post-v1-file-library-folders",
+    "endpoint-patch-v1-file-library-folders-identity",
+    "endpoint-delete-v1-file-library-folders-identity",
+    "endpoint-get-v1-file-library-entries-identity-content",
+    "endpoint-patch-v1-file-library-entries-identity",
+    "endpoint-delete-v1-file-library-entries-identity",
+    "endpoint-get-v1-file-library-imports-request-id",
+    "endpoint-get-v1-file-library-folder-export",
+    "endpoint-post-v1-file-library-archive-imports",
+    "endpoint-post-v1-file-library-directory-imports"
+  ]
+}

@@ -1,0 +1,31 @@
+---
+title: 数据存储
+description: 从标注需求理解表、字段、文档与索引。
+---
+
+一个标注项目需要保存三类内容：项目概要、字幕文档和音频波形。它们的修改频率不同，因此分别存储、分别维护版本。
+
+| 内容 | 表 | 修改示例 |
+| --- | --- | --- |
+| 项目概要 | `audio_annotation_projects` | 修改名称 |
+| 字幕文档 | `audio_annotation_documents` | 修改片段文字 |
+| 波形数据 | `audio_annotation_waveforms` | 保存声道峰值 |
+
+这三张表属于录音标注的 `annotation` 存储。原音频由工坊素材组件保存，Core 的任务数据留在 Core。
+
+## 从需求到字段
+
+1. 项目需要稳定身份，用 `id`。
+2. 项目属于某个账号，用 `owner_user_id`。
+3. 项目引用一份音频，用 `asset_id`。
+4. 文档会被多处修改，用 `revision` 检查保存时的版本。
+
+字段用于表达业务约束。完整 SQL 类型放在参考页，正文先解释为什么需要它。
+
+<Cards>
+<Card title="项目与关联" href="./projects.mdx" description="主键、外键、素材引用和创建事务。" />
+<Card title="文档与字段" href="./documents.mdx" description="SQL 列、JSON 内容和两种版本号。" />
+<Card title="查询与索引" href="./queries.mdx" description="账号过滤、排序与数据库迁移。" />
+</Cards>
+
+[标注字段参考](../schema-reference.mdx)供查阅。读完本章继续[项目编辑](../editing.mdx)。

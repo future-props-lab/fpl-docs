@@ -1,0 +1,36 @@
+---
+title: 公共数据组件
+description: 区分业务数据、素材引用、渲染任务和 Core 任务派发。
+---
+
+六个工坊都使用业务、素材和渲染等数据组件。**结构相同不代表共用同一数据库文件**：工坊持有自己的业务状态，不能直接读取另一个工坊的库。
+
+| 数据库 | 保存什么 | 字段参考 |
+| --- | --- | --- |
+| 业务库 | 项目、文档、版本、操作和业务任务 | 各工坊设计页 |
+| assets | 文件信息、目录、引用集合、保留关系、上传与交接回执 | [36 张表](./fields/assets.mdx) |
+| rendering | 渲染及媒体处理任务、历史清单和迁移回执 | [6 张表](./fields/rendering.mdx) |
+| dispatch | Core 任务派发状态、结果与集成意图；当前录音标注 Go 入口显式打开 | [2 张表](./fields/dispatch.mdx) |
+
+## 素材引用为什么独立
+
+项目的 `asset_id` 指向素材，但跨库不能依赖 SQL 外键级联。Go 的 `retention.Source` 先准备引用，在业务事务中记录决定，再交付结果；中断后按已有决定恢复。
+
+`asset_reference_sets` 表示引用集合，`asset_reference_pins` 记录保留关系。正在处理的意图、准备阶段和回执分别保存，不能用一个“上传成功”字段替代。
+
+## 历史结构与 Go 扩展
+
+六份 `legacy.json` 的素材、渲染分组经逐项比较一致。当前 Go `Registries()` 使用公共 `assets.Migrations()` 替换历史素材注册项，并校验历史前缀。
+
+公共 Go 素材组件另加 `asset_upload_receipts`，所以当前参考为 36 张素材表；历史前缀是 35 张。四个尚无 Go 业务入口的工坊不能仅凭 schema 登记就宣称已运行这些迁移。
+
+## 业务任务与执行任务
+
+业务任务记录“为哪个项目做什么”；Core 或渲染组件负责执行。任务 ID、输入快照、业务 revision、交付回执含义不同。响应丢失时先核对原任务和回执，再决定下一步。
+
+表参考只包括声明的应用表；迁移工具自己的记录表、索引内部对象和 SQLite 系统表不算业务字段。JSON 列内的细节继续由各提供方 schema 定义。
+
+<div className="document-link-list">
+<Card title="返回工坊实现" href="./index.mdx" description="按应用查架构、接口、保存流程和数据库设计。" />
+<Card title="源码依据" href="./sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
+</div>

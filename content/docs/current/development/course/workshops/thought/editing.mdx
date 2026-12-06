@@ -1,0 +1,58 @@
+---
+title: 思绪工坊：编辑与接口
+description: 沿一次写入理解调用链、请求与版本校验。
+---
+
+`mutations_http.apply_note_operations` 直接调用引用协调层。协调层读取当前笔记、检查重放和版本，再调用 `transform`；这里不会先绕到另一套 `apply_operations` 提交函数。
+
+```mermaid
+sequenceDiagram
+    accTitle: 思绪工坊的实际写入链
+    accDescr: 正常写入路径；原操作重放与失败处理见图后说明。
+    participant H as mutations_http
+    participant R as note_retention
+    participant N as Notes
+    participant A as 素材引用组件
+    participant D as 思绪数据库
+    H->>R: apply_operations_with_references
+    R->>N: get(note_id)
+    R->>D: replay 原请求
+    R->>R: 检查版本、transform、引用校验
+    R->>A: prepare
+    R->>N: put(commit=False)
+    R->>D: 写操作回执、引用决策并 commit
+    R-->>H: ThoughtNoteOut
+```
+
+`python/fpl_thought/business/note_retention.py` 中的实际代码：
+
+```python
+candidate = transform(current, body)
+await validate_targets(session, owner, candidate.document, current.document)
+await notes.validate_refs(candidate)
+```
+
+## 关键接口
+
+先看业务对象和版本字段，再查完整请求类型。路径中的 ID 是占位符，字段名保持接口原样。
+
+| 接口 | 输入或用途 |
+| --- | --- |
+| `POST /v1/thought-workshop/knowledge-bases` | 创建知识库 |
+| `POST /v1/thought-workshop/knowledge-bases/{project_id}/documents` | 在指定知识库创建文档 |
+| `POST /v1/thought-workshop/notes/{note_id}/operations` | 正文操作；带 expected_revision、request_id、operations |
+| `POST /v1/thought-workshop/notes/{note_id}/multitable/operations` | 多维表命令，不能套用正文操作格式 |
+| `POST /v1/thought-workshop/notes/{note_id}/assistant` | 返回写作事件；生成结果仍需按笔记版本保存 |
+
+完整 HTTP 参考见[思绪工坊 API](../../../../api/thought-workshop/index.mdx)。该参考采用页内标注的契约基线；Go 路由占位符可能写作 `{project}`，与 `{project_id}` 表示同一类路径参数。
+
+## 修改时核对什么
+
+- 复用 request_id 但更换输入，必须拒绝。
+- 恢复历史时一起恢复素材引用；不能只替换 document。
+- 正文、多维表和知识库各有版本，接口不能混用。
+
+<div className="document-link-list">
+<Card title="返回思绪工坊" href="./index.mdx" description="笔记、知识库与多维表。" />
+<Card title="源码依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
+</div>

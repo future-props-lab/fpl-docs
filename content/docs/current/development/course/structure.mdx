@@ -1,0 +1,43 @@
+---
+title: 项目结构
+description: 从仓库、目录和公开包定位代码。
+---
+
+FPL 工作区固定多个独立仓库的版本组合。业务实现留在各提供方仓库，文档站负责组织阅读入口。
+
+## 仓库分工
+
+| 仓库 | 职责 |
+| --- | --- |
+| `fpl-core` | 公共服务，以及 `protocol`、`client`、`apphost` 公开包 |
+| `fpl-kit` | 数据库、文件、错误和编辑等通用 Go 工具 |
+| `audio-annotation` | 录音标注界面、接口与业务数据 |
+| 其他工坊仓库 | 各自的业务实现 |
+| `fpl-docs` | 教程和开发参考 |
+
+`fpl-kit` 编译进使用它的程序，不需要单独启动。工坊使用 Core 的公开包或 API，不直接访问 Core 私有数据库。
+
+## 录音标注目录
+
+```text
+ audio-annotation/
+ ├─ cmd/fpl-annotation/main.go   服务装配
+ ├─ internal/
+ │  ├─ httpapi/                 HTTP 路由、输入和响应
+ │  ├─ document/                文档结构与编辑规则
+ │  ├─ storage/                 数据查询、事务和回执
+ │  ├─ media/                   音频素材访问
+ │  └─ schema/                  数据库迁移登记
+ └─ web/src/features/audio-annotation/
+    └─ api.ts                  界面的接口调用
+```
+
+Go 的 `internal` 包有导入边界，属于提供方内部实现。教程追踪这些文件是为了理解设计，调用方仍使用公开接口。
+
+## 从操作定位文件
+
+创建项目从前端 `createAudioAnnotationProject` 进入 `httpapi/project_writes.go`，最后到 `storage.CreateProject`。
+
+修改字幕从 `Annotation.Install` 的文档路由进入存储层。`Store.EditDocument` 在事务中读取旧文档，再调用 `document.Transform` 计算新内容。目录层次不等于调用顺序，实际函数才是依据。
+
+源码：`audio-annotation/cmd/fpl-annotation/main.go`、`internal/httpapi/annotation.go`、`internal/storage/documents.go`。

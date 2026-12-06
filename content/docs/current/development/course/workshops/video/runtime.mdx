@@ -1,0 +1,31 @@
+---
+title: 视频剪辑工坊：渲染与交接
+description: 预检、固定输入、成片登记与目标回执。
+---
+
+`RenderRequests` 重新预检并比较 fingerprint，再固定时间线、素材摘要和输出参数。`RenderDelivery` 负责外部执行与结果登记。
+
+临时预览和正式成片生命周期不同。跨工坊交接必须取得目标回执，本地文件生成不能替代目标已接收。
+
+## 预检如何保护成片输入
+
+预检返回 `ready`、`fingerprint` 与范围信息。正式提交携带 `expectedRevision`、`previewFingerprint`、`requestId`，服务端重新预检并比较指纹。
+
+| 结果 | 含义 | 下一步 |
+| --- | --- | --- |
+| `preview_stale` | 输入已不再匹配预检结果 | 重新预检 |
+| `render_not_ready` | 输入不满足导出条件 | 修正预检指出的问题 |
+| 受理成功 | 时间线、素材摘要、预设与区间已固定 | 按原任务查询结果 |
+
+## 任务和交付为什么分开
+
+业务任务与 `VideoRenderDispatch` 一起登记；`RenderDelivery` 负责外部执行和结果登记。这样进程恢复后仍能知道哪些任务尚待派发或交付。
+
+片段交接使用 `SegmentRequests / SegmentDelivery` 记录目标与决策。正式成片、临时预览、跨工坊交接分别核对自己的结果，不能共用一个“完成”判断。
+
+具体入口见[成片预检与交付链](../../../video-components.mdx#成片预检与交付链)。
+
+<div className="document-link-list">
+<Card title="返回视频剪辑工坊" href="./index.mdx" description="时间线、预览与成片。" />
+<Card title="源码依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
+</div>

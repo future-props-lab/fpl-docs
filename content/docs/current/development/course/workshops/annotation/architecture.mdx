@@ -1,0 +1,21 @@
+---
+title: 录音标注工坊：架构与组件
+description: 组件职责、源码入口与依赖边界。
+---
+
+下表路径均相对 `audio-annotation`。每个组件只拥有自己的状态，通过明确接口协作。
+
+| 组件 | 代码入口 | 职责 |
+| --- | --- | --- |
+| 启动与装配 | `cmd/fpl-annotation/main.go` | apphost、业务库、素材库和转录派发库 |
+| HTTP 入口 | `internal/httpapi/annotation.go` | 项目、文档、波形与导出请求 |
+| 标注规则 | `internal/document/edit.go` | 拆分、合并及文档变换 |
+| 文档存储 | `internal/storage/documents.go` | 账号过滤、规范化、版本与操作回执 |
+| 转录请求 | `internal/httpapi/transcription.go` | 通过 Core 提交转录并保存派发记录 |
+
+更细的组件端口和既有验证入口见[组件参考](../../../annotation-components.mdx)。
+
+<div className="document-link-list">
+<Card title="返回录音标注工坊" href="./index.mdx" description="音频片段、说话人与字幕。" />
+<Card title="源码依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
+</div>

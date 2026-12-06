@@ -1,0 +1,58 @@
+---
+title: 视频剪辑工坊
+description: 导入素材、编排时间线、预览并导出视频。
+---
+
+<Tabs items={["功能与流程", "安装与运行", "更多资料"]} updateAnchor>
+
+<Tab value="功能与流程" id="product-1" keepMounted>
+
+## 你可以做什么
+
+| 能力 | 你可以做什么 |
+| --- | --- |
+| **多轨剪辑** | 画面、字幕与声音分轨编排。 |
+| **精确编辑** | 分割、修剪、复制、吸附与波纹删除。 |
+| **画面与声音** | 位置、缩放、透明度、音量和关键帧。 |
+| **预览与交付** | FFmpeg 预览、视频导出和分段导出。 |
+
+**使用流程**：导入素材 → 编排多轨时间线 → 调整画面、字幕与声音 → 预览 → 导出视频或片段。
+
+<a id="showcase"></a>
+
+</Tab>
+
+<Tab value="安装与运行" id="product-2" keepMounted>
+
+## 开始使用
+
+先阅读[快速开始](../guides/quick-start.mdx)，准备运行环境，再选择本工坊的源码入口：
+
+```sh title="终端"
+git clone https://github.com/future-props-lab/video-editor.git
+cd video-editor
+pnpm run setup --desktop
+pnpm --dir desktop start
+```
+
+桌面支持范围、安装状态与平台要求请核对[提供方桌面文档](https://github.com/future-props-lab/video-editor/blob/main/docs/desktop.md)。
+
+</Tab>
+
+<Tab value="更多资料" id="product-3" keepMounted>
+
+## 深入了解
+
+- [产品介绍与真实界面](https://github.com/future-props-lab/video-editor)
+- [使用、运行与维护](https://github.com/future-props-lab/video-editor/blob/main/docs/usage-and-maintenance.md)
+- [验收范围与验证记录](https://github.com/future-props-lab/video-editor/blob/main/docs/verification.md)
+
+
+</Tab>
+
+</Tabs>
+
+<Cards>
+<Card title="开发组件" href="../development/video-components.mdx" description="查看实现职责、端口与关键调用链。" />
+<Card title="API 参考" href="../api/video-editor/index.mdx" description="查看请求、响应和源码类型定义。" />
+</Cards>

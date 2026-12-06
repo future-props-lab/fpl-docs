@@ -1,0 +1,28 @@
+{
+  "title": "身份与授权",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-post-v1-identity-login",
+    "endpoint-post-v1-identity-logout",
+    "endpoint-get-v1-identity-me",
+    "endpoint-get-v1-identity-accounts",
+    "endpoint-post-v1-identity-accounts",
+    "endpoint-patch-v1-identity-accounts-identity",
+    "endpoint-post-v1-identity-invitations",
+    "endpoint-post-v1-identity-register",
+    "endpoint-post-v1-identity-applications",
+    "endpoint-get-v1-identity-authorizations",
+    "endpoint-delete-v1-identity-authorizations-application-id",
+    "endpoint-delete-v1-identity-applications-application-id",
+    "endpoint-post-v1-identity-accounts-identity-password",
+    "endpoint-get-v1-identity-authorize",
+    "endpoint-post-v1-identity-peer-grant",
+    "endpoint-post-v1-identity-peer-verify",
+    "endpoint-post-v1-identity-exchange",
+    "endpoint-post-v1-identity-introspect",
+    "endpoint-post-v1-identity-revoke",
+    "endpoint-post-v1-identity-directory",
+    "endpoint-post-v1-identity-task-account",
+    "endpoint-post-v1-identity-bridge"
+  ]
+}

@@ -1,0 +1,582 @@
+{
+  "date": "2026-12-04",
+  "scope": "Teaching excerpts from Go development working trees and the existing annotation frontend; not a release or complete public contract. Source files only; no business data.",
+  "files": [
+    {
+      "path": "audio-annotation/cmd/fpl-annotation/main.go",
+      "repository_head": "a953dbc06434baaccdbf664716cba1cc6c026617",
+      "sha256": "d294606d83469fd0f91f12beea93e289fb19b18a7797cb49f9fb9e25eec2ad5f",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "audio-annotation/internal/document/edit.go",
+      "repository_head": "a953dbc06434baaccdbf664716cba1cc6c026617",
+      "sha256": "4b5265dd782edcadb5230deb21e4066e7ee0f3760d7867f7cf80bebd1e08c292",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "audio-annotation/internal/document/export.go",
+      "repository_head": "a953dbc06434baaccdbf664716cba1cc6c026617",
+      "sha256": "e08bfd71323f836ba0f43d0797de965ad7be855d76b1f0c2b4437ef69c6de1b8",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "audio-annotation/internal/document/model.go",
+      "repository_head": "a953dbc06434baaccdbf664716cba1cc6c026617",
+      "sha256": "12ce442174d798145991111889fe9f73e6364338bf1a51eda36df9c64e1b4de8",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "audio-annotation/internal/document/operation_json.go",
+      "repository_head": "a953dbc06434baaccdbf664716cba1cc6c026617",
+      "sha256": "f1b7935f189240aa5edaeb867ae5b7e863d06a7e16c22ec1e082fe0f1e200b29",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "audio-annotation/internal/document/transcription.go",
+      "repository_head": "a953dbc06434baaccdbf664716cba1cc6c026617",
+      "sha256": "8ad4b51028561214f6b7016f306f8c2486eed90d900eb32647ee3b3a6e72402f",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "audio-annotation/internal/httpapi/annotation.go",
+      "repository_head": "a953dbc06434baaccdbf664716cba1cc6c026617",
+      "sha256": "e25a77fe7f6ad07ac0f422b07b1fe01b69c9a6848951ab51bb234652a8e245b6",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "audio-annotation/internal/httpapi/files.go",
+      "repository_head": "a953dbc06434baaccdbf664716cba1cc6c026617",
+      "sha256": "580c3b555f4ff3e730e2ad59e733573ad59b580d94b0c8a6c7d5070e2bd246d6",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "audio-annotation/internal/httpapi/models.go",
+      "repository_head": "a953dbc06434baaccdbf664716cba1cc6c026617",
+      "sha256": "1b7ec4bf3a86e505b65a36581c786e6732432648136f33cfe4d3cc5682beb3d6",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "audio-annotation/internal/httpapi/project_writes.go",
+      "repository_head": "a953dbc06434baaccdbf664716cba1cc6c026617",
+      "sha256": "be8a245a9985e0e36b65723cfea7bd67f39b58aeda21e1698be12d99d60bb720",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "audio-annotation/internal/httpapi/transcription.go",
+      "repository_head": "a953dbc06434baaccdbf664716cba1cc6c026617",
+      "sha256": "bf28634066d6631b52a2c0600809c939147a22e98a04025cec2847bd31025749",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "audio-annotation/internal/httpapi/transcription_import.go",
+      "repository_head": "a953dbc06434baaccdbf664716cba1cc6c026617",
+      "sha256": "078b698a895dcfbae7ab20ce6a65492c62c07bf97d6efa6772175896cb486c66",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "audio-annotation/internal/media/read.go",
+      "repository_head": "a953dbc06434baaccdbf664716cba1cc6c026617",
+      "sha256": "a8b646622eff806eb90320ef9ddabb54c17eedba1cd007f077d25d55626050d5",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "audio-annotation/internal/schema/legacy.json",
+      "repository_head": "a953dbc06434baaccdbf664716cba1cc6c026617",
+      "sha256": "330ef2da3190cd45aa5ef261e16640e048e2f6121d9dafb486ea0d83c44c73c1",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "audio-annotation/internal/schema/registry.go",
+      "repository_head": "a953dbc06434baaccdbf664716cba1cc6c026617",
+      "sha256": "54ffccfd792f79d4e6f28ea004d173955585498e00e6b025a03d7ff51b654404",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "audio-annotation/internal/storage/documents.go",
+      "repository_head": "a953dbc06434baaccdbf664716cba1cc6c026617",
+      "sha256": "1258cb2d1bdac07fe33b2e50ed0839131fd72d4aee4d3627a6b2d0659930739c",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "audio-annotation/internal/storage/project_writes.go",
+      "repository_head": "a953dbc06434baaccdbf664716cba1cc6c026617",
+      "sha256": "d24b8893d0ae8495602bfe0b2b4f5d0b3b0b8eab1a5cc14d8b65cae691bb1422",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "audio-annotation/internal/storage/projects.go",
+      "repository_head": "a953dbc06434baaccdbf664716cba1cc6c026617",
+      "sha256": "1278eef759f112e513d760b6a492410283ea91c3d7ee4358511f6ddbb1cd5035",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "audio-annotation/web/src/features/audio-annotation/api.ts",
+      "repository_head": "a953dbc06434baaccdbf664716cba1cc6c026617",
+      "sha256": "499905404be696ff66afd1d68426b6ca9ed44aa2f3da2cca1522aee1a2116309",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/apphost/assetapi/content.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "bcb9942213c9c03d8e717e95abab7242e501e2bc88683c3985b4069702b0deec",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/apphost/assetapi/library.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "971a134ad39150a79a4ae94d6b334be4fe2a8d4d8b77bb0337d259ae98ce740d",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/apphost/assets/README.md",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "abd77e70737488f3db8836a9f6d0d08c625f038a7f4c7818194f3c1d0e2fc3fd",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/apphost/assets/delete.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "2e112fdc494ee53d3be949794dfba49cbf8568ed4a022ab1087fdcd5f772ab9d",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/apphost/assets/library.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "f4fa9e77924fe11a07804fa04e0792a4d60f1942c51625cafa8b1ef940c2c1aa",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/apphost/assets/read.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "8d1de5dc6ed1a8b0327ae07fc89e946f1ac8ef77b8421d53e3378d676057b3e2",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/apphost/assets/references.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "d1048f16f0c741acafab89341b00d4807dc33483cb7554a16a8203813ee869c1",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/apphost/assets/schema.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "aac46724f648a0a5a2396c0222010bd6ff1d8a6f27cb3422512e89db7db48c5d",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/apphost/assets/schema.json",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "a3d48afbaa446438afaf5f9eaf07188519af69298091dab9b42e86a19be2c012",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/apphost/assets/upload.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "a025de2d5cce89fb6703658339b40bb28773331a3086e8c24bc6e56ea31f0102",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/apphost/dispatch/migrations.json",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "c9e0391c9b023527472f73005b13db0dd79ad4b389630f1d4fa06bc394d27ebe",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/apphost/dispatch/runner.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "a773dd9584d302cfd370489dfce9e2ed67c2dc660605e0d85e89772b2cd765b9",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/apphost/dispatch/store.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "87be1a9fea097f29d9a2db225ad7de5858436815d96d1220a0200fe85aaf59b1",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/apphost/host.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "a865212c8d302ac1d00f2fc6e80125462b438051e39ca428e8e24bf5ad38d1b8",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/apphost/mediatools/audio.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "a4e05bde68c81e000e9a03ec35a1e9890bd00aca1a71492e27be71478822f85c",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/apphost/operations/receipts.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "3f5387bf062472fffcc4dbc9645b619a9f531869dd88190a5eb5daa20b66ab55",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/apphost/retention/source.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "3c0894c009563affb5816d1248327b8bec2450f45ee7a0c28e52114caa098853",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/apphost/retention/worker.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "66496b69112e89f41328d202b0421d6ad020577554dc5aecb14d36a199e2c6cb",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/apphost/service.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "ceb99c7fa2ad536f378555192be85d035e7103924c28bf3084461b0670e24d90",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/client/client.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "70d92c508d99e7bf15f694fead28143e56a2b563a7e469ff8f0d17cd57a06afb",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/client/execution.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "1bbc1cf44811a2740c33b16954bdc0494725ef2aba30a638de21eb08c2cc67e1",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/client/health.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "6cc134852d24010da78278fbf6c2799d22819cbb95c16199e216217c9a8294d2",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/client/transcription.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "de7e3cd7166244d833e0cb4a303b8feab974ab057c00330305df685d2722c05c",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/cmd/fpl-core/main.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "f85d2abf26c2480206436b4d39dff2c8096610a800f4db16c438008faab372b6",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/internal/execution/broker.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "919dd81ecb1e3076d2582e106aa605c4a93968aa09bc3de795be961e1392b02b",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/internal/execution/http.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "3ad02590b287ffe032e5c2cf0806ea9ee5951da1780c035b0e24f8c8e0d64e37",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/internal/execution/queue.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "274e57a831037918de90845021a14429fa9c7f33ccb04a350801cf9caa095493",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/internal/execution/transcription.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "3e1b90d54eb07879418f363028962a736fef38c99103d22bc0abb0106c08e888",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/internal/httpapi/rpc.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "2daf28233eec158fd9ac84dac1d5e395a6517bf454ffc04a8caa788a8d17444a",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/internal/identity/migrations.json",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "44b51b941061a5a2a76ef14b99533f835b8e01985c42801810b8b119c091ed15",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/internal/identity/store.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "f949b557bdcccf8c25cd78e0872fad8d181353b6e09504775546bfa83856b7ed",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/internal/taskstore/configs.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "dd193081fc243aa5d4e4e8d0616248da44e59e3dcc86cfbe5b454575501f33f6",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/internal/taskstore/find_resource.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "209d6878ddf61ae70701c4b47e1bad751ab1ff2053d5c2d152582f15d539a065",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/internal/taskstore/fingerprint.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "93b56529a43820068f86429282a507a8a2df299ddf07237ea717b3abdb8b922f",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/internal/taskstore/public.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "24eaad0948ce28d5587aaac5939c1b8286b9e0817f320926f0eecd987575720a",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/internal/taskstore/recovery.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "527aa7767e9ff4bd787d26b1799982d1c133f4ea455cd05671bf32de33b0ee1a",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/internal/taskstore/replay.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "9098910208ac0396fd259bc8559c732d601382a9fee28ce5dcf0e61b316db1b2",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/internal/taskstore/request.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "0e889f534016d544e0ef42fc660b7f6db6517e15f24d10db844ca3765f25b5d9",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/internal/taskstore/resources.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "580abd56213fd8e4854d8430e37d19f71e2e30d85fea3d8343b302be613acc7f",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/internal/taskstore/store.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "7922fcd9487a558ce038e26c69ead8e626ae016823542efd7e5fe72df4c0f5db",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/internal/taskstore/task_json.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "42d6a1b32d4dd7c381b7398c20b6f02c087fb3a560e2689a5da1bfe1042153d3",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/internal/tenants/manager.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "af6f10d00bdf44e74abe13fd616830d5bd36786acf9527c46dc9a10acc837369",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/protocol/account.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "2c97b4faf2f041e12334f69502ac9be03b1a02531741bf51b87f115163ed5dbd",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/protocol/actor.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "7dbfd9b0b688bf7fe6b94eefbbf9f47045956cd925a43c619ed9a738f3dd99ab",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/protocol/execution.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "a8b96b1c8630654547d879d4e307750ce63eb332e6ce74a7ee447d0ff594c98f",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/protocol/models.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "42b8de37aef82a55890a4a8dae601ca52c0856df1d64e388fa06157e9e3c1d2a",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/protocol/peer.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "01e54bd62fee3b67c1d6adafa6aca780ac1480ac186516dde90f8f9b09724360",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/protocol/permissions.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "215773c77194104189e05a47a101dd83a6567d65f84c7a2e498d388371a73ed5",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/protocol/resource.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "69d565ffddc062ccf089015319489a2e33b9252317a6042bbaa8e0d140c3ebec",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/protocol/task.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "71f9ddc1fd7797aa19a33ec26324ad2dd5dde4b073114693332f8ede344cc549",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-core/protocol/transcription.go",
+      "repository_head": "c23a283bc543178af745a3b5ad185c47fb47a5a8",
+      "sha256": "745052fca490df57b325124200909ab7955a94df803586575ac69d5caf75e578",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-kit/README.md",
+      "repository_head": null,
+      "sha256": "5e6c277c303aedd6285a3a8552b7716374c40c9d9de665f28cd4aa584dd07f54",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-kit/engine/process_unix.go",
+      "repository_head": null,
+      "sha256": "dd2c77d9863a91de5e0ab315cde313fd7819f1c42b81852a8fed600d7b33fcd0",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-kit/entityedit/edit.go",
+      "repository_head": null,
+      "sha256": "be13be6745bec4f4fe27a0cc4142b755685668212625d3f644ebdec1cae6c6ee",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "fpl-kit/fault/error.go",
+      "repository_head": null,
+      "sha256": "549979d92bfca0349f9df6efffcc649b3037cbcfeef71595485e095a5ba0245c",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "galgame-workshop/internal/schema/legacy.json",
+      "repository_head": "2493ecc66a1142241300e2014cae98b34e39a759",
+      "sha256": "7f11f3ccd4b1ee29ecd9d5b36a1c3f8abc012a627a320007174b74796b78f997",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "presentation-workshop/cmd/fpl-presentation/main.go",
+      "repository_head": "2de3cf8270fd7fc7719d2f1acf36e09dedd63d22",
+      "sha256": "87e4791815d0e6bb8d4ae960bb19dc8a242e1eb49d0a31e9a9c07aac0c48a3f2",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "presentation-workshop/internal/document/document.go",
+      "repository_head": "2de3cf8270fd7fc7719d2f1acf36e09dedd63d22",
+      "sha256": "050415c1f3fc4815804360e3430c4dfc37c3c8d2a81261d6f2e0cdb03fab6b76",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "presentation-workshop/internal/document/objects.go",
+      "repository_head": "2de3cf8270fd7fc7719d2f1acf36e09dedd63d22",
+      "sha256": "17ec8777034fb1d61e7c032c62ac021e201d0b6a1b8b272d890925148e7aca11",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "presentation-workshop/internal/document/operations.go",
+      "repository_head": "2de3cf8270fd7fc7719d2f1acf36e09dedd63d22",
+      "sha256": "7df8bb0e274984704d34629531b838e611cb5b0327bbe728ef5f284fbbadeffc",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "presentation-workshop/internal/document/references.go",
+      "repository_head": "2de3cf8270fd7fc7719d2f1acf36e09dedd63d22",
+      "sha256": "c22826395805ab5a6c03534a999a1f51875b6a7c78e24f328585bc0d6759aa46",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "presentation-workshop/internal/document/resolver.go",
+      "repository_head": "2de3cf8270fd7fc7719d2f1acf36e09dedd63d22",
+      "sha256": "12c624ab357d62daf8d16aaa3d57bd642fa6cf7bee35e35bbf559d6adab64268",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "presentation-workshop/internal/document/routes.go",
+      "repository_head": "2de3cf8270fd7fc7719d2f1acf36e09dedd63d22",
+      "sha256": "f73164c5d84687403ad2ad476858addb377dfbb72d81065df4dff6aa47203df7",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "presentation-workshop/internal/document/scene.go",
+      "repository_head": "2de3cf8270fd7fc7719d2f1acf36e09dedd63d22",
+      "sha256": "0c4b42ee3b9feaa09db196c022afce6080da3456ce1d24558b11e9135288a265",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "presentation-workshop/internal/document/scene_edits.go",
+      "repository_head": "2de3cf8270fd7fc7719d2f1acf36e09dedd63d22",
+      "sha256": "5bdb02fe3df66af4cd328b78d10b58b4b1aa24c364f08daefd6ad486becb686c",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "presentation-workshop/internal/document/schema.json",
+      "repository_head": "2de3cf8270fd7fc7719d2f1acf36e09dedd63d22",
+      "sha256": "b2b1126d1ef9b01a327d5289e623550a49363a8b9051d9da96d32749b7ae2638",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "presentation-workshop/internal/document/templates.go",
+      "repository_head": "2de3cf8270fd7fc7719d2f1acf36e09dedd63d22",
+      "sha256": "906c155ca11c6a77c2d92a5b786b2391275ccb113f3b411008b21c6aee4b314f",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "presentation-workshop/internal/httpapi/projects.go",
+      "repository_head": "2de3cf8270fd7fc7719d2f1acf36e09dedd63d22",
+      "sha256": "7df395c6fc61b95b6273085f9f1f79a6dd9e054db8226fe0dcdf1d6eeee535fd",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "presentation-workshop/internal/schema/legacy.json",
+      "repository_head": "2de3cf8270fd7fc7719d2f1acf36e09dedd63d22",
+      "sha256": "548b6215be7c0ce62d30279930f0e5f894b6108c32cf87f8cac841a426169dcf",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "presentation-workshop/internal/schema/registry.go",
+      "repository_head": "2de3cf8270fd7fc7719d2f1acf36e09dedd63d22",
+      "sha256": "54ffccfd792f79d4e6f28ea004d173955585498e00e6b025a03d7ff51b654404",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "presentation-workshop/internal/storage/assets.go",
+      "repository_head": "2de3cf8270fd7fc7719d2f1acf36e09dedd63d22",
+      "sha256": "698154c408c0e895a202decfd64727af1a8943026e52b7539cf402bac4d32340",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "presentation-workshop/internal/storage/list.go",
+      "repository_head": "2de3cf8270fd7fc7719d2f1acf36e09dedd63d22",
+      "sha256": "bf286ab6c156d245ffd60b9bdd7f27bbbf4e391cbecf84d4fd160447d5aa8815",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "presentation-workshop/internal/storage/store.go",
+      "repository_head": "2de3cf8270fd7fc7719d2f1acf36e09dedd63d22",
+      "sha256": "6401b09b65a5299ff672ffb46d7503a156323de8aba5625ba9dd5b0558f2caa3",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "presentation-workshop/internal/storage/writes.go",
+      "repository_head": "2de3cf8270fd7fc7719d2f1acf36e09dedd63d22",
+      "sha256": "67d4402e920bb8d3af4a0bf018587e5c3cf9cb2a53c3cc225e0ace7a7899bc37",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "thought-workshop/internal/schema/legacy.json",
+      "repository_head": "0c46a0fac83f412088ac5c5934145035bcf98888",
+      "sha256": "d0ca5547c53b7ecd1176a13ce9b75742ae0e2875c2bd0da109f8cafe4f6715ae",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "video-editor/internal/schema/legacy.json",
+      "repository_head": "85685fd2690684e650018776dfaf4d67dfb6d147",
+      "sha256": "aeebef144325e9cb1675b7397023b35cf400844f2808b3433e782dd17ef5b66c",
+      "snapshot": "working-tree"
+    },
+    {
+      "path": "visual-workshop/internal/schema/legacy.json",
+      "repository_head": "11a81eccff38e169dfe4cb46e0af3569b14bf5de",
+      "sha256": "31d304badc9e6e54a3308d483632c583147d6188831b7659eec7cbe8a0a80529",
+      "snapshot": "working-tree"
+    }
+  ]
+}

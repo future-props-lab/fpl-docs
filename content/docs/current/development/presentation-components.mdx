@@ -1,0 +1,108 @@
+---
+title: 演示工坊组件与调用链
+description: 原生幻灯片模型、元素操作、模板解析和导入导出的实现边界。
+---
+
+对应 `presentation-workshop` 的[固定源码基线](./architecture.mdx#源码基线)，请求与响应字段见[演示工坊 API](../api/presentation-workshop/index.mdx)。产品文档是可编辑结构；图片预览和 PPTX 都由该结构派生。
+
+<Tabs items={["组件与职责", "接口与调用链", "协作与验证"]} updateAnchor>
+
+<Tab value="组件与职责" id="dev-1" keepMounted>
+
+## 组件依赖图
+
+<ArchitectureDiagram id="presentation-components" />
+
+
+
+## 组件地图
+
+| 组件 | 源码 / 入口 | 输入输出与职责 |
+| --- | --- | --- |
+| 项目与 CAS | [Presentations](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/projects.py#L67) | `PresentationProjectIn / Put` → `ProjectOut`；拥有文档修订 |
+| 元素操作 | [apply_operations](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/operations.py#L85) | 批次命令 → 更新后的项目与操作回执 |
+| 场景编辑 | [scene_edits.py](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/scene_edits.py) | 片段、组、元素移除、ID 重映射和图层修复 |
+| 连线跟随 | [follow_batch](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/connection_routes.py#L132) | 根据元素移动更新连线，同时保留显式编辑的路径 |
+| 模板库 | [TemplateLibrary](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/templates/library.py#L47) | 模板 / 示例、素材引用及创建文稿 |
+| 模板解析与绑定 | [resolve_document](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/templates/resolver.py#L89)、[binding.py](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/templates/binding.py) | 模板快照与覆盖值 → 可见页面；模板变更预览 / 应用 |
+| 素材适配 | [ProjectAssets](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/assets.py#L29)、`ProjectReferences` | 归属检查、导出原件、引用 prepare / record / abort |
+| 导入转换 | [transfers.py](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/exchange/transfers.py)、[Imports](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/imports.py#L56) | 上传解析、转换问题、素材重映射和新项目 |
+| 导出 | [build_export](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/exports.py#L37)、[write_pptx](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/pptx_export.py#L167) | 固定文档及原件 → PPTX 产物与清理责任 |
+
+装配入口：[create_app](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/assembly/application/application.py#L92)。项目、模板、导入与导出路由分别维护，不要把格式转换代码塞入 HTTP handler。
+
+</Tab>
+
+<Tab value="接口与调用链" id="dev-2" keepMounted>
+
+## 文档与操作契约
+
+<ArchitectureDiagram id="presentation-edit" />
+
+[PresentationDocument](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/schemas/document.py#L84) 包含画幅、幻灯片、模板绑定、覆盖值和章节；幻灯片包含元素、组、连线等结构。修改元素属性必须通过 schema 的场景约束，不能只确保 JSON 能解析。
+
+`PresentationOperationsIn` 使用 `expected_revision`、`request_id` 和 `operations`。单项 `PresentationEntityOperation` 指明实体、动作、ID、父实体和值，覆盖 slide / element / group / connection / infographic / fragment 等操作边界，完整允许值见 [operations schema](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/schemas/operations.py)。
+
+```text
+POST /projects/{project_id}/operations
+  → apply_presentation_operations → apply_operations
+      读取项目 → replay → revision 核对
+      → transform（实体操作、引用和连线修复）
+      → Presentations.put(record_operation=...)
+  → 文档及操作回执一起提交 → PresentationProjectOut
+```
+
+[transform](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/operations.py#L18) 处理锁定元素、删除组和元素后的关系、复制幻灯片后的全局 ID，以及连线跟随。若多人分别实现元素、组和连线，必须共享这条命令处理链，避免局部编辑留下悬空引用。
+
+`element_locked`、`connection_route_limit` 与 `revision_conflict` 是不同问题：分别要求先解锁、修正操作或重新处理并发版本，不能都用自动重试解决。
+
+
+## 模板变更链
+
+```text
+TemplateLibrary → 模板 / 示例及素材
+  → 模板变更 preview → 页映射、差异与待处理内容
+  → apply_change → 应用映射和覆盖
+  → resolve_document / materialize → 实际页面结构
+```
+
+入口 [preview_change](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/templates/binding.py#L22) 和 [apply_change](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/templates/binding.py#L155)。模板设计者维护布局及语义映射，编辑器维护用户覆盖，解析器负责两者合成。模板更新不能默认丢掉用户元素或将所有内容栅格化。
+
+
+## 导入与导出链
+
+```text
+导入 preview → parse_upload / parse_content → 转换问题清单
+  → 确认导入 → 素材规范化与映射 → 新 PresentationProject
+
+导出 preview → 格式支持检查
+  → 固定 expected_revision → 导出原件快照
+  → resolve_document → write_pptx / 对应格式转换
+  → 文件响应 → 临时文件清理
+```
+
+正式导出入口 [exports routes](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/transport/website/exports.py)；交换协议 [ConversionIssue / ImportPreview / ExportPreview](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/python/fpl_presentation/business/exchange/contracts.py) 记录转换问题。原生文本、图表、表格、形状和媒体各有实现模块；格式不支持的内容应进入预览问题，不能默默消失。
+
+导出可能返回 `export_busy`、`export_too_large`、`toc_overflow`；这些来自实际导出边界，需由 UI 区分并保留用户文稿。
+
+</Tab>
+
+<Tab value="协作与验证" id="dev-3" keepMounted>
+
+## 前端与分工
+
+[PresentationApplication](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/web/src/app/entries/PresentationApplication.tsx) 负责应用入口；[api.ts](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/web/src/features/presentation-workshop/api.ts) 是业务请求边界。feature 下 `editor/` 负责编辑会话，`scene/` 与 `objects/` 负责对象呈现，`master/` 负责模板相关界面，`exchange/` 负责导入导出，`playback/` 负责播放。
+
+| 任务 | 交付接口 | 回归重点 |
+| --- | --- | --- |
+| 原生对象编辑 | 元素 schema、操作命令、场景约束 | 删除 / 复制后 ID 与引用一致 |
+| 连线 | follow_batch 与路径约束 | 元素移动、自由连接、显式路径保留 |
+| 模板 | 变更预览 / 应用、覆盖和解析结果 | 用户改动保留、目录分页和布局映射 |
+| 格式交换 | ImportPreview / ExportPreview、文件结果 | 转换问题明确、导出可编辑结构 |
+
+已有测试：[连线路由](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/tests/upstream/test_presentation_connection_routes.py)、[原生模板](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/tests/upstream/test_presentation_native_templates.py)、[PPTX 文本](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/tests/upstream/test_presentation_pptx_text.py)、[媒体导出](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/tests/upstream/test_presentation_media.py)。根目录运行 `pnpm test:python`、`pnpm test:plugin`、`pnpm build:web`，并用真实导出文件检查可编辑结构和预览一致性。
+
+
+</Tab>
+
+</Tabs>

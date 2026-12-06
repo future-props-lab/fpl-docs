@@ -1,0 +1,27 @@
+---
+title: 工坊实现
+description: 按应用查架构、接口、保存流程和数据库设计。
+---
+
+各工坊独立保存业务数据，通过公共接口使用账号、模型和任务能力。点击工坊，进入概览及分主题的详细说明。
+
+<Cards>
+<Card title="思绪工坊" href="./thought/index.mdx" description="笔记、知识库与多维表。" />
+<Card title="视觉工坊" href="./visual/index.mdx" description="画布、分镜与生成结果。" />
+<Card title="视频剪辑工坊" href="./video/index.mdx" description="时间线、预览与成片。" />
+<Card title="演示工坊" href="./presentation/index.mdx" description="文稿、页面元素与模板。" />
+<Card title="Galgame 工坊" href="./galgame/index.mdx" description="剧情、角色、分支与快照。" />
+<Card title="录音标注工坊" href="./annotation/index.mdx" description="音频片段、说话人与字幕。" />
+</Cards>
+
+阅读顺序：组件入口 → 一次写入 → 关键接口 → 数据关系。完整字段表从各页进入；相同的素材和渲染结构统一放在[公共数据组件](./shared-data.mdx)。
+
+[源码依据](./sources.mdx)区分当前 Go 业务实现、Python 实现和仅登记的迁移结构。
+
+<span id="录音标注" />
+<span id="演示" />
+<span id="思绪" />
+<span id="视觉" />
+<span id="视频剪辑" />
+<span id="galgame" />
+<span id="实现边界" />

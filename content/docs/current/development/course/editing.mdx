@@ -1,0 +1,103 @@
+---
+title: 项目编辑
+description: 从编辑输入理解文档变换、版本比较、事务与操作回执。
+---
+
+修改片段文字可以提交一批编辑操作。接口是 `POST /v1/audio-annotation/projects/{project}/document/operations`，以下是示意输入：
+
+```json
+{
+  "expected_revision": 5,
+  "request_id": "edit-demo-001",
+  "operations": [
+    {"action": "update", "entity": "segment", "id": "segment-demo", "value": {"text": "修改后的字幕。"}}
+  ]
+}
+```
+
+`expected_revision` 是开始编辑时读到的文档版本；`request_id` 标识这一次提交。目标片段必须已经存在。
+
+## 文档怎样变化
+
+`document.Transform` 复制当前内容，在副本上执行操作，最后校验完整文档。通用增删改操作复用 `entityedit`，拆分和合并遵守标注规则。
+
+```mermaid
+classDiagram
+    accTitle: 编辑输入与文档快照
+    accDescr: Batch 包含操作列表；Snapshot 嵌入 Content；Content 包含说话人与片段。省略非关键成员。
+    class Batch {
+        +Expected int64
+        +RequestID string
+    }
+    class Operation {
+        +Action string
+        +Entity string
+        +ID string
+        +Value Item
+    }
+    class Content {
+        +Schema string
+    }
+    class Snapshot {
+        +ProjectID string
+        +Revision int64
+        +UpdatedAt string
+    }
+    class Segment {
+        +ID string
+        +Start int64
+        +End int64
+        +Text string
+    }
+    class Speaker {
+        +ID string
+        +Name string
+    }
+    Batch "1" *-- "1..*" Operation : Operations
+    Snapshot *-- Content : 嵌入
+    Content "1" *-- "0..*" Segment : Segments
+    Content "1" *-- "0..*" Speaker : Speakers
+```
+
+图中是 Go 字段名。`Start`、`End` 分别映射 JSON 的 `start_ms`、`end_ms`；`Expected` 在代码中是指针，用于区分缺省值与版本 0。
+
+## 保存顺序
+
+```mermaid
+sequenceDiagram
+    accTitle: 编辑事务与重复请求
+    accDescr: 先核对归属和原请求回执，再比较版本、生成候选文档，最后原子保存文档与回执。
+    participant H as Annotation
+    participant S as Store.EditDocument
+    participant D as SQLite 事务
+    participant T as document.Transform
+    H->>S: owner、project、Batch
+    S->>S: 校验输入，计算 fingerprint
+    S->>D: 检查项目归属，查询 request_id
+    alt 已有回执
+        D-->>S: 原 fingerprint 与结果
+        S-->>H: 相同输入返回原结果，不同输入返回 409
+    else 新请求
+        S->>D: 读取文档与 revision
+        alt 版本不一致
+            S-->>H: 409 revision_conflict
+        else 版本一致
+            S->>T: Transform(current, batch, duration)
+            T-->>S: 校验后的候选文档
+            S->>D: 按旧 revision 更新文档
+            S->>D: 写操作回执并提交
+            S-->>H: 新 Snapshot
+        end
+    end
+```
+
+更新 SQL 仍包含 `revision=?` 条件，并检查影响行数。这称为 **CAS（比较后更新）**：只有数据库中的版本符合预期才写入。
+
+## 两种冲突
+
+- **版本冲突**：两扇窗口都读到第 5 版，一扇保存成第 6 版后，另一扇不能再覆盖第 5 版。需要读取新内容并处理差异。
+- **请求编号冲突**：同一个 `request_id` 携带不同输入，返回 `idempotency_conflict`。同编号、同输入则返回原结果，称为幂等重放。
+
+文档和回执在同一事务中保存，避免“内容已改，回执却没记录”。整份替换接口 `PUT .../document` 也检查版本，但没有这套编辑请求回执；不能把两者的重试行为混为一谈。
+
+源码：`audio-annotation/internal/document/edit.go`、`internal/storage/documents.go`；`fpl-kit/entityedit/edit.go`。

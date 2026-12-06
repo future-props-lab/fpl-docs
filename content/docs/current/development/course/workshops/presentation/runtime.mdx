@@ -1,0 +1,34 @@
+---
+title: 演示工坊：转换与后台恢复
+description: 编解码引擎、引用恢复与后台任务生命周期。
+---
+
+`exchange.Codec` 使用已配置的 Python 和脚本执行专用转换，限制并发、输入大小和执行时间。它不是业务 HTTP 服务的另一份实现。
+
+启动时先恢复引用和导入状态，再启动引用交付、文件清理及导入结果处理任务。关闭时取消并等待这些任务，随后关闭数据库。
+
+## Go 与转换引擎的分工
+
+Go 负责账号、文稿校验、持久化和素材引用；`exchange.Codec` 处理专用格式转换。转换进程通过输入输出协议返回结果，不持有业务 HTTP 路由。
+
+## 转换失败如何区分
+
+`internal/exchange/codec.go` 中的 `call` 检查配置、取得并发名额、创建临时目录，再执行转换脚本。返回后还要校验协议版本。
+
+| 错误 | 意义 |
+| --- | --- |
+| `codec_unavailable` | Python、脚本或暂存目录不可用 |
+| `export_busy` | 当前转换名额已满 |
+| `codec_failed` | 转换进程未能完成 |
+| `codec_protocol_invalid` | 引擎输出不符合协议 |
+
+转换成功只是得到文件；项目保存仍走[编辑事务](./editing.mdx)。
+
+## 退出时的顺序
+
+先取消并等待后台任务，再关闭数据库。否则引用交付或导入结果处理可能仍在访问已经关闭的存储。装配入口见[架构与组件](./architecture.mdx)。
+
+<div className="document-link-list">
+<Card title="返回演示工坊" href="./index.mdx" description="文稿、页面元素与模板。" />
+<Card title="源码依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
+</div>

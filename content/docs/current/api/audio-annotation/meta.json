@@ -1,0 +1,9 @@
+{
+  "title": "录音标注工坊 API",
+  "pages": [
+    "index",
+    "projects",
+    "transcription",
+    "audio"
+  ]
+}

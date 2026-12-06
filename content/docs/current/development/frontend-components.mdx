@@ -1,0 +1,111 @@
+---
+title: 前端组件与嵌入接口
+description: Core UI 的公共导出、产品页面边界、平台请求适配与生成类型。
+---
+
+<Tabs items={["嵌入与契约", "组件分层", "协作与验证"]} updateAnchor>
+
+<Tab value="嵌入与契约" id="reading-1" keepMounted>
+
+## 产品怎样嵌入 Core UI
+
+产品使用 `@fpl/core-ui` 的包导出，在挂载 React 根节点前调用一次 `configureCorePlatform()`。以视觉工坊为例，实际入口为 [web/src/app/entries/core.tsx](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/web/src/app/entries/core.tsx)。
+
+```tsx
+import { CoreWorkspace, configureCorePlatform } from "@fpl/core-ui";
+import "@fpl/core-ui/style.css";
+
+configureCorePlatform({
+  apiPrefix: "/v1/core",
+  routePrefix: "/core",
+  csrfCookie: "dsh_visual_workshop_csrf",
+  product: {
+    name: "视觉创作工坊",
+    projectsUrl: "/apps/visual-workshop",
+  },
+});
+
+// 产品提供的首页组件通过 home 注入。
+// createRoot(root).render(<CoreWorkspace home={VisualWorkshopHome} />);
+```
+
+这是从实际入口裁剪的配置示例。完整入口还传入资源路径和 `fileBrowser`；Cookie 名称、API 前缀须与本产品后端装配一致。
+
+
+## 公共 React 契约
+
+正式导出声明：[packages/core-ui/index.d.ts](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/packages/core-ui/index.d.ts)。
+
+| 类型 / 组件 | 关键属性 | 组件职责 |
+| --- | --- | --- |
+| `CorePlatform` | `apiPrefix`、`routePrefix`、`csrfCookie`；可选 `brandAsset`、`assetPrefix`、`localBrand`、`product` | 将公共 UI 绑定到产品的地址、品牌和请求环境 |
+| `CoreWorkspace` | `home?: ComponentType<CoreHomeProps>` | 账户加载、公共页面与 QueryClient；提供首页扩展位置 |
+| `CoreHomeProps` | `navigateCore(path)`、`account.id`、`account.permissions`、`mascot` | 产品首页获得受限上下文和公共导航；业务数据仍由产品加载 |
+| `WorkshopHomeFrame` | 标题、说明、行动按钮、插图、`mascot`、`children` | 可选首页布局；不持有产品项目或业务状态 |
+| `product.fileBrowser` | `FileBrowserAdapter` | 产品注入文件浏览能力，契约位于 `@fpl/core-ui/files` |
+
+例如新增“最近项目”区块，应放在产品 Home 组件，调用产品 API；调整所有工坊共用的模型设置页，应修改 Core 的对应 feature。不能把具体工坊的项目查询塞进 `CoreWorkspace`。
+
+</Tab>
+
+<Tab value="组件分层" id="reading-2" keepMounted>
+
+## Core UI 内部层次
+
+```text
+packages/core-ui/index.d.ts        消费者可见契约
+               ↑ 构建导出
+web/src/embedded.tsx               CoreWorkspace / 首页扩展
+  ├─ App 与 features/             公共功能页面和领域交互
+  ├─ platform/auth/               账户、权限上下文
+  ├─ platform/api/client.ts       类型化请求与统一错误处理
+  ├─ platform/embedded.ts         路径、Cookie、嵌入环境适配
+  ├─ generated/api.ts             OpenAPI 生成类型
+  └─ shared/ui/                   公共视觉组件与主题
+```
+
+包入口来自 [vite.library.config.ts](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/web/vite.library.config.ts)，实现见 [CoreWorkspace](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/web/src/embedded.tsx#L28)。包声明与实际导出必须同步，产品消费导出包而非 `web/src` 的内部文件。
+
+### 页面组件和请求组件怎样协作
+
+[API client](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/web/src/platform/api/client.ts) 使用 `openapi-fetch` 和生成的 `paths` 类型，集中处理会话头、构建信息、上传和错误。[embedded platform](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/web/src/platform/embedded.ts) 的 `coreRequest()` 负责嵌入地址转换与产品 CSRF。
+
+请求 `/v1/…` 会按 Core 配置映射；产品自己的 `/v1/app/`、`/v1/files/` 保留产品语义。新增页面应复用这一层，避免直接拼接宿主端口、绕过 CSRF，或把公共前缀写死在每个组件。
+
+以模型设置为例：页面交互位于 `web/src/features/models/`，接口封装见 [models/api/index.ts](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/web/src/features/models/api/index.ts)。修改表单时分别确认三层：显示状态属于页面，允许的参数来自能力目录，最终请求仍由服务端校验。
+
+
+## 产品自身的页面组件
+
+视觉工坊具有独立业务入口 [visual.tsx](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/web/src/app/entries/visual.tsx) 和应用壳 [VisualApplication.tsx](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/web/src/app/entries/VisualApplication.tsx)。[VISUAL_WORKSHOP_MODULE](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/web/src/features/visual-workshop/module.ts) 组织业务模块，[业务 API 封装](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/web/src/features/visual-workshop/api.ts) 负责产品接口调用。
+
+`core.tsx` 和 `visual.tsx` 是同一产品的不同页面入口。产品路由、画布状态、分镜编辑和业务保存属于工坊；公共账户与模型配置属于 Core UI。两者通过公开组件属性和 API 协作。
+
+</Tab>
+
+<Tab value="协作与验证" id="reading-3" keepMounted>
+
+## 改接口时同步哪些文件
+
+1. 先在提供方修改正式 HTTP 契约和实现，确定字段、默认值、错误及兼容方式。
+2. 生成 API 类型，检查 [Core generated/api.ts](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/web/src/generated/api.ts) 的变化，不能手改生成文件绕过契约。
+3. 更新领域 API 封装及使用该字段的组件；新增公共 React 属性时同时更新包声明和真实实现。
+4. 构建 Core UI 包，再验证实际消费它的产品入口。
+
+Core 根目录已有 `pnpm contracts:generate`；Core UI 库构建为 `pnpm --dir web exec vite build --config vite.library.config.ts`。Dashboard 用 `pnpm build:dashboard`，消费者类型检查用 `pnpm test:consumer`。这些命令分别验证契约生成、产物与消费边界，不能互相替代。定义见 [Core scripts](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/package.json)、[库构建配置](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/web/vite.library.config.ts)。
+
+
+## 可拆分的前端任务
+
+| 任务 | 负责范围 | 交付证据 |
+| --- | --- | --- |
+| 公共组件维护 | Core feature / shared UI / 包导出 | 属性类型、加载与错误状态、键盘操作、两种主题 |
+| 平台适配维护 | `platform/embedded.ts`、API client | 实际产品前缀、会话失效和 CSRF 行为 |
+| 产品页面维护 | 产品 entry、feature、业务 API | 权限不足、空数据、保存冲突、刷新恢复 |
+| 接口维护 | 提供方 schema 与生成流程 | 生成差异、旧消费者行为和错误响应 |
+
+公共 UI 修改至少选择一个真实产品验证 `core.tsx`；业务页面修改再验证该产品自己的入口。仅预览 Core Dashboard 无法覆盖所有嵌入配置。
+
+</Tab>
+
+</Tabs>

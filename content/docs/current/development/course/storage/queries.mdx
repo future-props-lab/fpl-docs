@@ -1,0 +1,44 @@
+---
+title: 查询与索引
+description: 理解查询条件、复合索引与数据库版本检查。
+---
+
+项目列表先按账号筛选，再按更新时间排序。`Store.Projects` 使用的查询如下：
+
+```sql
+SELECT id FROM audio_annotation_projects
+WHERE owner_user_id=? AND lower(title) LIKE lower(?)
+ORDER BY updated_at DESC,created_at DESC
+```
+
+问号是参数占位符，值单独传给数据库。账号来自已核验的身份，搜索词由存储层整理为包含匹配条件。
+
+## 索引为什么这样排列
+
+```sql
+CREATE INDEX ix_audio_annotation_projects_account_updated
+  ON audio_annotation_projects(owner_user_id, updated_at DESC, created_at DESC);
+```
+
+这个复合索引先按账号组织，再按两个时间字段排序，对应列表的主要访问方式。它不是全文搜索索引，不能据此断言包含匹配也会被索引加速。
+
+另一个索引位于 `asset_id`，用于按素材查找引用项目。索引应服务查询需求，也会增加写入与存储成本。
+
+## 归属检查放在哪里
+
+读取单个项目同时使用账号和 ID：
+
+```sql
+SELECT duration_ms FROM audio_annotation_projects
+WHERE owner_user_id=? AND id=?
+```
+
+知道项目 ID 不代表有权读取。文档查询也会关联项目表检查账号，找不到当前账号的项目时返回 `404`。
+
+## 表结构怎样演进
+
+`schema.Registries` 读取迁移登记，`schema.Open` 打开已有库并调用 `sqlite.Check` 检查版本。显式初始化使用 `sqlite.Apply`。
+
+新增持久字段需要新增迁移并安排升级路径，不能只修改 Go 结构体，也不能重写已经应用的历史迁移。已有数据的默认值和读取兼容都要一起考虑。
+
+源码：录音标注 `internal/storage/projects.go`、`internal/storage/documents.go`、`internal/schema/registry.go`。

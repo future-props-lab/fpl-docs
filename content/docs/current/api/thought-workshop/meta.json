@@ -1,0 +1,13 @@
+{
+  "title": "思绪工坊 API",
+  "pages": [
+    "index",
+    "notes",
+    "knowledge",
+    "tables",
+    "transfer",
+    "writing",
+    "sync",
+    "community"
+  ]
+}

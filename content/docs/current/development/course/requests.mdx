@@ -1,0 +1,78 @@
+---
+title: 请求处理
+description: 用创建标注项目串起前端、HTTP、业务校验与响应。
+---
+
+创建标注项目需要两个业务输入：名称和已有音频素材 ID。时长由服务读取音频确定。
+
+## 前端发送什么
+
+`web/src/features/audio-annotation/api.ts` 中的实际调用：
+
+```ts
+return unwrap(
+  await api.POST("/v1/audio-annotation/projects", {
+    body: { title, asset_id: assetId },
+  }),
+);
+```
+
+`POST` 表示创建操作，路径选择接口，`body` 是 JSON 请求体。示例输入：
+
+```json
+{"title": "访谈标注", "asset_id": "audio-demo"}
+```
+
+这里的素材 ID 是示意值，真实请求必须引用当前账号可访问的音频。登录与请求校验见[账号与权限](./identity.mdx)。
+
+## 服务端处理什么
+
+`Annotation.Install` 调用 `installWrites` 注册创建路由。处理器取得身份、解析输入，再调用 `createUsing`。
+
+```mermaid
+sequenceDiagram
+    accTitle: 创建标注项目的处理顺序
+    accDescr: 身份外层核验后，接口验证音频和时长，存储协调素材引用并在事务中创建项目数据。
+    participant U as 前端
+    participant H as apphost
+    participant A as Annotation
+    participant F as Files 与 Tools
+    participant S as storage.Store
+    participant R as retention.Source
+    participant D as 标注数据库
+    U->>H: POST projects
+    H->>H: 核验会话和请求来源
+    H->>A: 传入 Principal
+    A->>F: Content(owner, assetID)、Duration(file)
+    F-->>A: 音频与时长
+    A->>A: 构建初始片段，重新核验会话
+    A->>S: CreateProject(...)
+    S->>R: Prepare 素材引用
+    S->>D: 事务写项目、文档、波形及回执
+    S->>R: Deliver 引用结果
+    S-->>A: Project
+    A-->>U: 200 JSON
+```
+
+图展示新请求的正常路径。回执命中时可直接返回原结果；素材引用的跨库协调在[素材与引擎](./resources.mdx)展开。
+
+## 响应怎样形成
+
+创建成功返回 `Project`，包含 ID、标题、时长、版本等。初始文档有一个覆盖整段音频的草稿片段，波形先保存为空数组。
+
+项目响应中的 `segment_count` 是片段数量，`document_revision` 是文档版本；它们不都是项目表里的列。读取时，`Store.Project` 会组合项目、文档、波形和素材信息。
+
+## 错误怎样返回
+
+处理器返回 `error`，外层 `handle` 统一交给 `fault.WriteProblem` 写出响应。
+
+| 场景 | 状态码与处理 |
+| --- | --- |
+| 缺少有效登录 | `401`，重新连接账号 |
+| 请求校验失败 | `403`，检查来源和 CSRF 信息 |
+| 名称或音频不符合规则 | `422`，修正输入 |
+| 素材引用结果未确认 | `503 retention_unconfirmed`，查询原操作 |
+
+最后一种情况可能已经保存项目。调用方应保留同一次操作的 `X-FPL-Operation-ID`，按原操作核对，不能仅凭错误响应判断“没有写入”。
+
+源码：录音标注 `internal/httpapi/project_writes.go`、`internal/storage/project_writes.go`、`internal/storage/projects.go`。

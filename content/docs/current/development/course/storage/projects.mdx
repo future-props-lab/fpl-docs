@@ -1,0 +1,57 @@
+---
+title: 项目与关联
+description: 从项目身份、归属和音频引用理解表关系。
+---
+
+项目表保存“这是什么项目”，文档表保存“标注了什么”。`id` 是项目主键，即每一行的唯一标识。
+
+## 身份与约束
+
+下面摘录项目表的五个字段：
+
+```sql
+id VARCHAR(36) PRIMARY KEY,
+owner_user_id VARCHAR(36) NOT NULL,
+asset_id VARCHAR(36) NOT NULL,
+title VARCHAR(120) NOT NULL CHECK (length(trim(title)) BETWEEN 1 AND 120),
+duration_ms INTEGER NOT NULL CHECK (duration_ms > 0 AND duration_ms <= 3600000)
+```
+
+`NOT NULL` 要求有值，`CHECK` 限制取值。例如名称去除首尾空格后为 1—120 字符，时长为正数且不超过一小时。SQLite 中不能只靠 `VARCHAR(120)` 限制长度，因此这里另有检查约束，Go 也会校验输入。
+
+## 表之间怎样关联
+
+```mermaid
+erDiagram
+    accTitle: 标注项目的实际外键
+    accDescr: 文档与波形以 project_id 为主键和外键，引用项目。音频素材不在此库中建立外键。
+    audio_annotation_projects ||--o| audio_annotation_documents : project_id
+    audio_annotation_projects ||--o| audio_annotation_waveforms : project_id
+    audio_annotation_projects {
+        varchar id PK
+        varchar owner_user_id
+        varchar asset_id
+    }
+    audio_annotation_documents {
+        varchar project_id PK,FK
+        json segments
+        integer revision
+    }
+    audio_annotation_waveforms {
+        varchar project_id PK,FK
+        json peaks
+        integer revision
+    }
+```
+
+这是 **ER 图**，用于表示数据库关系。文档和波形的 `project_id` 同时是主键与外键：一份项目最多对应一条当前文档、一条当前波形。外键声明了 `ON DELETE CASCADE`，删除项目时一并删除子行。
+
+`asset_id` 是跨存储的业务引用，没有 SQL 外键。素材是否存在、属于谁，由素材组件核验。
+
+## 创建时怎样保持完整
+
+`Store.CreateProject` 在同一数据库事务中写入项目、初始文档、空波形与操作回执。事务将这些写入作为一个整体提交。
+
+图中的“最多一条”是数据库约束；创建流程会补齐文档和波形。读取时若子记录缺失，存储层报告 `project_corrupt`，不会用空数据掩盖异常。
+
+源码：`audio-annotation/internal/schema/legacy.json`、`internal/storage/project_writes.go`、`internal/storage/documents.go`。继续：[文档与字段](./documents.mdx)。

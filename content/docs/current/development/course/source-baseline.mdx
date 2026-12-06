@@ -1,0 +1,37 @@
+---
+title: 源码依据
+description: 核对教程的实现版本、源码入口与图示范围。
+---
+
+本教程采用 **2026-12-04 采集的开发工作树快照**。仓库 HEAD 记录采集时的位置，文件 SHA-256 标识实际读取的内容；开发文件可能尚未包含在该提交中。
+
+[下载文件指纹](/course/source-baseline.json)。清单只记录源码路径、提交与摘要，不含业务数据。文档站独立构建，无需访问相邻仓库。
+
+## 核对入口
+
+表内路径相对于对应仓库。内部路径用于解释实现，调用方仍通过公开包或 API 工作。
+
+| 章节 | 提供方与入口 |
+| --- | --- |
+| 简介、项目结构 | `fpl-kit/README.md`；录音标注 `cmd/fpl-annotation/main.go` |
+| 系统架构、应用启动 | Core `apphost/service.go`、`host.go`；录音标注入口 |
+| 请求处理 | 录音标注 `web/src/features/audio-annotation/api.ts`、`internal/httpapi/project_writes.go`、`internal/storage/project_writes.go` |
+| 数据存储 | 录音标注 `internal/schema/legacy.json`、`registry.go`、`internal/storage/projects.go` |
+| 项目编辑 | 录音标注 `internal/document/model.go`、`edit.go`、`internal/storage/documents.go` |
+| 账号与权限 | Core `apphost/host.go`；录音标注 `internal/httpapi/annotation.go` |
+| 模型与任务 | 录音标注 `internal/httpapi/transcription.go`；Core `apphost/dispatch/runner.go`、`internal/execution/broker.go`、`internal/taskstore/recovery.go` |
+| 素材与引擎 | Core `apphost/retention/source.go`、`apphost/mediatools/audio.go`；录音标注 `internal/httpapi/transcription_import.go` |
+| 工坊实现 | 六工坊 `internal/schema/legacy.json`；演示 `internal/httpapi/projects.go`、`internal/document/` |
+| 开发实践 | 录音标注 `internal/storage/projects.go`、`internal/document/`；Core `internal/execution/broker.go` |
+
+## 图示约定
+
+UML 类图表示结构体与接口，时序图表示调用顺序，状态图表示指定范围内的状态变化。图中省略的分支在正文说明。
+
+ER 图只画已声明的数据库外键；组件关系图注明进程边界。源码片段为必要摘录，JSON 中的演示 ID 和版本是示意值。
+
+## 版本边界
+
+录音标注与演示已有 Go 业务实现。思绪、视觉、剪辑与 Galgame 本次主要核对 schema 登记，不将数据结构登记等同于接口完成。
+
+原有组件与 API 参考按各页固定基线阅读。后续源码更新时，需同步核对调用、字段和失败分支，再更新图文与指纹；正式发布时应绑定可复核的提供方版本。

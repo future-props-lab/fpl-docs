@@ -1,0 +1,62 @@
+---
+title: 思绪工坊：数据设计
+description: 核心表关系、字段用途与完整字段参考。
+---
+
+| 数据 | 为什么这样保存 |
+| --- | --- |
+| `knowledge_base_id`、`parent_id`、`position` | 分别表达所属知识库、父笔记和排序；父笔记删除时，外键将 `parent_id` 设为空 |
+| `document`、`schema_version` | 正文内容和结构版本；`revision` 则用于判断这次保存是否基于旧内容 |
+| `search_text`、`tags` | 检索内容和标签独立于正文结构，查询不必遍历每个富文本节点 |
+| `thought_note_history` | 保存历史内容；历史引用的素材需要继续保留 |
+| `thought_data_tables / fields / records / views` | 多维表的表、字段、记录和视图独立管理；记录值在 `values` JSON 中 |
+
+知识库修订和笔记修订是不同的锁。创建或移动目录项检查知识库版本；编辑正文检查笔记版本。笔记列表的过滤与排序还由 `deleted_at`、`pinned`、`favorite` 等字段参与。
+
+```mermaid
+erDiagram
+    accTitle: 思绪工坊核心表关系
+    accDescr: 只展示所选表中真实声明的 SQL 外键，JSON 引用不画为外键。
+    thought_knowledge_bases {
+        string id PK
+        string title
+        int revision
+    }
+    thought_notes {
+        string id PK
+        string knowledge_base_id FK
+        string parent_id FK
+        string title
+        json document
+        int revision
+    }
+    thought_knowledge_bases ||--o| thought_notes : knowledge_base_id
+    thought_notes |o--o{ thought_notes : parent_id
+    thought_note_history {
+        string id PK
+        string note_id FK
+        int revision
+        string title
+        json document
+    }
+    thought_notes ||--o{ thought_note_history : note_id
+    thought_data_tables {
+        string id PK
+        string note_id FK
+    }
+    thought_notes ||--o{ thought_data_tables : note_id
+    thought_data_records {
+        string id PK
+        string table_id FK
+    }
+    thought_data_tables ||--o{ thought_data_records : table_id
+```
+
+图只画实际 SQL 外键；可空声明见字段参考。没有连线不代表没有业务联系。
+
+思绪工坊业务库有 **34 张表、234 个字段**。完整的字段、默认值、外键、检查约束和索引见[字段参考](../fields/thought.mdx)。素材、渲染及派发数据见[公共数据组件](../shared-data.mdx)。
+
+<div className="document-link-list">
+<Card title="返回思绪工坊" href="./index.mdx" description="笔记、知识库与多维表。" />
+<Card title="源码依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
+</div>

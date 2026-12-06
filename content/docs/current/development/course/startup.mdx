@@ -1,0 +1,54 @@
+---
+title: 应用启动
+description: 沿 apphost.Run 理解初始化、装配、监听和退出。
+---
+
+录音标注入口把应用定义交给 `apphost.Run`。公共组件负责运行流程，工坊负责打开自己的业务存储和路由。
+
+```go
+ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+defer cancel()
+if err := apphost.Run(ctx, os.Args[1:], definition()); err != nil {
+    fmt.Fprintln(os.Stderr, err)
+    os.Exit(1)
+}
+```
+
+`context` 传递取消信号；退出时，后台工作与 HTTP 服务能沿同一信号结束。
+
+## 初始化与启动
+
+| 操作 | 行为 |
+| --- | --- |
+| `init` | 在新目录准备配置、数据库和归属记录，完成后移入目标位置 |
+| `serve` | 检查已有目录、归属与版本，打开业务服务 |
+
+`serve` 不会把缺失的业务库当作首次运行而自动新建。这样，数据目录异常会明确报错。
+
+## 启动顺序
+
+```mermaid
+sequenceDiagram
+    accTitle: Go 录音标注服务启动
+    accDescr: apphost 检查目录并加锁，创建客户端和监听器，然后装配工坊业务，最后开始提供 HTTP 服务。
+    participant M as main
+    participant H as apphost
+    participant A as definition.Open
+    participant S as 各存储组件
+    M->>H: Run(..., definition())
+    H->>H: 检查目录、进程锁与归属
+    H->>H: 读取配对配置和会话密钥
+    H->>H: 创建 Core client、绑定回环端口
+    H->>A: Open(Runtime)
+    A->>S: 打开 annotation、assets、rendering、dispatch
+    A->>A: 恢复素材引用协调，启动清理工作
+    A-->>H: 业务路由与关闭函数
+    H->>H: 加入身份外层，启动 HTTP 服务
+    M-->>H: 退出信号
+    H->>A: 关闭函数
+    A->>S: 停止后台工作并关闭数据库
+```
+
+`127.0.0.1` 是本机回环地址。服务绑定端口后还要完成业务装配，绑定成功不等于已经就绪。`/ready` 和 `/health` 会检查 Core 是否可连接。
+
+源码：Core `apphost/service.go` 的 `initialize / serve`；录音标注 `cmd/fpl-annotation/main.go`。

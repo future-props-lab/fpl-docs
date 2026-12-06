@@ -1,0 +1,108 @@
+---
+title: Core 组件与接口
+description: Python 内嵌接口、RPC 作用域、执行组件和 DSH 连接器的具体维护边界。
+---
+
+适用代码见[源码基线](./architecture.mdx#源码基线)。本页区分产品可消费的入口与 Core 内部维护组件。
+
+<Tabs items={["公开接口", "内部执行", "协作与验证"]} updateAnchor>
+
+<Tab value="公开接口" id="reading-1" keepMounted>
+
+## 产品使用的 Python 接口
+
+`fpl_core` 顶层导出 `CoreOptions`、`CoreHost`、`CoreHttp`、`CoreError`，见 [包导出](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/fpl_core/__init__.py)。
+
+| 接口 | 输入 / 返回 | 责任与约束 |
+| --- | --- | --- |
+| `CoreOptions` | `application_id`、`name`、`data_directory`，可选 `identity_id`、`origin` | 标识产品及其状态目录；由产品启动入口组装 |
+| `CoreHost(options, callback=...)` | callback 接收方法名和参数 | 构造阶段不执行 I/O；通过异步上下文管理实际生命周期 |
+| `CoreHost.call(session, method, params)` | 有效产品会话、RPC 方法、参数 → 对应方法的返回值 | 先验证账户及产品授权，再进入账户对应的执行环境 |
+| `CoreHost.call_account(account_id, method, params)` | 已由可信宿主确认的账户 → RPC 返回值 | 后台任务入口，仍检查有效账户和产品授权；不能直接接收浏览器任意传入的账户 ID |
+| `CoreHttp(host, session_cookie, prefix="/v1/core")` | ASGI 请求 → HTTP 响应 | 验证产品会话、转换前缀并在进程内转交 Core；Origin / CSRF 由上游产品中间件检查 |
+
+源码：[CoreOptions](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/fpl_core/host.py#L17)、[CoreHost](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/fpl_core/host.py#L39)、[CoreHttp](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/fpl_core/http.py#L11)。
+
+### 生命周期与调用顺序
+
+下面是调用形状示意，`options` 来自产品配置，`session_token` 来自产品已验证的登录会话；不是完整启动脚本。
+
+```python
+from fpl_core import CoreHost
+
+async with CoreHost(options) as core:
+    capabilities = await core.call(session_token, "capabilities", {})
+```
+
+`CoreHost.__aenter__()` 准备服务并进入 ASGI lifespan；退出时关闭 lifespan。不要在每次 HTTP 请求中创建一个 Host，也不要在关闭产品后留下同一数据目录的执行实例。
+
+`CoreHost._call()` 取得账户对应的 services，登记当前产品，核验 `application_id`，再进入 `Bridges.invoke()`。调用方传入产品 ID；内部 bridge 作用域由 Core 计算，产品无需自行拼接。源码：[_call](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/fpl_core/host.py#L115)。
+
+### 产品适配层
+
+[EmbeddedPool](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/fpl_core/adapters.py#L63) 提供 `port(owner)`、`for_actor(actor)`、`call(actor, method, params)` 和 `lifespan()`；它把产品 Actor 映射到 Core 账户，并以 `CoreError` 或产品指定异常类型返回错误。
+
+[prepare_product](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/fpl_core/adapters.py#L99) 处理产品初始化和已有 owner 的衔接；[install_routes](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/fpl_core/desktop.py#L14) 安装桌面接入路由。这些属于宿主装配，不应复制到业务页面或每个领域服务。
+
+
+## DSH 连接器接口
+
+| 代码 | 维护职责 | 对接对象 |
+| --- | --- | --- |
+| [DshCore](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/src/index.ts#L64) | 在 Cordis 注册 `ctx.dshCore`，发布应用 / 模型能力，接入工具与回调 | DSH 宿主服务和 Core |
+| [CoreConnection](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/src/connection.ts#L13) | 连接、请求与响应关联 | Core 独立服务 |
+| [contracts.ts](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/src/contracts.ts) | `Execution`、`Task`、`Resource`、`CoreApi` 等类型 | 连接器与消费者 |
+| [native-tools.ts](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/src/native-tools.ts) | 原生工具注册与工坊执行上下文 | 产品工具契约 |
+
+这部分的 TypeScript 类型与 Python 请求契约共同服务于协议边界；修改字段时同时检查两端和消费者。不要仅让某一端类型检查通过就认定兼容。
+
+</Tab>
+
+<Tab value="内部执行" id="reading-2" keepMounted>
+
+## Core 内部组件
+
+| 组件 / 源码 | 上游输入 | 输出与状态 | 修改时关注 |
+| --- | --- | --- | --- |
+| [Bridges](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/bridges.py#L47) | 已认证 bridge、方法名、参数 | 应用目录、作用域化请求、能力目录 | 不能绕过应用登记或读取其他 bridge 的任务 |
+| [Catalog](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/catalog.py#L22) | 模型目录修改、目录模型 ID | 可展示目录；执行连接和模型 slug | 目录 ID、供应商模型名、修订号的转换 |
+| [Runtime](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/runtime.py#L31) | 经边界处理的 `Execution` | 任务调度、状态改变、事件通知 | 参数校验、取消、重启恢复、供应商回执 |
+| [Store](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/store.py#L22) | 请求快照、配置修订、任务更新 | 持久化任务、事件及幂等结果 | 原请求指纹、事务、状态恢复 |
+| [Models](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/models.py#L55) | 解析后的连接、任务、资源 | 供应商执行、流式输出、生成结果 | 远端协议、错误语义、结果下载与资源校验 |
+| [Resources](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/resources.py#L16) | 资源字节、元数据、分块请求 | 资源引用、摘要、读取结果 | 资源归属、大小与内容完整性 |
+| [TaskViews](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/task_views.py#L16) | 面向看板的任务请求 | HTTP 展示与操作所需的任务视图 | UI 投影不能改变原任务身份 |
+
+这些类是 Core 内部协作边界，不是产品可直接 import 的公开包。维护者可以分别负责模块，但接口变化需要连同调用者验证。
+
+
+## RPC 分发与权限边界
+
+`Bridges.invoke()` 先检查 bridge 是否仍获授权，再按方法处理：
+
+- `applications.sync` / `application.register` 登记调用方应用。
+- `capabilities` 返回可消费能力目录，生成选项不携带供应商密钥。
+- `task.submit` 验证应用登记，将 `application_id` 转成 bridge 内作用域，并附加已登记工具后调用 Runtime。
+- `task.get` / `task.events` / `task.cancel` / `task.resume` 检查任务属于当前 bridge。
+- `task.find` 依据应用、会话和原请求标识查找回执。
+
+方法分支见 [Bridges.invoke](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/bridges.py#L100)。产品不会直接向 Runtime 提交一个自行构造的“已授权”请求。
+
+</Tab>
+
+<Tab value="协作与验证" id="reading-3" keepMounted>
+
+## 验证与分工
+
+| 改动组件 | 首先阅读的回归测试 | 相关运行入口 |
+| --- | --- | --- |
+| Host / 产品会话 | [test_embedded.py](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/tests/test_embedded.py) | Core 根目录 `pnpm test:python` |
+| Runtime / Store | [test_runtime.py](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/tests/test_runtime.py) | Core 根目录 `pnpm test:python` |
+| 模型能力目录 | [test_application_model_options.py](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/tests/test_application_model_options.py) | Core 根目录 `pnpm test:python` |
+| 供应商适配 | [test_provider_adapters.py](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/tests/test_provider_adapters.py) | Core 根目录 `pnpm test:python` |
+| DSH 类型与连接器 | [package.json 脚本](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/package.json) | `pnpm typecheck`、`pnpm test:consumer`、`pnpm test:connector` |
+
+这里列的是已有验证入口，不代表本轮文档编写重新执行了业务测试。跨模块任务拆分方式见[组件协作开发](./component-collaboration.mdx)。
+
+</Tab>
+
+</Tabs>

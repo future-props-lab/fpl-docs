@@ -1,0 +1,58 @@
+---
+title: 录音标注工坊：编辑与接口
+description: 沿一次写入理解调用链、请求与版本校验。
+---
+
+创建项目时会同时写入初始文档和空波形。读取时若子记录缺失，返回 project_corrupt，避免用空数组掩盖损坏。完整请求分析见[请求处理](../../requests.mdx)。
+
+```mermaid
+sequenceDiagram
+    accTitle: 录音标注工坊的实际写入链
+    accDescr: 正常写入路径；原操作重放与失败处理见图后说明。
+    participant H as httpapi.Annotation
+    participant F as Files 与 Tools
+    participant S as storage.Store
+    participant R as retention.Source
+    participant D as 标注数据库
+    H->>F: 读取音频并取得时长
+    H->>H: 建立初始片段、复核身份
+    H->>S: CreateProject
+    S->>R: Prepare 素材引用
+    S->>D: 事务写项目、文档、波形与回执
+    S->>R: Deliver
+    S-->>H: Project
+```
+
+`internal/storage/documents.go` 中的实际代码：
+
+```go
+func (s *Store) Document(ctx context.Context, owner, id string) (document.Snapshot, error) {
+	v, _, err := readDocument(ctx, s.db, owner, id)
+	return v, err
+}
+```
+
+## 关键接口
+
+先看业务对象和版本字段，再查完整请求类型。路径中的 ID 是占位符，字段名保持接口原样。
+
+| 接口 | 输入或用途 |
+| --- | --- |
+| `POST /v1/audio-annotation/projects` | title、asset_id；时长由服务读取音频确定 |
+| `GET /v1/audio-annotation/projects/{project_id}/document` | 读取当前文档 |
+| `POST /v1/audio-annotation/projects/{project_id}/document/operations` | 提交文档版本和操作批次 |
+| `POST /v1/audio-annotation/projects/{project_id}/segments/{segment_id}/transcribe-saved` | 转录已保存片段 |
+| `GET /v1/audio-annotation/projects/{project_id}/export` | 导出时核对 expected_revision |
+
+完整 HTTP 参考见[录音标注工坊 API](../../../../api/audio-annotation/index.mdx)。该参考采用页内标注的契约基线；Go 路由占位符可能写作 `{project}`，与 `{project_id}` 表示同一类路径参数。
+
+## 修改时核对什么
+
+- 片段时间、说话人和情绪引用由文档规则校验。
+- 项目、文档、波形各有 revision，保存时使用对应版本。
+- 引用交付结果不明时核对原操作；不要盲目重新创建。
+
+<div className="document-link-list">
+<Card title="返回录音标注工坊" href="./index.mdx" description="音频片段、说话人与字幕。" />
+<Card title="源码依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
+</div>

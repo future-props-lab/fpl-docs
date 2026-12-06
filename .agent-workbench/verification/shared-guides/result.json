@@ -1,0 +1,10 @@
+{
+  "providers": 7,
+  "sharedVisits": 21,
+  "refresh": "passed",
+  "history": "passed",
+  "search": "passed",
+  "directMobileEntry": "passed",
+  "overviewReset": "passed",
+  "errors": []
+}

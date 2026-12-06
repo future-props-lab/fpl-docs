@@ -1,0 +1,53 @@
+---
+title: 视频剪辑工坊：数据设计
+description: 核心表关系、字段用途与完整字段参考。
+---
+
+| 数据 | 为什么这样保存 |
+| --- | --- |
+| `video_editor_projects` | 项目属性和交接来源；项目修订与时间线修订分开 |
+| `video_editor_timelines.document` | 轨道、片段等时间线内容，以 JSON 保存 |
+| `source_application / project_id / revision / compiler_version` | 表中对应 `source_` 前缀字段，记录接收项目的来源，不代表当前时间线版本 |
+| `video_editor_operation_batches` | 保存 request_id、base_revision、result_revision 与原操作列表 |
+| `video_editor_tasks` 与派发表 | 分别记录业务任务及向外部组件交付的状态 |
+
+`UNIQUE(project_id, request_id)` 防止同一项目重复登记同一命令。重放返回当前时间线，可能比该命令的 `result_revision` 更新。
+
+```mermaid
+erDiagram
+    accTitle: 视频剪辑工坊核心表关系
+    accDescr: 只展示所选表中真实声明的 SQL 外键，JSON 引用不画为外键。
+    video_editor_projects {
+        string id PK
+        string title
+        int revision
+    }
+    video_editor_timelines {
+        string project_id PK,FK
+        json document
+        int revision
+    }
+    video_editor_projects |o--o| video_editor_timelines : project_id
+    video_editor_operation_batches {
+        string id PK
+        string project_id FK
+        string request_id
+    }
+    video_editor_projects ||--o{ video_editor_operation_batches : project_id
+    video_editor_tasks {
+        string id PK
+        string project_id FK
+        string request_id
+        int revision
+    }
+    video_editor_projects ||--o{ video_editor_tasks : project_id
+```
+
+图只画实际 SQL 外键；可空声明见字段参考。没有连线不代表没有业务联系。
+
+视频剪辑工坊业务库有 **13 张表、115 个字段**。完整的字段、默认值、外键、检查约束和索引见[字段参考](../fields/video.mdx)。素材、渲染及派发数据见[公共数据组件](../shared-data.mdx)。
+
+<div className="document-link-list">
+<Card title="返回视频剪辑工坊" href="./index.mdx" description="时间线、预览与成片。" />
+<Card title="源码依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
+</div>

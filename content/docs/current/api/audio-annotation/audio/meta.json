@@ -1,0 +1,10 @@
+{
+  "title": "音频、波形与导出",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-get-v1-audio-annotation-projects-project-id-export",
+    "endpoint-get-v1-audio-annotation-projects-project-id-segments-segment-id-audio",
+    "endpoint-get-v1-audio-annotation-projects-project-id-waveform",
+    "endpoint-put-v1-audio-annotation-projects-project-id-waveform"
+  ]
+}

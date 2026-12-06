@@ -1,0 +1,18 @@
+{
+  "title": "FPL 开发教程",
+  "pages": [
+    "index",
+    "introduction",
+    "structure",
+    "architecture",
+    "startup",
+    "requests",
+    "storage",
+    "editing",
+    "identity",
+    "tasks",
+    "resources",
+    "workshops",
+    "practice"
+  ]
+}

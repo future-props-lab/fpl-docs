@@ -1,0 +1,14 @@
+{
+  "title": "存储管理",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-get-v1-files",
+    "endpoint-get-v1-file-folders",
+    "endpoint-get-v1-storage",
+    "endpoint-post-v1-storage-plans",
+    "endpoint-post-v1-storage-migrations",
+    "endpoint-get-v1-storage-migrations-identity",
+    "endpoint-post-v1-storage-migrations-identity-resume",
+    "endpoint-post-v1-storage-migrations-identity-cancel"
+  ]
+}

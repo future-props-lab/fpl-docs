@@ -1,0 +1,63 @@
+---
+title: 开发实践
+description: 沿真实代码定位接口、扩展字段、接入模型与验证。
+---
+
+开发一个功能时，先找到已有的相近操作，再沿输入、规则、存储和响应检查影响范围。
+
+## 追踪一次改名
+
+录音标注已有 `PATCH /v1/audio-annotation/projects/{project}`：
+
+1. 前端 `renameAudioAnnotationProject` 发送标题和项目 `revision`。
+2. `Annotation.Install` 解码输入，要求 `expected_revision` 存在。
+3. `Store.Rename` 校验标题，按账号、项目 ID 和旧版本更新。
+4. 更新成功返回当前项目；版本不匹配返回冲突。
+
+这是新增接口可沿用的定位顺序。登记路由后，还要核对权限、业务规则、错误和调用方类型。
+
+## 扩展一个字段
+
+先判断字段属于哪一层：SQL 列、文档 JSON，还是响应计算值。例如 `Segment.Status` 属于 JSON，`Project.SegmentCount` 来自读取时计算。
+
+假设新增“片段备注”，需要检查这些位置；这是扩展示例，当前代码尚无此字段：
+
+| 位置 | 要确定的行为 |
+| --- | --- |
+| `document/model.go` | 字段类型、默认值和长度限制 |
+| `document/edit.go` | 更新、复制、拆分时怎样处理 |
+| `storage/documents.go` | 保存后能否读回，旧文档如何读取 |
+| 导入、导出与前端类型 | 往返后是否保留该字段 |
+
+只有新增 SQL 列才直接涉及表迁移；JSON 字段也可能涉及格式兼容，不能因为不改表就跳过升级设计。
+
+## 接入模型能力
+
+先看 Core 是否已有所需能力。工坊通过公开客户端选择模型、准备输入、提交任务，不自行读取供应商密钥。
+
+若要扩展 Core 驱动，入口是实际的 `execution.Driver` 接口：
+
+```go
+type Driver interface {
+    Validate(protocol.Execution, catalog.Connection) error
+    Execute(context.Context, protocol.Execution, catalog.Connection, Emit) (json.RawMessage, error)
+}
+```
+
+`Validate` 在任务受理前检查调用是否可执行；`Execute` 使用已固定的请求和连接。新增驱动还要保持结果、取消与未知状态的处理约定。
+
+## 测试与调试
+
+现有测试可从 `internal/document/model_test.go`、`internal/storage/documents_test.go` 和 `internal/httpapi/annotation_test.go` 进入。分别检查规则、保存行为和 HTTP 边界。
+
+在录音标注仓库可运行相关 Go 测试，环境要求以仓库说明为准：
+
+```sh
+go test ./internal/document ./internal/storage ./internal/httpapi
+```
+
+保存问题优先核对文档版本和 `request_id`；转录问题核对调用记录与 Core 任务 ID。界面未收到成功响应，不足以判断数据库或远端任务没有执行。
+
+接口新增或字段调整后，至少验证正常读写、非法输入、跨账号访问，以及相应的版本冲突或重复请求。测试使用隔离数据，不读取个人项目。
+
+[源码与字段依据](./source-baseline.mdx)列出定位入口；[返回目录](./index.mdx)。

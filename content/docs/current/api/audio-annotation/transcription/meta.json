@@ -1,0 +1,9 @@
+{
+  "title": "片段转录与导入",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-post-v1-audio-annotation-transcription-imports",
+    "endpoint-post-v1-audio-annotation-projects-project-id-segments-segment-id-transcribe-saved",
+    "endpoint-post-v1-audio-annotation-projects-project-id-segment-transcriptions"
+  ]
+}

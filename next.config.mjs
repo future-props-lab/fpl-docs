@@ -4,6 +4,7 @@ const withMDX = createMDX();
 
 /** @type {import('next').NextConfig} */
 const config = {
+  devIndicators: false,
   output: 'export',
   trailingSlash: true,
   reactStrictMode: true,

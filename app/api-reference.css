@@ -1,0 +1,66 @@
+/* API schemas are independent of prose tabs and use one frame per section. */
+.api-schema-column h2 { font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.api-schema-column p { margin-block: 8px; font-size: 13px; line-height: 1.65; }
+.api-responses { margin-top: 24px; }
+.api-responses > div { margin-top: 0; }
+.api-responses [role='tablist'] { padding: 3px; gap: 3px; border: 1px solid var(--core-border); border-radius: 6px; background: var(--core-bg); }
+.api-responses [role='tab'] { height: 26px; padding: 3px 10px; font-size: 12px; border-radius: 4px; }
+.api-responses [role='tab'][aria-selected='true'] { background: var(--core-accent-soft); color: var(--core-accent-text); }
+.api-responses [role='tablist'] > [role='presentation'] { display: none; }
+.api-responses [role='tabpanel'] {
+  padding: 0; border: 1px solid var(--core-border); border-radius: 8px;
+  background: var(--core-surface); overflow: clip;
+}
+.api-responses [role='tabpanel'] > .prose-no-margin {
+  margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--core-border);
+  background: var(--core-bg); color: var(--core-text); font-size: 12px;
+}
+.api-responses [role='tabpanel'] > .prose-no-margin p { margin: 0; font-size: 12px; font-weight: 500; }
+.api-responses [role='tabpanel'] > div > [id$='.response'] { border: 0; border-radius: 0; background: transparent; }
+.api-responses [role='tabpanel'] > div > [id$='.response'].group\/property { padding: 14px; }
+
+/* Format and object-path bars are quieter than the field names. */
+.api-schema-column div.overflow-clip:has(> .not-prose) { border-radius: 8px; }
+.api-schema-column div.overflow-clip > .not-prose { background: var(--core-bg); }
+.api-schema-column div.overflow-clip > .not-prose > div:has(> span > code) { height: 29px; color: var(--core-muted); }
+.api-schema-column div.overflow-clip > .not-prose code { font-size: 11px; }
+.api-schema-column .group\/property { padding-block: 10px; border-color: var(--core-border); }
+.api-schema-column .group\/property:hover { background: color-mix(in srgb, var(--core-surface-soft) 45%, transparent); }
+.api-schema-column .group\/property > .not-prose > code { font-size: 13px; font-weight: 550; }
+.api-schema-column .group\/property [data-type] { padding: 1px 5px; border-radius: 4px; background: var(--core-surface-soft); color: var(--core-muted); font-size: 11px; }
+.api-schema-column .group\/property [data-type='boolean'] { color: var(--core-accent-text); }
+.api-schema-column .group\/property .rounded-md.border { border-color: transparent; border-radius: 4px; background: var(--core-bg); font-size: 11px; }
+.api-schema-column .group\/property > div + div { margin-top: 5px; }
+.api-schema-column .group\/property > div > span:has(> code) { color: var(--core-muted); font-size: 11px; }
+
+.api-example-column > div { border-radius: 8px; }
+@media (max-width: 600px) {
+  .api-responses { margin-top: 20px; }
+}
+
+.api-base-url { position: relative; display: flex; align-items: center; gap: 8px; flex: 1 1 220px; max-width: 360px; min-width: 0; margin-left: auto; }
+.api-base-url label { flex-shrink: 0; white-space: nowrap; font-size: 11px; font-weight: 500; color: var(--core-muted); }
+.api-base-url input { width: 100%; min-width: 0; height: 34px; padding: 6px 9px; border: 1px solid var(--core-border); border-radius: 6px; background: var(--core-bg); color: var(--core-text); font: 12px/1.4 monospace; }
+.api-base-url input::placeholder { color: var(--core-muted); opacity: .65; }
+.api-base-url input:focus-visible { outline: 2px solid var(--core-accent); outline-offset: 2px; }
+.api-base-url input[aria-invalid='true'] { border-color: var(--core-accent); }
+.api-base-url > span { position: absolute; top: calc(100% + 6px); right: 0; z-index: 1; width: min(320px, 100%); padding: 8px 10px; border: 1px solid var(--core-border); border-radius: 6px; background: var(--core-bg); box-shadow: var(--docs-popup-shadow); font-size: 11px; line-height: 1.5; color: var(--core-accent-text); }
+@media print { .documentation-header-bar { position: static; } }
+
+/* Endpoint labels share one compact layout in desktop and drawer sidebars. */
+a:has(> .api-sidebar-label) { min-width: 0; min-height: 34px; padding-block: 7px; border-radius: 6px; }
+.api-sidebar-label { display: grid; grid-template-columns: 43px minmax(0, 1fr); align-items: start; column-gap: 8px; row-gap: 3px; min-width: 0; width: 100%; }
+.api-sidebar-method { display: inline-flex; align-items: center; justify-content: center; height: 20px; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 4px; font: 650 9px/1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .025em; color: var(--core-muted); background: var(--core-surface-soft); }
+.api-sidebar-path { min-width: 0; padding-top: 1px; font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.api-sidebar-summary { grid-column: 2; color: var(--core-muted); font-size: 11px; font-weight: 400; line-height: 1.5; overflow-wrap: anywhere; }
+.api-sidebar-tooltip { position: fixed; z-index: 100; width: max-content; max-width: min(420px, calc(100vw - 24px)); padding: 10px 12px; border: 1px solid var(--core-border); border-radius: 8px; color: var(--core-text-strong); background: var(--core-surface); box-shadow: 0 6px 24px #0003; }
+.api-sidebar-tooltip code { display: block; font: 12px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+.api-sidebar-method[data-method='GET'] { color: #236748; background: #e8f3ec; }
+.api-sidebar-method[data-method='POST'] { color: #245d92; background: #e8f0fa; }
+.api-sidebar-method[data-method='PUT'], .api-sidebar-method[data-method='PATCH'] { color: #805b16; background: #f8efd9; }
+.api-sidebar-method[data-method='DELETE'] { color: #a03540; background: #fae9eb; }
+.dark .api-sidebar-method[data-method='GET'] { color: #93d3af; background: #20382b; }
+.dark .api-sidebar-method[data-method='POST'] { color: #99c5f0; background: #233449; }
+.dark .api-sidebar-method[data-method='PUT'], .dark .api-sidebar-method[data-method='PATCH'] { color: #e3c17b; background: #3b3422; }
+.dark .api-sidebar-method[data-method='DELETE'] { color: #f0a2ab; background: #40282d; }
+a[data-active='true'] > .api-sidebar-label .api-sidebar-path { color: var(--core-text-strong); font-weight: 550; }

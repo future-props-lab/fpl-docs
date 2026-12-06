@@ -1,0 +1,273 @@
+---
+title: 视频剪辑工坊字段参考
+description: 按实际迁移核对字段、默认值、键、约束和索引。
+---
+
+共 **13 张表、115 个字段**。依据 `video-editor/internal/schema/legacy.json`，将迁移顺序应用到临时 SQLite 后提取，不读取用户业务数据。
+
+<div className="document-link-list">
+<Card title="返回设计说明" href="../video/index.mdx" description="时间线、预览与成片。" />
+<Card title="源码与版本依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
+</div>
+
+<DocumentNote title="字段阅读约定">
+
+下表的“声明”只列 SQL 中的约束。未声明默认值不等于默认空字符串；SQLite 的非整数主键也不能一律推断为 `NOT NULL`。JSON 内部字段由文档 schema 约束，不是独立 SQL 列。
+
+</DocumentNote>
+
+## 表索引
+
+- [video_asset_intakes](#video_asset_intakes)
+- [video_editor_asset_metadata](#video_editor_asset_metadata)
+- [video_editor_operation_batches](#video_editor_operation_batches)
+- [video_editor_projects](#video_editor_projects)
+- [video_editor_tasks](#video_editor_tasks)
+- [video_editor_timelines](#video_editor_timelines)
+- [video_import_batches](#video_import_batches)
+- [video_media_dispatches](#video_media_dispatches)
+- [video_migration_receipts](#video_migration_receipts)
+- [video_motion_handoffs](#video_motion_handoffs)
+- [video_reference_mutations](#video_reference_mutations)
+- [video_render_dispatches](#video_render_dispatches)
+- [video_segment_deliveries](#video_segment_deliveries)
+
+## video_asset_intakes
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `id` | `VARCHAR(32)` | 主键第 1 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `target_path` | `VARCHAR(512)` | NOT NULL | 未声明 |
+| `assertion` | `TEXT` | NOT NULL | 未声明 |
+| `expected_count` | `INTEGER` | NOT NULL | 未声明 |
+| `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
+| `checked_at` | `DATETIME` | NOT NULL | 未声明 |
+
+外键：`project_id` → `video_editor_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+
+检查约束：`state IN ('pending', 'settled', 'rejected')`。
+
+索引：`CREATE INDEX ix_video_asset_intakes_pending ON video_asset_intakes(state, checked_at)`。
+
+## video_editor_asset_metadata
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `asset_id` | `VARCHAR(36)` | 主键第 1 列 | 未声明 |
+| `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `processing_status` | `VARCHAR(16)` | NOT NULL | 未声明 |
+| `probe` | `JSON` | NOT NULL | 未声明 |
+| `fingerprint` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `proxy_filename` | `VARCHAR(255)` | — | 未声明 |
+| `thumbnail_filename` | `VARCHAR(255)` | — | 未声明 |
+| `waveform_filename` | `VARCHAR(255)` | — | 未声明 |
+| `error` | `TEXT` | — | 未声明 |
+| `default_effects` | `JSON` | NOT NULL | 未声明 |
+| `revision` | `INTEGER` | NOT NULL | 未声明 |
+| `created_at` | `DATETIME` | NOT NULL | 未声明 |
+| `updated_at` | `DATETIME` | NOT NULL | 未声明 |
+
+外键：`project_id` → `video_editor_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+
+索引：`CREATE INDEX ix_video_editor_asset_project   ON video_editor_asset_metadata(project_id, created_at)`。
+
+## video_editor_operation_batches
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `id` | `VARCHAR(36)` | 主键第 1 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `request_id` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `base_revision` | `INTEGER` | NOT NULL | 未声明 |
+| `result_revision` | `INTEGER` | NOT NULL | 未声明 |
+| `operations` | `JSON` | NOT NULL | 未声明 |
+| `created_at` | `DATETIME` | NOT NULL | 未声明 |
+
+外键：`project_id` → `video_editor_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+
+索引：`CREATE INDEX ix_video_editor_operation_project_created   ON video_editor_operation_batches(project_id, created_at)`。
+
+唯一约束：`project_id, request_id`。
+
+## video_editor_projects
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `id` | `VARCHAR(36)` | 主键第 1 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `title` | `VARCHAR(120)` | NOT NULL | 未声明 |
+| `status` | `VARCHAR(16)` | NOT NULL | 未声明 |
+| `revision` | `INTEGER` | NOT NULL | 未声明 |
+| `source_application` | `VARCHAR(32)` | — | 未声明 |
+| `source_project_id` | `VARCHAR(36)` | — | 未声明 |
+| `source_revision` | `INTEGER` | — | 未声明 |
+| `source_compiler_version` | `VARCHAR(64)` | — | 未声明 |
+| `created_at` | `DATETIME` | NOT NULL | 未声明 |
+| `updated_at` | `DATETIME` | NOT NULL | 未声明 |
+
+检查约束：`revision >= 0`。
+
+索引：`CREATE INDEX ix_video_editor_projects_account_updated   ON video_editor_projects (owner_user_id, updated_at)`。
+
+## video_editor_tasks
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `id` | `VARCHAR(36)` | 主键第 1 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `request_id` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `kind` | `VARCHAR(16)` | NOT NULL | 未声明 |
+| `status` | `VARCHAR(16)` | NOT NULL | 未声明 |
+| `progress` | `INTEGER` | NOT NULL | 未声明 |
+| `request_payload` | `JSON` | NOT NULL | 未声明 |
+| `snapshot_document` | `JSON` | NOT NULL | 未声明 |
+| `result_detail` | `JSON` | NOT NULL | 未声明 |
+| `output_asset_id` | `VARCHAR(36)` | — | 未声明 |
+| `error` | `TEXT` | — | 未声明 |
+| `cancel_requested` | `BOOLEAN` | NOT NULL | 未声明 |
+| `revision` | `INTEGER` | NOT NULL | 未声明 |
+| `created_at` | `DATETIME` | NOT NULL | 未声明 |
+| `updated_at` | `DATETIME` | NOT NULL | 未声明 |
+| `started_at` | `DATETIME` | — | 未声明 |
+| `finished_at` | `DATETIME` | — | 未声明 |
+
+外键：`project_id` → `video_editor_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+
+索引：`CREATE INDEX ix_video_editor_tasks_project_created ON video_editor_tasks(project_id, created_at)`。
+
+索引：`CREATE INDEX ix_video_editor_tasks_status_created ON video_editor_tasks(status, created_at)`。
+
+唯一约束：`project_id, request_id`。
+
+## video_editor_timelines
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `project_id` | `VARCHAR(36)` | 主键第 1 列 | 未声明 |
+| `document` | `JSON` | NOT NULL | 未声明 |
+| `revision` | `INTEGER` | NOT NULL | 未声明 |
+| `updated_at` | `DATETIME` | NOT NULL | 未声明 |
+
+外键：`project_id` → `video_editor_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+
+检查约束：`revision >= 0`。
+
+## video_import_batches
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `batch_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
+| `source_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `manifest_sha256` | `VARCHAR(64)` | — | 未声明 |
+| `result` | `JSON` | — | 未声明 |
+| `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
+| `updated_at` | `DATETIME` | NOT NULL | 未声明 |
+| `handoff_archive_sha256` | `VARCHAR(64)` | — | 未声明 |
+
+检查约束：`state IN ('staging', 'commit', 'abort', 'published', 'discarded')`。
+
+索引：`CREATE INDEX ix_video_import_batches_handoff_source     ON video_import_batches(owner_user_id, source_sha256)     WHERE handoff_archive_sha256 IS NOT NULL`。
+
+索引：`CREATE INDEX ix_video_import_batches_delivery   ON video_import_batches (state, updated_at)`。
+
+唯一索引：`CREATE UNIQUE INDEX ix_video_import_batches_active   ON video_import_batches (owner_user_id, source_sha256)   WHERE state IN ('staging', 'commit')`。
+
+## video_media_dispatches
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `task_id` | `VARCHAR(36)` | 主键第 1 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `asset_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `checked_at` | `DATETIME` | NOT NULL | 未声明 |
+| `historical` | `BOOLEAN` | NOT NULL | `0` |
+
+检查约束：`historical IN (0, 1)`。
+
+索引：`CREATE INDEX ix_video_media_dispatch_project_asset ON video_media_dispatches(project_id, asset_id)`。
+
+索引：`CREATE INDEX ix_video_media_dispatch_checked ON video_media_dispatches(checked_at)`。
+
+## video_migration_receipts
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `run_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `dataset` | `VARCHAR(64)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 3 列 | 未声明 |
+| `batch_id` | `VARCHAR(36)` | NOT NULL；主键第 4 列 | 未声明 |
+| `receipt` | `JSON` | NOT NULL | 未声明 |
+
+## video_motion_handoffs
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `id` | `VARCHAR(32)` | 主键第 1 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `source_path` | `VARCHAR(512)` | NOT NULL | 未声明 |
+| `payload` | `JSON` | NOT NULL | 未声明 |
+| `output_descriptor` | `JSON` | NOT NULL | 未声明 |
+| `output_asset_id` | `VARCHAR(36)` | — | 未声明 |
+| `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
+| `error` | `VARCHAR(128)` | — | 未声明 |
+| `checked_at` | `DATETIME` | NOT NULL | 未声明 |
+
+外键：`project_id` → `video_editor_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+
+检查约束：`state IN ('pending', 'completed', 'failed')`。
+
+索引：`CREATE INDEX ix_video_motion_handoffs_pending ON video_motion_handoffs(state, checked_at)`。
+
+## video_reference_mutations
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `request_id` | `VARCHAR(128)` | NOT NULL；主键第 2 列 | 未声明 |
+| `change_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `change` | `JSON` | NOT NULL | 未声明 |
+| `authority` | `TEXT` | NOT NULL | 未声明 |
+| `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
+| `asset_intent_id` | `VARCHAR(128)` | — | 未声明 |
+| `resource_revision` | `INTEGER` | — | 未声明 |
+| `deleted` | `BOOLEAN` | NOT NULL | 未声明 |
+| `delivered_result` | `JSON` | — | 未声明 |
+| `created_at` | `DATETIME` | NOT NULL | 未声明 |
+| `updated_at` | `DATETIME` | NOT NULL | 未声明 |
+
+索引：`CREATE INDEX ix_video_reference_mutations_state     ON video_reference_mutations (state)`。
+
+## video_render_dispatches
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `task_id` | `VARCHAR(36)` | 主键第 1 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `frozen` | `JSON` | NOT NULL | 未声明 |
+| `settled` | `BOOLEAN` | NOT NULL | 未声明 |
+| `checked_at` | `DATETIME` | NOT NULL | 未声明 |
+
+索引：`CREATE INDEX ix_video_render_dispatch_checked ON video_render_dispatches(checked_at)`。
+
+## video_segment_deliveries
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `task_id` | `VARCHAR(36)` | 主键第 1 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `scope_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
+| `error` | `TEXT` | — | 未声明 |
+
+检查约束：`state IN ('preparing','commit','abort','published','aborted')`。
+
+索引：`CREATE INDEX ix_video_segment_deliveries_project     ON video_segment_deliveries (owner_user_id, project_id, state)`。

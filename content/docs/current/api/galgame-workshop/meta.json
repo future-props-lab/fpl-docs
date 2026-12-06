@@ -1,0 +1,12 @@
+{
+  "title": "Galgame 工坊 API",
+  "pages": [
+    "index",
+    "projects",
+    "assets",
+    "transcription",
+    "annotation",
+    "video",
+    "snapshots"
+  ]
+}

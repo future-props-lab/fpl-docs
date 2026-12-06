@@ -1,0 +1,11 @@
+{
+  "providers": 7,
+  "noAllDocumentsOption": "passed",
+  "coreGuideLink": "passed",
+  "sharedDevelopmentChapters": "passed",
+  "reloadAndHistory": "passed",
+  "legacyReferences": "passed",
+  "search": "passed",
+  "mobile": "passed",
+  "errors": []
+}

@@ -1,0 +1,33 @@
+{
+  "title": "素材卡片与结果",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-post-v1-visual-workshop-asset-card-links",
+    "endpoint-get-v1-visual-workshop-material-usage",
+    "endpoint-post-v1-visual-workshop-asset-cards-archive",
+    "endpoint-post-v1-visual-workshop-asset-cards-deletion-impact",
+    "endpoint-post-v1-visual-workshop-asset-cards-deletions",
+    "endpoint-get-v1-visual-workshop-asset-cards-cleanups",
+    "endpoint-get-v1-visual-workshop-asset-cards-cleanups-request-id",
+    "endpoint-post-v1-visual-workshop-asset-cards-cleanups-request-id-retry",
+    "endpoint-get-v1-visual-workshop-projects-project-id-asset-cards",
+    "endpoint-post-v1-visual-workshop-projects-project-id-asset-cards",
+    "endpoint-get-v1-visual-workshop-projects-project-id-asset-cards-card-id",
+    "endpoint-put-v1-visual-workshop-projects-project-id-asset-cards-card-id",
+    "endpoint-get-v1-visual-workshop-asset-cards",
+    "endpoint-post-v1-visual-workshop-asset-cards",
+    "endpoint-post-v1-visual-workshop-asset-cards-regroup",
+    "endpoint-get-v1-visual-workshop-asset-cards-card-id",
+    "endpoint-put-v1-visual-workshop-asset-cards-card-id",
+    "endpoint-get-v1-visual-workshop-asset-cards-card-id-setting-impact",
+    "endpoint-get-v1-visual-workshop-projects-project-id-nodes-node-id-outputs-output-id-input-candidates",
+    "endpoint-put-v1-visual-workshop-projects-project-id-nodes-node-id-outputs-output-id-input-binding",
+    "endpoint-get-v1-visual-workshop-projects-project-id-nodes-node-id-outputs",
+    "endpoint-get-v1-visual-workshop-projects-project-id-nodes-node-id-outputs-output-id",
+    "endpoint-post-v1-visual-workshop-projects-project-id-nodes-node-id-outputs",
+    "endpoint-put-v1-visual-workshop-projects-project-id-nodes-node-id-final-output",
+    "endpoint-delete-v1-visual-workshop-projects-project-id-nodes-node-id-outputs-output-id",
+    "endpoint-post-v1-visual-workshop-projects-project-id-nodes-node-id-output-uploads",
+    "endpoint-post-v1-visual-workshop-projects-project-id-node-uploads"
+  ]
+}

@@ -1,0 +1,21 @@
+---
+title: 演示工坊：架构与组件
+description: 组件职责、源码入口与依赖边界。
+---
+
+下表路径均相对 `presentation-workshop`。每个组件只拥有自己的状态，通过明确接口协作。
+
+| 组件 | 代码入口 | 职责 |
+| --- | --- | --- |
+| 启动与装配 | `cmd/fpl-presentation/main.go` | apphost、数据库、素材组件、引用恢复和后台任务 |
+| HTTP 入口 | `internal/httpapi/projects.go` | 读取身份、解析输入并调用 Store |
+| 文档规则 | `internal/document/operations.go` | 解析操作批次和文稿变换 |
+| 项目写入 | `internal/storage/writes.go` | 规范化、版本检查、回执与引用事务 |
+| 转换引擎 | `internal/exchange/codec.go` | 调用已配置的 Python 编解码进程 |
+
+更细的组件端口和既有验证入口见[组件参考](../../../presentation-components.mdx)。
+
+<div className="document-link-list">
+<Card title="返回演示工坊" href="./index.mdx" description="文稿、页面元素与模板。" />
+<Card title="源码依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
+</div>

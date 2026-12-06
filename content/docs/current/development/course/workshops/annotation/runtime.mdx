@@ -1,0 +1,35 @@
+---
+title: 录音标注工坊：转录与导出
+description: Core 转录、派发记录、字幕与跨工坊交接。
+---
+
+转录通过 Core 客户端执行；`dispatch` 库记录提交状态、Core 任务 ID 和结果，`integration_intent` 记录集成意图。它们不存放在标注文档的 JSON 内。
+
+JSON／SRT 导出、片段音频下载和 Galgame 交接都要核对文档版本。原音频保持独立，编辑标注不会改写原文件。
+
+## 一次转录怎样关联到原请求
+
+`internal/httpapi/transcription.go` 的 `execute` 将片段参数、音频摘要和大小组成输入指纹，并按账号和操作标识定位派发记录。
+
+已有记录复用原执行信息；新记录才解析模型选项与语言参数。随后由 `dispatch.Runner.Start / Wait / Complete` 管理提交、等待与结果登记。
+
+## 转录状态为什么不放进文档
+
+| 数据 | 负责的事情 |
+| --- | --- |
+| 标注文档 | 当前片段、说话人及文档版本 |
+| `dispatch` | 请求指纹、执行信息、Core 任务和转录结果 |
+| `integration_intent` | 记录后续集成意图 |
+
+转录组件不可用时返回 `transcription_unavailable`；模型不可用返回 `model_unavailable`。结果未知时按原请求核对派发记录，不能把等待超时当成未提交。
+
+## 导出读取哪个版本
+
+导出前核对预期文档版本，避免读取后又被编辑而产生不一致。JSON／SRT 描述标注内容；片段音频从原音频读取，标注编辑不会改写原件。
+
+派发字段见[协调数据参考](../fields/dispatch.mdx)，文档版本见[数据设计](./data.mdx)。
+
+<div className="document-link-list">
+<Card title="返回录音标注工坊" href="./index.mdx" description="音频片段、说话人与字幕。" />
+<Card title="源码依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
+</div>

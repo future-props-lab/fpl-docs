@@ -1,0 +1,2148 @@
+{
+  "owner": "audio-annotation",
+  "title": "录音标注工坊",
+  "revision": "a953dbc06434baaccdbf664716cba1cc6c026617",
+  "source": "https://github.com/future-props-lab/audio-annotation/tree/a953dbc06434baaccdbf664716cba1cc6c026617",
+  "entries": [
+    {
+      "method": "get",
+      "path": "/v1/audio-annotation/projects",
+      "id": "endpoint-get-v1-audio-annotation-projects",
+      "group": "项目与标注文档",
+      "source": "https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/routes/__init__.py#L67"
+    },
+    {
+      "method": "post",
+      "path": "/v1/audio-annotation/projects",
+      "id": "endpoint-post-v1-audio-annotation-projects",
+      "group": "项目与标注文档",
+      "source": "https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/routes/__init__.py#L74"
+    },
+    {
+      "method": "post",
+      "path": "/v1/audio-annotation/imports",
+      "id": "endpoint-post-v1-audio-annotation-imports",
+      "group": "项目与标注文档",
+      "source": "https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/routes/__init__.py#L84"
+    },
+    {
+      "method": "get",
+      "path": "/v1/audio-annotation/projects/{project_id}",
+      "id": "endpoint-get-v1-audio-annotation-projects-project-id",
+      "group": "项目与标注文档",
+      "source": "https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/routes/__init__.py#L104"
+    },
+    {
+      "method": "patch",
+      "path": "/v1/audio-annotation/projects/{project_id}",
+      "id": "endpoint-patch-v1-audio-annotation-projects-project-id",
+      "group": "项目与标注文档",
+      "source": "https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/routes/__init__.py#L112"
+    },
+    {
+      "method": "delete",
+      "path": "/v1/audio-annotation/projects/{project_id}",
+      "id": "endpoint-delete-v1-audio-annotation-projects-project-id",
+      "group": "项目与标注文档",
+      "source": "https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/routes/__init__.py#L124"
+    },
+    {
+      "method": "get",
+      "path": "/v1/audio-annotation/projects/{project_id}/document",
+      "id": "endpoint-get-v1-audio-annotation-projects-project-id-document",
+      "group": "项目与标注文档",
+      "source": "https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/routes/__init__.py#L137"
+    },
+    {
+      "method": "put",
+      "path": "/v1/audio-annotation/projects/{project_id}/document",
+      "id": "endpoint-put-v1-audio-annotation-projects-project-id-document",
+      "group": "项目与标注文档",
+      "source": "https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/routes/__init__.py#L148"
+    },
+    {
+      "method": "post",
+      "path": "/v1/audio-annotation/projects/{project_id}/document/operations",
+      "id": "endpoint-post-v1-audio-annotation-projects-project-id-document-operations",
+      "group": "项目与标注文档",
+      "source": "https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/routes/__init__.py#L163"
+    },
+    {
+      "method": "post",
+      "path": "/v1/audio-annotation/transcription-imports",
+      "id": "endpoint-post-v1-audio-annotation-transcription-imports",
+      "group": "片段转录与导入",
+      "source": "https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/routes/__init__.py#L94"
+    },
+    {
+      "method": "post",
+      "path": "/v1/audio-annotation/projects/{project_id}/segments/{segment_id}/transcribe-saved",
+      "id": "endpoint-post-v1-audio-annotation-projects-project-id-segments-segment-id-transcribe-saved",
+      "group": "片段转录与导入",
+      "source": "https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/routes/__init__.py#L205"
+    },
+    {
+      "method": "post",
+      "path": "/v1/audio-annotation/projects/{project_id}/segment-transcriptions",
+      "id": "endpoint-post-v1-audio-annotation-projects-project-id-segment-transcriptions",
+      "group": "片段转录与导入",
+      "source": "https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/routes/__init__.py#L218"
+    },
+    {
+      "method": "get",
+      "path": "/v1/audio-annotation/projects/{project_id}/export",
+      "id": "endpoint-get-v1-audio-annotation-projects-project-id-export",
+      "group": "音频、波形与导出",
+      "source": "https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/routes/__init__.py#L173"
+    },
+    {
+      "method": "get",
+      "path": "/v1/audio-annotation/projects/{project_id}/segments/{segment_id}/audio",
+      "id": "endpoint-get-v1-audio-annotation-projects-project-id-segments-segment-id-audio",
+      "group": "音频、波形与导出",
+      "source": "https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/routes/__init__.py#L188"
+    },
+    {
+      "method": "get",
+      "path": "/v1/audio-annotation/projects/{project_id}/waveform",
+      "id": "endpoint-get-v1-audio-annotation-projects-project-id-waveform",
+      "group": "音频、波形与导出",
+      "source": "https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/routes/__init__.py#L250"
+    },
+    {
+      "method": "put",
+      "path": "/v1/audio-annotation/projects/{project_id}/waveform",
+      "id": "endpoint-put-v1-audio-annotation-projects-project-id-waveform",
+      "group": "音频、波形与导出",
+      "source": "https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/business/routes/__init__.py#L261"
+    }
+  ],
+  "document": {
+    "openapi": "3.1.0",
+    "info": {
+      "title": "FastAPI",
+      "version": "0.1.0"
+    },
+    "paths": {
+      "/v1/audio-annotation/projects": {
+        "get": {
+          "tags": [
+            "audio-annotation"
+          ],
+          "summary": "List Projects",
+          "operationId": "list_projects_v1_audio_annotation_projects_get",
+          "parameters": [
+            {
+              "name": "query",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "maxLength": 255,
+                "default": "",
+                "title": "Query"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AudioAnnotationProjectListOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "post": {
+          "tags": [
+            "audio-annotation"
+          ],
+          "summary": "Create Project",
+          "operationId": "create_project_v1_audio_annotation_projects_post",
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AudioAnnotationProjectCreateIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AudioAnnotationProjectOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/audio-annotation/imports": {
+        "post": {
+          "tags": [
+            "audio-annotation"
+          ],
+          "summary": "Import Project",
+          "operationId": "import_project_v1_audio_annotation_imports_post",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AudioAnnotationImportIn"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AudioAnnotationProjectOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/audio-annotation/projects/{project_id}": {
+        "get": {
+          "tags": [
+            "audio-annotation"
+          ],
+          "summary": "Get Project",
+          "operationId": "get_project_v1_audio_annotation_projects__project_id__get",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AudioAnnotationProjectOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "patch": {
+          "tags": [
+            "audio-annotation"
+          ],
+          "summary": "Patch Project",
+          "operationId": "patch_project_v1_audio_annotation_projects__project_id__patch",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AudioAnnotationProjectPatchIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AudioAnnotationProjectOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "tags": [
+            "audio-annotation"
+          ],
+          "summary": "Delete Project",
+          "operationId": "delete_project_v1_audio_annotation_projects__project_id__delete",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "expected_revision",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "minimum": 0,
+                "title": "Expected Revision"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "boolean"
+                    },
+                    "title": "Response Delete Project V1 Audio Annotation Projects  Project Id  Delete"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/audio-annotation/projects/{project_id}/document": {
+        "get": {
+          "tags": [
+            "audio-annotation"
+          ],
+          "summary": "Get Document",
+          "operationId": "get_document_v1_audio_annotation_projects__project_id__document_get",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AudioAnnotationDocumentOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "tags": [
+            "audio-annotation"
+          ],
+          "summary": "Put Document",
+          "operationId": "put_document_v1_audio_annotation_projects__project_id__document_put",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AudioAnnotationDocumentPutIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AudioAnnotationDocumentOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/audio-annotation/projects/{project_id}/document/operations": {
+        "post": {
+          "tags": [
+            "audio-annotation"
+          ],
+          "summary": "Apply Annotation Operations",
+          "operationId": "apply_annotation_operations_v1_audio_annotation_projects__project_id__document_operations_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnnotationOperationsIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AudioAnnotationDocumentOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/audio-annotation/transcription-imports": {
+        "post": {
+          "tags": [
+            "audio-annotation"
+          ],
+          "summary": "Import Transcription",
+          "operationId": "import_transcription_v1_audio_annotation_transcription_imports_post",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/AudioAnnotationTranscriptionTaskImportIn"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AudioAnnotationTranscriptionJsonImportIn"
+                    }
+                  ],
+                  "title": "Body",
+                  "discriminator": {
+                    "propertyName": "source_kind",
+                    "mapping": {
+                      "task": "#/components/schemas/AudioAnnotationTranscriptionTaskImportIn",
+                      "json": "#/components/schemas/AudioAnnotationTranscriptionJsonImportIn"
+                    }
+                  }
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AudioAnnotationProjectOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/audio-annotation/projects/{project_id}/segments/{segment_id}/transcribe-saved": {
+        "post": {
+          "tags": [
+            "audio-annotation"
+          ],
+          "summary": "Transcribe Saved Segment",
+          "operationId": "transcribe_saved_segment_v1_audio_annotation_projects__project_id__segments__segment_id__transcribe_saved_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "segment_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Segment Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedSegmentTranscriptionIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AudioAnnotationSegmentTranscriptionOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/audio-annotation/projects/{project_id}/segment-transcriptions": {
+        "post": {
+          "tags": [
+            "audio-annotation"
+          ],
+          "summary": "Transcribe Segment",
+          "operationId": "transcribe_segment_v1_audio_annotation_projects__project_id__segment_transcriptions_post",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "multipart/form-data": {
+                "schema": {
+                  "$ref": "#/components/schemas/Body_transcribe_segment_v1_audio_annotation_projects__project_id__segment_transcriptions_post"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AudioAnnotationSegmentTranscriptionOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/audio-annotation/projects/{project_id}/export": {
+        "get": {
+          "tags": [
+            "audio-annotation"
+          ],
+          "summary": "Export Annotation",
+          "operationId": "export_annotation_v1_audio_annotation_projects__project_id__export_get",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "expected_revision",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "minimum": 0,
+                "title": "Expected Revision"
+              }
+            },
+            {
+              "name": "format",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "enum": [
+                  "json",
+                  "srt"
+                ],
+                "type": "string",
+                "default": "json",
+                "title": "Format"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/octet-stream": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/audio-annotation/projects/{project_id}/segments/{segment_id}/audio": {
+        "get": {
+          "tags": [
+            "audio-annotation"
+          ],
+          "summary": "Download Segment Audio",
+          "operationId": "download_segment_audio_v1_audio_annotation_projects__project_id__segments__segment_id__audio_get",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            },
+            {
+              "name": "segment_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Segment Id"
+              }
+            },
+            {
+              "name": "expected_revision",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "integer",
+                "minimum": 0,
+                "title": "Expected Revision"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/octet-stream": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/audio-annotation/projects/{project_id}/waveform": {
+        "get": {
+          "tags": [
+            "audio-annotation"
+          ],
+          "summary": "Get Waveform",
+          "operationId": "get_waveform_v1_audio_annotation_projects__project_id__waveform_get",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AudioAnnotationWaveformOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "put": {
+          "tags": [
+            "audio-annotation"
+          ],
+          "summary": "Put Waveform",
+          "operationId": "put_waveform_v1_audio_annotation_projects__project_id__waveform_put",
+          "parameters": [
+            {
+              "name": "project_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Project Id"
+              }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AudioAnnotationWaveformPutIn"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/AudioAnnotationWaveformOut"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "AnnotationEntityOperation": {
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "insert",
+                "update",
+                "remove",
+                "move",
+                "duplicate"
+              ],
+              "title": "Action"
+            },
+            "id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Id"
+            },
+            "parent_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64,
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Parent Id"
+            },
+            "index": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Index"
+            },
+            "value": {
+              "additionalProperties": true,
+              "type": "object",
+              "title": "Value"
+            },
+            "entity": {
+              "type": "string",
+              "enum": [
+                "speaker",
+                "segment"
+              ],
+              "title": "Entity"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "action",
+            "id",
+            "entity"
+          ],
+          "title": "AnnotationEntityOperation"
+        },
+        "AnnotationMergeOperation": {
+          "properties": {
+            "action": {
+              "type": "string",
+              "const": "merge_next",
+              "title": "Action"
+            },
+            "id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Id"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "action",
+            "id"
+          ],
+          "title": "AnnotationMergeOperation"
+        },
+        "AnnotationOperationsIn": {
+          "properties": {
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Expected Revision"
+            },
+            "request_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Request Id"
+            },
+            "operations": {
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/AnnotationEntityOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AnnotationSplitOperation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AnnotationMergeOperation"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "action",
+                  "mapping": {
+                    "duplicate": "#/components/schemas/AnnotationEntityOperation",
+                    "insert": "#/components/schemas/AnnotationEntityOperation",
+                    "merge_next": "#/components/schemas/AnnotationMergeOperation",
+                    "move": "#/components/schemas/AnnotationEntityOperation",
+                    "remove": "#/components/schemas/AnnotationEntityOperation",
+                    "split": "#/components/schemas/AnnotationSplitOperation",
+                    "update": "#/components/schemas/AnnotationEntityOperation"
+                  }
+                }
+              },
+              "type": "array",
+              "maxItems": 1000,
+              "minItems": 1,
+              "title": "Operations"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "expected_revision",
+            "request_id",
+            "operations"
+          ],
+          "title": "AnnotationOperationsIn"
+        },
+        "AnnotationSplitOperation": {
+          "properties": {
+            "action": {
+              "type": "string",
+              "const": "split",
+              "title": "Action"
+            },
+            "id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "Id"
+            },
+            "new_id": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1,
+              "title": "New Id"
+            },
+            "at_ms": {
+              "type": "integer",
+              "minimum": 100.0,
+              "title": "At Ms"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "action",
+            "id",
+            "new_id",
+            "at_ms"
+          ],
+          "title": "AnnotationSplitOperation"
+        },
+        "AudioAnnotationCustomEmotion": {
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 40,
+              "minLength": 1,
+              "title": "Name"
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$",
+              "title": "Color"
+            }
+          },
+          "type": "object",
+          "required": [
+            "name",
+            "color"
+          ],
+          "title": "AudioAnnotationCustomEmotion"
+        },
+        "AudioAnnotationDocumentOut": {
+          "properties": {
+            "project_id": {
+              "type": "string",
+              "title": "Project Id"
+            },
+            "schema_version": {
+              "type": "string",
+              "const": "1.0",
+              "title": "Schema Version"
+            },
+            "speakers": {
+              "items": {
+                "$ref": "#/components/schemas/AudioAnnotationSpeaker"
+              },
+              "type": "array",
+              "title": "Speakers"
+            },
+            "custom_emotions": {
+              "items": {
+                "$ref": "#/components/schemas/AudioAnnotationCustomEmotion"
+              },
+              "type": "array",
+              "title": "Custom Emotions"
+            },
+            "segments": {
+              "items": {
+                "$ref": "#/components/schemas/AudioAnnotationSegment"
+              },
+              "type": "array",
+              "title": "Segments"
+            },
+            "revision": {
+              "type": "integer",
+              "title": "Revision"
+            },
+            "updated_at": {
+              "type": "string",
+              "title": "Updated At"
+            }
+          },
+          "type": "object",
+          "required": [
+            "project_id",
+            "schema_version",
+            "speakers",
+            "segments",
+            "revision",
+            "updated_at"
+          ],
+          "title": "AudioAnnotationDocumentOut"
+        },
+        "AudioAnnotationDocumentPutIn": {
+          "properties": {
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Expected Revision"
+            },
+            "schema_version": {
+              "type": "string",
+              "const": "1.0",
+              "title": "Schema Version",
+              "default": "1.0"
+            },
+            "speakers": {
+              "items": {
+                "$ref": "#/components/schemas/AudioAnnotationSpeaker"
+              },
+              "type": "array",
+              "maxItems": 64,
+              "title": "Speakers"
+            },
+            "custom_emotions": {
+              "items": {
+                "$ref": "#/components/schemas/AudioAnnotationCustomEmotion"
+              },
+              "type": "array",
+              "maxItems": 64,
+              "title": "Custom Emotions"
+            },
+            "segments": {
+              "items": {
+                "$ref": "#/components/schemas/AudioAnnotationSegment"
+              },
+              "type": "array",
+              "maxItems": 5000,
+              "title": "Segments"
+            }
+          },
+          "type": "object",
+          "required": [
+            "expected_revision"
+          ],
+          "title": "AudioAnnotationDocumentPutIn"
+        },
+        "AudioAnnotationImportIn": {
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Title"
+            },
+            "asset_id": {
+              "type": "string",
+              "maxLength": 36,
+              "minLength": 1,
+              "title": "Asset Id"
+            },
+            "schema_version": {
+              "type": "string",
+              "const": "1.0",
+              "title": "Schema Version",
+              "default": "1.0"
+            },
+            "speakers": {
+              "items": {
+                "$ref": "#/components/schemas/AudioAnnotationSpeaker"
+              },
+              "type": "array",
+              "maxItems": 64,
+              "title": "Speakers"
+            },
+            "custom_emotions": {
+              "items": {
+                "$ref": "#/components/schemas/AudioAnnotationCustomEmotion"
+              },
+              "type": "array",
+              "maxItems": 64,
+              "title": "Custom Emotions"
+            },
+            "segments": {
+              "items": {
+                "$ref": "#/components/schemas/AudioAnnotationSegment"
+              },
+              "type": "array",
+              "maxItems": 5000,
+              "title": "Segments"
+            }
+          },
+          "type": "object",
+          "required": [
+            "title",
+            "asset_id"
+          ],
+          "title": "AudioAnnotationImportIn"
+        },
+        "AudioAnnotationLocalizedText": {
+          "properties": {
+            "language": {
+              "type": "string",
+              "maxLength": 35,
+              "pattern": "^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$",
+              "title": "Language"
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 20000,
+              "title": "Text",
+              "default": ""
+            }
+          },
+          "type": "object",
+          "required": [
+            "language"
+          ],
+          "title": "AudioAnnotationLocalizedText"
+        },
+        "AudioAnnotationProjectCreateIn": {
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Title"
+            },
+            "asset_id": {
+              "type": "string",
+              "maxLength": 36,
+              "minLength": 1,
+              "title": "Asset Id"
+            }
+          },
+          "type": "object",
+          "required": [
+            "title",
+            "asset_id"
+          ],
+          "title": "AudioAnnotationProjectCreateIn"
+        },
+        "AudioAnnotationProjectListOut": {
+          "properties": {
+            "items": {
+              "items": {
+                "$ref": "#/components/schemas/AudioAnnotationProjectOut"
+              },
+              "type": "array",
+              "title": "Items"
+            }
+          },
+          "type": "object",
+          "required": [
+            "items"
+          ],
+          "title": "AudioAnnotationProjectListOut"
+        },
+        "AudioAnnotationProjectOut": {
+          "properties": {
+            "preview": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ProjectPreview"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "id": {
+              "type": "string",
+              "title": "Id"
+            },
+            "title": {
+              "type": "string",
+              "title": "Title"
+            },
+            "asset_id": {
+              "type": "string",
+              "title": "Asset Id"
+            },
+            "asset_display_name": {
+              "type": "string",
+              "title": "Asset Display Name"
+            },
+            "original_filename": {
+              "type": "string",
+              "title": "Original Filename"
+            },
+            "mime_type": {
+              "type": "string",
+              "title": "Mime Type"
+            },
+            "byte_size": {
+              "type": "integer",
+              "title": "Byte Size"
+            },
+            "duration_ms": {
+              "type": "integer",
+              "title": "Duration Ms"
+            },
+            "segment_count": {
+              "type": "integer",
+              "title": "Segment Count"
+            },
+            "reviewed_segment_count": {
+              "type": "integer",
+              "title": "Reviewed Segment Count"
+            },
+            "waveform_ready": {
+              "type": "boolean",
+              "title": "Waveform Ready"
+            },
+            "document_revision": {
+              "type": "integer",
+              "title": "Document Revision"
+            },
+            "revision": {
+              "type": "integer",
+              "title": "Revision"
+            },
+            "created_at": {
+              "type": "string",
+              "title": "Created At"
+            },
+            "updated_at": {
+              "type": "string",
+              "title": "Updated At"
+            }
+          },
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "asset_id",
+            "asset_display_name",
+            "original_filename",
+            "mime_type",
+            "byte_size",
+            "duration_ms",
+            "segment_count",
+            "reviewed_segment_count",
+            "waveform_ready",
+            "document_revision",
+            "revision",
+            "created_at",
+            "updated_at"
+          ],
+          "title": "AudioAnnotationProjectOut"
+        },
+        "AudioAnnotationProjectPatchIn": {
+          "properties": {
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Expected Revision"
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Title"
+            }
+          },
+          "type": "object",
+          "required": [
+            "expected_revision",
+            "title"
+          ],
+          "title": "AudioAnnotationProjectPatchIn"
+        },
+        "AudioAnnotationSegment": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$",
+              "title": "Id"
+            },
+            "start_ms": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Start Ms"
+            },
+            "end_ms": {
+              "type": "integer",
+              "exclusiveMinimum": 0.0,
+              "title": "End Ms"
+            },
+            "speaker_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Speaker Id"
+            },
+            "speaker_ids": {
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$"
+              },
+              "type": "array",
+              "maxItems": 64,
+              "title": "Speaker Ids"
+            },
+            "emotion": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Emotion"
+            },
+            "speaker_emotions": {
+              "items": {
+                "$ref": "#/components/schemas/AudioAnnotationSpeakerEmotion"
+              },
+              "type": "array",
+              "maxItems": 64,
+              "title": "Speaker Emotions"
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 20000,
+              "title": "Text",
+              "default": ""
+            },
+            "language": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 35,
+                  "pattern": "^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Language"
+            },
+            "localized_texts": {
+              "items": {
+                "$ref": "#/components/schemas/AudioAnnotationLocalizedText"
+              },
+              "type": "array",
+              "maxItems": 32,
+              "title": "Localized Texts"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "draft",
+                "reviewed"
+              ],
+              "title": "Status",
+              "default": "draft"
+            }
+          },
+          "type": "object",
+          "required": [
+            "id",
+            "start_ms",
+            "end_ms"
+          ],
+          "title": "AudioAnnotationSegment"
+        },
+        "AudioAnnotationSegmentTranscriptionOut": {
+          "properties": {
+            "text": {
+              "type": "string",
+              "title": "Text"
+            },
+            "model_id": {
+              "type": "string",
+              "title": "Model Id"
+            },
+            "requested_language": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Requested Language"
+            },
+            "resolved_language": {
+              "type": "string",
+              "title": "Resolved Language"
+            },
+            "requested_target_language": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Requested Target Language"
+            },
+            "resolved_target_language": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Resolved Target Language"
+            },
+            "log_id": {
+              "type": "string",
+              "title": "Log Id"
+            }
+          },
+          "type": "object",
+          "required": [
+            "text",
+            "model_id",
+            "requested_language",
+            "resolved_language",
+            "requested_target_language",
+            "resolved_target_language",
+            "log_id"
+          ],
+          "title": "AudioAnnotationSegmentTranscriptionOut"
+        },
+        "AudioAnnotationSpeaker": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$",
+              "title": "Id"
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 80,
+              "minLength": 1,
+              "title": "Name"
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$",
+              "title": "Color"
+            }
+          },
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "color"
+          ],
+          "title": "AudioAnnotationSpeaker"
+        },
+        "AudioAnnotationSpeakerEmotion": {
+          "properties": {
+            "speaker_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$",
+              "title": "Speaker Id"
+            },
+            "emotion": {
+              "type": "string",
+              "maxLength": 40,
+              "minLength": 1,
+              "title": "Emotion"
+            }
+          },
+          "type": "object",
+          "required": [
+            "speaker_id",
+            "emotion"
+          ],
+          "title": "AudioAnnotationSpeakerEmotion"
+        },
+        "AudioAnnotationTranscriptionJsonImportIn": {
+          "properties": {
+            "source_kind": {
+              "type": "string",
+              "const": "json",
+              "title": "Source Kind"
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 120,
+              "minLength": 1,
+              "title": "Title"
+            },
+            "asset_id": {
+              "type": "string",
+              "maxLength": 36,
+              "minLength": 1,
+              "title": "Asset Id"
+            },
+            "text": {
+              "type": "string",
+              "title": "Text",
+              "default": ""
+            },
+            "segments": {
+              "items": {
+                "$ref": "#/components/schemas/AudioAnnotationTranscriptionSegmentIn"
+              },
+              "type": "array",
+              "maxItems": 5000,
+              "title": "Segments"
+            }
+          },
+          "type": "object",
+          "required": [
+            "source_kind",
+            "title",
+            "asset_id"
+          ],
+          "title": "AudioAnnotationTranscriptionJsonImportIn"
+        },
+        "AudioAnnotationTranscriptionSegmentIn": {
+          "properties": {
+            "speaker": {
+              "type": "string",
+              "maxLength": 80,
+              "title": "Speaker",
+              "default": "unknown"
+            },
+            "start_ms": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Start Ms"
+            },
+            "end_ms": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "End Ms"
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 20000,
+              "title": "Text",
+              "default": ""
+            }
+          },
+          "type": "object",
+          "required": [
+            "start_ms",
+            "end_ms"
+          ],
+          "title": "AudioAnnotationTranscriptionSegmentIn"
+        },
+        "AudioAnnotationTranscriptionTaskImportIn": {
+          "properties": {
+            "source_kind": {
+              "type": "string",
+              "const": "task",
+              "title": "Source Kind"
+            },
+            "task_id": {
+              "type": "string",
+              "maxLength": 36,
+              "minLength": 1,
+              "title": "Task Id"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Title"
+            }
+          },
+          "type": "object",
+          "required": [
+            "source_kind",
+            "task_id"
+          ],
+          "title": "AudioAnnotationTranscriptionTaskImportIn"
+        },
+        "AudioAnnotationWaveformOut": {
+          "properties": {
+            "project_id": {
+              "type": "string",
+              "title": "Project Id"
+            },
+            "duration_ms": {
+              "type": "integer",
+              "title": "Duration Ms"
+            },
+            "peaks": {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array",
+              "title": "Peaks"
+            },
+            "revision": {
+              "type": "integer",
+              "title": "Revision"
+            },
+            "updated_at": {
+              "type": "string",
+              "title": "Updated At"
+            }
+          },
+          "type": "object",
+          "required": [
+            "project_id",
+            "duration_ms",
+            "peaks",
+            "revision",
+            "updated_at"
+          ],
+          "title": "AudioAnnotationWaveformOut"
+        },
+        "AudioAnnotationWaveformPutIn": {
+          "properties": {
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Expected Revision"
+            },
+            "duration_ms": {
+              "type": "integer",
+              "maximum": 3600000.0,
+              "exclusiveMinimum": 0.0,
+              "title": "Duration Ms"
+            },
+            "peaks": {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 1,
+              "title": "Peaks"
+            }
+          },
+          "type": "object",
+          "required": [
+            "expected_revision",
+            "duration_ms",
+            "peaks"
+          ],
+          "title": "AudioAnnotationWaveformPutIn"
+        },
+        "Body_transcribe_segment_v1_audio_annotation_projects__project_id__segment_transcriptions_post": {
+          "properties": {
+            "upload": {
+              "type": "string",
+              "contentMediaType": "application/octet-stream",
+              "title": "Upload"
+            },
+            "model_id": {
+              "type": "string",
+              "maxLength": 36,
+              "minLength": 1,
+              "title": "Model Id"
+            },
+            "segment_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$",
+              "title": "Segment Id"
+            },
+            "start_ms": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Start Ms"
+            },
+            "end_ms": {
+              "type": "integer",
+              "exclusiveMinimum": 0.0,
+              "title": "End Ms"
+            },
+            "language_tag": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 35
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Language Tag"
+            },
+            "target_language_tag": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 35
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Target Language Tag"
+            }
+          },
+          "type": "object",
+          "required": [
+            "upload",
+            "model_id",
+            "segment_id",
+            "start_ms",
+            "end_ms"
+          ],
+          "title": "Body_transcribe_segment_v1_audio_annotation_projects__project_id__segment_transcriptions_post"
+        },
+        "HTTPValidationError": {
+          "properties": {
+            "detail": {
+              "items": {
+                "$ref": "#/components/schemas/ValidationError"
+              },
+              "type": "array",
+              "title": "Detail"
+            }
+          },
+          "type": "object",
+          "title": "HTTPValidationError"
+        },
+        "PreviewCell": {
+          "properties": {
+            "text": {
+              "type": "string",
+              "maxLength": 120,
+              "title": "Text"
+            },
+            "color": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Color"
+            },
+            "background": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Background"
+            },
+            "bold": {
+              "type": "boolean",
+              "title": "Bold",
+              "default": false
+            }
+          },
+          "type": "object",
+          "required": [
+            "text"
+          ],
+          "title": "PreviewCell"
+        },
+        "ProjectPreview": {
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "image",
+                "text",
+                "waveform",
+                "table",
+                "scene",
+                "empty"
+              ],
+              "title": "Kind"
+            },
+            "source_revision": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Revision"
+            },
+            "source_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Id"
+            },
+            "source_time": {
+              "type": "integer",
+              "title": "Source Time",
+              "default": 0
+            },
+            "version": {
+              "type": "string",
+              "title": "Version"
+            },
+            "urls": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "maxItems": 4,
+              "title": "Urls"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 160,
+              "title": "Label",
+              "default": ""
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 400,
+              "title": "Text",
+              "default": ""
+            },
+            "peaks": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array",
+              "maxItems": 96,
+              "title": "Peaks"
+            },
+            "cells": {
+              "items": {
+                "items": {
+                  "$ref": "#/components/schemas/PreviewCell"
+                },
+                "type": "array"
+              },
+              "type": "array",
+              "maxItems": 6,
+              "title": "Cells"
+            }
+          },
+          "type": "object",
+          "required": [
+            "kind",
+            "version"
+          ],
+          "title": "ProjectPreview"
+        },
+        "SavedSegmentTranscriptionIn": {
+          "properties": {
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 0.0,
+              "title": "Expected Revision"
+            },
+            "model_id": {
+              "type": "string",
+              "title": "Model Id"
+            },
+            "language": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Language"
+            },
+            "target_language": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Target Language"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "expected_revision",
+            "model_id"
+          ],
+          "title": "SavedSegmentTranscriptionIn"
+        },
+        "ValidationError": {
+          "properties": {
+            "loc": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              "type": "array",
+              "title": "Location"
+            },
+            "msg": {
+              "type": "string",
+              "title": "Message"
+            },
+            "type": {
+              "type": "string",
+              "title": "Error Type"
+            },
+            "input": {
+              "title": "Input"
+            },
+            "ctx": {
+              "type": "object",
+              "title": "Context"
+            }
+          },
+          "type": "object",
+          "required": [
+            "loc",
+            "msg",
+            "type"
+          ],
+          "title": "ValidationError"
+        }
+      }
+    },
+    "servers": [
+      {
+        "url": "https://api.example.invalid",
+        "description": "替换为对应 Core 或工坊的实际服务地址"
+      }
+    ]
+  }
+}

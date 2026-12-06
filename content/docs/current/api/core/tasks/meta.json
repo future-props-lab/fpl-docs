@@ -1,0 +1,15 @@
+{
+  "title": "任务与资源",
+  "defaultOpen": false,
+  "pages": [
+    "endpoint-get-v1-tasks",
+    "endpoint-post-v1-tasks",
+    "endpoint-get-v1-tasks-identity",
+    "endpoint-post-v1-tasks-identity-cancel",
+    "endpoint-get-v1-tasks-identity-events",
+    "endpoint-get-v1-tasks-identity-stream",
+    "endpoint-get-v1-resources",
+    "endpoint-post-v1-resources",
+    "endpoint-get-v1-resources-identity-content"
+  ]
+}

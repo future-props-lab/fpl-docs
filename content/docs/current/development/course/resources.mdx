@@ -1,0 +1,52 @@
+---
+title: 素材与引擎
+description: 理解素材 ID、文件内容、引用协调与引擎调用。
+---
+
+项目表只保存音频的 `asset_id`。需要播放、探测时长或转录时，服务再向素材组件取得文件。
+
+## 素材 ID 与文件内容
+
+`media.Store` 负责当前工坊的素材访问。`Files.Content(ctx, owner, assetID)` 同时接收账号和素材 ID，返回文件及素材信息。
+
+读取文件后，`mediatools.Tools` 可以探测时长或裁剪片段。标注接口限制音频种类与大小，片段转录限制上传字节数；这些检查与素材归属检查承担不同职责。
+
+## 引用为什么需要协调
+
+项目数据与素材数据分库保存，不能用一个普通 SQLite 事务同时覆盖两边。当前创建流程使用 `retention.Source` 协调引用。
+
+```mermaid
+sequenceDiagram
+    accTitle: 创建项目的素材引用协调
+    accDescr: 先准备素材引用，再在标注事务中保存项目和协调记录，提交后投递结果；未确认结果保留记录供恢复。
+    participant S as Store.CreateProject
+    participant R as retention.Source
+    participant A as 素材组件
+    participant D as 标注数据库
+    S->>R: Prepare(项目与 asset_id)
+    R->>A: 准备引用变更
+    A-->>R: 引用准备结果
+    S->>D: 开始事务，写项目与子记录
+    S->>R: Record(tx, prepared, revision)
+    R->>D: 写引用协调记录
+    S->>D: 写操作回执并提交
+    S->>R: Deliver(owner, requestID)
+    R->>A: 投递引用决定
+    A-->>R: 回执
+```
+
+若项目已提交而引用回执未确认，返回 `retention_unconfirmed`。协调记录留在 `annotation_reference_mutations`，启动恢复和后台工作继续核对，不能简单回到“重新创建”。
+
+## 引擎怎样接入
+
+音频裁剪使用 `mediatools` 调用本机工具。更通用的子进程封装位于 `fpl-kit/engine`，负责进程与 JSON 消息传输；它不理解“字幕片段”这类业务对象。
+
+引擎是否成功、输出能否采用，仍由调用它的工坊校验。工具进程退出与业务数据提交是两个步骤。
+
+## 跨组件交接的实际例子
+
+录音标注的 `POST /v1/audio-annotation/transcription-imports` 支持 `source_kind: "task"`：通过 Core 获取转录来源与原音频，将文件存入本工坊素材库，再创建标注项目。
+
+这是通过公开接口取得资源并建立本地业务记录。其他工坊的交接路径应分别核对，不能从这一条路径推断所有工坊已经互通。
+
+源码：录音标注 `internal/httpapi/transcription_import.go`、`internal/storage/project_writes.go`；Core `apphost/retention/source.go`、`apphost/mediatools/audio.go`；`fpl-kit/engine/process_unix.go`。
