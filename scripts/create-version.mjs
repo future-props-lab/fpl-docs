@@ -1,4 +1,4 @@
-import { cp, readFile, writeFile, access } from 'node:fs/promises';
+import { cp, readFile, writeFile, access, readdir, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -18,6 +18,23 @@ try {
 }
 // Copy refuses existing entries, including a destination created concurrently.
 await cp(path.join(root, 'current'), target, { recursive: true, force: false, errorOnExist: true });
+// Freeze provider references together with the pages that render them.
+const references = fileURLToPath(new URL('../lib/api/reference/', import.meta.url));
+const frozen = fileURLToPath(new URL(`../lib/api/versions/${version}/`, import.meta.url));
+await mkdir(path.dirname(frozen), { recursive: true });
+await cp(references, frozen, { recursive: true, force: false, errorOnExist: true });
+async function rewrite(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const file = path.join(directory, entry.name);
+    if (entry.isDirectory()) await rewrite(file);
+    else if (/\.mdx?$/.test(entry.name)) {
+      const raw = await readFile(file, 'utf8');
+      await writeFile(file, raw.replaceAll('/docs/current/', `/docs/${version}/`)
+        .replace(/(<OpenApiOperation owner="[^"]+" id="[^"]+")/g, `$1 version="${version}"`));
+    }
+  }
+}
+await rewrite(target);
 const metaPath = path.join(target, 'meta.json');
 const meta = JSON.parse(await readFile(metaPath, 'utf8'));
 await writeFile(metaPath, JSON.stringify({ ...meta, title: version, root: 'version' }, null, 2) + '\n');

@@ -7,19 +7,21 @@ export type ReferenceEntry = { id: string; method: string; path: string; group: 
 export type Reference = { owner: string; title: string; revision: string; source: string; entries: ReferenceEntry[]; document: Document };
 const owners = ['core', 'thought-workshop', 'visual-workshop', 'video-editor', 'presentation-workshop', 'galgame-workshop', 'audio-annotation'];
 const cache = new Map<string, Reference>();
-export function getReference(owner: string): Reference {
+export function getReference(owner: string, version = 'current'): Reference {
   if (!owners.includes(owner)) throw new Error(`Unknown API owner: ${owner}`);
-  let reference = cache.get(owner);
+  if (!/^(current|\d+\.\d+(?:\.\d+)?(?:-[0-9A-Za-z.-]+)?)$/.test(version)) throw new Error('Unknown API version');
+  const key = `${version}/${owner}`;
+  let reference = cache.get(key);
   if (!reference) {
-    reference = JSON.parse(readFileSync(join(process.cwd(), 'lib/api/reference', `${owner}.json`), 'utf8')) as Reference;
-    cache.set(owner, reference);
+    reference = JSON.parse(readFileSync(join(process.cwd(), version === 'current' ? 'lib/api/reference' : `lib/api/versions/${version}`, `${owner}.json`), 'utf8')) as Reference;
+    cache.set(key, reference);
   }
   return reference;
 }
 
 // Ship only the selected operation and its reachable schemas to the browser.
-export function getOperation(owner: string, id: string) {
-  const reference = getReference(owner);
+export function getOperation(owner: string, id: string, version = 'current') {
+  const reference = getReference(owner, version);
   const entry = reference.entries.find(entry => entry.id === id);
   if (!entry) throw new Error(`Unknown API operation: ${owner}/${id}`);
   const document = reference.document;
@@ -97,15 +99,15 @@ export function getOperation(owner: string, id: string) {
 }
 
 export function apiMarkdown(raw: string): string {
-  return raw.replace(/<OpenApiOperation owner="([^"]+)" id="([^"]+)"\s*\/>/g, (_, owner: string, id: string) => {
-    const { reference, entry, bundled } = getOperation(owner, id);
-    return `[查看源码 ${reference.revision.slice(0, 12)}](${entry.source}) · [调用约定](/docs/current/api/${owner === 'core' ? '' : `${owner}/`}conventions/)\n\n## ${entry.method.toUpperCase()} ${entry.path}\n\n接口与字段定义：\n\n\`\`\`json\n${JSON.stringify({ paths: bundled.paths, components: bundled.components }, null, 2)}\n\`\`\``;
+  return raw.replace(/<OpenApiOperation owner="([^"]+)" id="([^"]+)"(?: version="([^"]+)")?\s*\/>/g, (_, owner: string, id: string, version = 'current') => {
+    const { reference, entry, bundled } = getOperation(owner, id, version);
+    return `[查看源码 ${reference.revision.slice(0, 12)}](${entry.source}) · [调用约定](/docs/${version}/api/${owner === 'core' ? '' : `${owner}/`}conventions/)\n\n## ${entry.method.toUpperCase()} ${entry.path}\n\n接口与字段定义：\n\n\`\`\`json\n${JSON.stringify({ paths: bundled.paths, components: bundled.components }, null, 2)}\n\`\`\``;
   });
 }
 
 export function apiSearchContent(raw: string): string[] {
-  return [...raw.matchAll(/<OpenApiOperation owner="([^"]+)" id="([^"]+)"\s*\/>/g)].flatMap(([, owner, id]) => {
-    const { bundled } = getOperation(owner, id);
+  return [...raw.matchAll(/<OpenApiOperation owner="([^"]+)" id="([^"]+)"(?: version="([^"]+)")?\s*\/>/g)].flatMap(([, owner, id, version = 'current']) => {
+    const { bundled } = getOperation(owner, id, version);
     const fields = new Set<string>();
     function collect(value: unknown) {
       if (!value || typeof value !== 'object') return;

@@ -20,7 +20,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const pathname = `/docs/${slug?.join('/') ?? ''}`;
   const isOperation = slug?.at(-1)?.startsWith('endpoint-') ?? false;
   const operationTitle = isOperation ? page.data.title.match(/^(\S+)\s+(.+)$/) : undefined;
-  const reference = isOperation && slug?.[1] === 'api' ? getReference(slug[2]) : undefined;
+  const reference = isOperation && slug?.[1] === 'api' ? getReference(slug[2], slug[0]) : undefined;
   const operation = reference?.entries.find(entry => entry.id === slug?.at(-1));
   return <DocsPage breadcrumb={{ enabled: !isOperation }} footer={{ enabled: !slug?.includes('api') }} className={isOperation ? 'api-operation-page' : undefined} toc={page.data.toc} full={page.data.full} tableOfContent={{ single: true, style: 'clerk' }}>
     <header className="document-heading">
