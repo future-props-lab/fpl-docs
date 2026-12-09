@@ -9,3 +9,9 @@ out/
 !.env.example
 .DS_Store
 .local/
+
+# Local editor display configuration
+.vscode/
+
+# Workbench skill link resolves to a checkout outside this repository
+.agent-workbench/skills/
