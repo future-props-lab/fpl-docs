@@ -1,0 +1,21 @@
+---
+title: "解析语音转录参数"
+description: "提交模型及语言等请求参数供服务解析。"
+---
+
+**程序入口**　`Client.TranscriptionParameters` · RPC `model.transcription-parameters`
+
+提交模型及语言等请求参数供服务解析。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: TranscriptionParameters
+    participant P as Core 服务能力
+    S->>P: 提交模型及语言等请求参数供服务解析
+    P-->>S: 可执行的转录参数
+    S-->>A: 可执行的转录参数
+```
+
+实现依据　`packages/go/core-client/execution.go` · [工作区文件指纹](/course/design-source-baseline.json)

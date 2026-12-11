@@ -1,0 +1,22 @@
+---
+title: "用票据建立会话"
+description: "返回会话结果。"
+---
+
+**入口**　账号与会话 · `POST /v1/app/session`
+
+检查来源、票据与登录状态。交换应用会话并写入 Cookie。
+
+```mermaid
+sequenceDiagram
+    participant U as 账号与会话
+    participant H as 宿主与内嵌 Core
+    U->>H: 用票据建立会话
+    H->>H: 检查来源、票据与登录状态
+    H->>H: 交换应用会话并写入 Cookie
+    H-->>U: 返回会话结果
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/host.go` · [工作区文件指纹](/course/design-source-baseline.json)

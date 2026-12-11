@@ -1,0 +1,517 @@
+{
+  "audio-annotation/cmd/fpl-annotation/main.go": {
+    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "matchesCommit": false,
+    "sha256": "6e12647817e352d6af05126123665c4f7ca823f074f012975b2075f5a68e430e"
+  },
+  "audio-annotation/internal/httpapi/annotation.go": {
+    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "matchesCommit": false,
+    "sha256": "a6fc6928519a60b03a0bfb4ddffe6858de5fa6b502ca3aa2fb4fe49b1bcede04"
+  },
+  "audio-annotation/internal/httpapi/galgame_source.go": {
+    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "matchesCommit": false,
+    "sha256": "526b430e110ae498ea7d35780677f6e0cd2f1d1790c13b37a5198cb678c216a0"
+  },
+  "audio-annotation/internal/httpapi/galgame_source_test.go": {
+    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "matchesCommit": false,
+    "sha256": "1e74be0acd3f0abc08628091bb9964f4341f9b0c7a53b84cded3dd572a13ffa5"
+  },
+  "audio-annotation/internal/httpapi/models.go": {
+    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "matchesCommit": false,
+    "sha256": "0f27fc8c3af1c8fc975c38e22f924d008de734d9ce97d420fcb66c6a7ad4f820"
+  },
+  "audio-annotation/internal/httpapi/project_writes.go": {
+    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "matchesCommit": false,
+    "sha256": "a2973118569dd55e30b0a1e09c4cf40d66a462d3d374f988ffca12416e5f2de2"
+  },
+  "audio-annotation/internal/httpapi/transcription.go": {
+    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "matchesCommit": false,
+    "sha256": "d6b68b6d1b54e7d21aa9fa1d99c5dbe9855ab72a11e2bc7581d62820196a03e5"
+  },
+  "audio-annotation/internal/httpapi/transcription_import.go": {
+    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "matchesCommit": false,
+    "sha256": "b5d9c9afb607d31590a4ee04a85f1cbf93eb9850b234a17de46a06fbb71c459f"
+  },
+  "audio-annotation/internal/storage/documents.go": {
+    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "matchesCommit": false,
+    "sha256": "c1d3e28142818ec12e5f7c0116428aea0850206eac517618668bfa3769dd40a4"
+  },
+  "audio-annotation/internal/storage/documents_test.go": {
+    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "matchesCommit": false,
+    "sha256": "2c3fa4a7646cf193ba74c17c2eee00206e5f716c8c42139a04b480dc47b95e50"
+  },
+  "audio-annotation/internal/storage/projects.go": {
+    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "matchesCommit": false,
+    "sha256": "31d8622e32492525ecb950a7673a5bd3f8f4e71ab0ec871e292cb503faffa37a"
+  },
+  "audio-annotation/src/index.mjs": {
+    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "matchesCommit": false,
+    "sha256": "5ecbe49d310b5f0721bf36baadd5bd25d5da8cf147723da157da562599274f5f"
+  },
+  "audio-annotation/src/operations.json": {
+    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "matchesCommit": true,
+    "sha256": "7710f7ba31ef40af4f57a4680e554b4527cfa10347634d6d6368e46fdf9ee31d"
+  },
+  "audio-annotation/web/src/features/audio-annotation/AudioAnnotationEditorPage.tsx": {
+    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "matchesCommit": true,
+    "sha256": "17dad606b039bf173aca22144666796bfee5e1d418634e90b658fa3618e7a6e7"
+  },
+  "audio-annotation/web/src/features/audio-annotation/AudioAnnotationExportDialog.tsx": {
+    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "matchesCommit": true,
+    "sha256": "e7eac6b759afa3fe96a0bdb7593cc350140e6ad3cab6e784b8edb0a71cc224d6"
+  },
+  "audio-annotation/web/src/features/audio-annotation/api.ts": {
+    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "matchesCommit": true,
+    "sha256": "499905404be696ff66afd1d68426b6ca9ed44aa2f3da2cca1522aee1a2116309"
+  },
+  "audio-annotation/web/src/features/audio-annotation/model/portableFiles.ts": {
+    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "matchesCommit": true,
+    "sha256": "a2020b1daddac84e53c491e183f94e25f85a2cf8ad33934090a8979f0e2bc92f"
+  },
+  "audio-annotation/web/src/features/audio-annotation/segmentTranscription.tsx": {
+    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "matchesCommit": true,
+    "sha256": "739ac241ba5be05341a860660d5b52f3e8d3f082c339111c4784684ab057904c"
+  },
+  "audio-annotation/web/src/features/audio-annotation/useAudioAnnotationEditorController.ts": {
+    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "matchesCommit": true,
+    "sha256": "e245ff3093c4a5575963cd338e4723f8cd99c884ca4715b6d18faa8beae6a311"
+  },
+  "fpl-core/internal/assistant/conversations.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "8661c397e2232cd5ae7072879db5fa14507829db949f243490ab5dc4342d4fba"
+  },
+  "fpl-core/internal/assistant/dispatch.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "963266353ccc917d7acdfd2b171896a266beef367139d3468a9176ee3550baf6"
+  },
+  "fpl-core/internal/assistant/source-schema.json": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": true,
+    "sha256": "b8629c2b499261aab9c7be841baf066fa3e0632190f6931456fad18033672d28"
+  },
+  "fpl-core/internal/catalog/catalog.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": true,
+    "sha256": "d25c497f3db593414b3293b082c028d2f58e8855797a444e0d821ed9f61a96c6"
+  },
+  "fpl-core/internal/catalog/defaults.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": true,
+    "sha256": "61db4fe3c664001ac5bfb9d51faf5c664784ddd4642dfd544b1825100c23a73b"
+  },
+  "fpl-core/internal/catalog/exchange.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "7a33e08c755e7132df2523ecbc0069afd8bf01ecc1069f59d61fb85c058ab74a"
+  },
+  "fpl-core/internal/catalog/mutate.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": true,
+    "sha256": "8dce16dfce5f1302327c10a385bffc1ffe05f943abe12cbf3767ab5f584f4e85"
+  },
+  "fpl-core/internal/execution/broker.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "e5a51b870276442d0aa6b9641849894b814465c0350bafefb150adc43ba47fbe"
+  },
+  "fpl-core/internal/filebrowser/change.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "0c3f0b27935451c8a0424facb0713b6e8c59603fc369af7ec3bcea25864ad673"
+  },
+  "fpl-core/internal/filebrowser/import.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "880161d9c4deb7affa8836bbb30558baabbc29bf2833ac5cdaf0f37fe79e40b4"
+  },
+  "fpl-core/internal/filebrowserhttp/routes.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "4183d162bb109afe2c7593f755818ead1a89f72ad24fcd4d416a48afad1b2247"
+  },
+  "fpl-core/internal/httpapi/assistant_turns.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "d9228275611aaf2f8f146358415c23ad553d4633d22a09e6491fc8e5a25b3cae"
+  },
+  "fpl-core/internal/httpapi/resource_catalog.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "29f9252b4f801fd539c7c2ca5ab5bc8b317dc6432520dde28a1fbe4e3fd1dd11"
+  },
+  "fpl-core/internal/httpapi/tasks.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "0b68463961f4bebccb7b37397700e01479c3baf0eb74258c6d1fe9dd6db65579"
+  },
+  "fpl-core/internal/identity/application_password.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": true,
+    "sha256": "2d517db17c6f35b50c8b464b07b640b151a7b96bebc036cda61a40fda82a8a7e"
+  },
+  "fpl-core/internal/identity/migrations.json": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": true,
+    "sha256": "44b51b941061a5a2a76ef14b99533f835b8e01985c42801810b8b119c091ed15"
+  },
+  "fpl-core/internal/integrations/storage/source-schema.json": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": true,
+    "sha256": "f701cb0931807aea3600a8987ad801451bd480778c7139bbc190cf1d0f5393da"
+  },
+  "fpl-core/internal/taskstore/configs.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": true,
+    "sha256": "e559b818f4dd83bac272286ceb6e450a95d9905981703b69324d733d40e4a860"
+  },
+  "fpl-core/internal/taskstore/file_browser.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "8a98db15782f34a025ee8404fc5bee03796bc136b88a9ee99675816da8838c3a"
+  },
+  "fpl-core/internal/taskstore/recovery.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": true,
+    "sha256": "4a5fa8848f83aa29d93349a28678ea97e6306186cf747f88056cbd251e3bd46c"
+  },
+  "fpl-core/internal/taskstore/store.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "4a03e9c90e3c69e1a2dc89728073b2e0dbb26e58acbf91d4180e42b1c763c45d"
+  },
+  "fpl-core/internal/tenants/manager.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "8b53904e1c01178338c2adbebf23c73b94394b1659bf9082a977e639ee21cee2"
+  },
+  "fpl-core/packages/go/apphost/application_password.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "990bcac9c4a5b3804c0349df9c80c568c4703b3e99e67ec095384084a7e15f4f"
+  },
+  "fpl-core/packages/go/apphost/assistant.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "8c6a36b7d9d7ee2c041e2ae651c4c35e08a3cee204eb0ed42f6f067161cad0e0"
+  },
+  "fpl-core/packages/go/apphost/assistant_action_stream.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "3441a0e7c77fb0378adc19d1c484c8a1d115aa1d86ed023475633eca211169e6"
+  },
+  "fpl-core/packages/go/apphost/assistant_files.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "b448d0f297135cf824ea876b3fa1707557398e28175663d227c44fc3391663d0"
+  },
+  "fpl-core/packages/go/apphost/code_agents.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "e13e3038b84784bc1dc75e2b5393159f64f7c3400aec7260b55c6fcfbcb6435c"
+  },
+  "fpl-core/packages/go/apphost/core_catalog.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "3827ff12389f9e871d3d1b421f54bb687302c447f5a2e05587e53fdc2c26abe1"
+  },
+  "fpl-core/packages/go/apphost/core_media.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "5c51a5c1db069c3991fc0ccecec52d94f2ebb1cc0742b57ee1586056505a9517"
+  },
+  "fpl-core/packages/go/apphost/core_tasks.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "e0af30db0959f0cb1f9e0bca46e7a152f6dcf82af776b05436c345b5b45d1c8f"
+  },
+  "fpl-core/packages/go/apphost/core_ui.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "ff7d0b3af4a594724068b3b8f60b9f04e738ee90a2c068ccac62582cdcdf50d0"
+  },
+  "fpl-core/packages/go/apphost/editors.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "54c8ff3b9d5a57a60e97ab4749d5602e1dd66bbfd6012898e815228c0950d0eb"
+  },
+  "fpl-core/packages/go/apphost/file_browser.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "00e483382db278cd2345f8994ffdb42b244c8c19a9aef8c4a697600d4eb5ee00"
+  },
+  "fpl-core/packages/go/apphost/file_browser_content.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "4941db7aea68bb9f323e5b6f0af1b65abd1115604bfca75ae49dd69505a9241a"
+  },
+  "fpl-core/packages/go/apphost/file_browser_export.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "6df0933fb9011a590e0aaa6f4c1394f87f74adf38ebb4ca36e933813f8fa9952"
+  },
+  "fpl-core/packages/go/apphost/file_browser_import.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "28427e51a02896f60f9f9356beb6d93c16c44419d8e22bd09b38ecbc82101071"
+  },
+  "fpl-core/packages/go/apphost/file_browser_upload.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "2c6c115c750bca925aeb75649270e14abb3922009a30d903888382fb2a88a2df"
+  },
+  "fpl-core/packages/go/apphost/file_browser_write.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "b1b88c23362d5a727637d234792a448e303fe9e01a2e6ee3e0b383a16d3ac25d"
+  },
+  "fpl-core/packages/go/apphost/host.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "dd9ecc17a38d5cc1916936448d4ef127d6427a2f761f57d1e94d61dc2aa3d8b7"
+  },
+  "fpl-core/packages/go/apphost/integration_configuration.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "a559ffbbb8739ae64fef68c8a688821796dd157a4d4ce2a14c28983faf323665"
+  },
+  "fpl-core/packages/go/apphost/integration_execution.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "8a0ee920ab55c4b9b4b133f6933db302cfba7b8d9d0efd55af78b48f849cb328"
+  },
+  "fpl-core/packages/go/apphost/integrations_ui.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "11d7a48564a80832122331b0cc77f393369b539bf9fe877b9fbb4e7cb9626f9b"
+  },
+  "fpl-core/packages/go/apphost/local_desktop.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "8991d7c1eba7e28934ba8d8f0dcc47702762df21c78d111868ab0241c1da19f6"
+  },
+  "fpl-core/packages/go/apphost/model_config.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "a2a6dc82effb617b47e6dde93d535524960ce66b8d8b7768446ee3a8a91a4fdf"
+  },
+  "fpl-core/packages/go/apphost/resource_catalog.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "b24cdc87329aeab0a4c0489766af28fc1481b3f3ebee3752bb54c4ee049df4a7"
+  },
+  "fpl-core/packages/go/apphost/skill_archive.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "121d8dd6d92be125c4211e46611060e23fe3c1e5bc45e1e06ab40e68c70553c9"
+  },
+  "fpl-core/packages/go/apphost/skill_files.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "f124db94979e5da253af011fcf3c97b642cdd4b6072869a7d5c07d2f93bf8d51"
+  },
+  "fpl-core/packages/go/apphost/skill_upload.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "21924ff28d13dea7478e62c446e92765caab2cd3955d67a24b0d7e621ad8d37d"
+  },
+  "fpl-core/packages/go/core-client/application_password.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "a56ac99e2ffe1d120d5f4d17f3b2603e8f22e8a2c9bbe67a0b50b2deccbc7992"
+  },
+  "fpl-core/packages/go/core-client/assistant.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "91cae277b4cc12d94b15f704ede22bc4d507ef2eb53685450e6abceeb293de1e"
+  },
+  "fpl-core/packages/go/core-client/assistant_action_stream.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "906c04d5655fa21234c035aefdf2c6942e19ebbf1f484a7c2d1accea0fe9a383"
+  },
+  "fpl-core/packages/go/core-client/assistant_files.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "0c80738a9496731213e36508f6dc1ba8ea7609b1736130bd5a0c6f7c0a7f2ef7"
+  },
+  "fpl-core/packages/go/core-client/cancel_queued.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "ac365626f89a712d6266e4e33318e9e66195409518eebe4c32c436e111ba1ee2"
+  },
+  "fpl-core/packages/go/core-client/catalog.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "c18fc4acccae5ec7885322b056fdb735aa075b610673d8249002dc405adb5c33"
+  },
+  "fpl-core/packages/go/core-client/client.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "9cd1c56a1ec736f5f1c60e0bfdb8689c0aae92cc6e422897524fff3dfe2cecc9"
+  },
+  "fpl-core/packages/go/core-client/code_agents.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "1ae11b29cfad6b4e05bf245922542761bbf569692acb76226044f04fdd5dff61"
+  },
+  "fpl-core/packages/go/core-client/execution.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "06fc631972cfa396a4808a2f11b4f787a5a4cf9b3e33358ed2478b68bd252154"
+  },
+  "fpl-core/packages/go/core-client/file_browser.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "c5fd23ee41b2747e0ed0f88056c91c891dbed0c9c69a208be9128663aa19c22a"
+  },
+  "fpl-core/packages/go/core-client/file_browser_export.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "b8c3968255caa09ed514e34d2a7dc14f5b6aa5b73e6acc6afadf983a54e46471"
+  },
+  "fpl-core/packages/go/core-client/file_browser_import.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "8c682a63d61de08ef8558906d9fa2917d18cdd4b713a449bd192cbbec92b86ca"
+  },
+  "fpl-core/packages/go/core-client/file_browser_write.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "69f70f6bf242ef8cc3e2309ea36a43af9c326a62a7b1b8d9c3102cbb5d7ff007"
+  },
+  "fpl-core/packages/go/core-client/generation_model.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "19fabf9ec102d71ed28cb92c7c054c6a695838c427050f20cafd51a4eae6ecc5"
+  },
+  "fpl-core/packages/go/core-client/generation_options.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "d3dc63a358b082b195a698275304ef6dd6165f6d97e785fb96696a127d06a8db"
+  },
+  "fpl-core/packages/go/core-client/health.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "6cc134852d24010da78278fbf6c2799d22819cbb95c16199e216217c9a8294d2"
+  },
+  "fpl-core/packages/go/core-client/integration_configuration.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "4ae3f61d8263b5b90ca93283af634c12bd4c541735c9df13b06ac889a6ec331f"
+  },
+  "fpl-core/packages/go/core-client/integration_execution.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "58f5862750df31b7bce20d4e75e8340d652a8f78eed2afab1f0c85883d21d3e3"
+  },
+  "fpl-core/packages/go/core-client/integration_imports.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "1c5dff7beba4c1e6079efe03eb4bbaa5b34234e7cac3b0977d2086d0aa3e120c"
+  },
+  "fpl-core/packages/go/core-client/integrations_ui.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "4631e447b33aac18934ec52ae7272a68f41a053740b0d969ef54f412b46dcc81"
+  },
+  "fpl-core/packages/go/core-client/lifecycle.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "08960ff05afb15e33bb622f56754c6984c2422fb99daa1276d408c00c1ecb2f1"
+  },
+  "fpl-core/packages/go/core-client/local_desktop.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "8358d2c24b13cb726b2c72076d2c8684f904b3ff2685758dbbeb0fd7aec46139"
+  },
+  "fpl-core/packages/go/core-client/model_config.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "f4e1e20c07ca3e368bd9706eed8d7c9af7e28b854866e8c5f46eb98942952377"
+  },
+  "fpl-core/packages/go/core-client/peer.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "be0c13bad81f56ca29df39dde303831149affe37243fd1d8d29f186fdbe86587"
+  },
+  "fpl-core/packages/go/core-client/resource_catalog.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "674e26bb53f9793ff73dfea8705ccabe663e9072b5678bd12902cdb476db9c71"
+  },
+  "fpl-core/packages/go/core-client/resource_copy.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "31cdd183e5cd036f54248428d77e4868a7ecfb5d41bffd196fcfc84158b74250"
+  },
+  "fpl-core/packages/go/core-client/setup.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "e964513687d65f1df192b6d931a221f8ee426ed2231c7a606da2468d13a10f07"
+  },
+  "fpl-core/packages/go/core-client/skill_files.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "2b595e908556b7824cd3580f71a3e1a47a5bf0af505a7aa7a10b6941637c7ebf"
+  },
+  "fpl-core/packages/go/core-client/skill_upload.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "d8c89ea517cff560234a2a9007faeeaed7a2bf10427f8540bfa9e731c03e5ffe"
+  },
+  "fpl-core/packages/go/core-client/source_original.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "7d357603ba6d6eec9a1fbc1995639e2e508ee6f4e39e859955dd70cc2d1c42ec"
+  },
+  "fpl-core/packages/go/core-client/source_publication.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "2069493b9f9879e86cd5303b6daea4119940e034401b41fedf2ed23c7f552066"
+  },
+  "fpl-core/packages/go/core-client/transcription.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "ae05e4c44c72360215206fe0cbbe4b1bfd3e0ba12c2598db547ca490e148e23d"
+  },
+  "fpl-core/packages/go/protocol/assistant_routes.go": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "57bef83e20f4bc067672036fa070753815981255156fd61db2e90edf3351ea92"
+  },
+  "fpl-core/src/index.ts": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": false,
+    "sha256": "e83076784148b4bfec09d7ae0be9a727a26352228742b3f383777ea3c27a61bf"
+  },
+  "fpl-core/src/native-tools.ts": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": true,
+    "sha256": "11726367bf67cfba26d17023a7c4ae3b131b9e9ab10db8270db5618ae324c187"
+  },
+  "fpl-core/src/resource-store.ts": {
+    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "matchesCommit": true,
+    "sha256": "69ae1051f7043271b7888feb9637cab4314f769adb64aaf09e209d3e415824f4"
+  }
+}

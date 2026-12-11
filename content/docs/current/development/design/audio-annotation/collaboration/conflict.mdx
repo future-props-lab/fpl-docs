@@ -1,0 +1,19 @@
+---
+title: "两人同时编辑时怎样保存"
+description: "区分页面保存、批量编辑和转录排队。"
+---
+
+两扇窗口都读到第 5 版时，先成功保存的一方写成第 6 版。另一方携带第 5 版提交会收到 409。编辑器保存整份文档，批量操作接口另外提供按请求编号重放的回执。
+
+```mermaid
+sequenceDiagram
+    participant A as 窗口甲
+    participant S as 标注库
+    participant B as 窗口乙
+    A->>S: 按版本 5 保存
+    S-->>A: 版本 6
+    B->>S: 按版本 5 保存
+    S-->>B: 版本冲突和当前快照
+```
+
+[保存字幕](../features/replace-document.mdx) · [批量编辑](../integrations/save-captions.mdx) · `internal/storage/documents_test.go`

@@ -1,7 +1,11 @@
 ---
 title: "POST /v1/setup/authorizations/{identity}/exchange"
-description: "FPL Core · 运行与配置"
+description: "FPL Core · 运行与配置 · 安装授权入口"
 full: true
 ---
 
-<OpenApiOperation owner="core" id="endpoint-post-v1-setup-authorizations-identity-exchange" />
+配置安装授权服务后，来源授权入口才提供此操作。使用 verifier 兑换申请结果。
+
+实现依据　`internal/httpapi/setup.go`，第 66 行。
+
+[查看本产品的接口目录](/docs/current/api/core/)

@@ -1,0 +1,22 @@
+---
+title: "注册原生工具"
+description: "返回工具注册结果。"
+---
+
+**入口**　DSH 连接器 · `registerNativeTools`
+
+读取工具规范和调用范围。把工具接到当前工坊的原生程序。
+
+```mermaid
+sequenceDiagram
+    participant A as 工坊插件
+    participant D as DSH 连接器
+    A->>D: registerNativeTools
+    D->>D: 读取工具规范和调用范围
+    D->>D: 把工具接到当前工坊的原生程序
+    D-->>A: 返回工具注册结果
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`src/index.ts` · [native-tools.ts](https://github.com/future-props-lab/fpl-core/blob/144a04e7a569a34093a1ab87200c744e0be8dc5b/src/native-tools.ts) · [工作区文件指纹](/course/design-source-baseline.json)

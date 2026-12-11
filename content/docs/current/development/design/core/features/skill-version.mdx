@@ -1,0 +1,22 @@
+---
+title: "查看 Skill 版本详情"
+description: "返回所选内容。"
+---
+
+**入口**　集成中心 · `GET /v1/core/integrations/skills/{id}/versions/{version}`
+
+按 Skill 标识和选定版本定位内容。读取已登记的 Skill 资源。
+
+```mermaid
+sequenceDiagram
+    participant U as 集成中心
+    participant H as 宿主与内嵌 Core
+    U->>H: 查看 Skill 版本详情
+    H->>H: 按 Skill 标识和选定版本定位内容
+    H->>H: 读取已登记的 Skill 资源
+    H-->>U: 返回所选内容
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/skill_files.go` · [工作区文件指纹](/course/design-source-baseline.json)

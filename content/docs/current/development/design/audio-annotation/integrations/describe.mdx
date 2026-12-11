@@ -1,0 +1,22 @@
+---
+title: "读取标注操作契约"
+description: "返回操作与类型定义。"
+---
+
+**入口**　DSH 插件 · `describe_operation`
+
+匹配已登记的操作标识。收集操作引用的数据结构。
+
+```mermaid
+sequenceDiagram
+    participant P as 调用方
+    participant D as 标注连接器
+    P->>D: describe_operation
+    D->>D: 匹配已登记的操作标识
+    D->>D: 收集操作引用的数据结构
+    D-->>P: 返回操作与类型定义
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`src/index.mjs` · [operations.json](https://github.com/future-props-lab/audio-annotation/blob/adee40f6d06a3b6796e6f0a9db5d95999b4f657a/src/operations.json) · [工作区文件指纹](/course/design-source-baseline.json)

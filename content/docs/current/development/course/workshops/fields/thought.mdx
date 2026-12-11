@@ -3,74 +3,48 @@ title: 思绪工坊字段参考
 description: 按实际迁移核对字段、默认值、键、约束和索引。
 ---
 
-共 **34 张表、234 个字段**。依据 `thought-workshop/internal/schema/legacy.json`，将迁移顺序应用到临时 SQLite 后提取，不读取用户业务数据。
-
-<div className="document-link-list">
-<Card title="返回设计说明" href="../thought/index.mdx" description="笔记、知识库与多维表。" />
-<Card title="源码与版本依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
-</div>
-
-<DocumentNote title="字段阅读约定">
-
-下表的“声明”只列 SQL 中的约束。未声明默认值不等于默认空字符串；SQLite 的非整数主键也不能一律推断为 `NOT NULL`。JSON 内部字段由文档 schema 约束，不是独立 SQL 列。
-
-</DocumentNote>
+当前工作区登记 **34 张表、234 个字段**。依据 `thought-workshop/internal/schema/registry.go` 的迁移顺序，在空 SQLite 库中建表后读取列、键和索引。下方的建表语句保留外键及检查约束。
 
 ## 表索引
 
-- [project_operation_receipts](#project_operation_receipts)
-- [thought_archive_imports](#thought_archive_imports)
-- [thought_article_members](#thought_article_members)
-- [thought_checkpoints](#thought_checkpoints)
-- [thought_community_favorites](#thought_community_favorites)
-- [thought_community_upload_intents](#thought_community_upload_intents)
-- [thought_community_uploads](#thought_community_uploads)
-- [thought_data_assets](#thought_data_assets)
-- [thought_data_changes](#thought_data_changes)
-- [thought_data_fields](#thought_data_fields)
-- [thought_data_records](#thought_data_records)
-- [thought_data_tables](#thought_data_tables)
-- [thought_data_views](#thought_data_views)
-- [thought_document_references](#thought_document_references)
-- [thought_history_assets](#thought_history_assets)
-- [thought_import_receipts](#thought_import_receipts)
-- [thought_knowledge_bases](#thought_knowledge_bases)
-- [thought_note_assets](#thought_note_assets)
-- [thought_note_history](#thought_note_history)
-- [thought_notes](#thought_notes)
-- [thought_official_import_receipts](#thought_official_import_receipts)
-- [thought_official_sources](#thought_official_sources)
-- [thought_publications](#thought_publications)
-- [thought_published_articles](#thought_published_articles)
-- [thought_reading_states](#thought_reading_states)
-- [thought_reference_mutations](#thought_reference_mutations)
-- [thought_saved_filters](#thought_saved_filters)
-- [thought_sync_assets](#thought_sync_assets)
-- [thought_sync_bindings](#thought_sync_bindings)
-- [thought_sync_steps](#thought_sync_steps)
-- [thought_sync_tasks](#thought_sync_tasks)
-- [thought_template_assets](#thought_template_assets)
-- [thought_templates](#thought_templates)
-- [thought_upload_intents](#thought_upload_intents)
+[project_operation_receipts](#project_operation_receipts) · [thought_archive_imports](#thought_archive_imports) · [thought_article_members](#thought_article_members) · [thought_checkpoints](#thought_checkpoints) · [thought_community_favorites](#thought_community_favorites) · [thought_community_upload_intents](#thought_community_upload_intents) · [thought_community_uploads](#thought_community_uploads) · [thought_data_assets](#thought_data_assets) · [thought_data_changes](#thought_data_changes) · [thought_data_fields](#thought_data_fields) · [thought_data_records](#thought_data_records) · [thought_data_tables](#thought_data_tables) · [thought_data_views](#thought_data_views) · [thought_document_references](#thought_document_references) · [thought_history_assets](#thought_history_assets) · [thought_import_receipts](#thought_import_receipts) · [thought_knowledge_bases](#thought_knowledge_bases) · [thought_note_assets](#thought_note_assets) · [thought_note_history](#thought_note_history) · [thought_notes](#thought_notes) · [thought_official_import_receipts](#thought_official_import_receipts) · [thought_official_sources](#thought_official_sources) · [thought_publications](#thought_publications) · [thought_published_articles](#thought_published_articles) · [thought_reading_states](#thought_reading_states) · [thought_reference_mutations](#thought_reference_mutations) · [thought_saved_filters](#thought_saved_filters) · [thought_sync_assets](#thought_sync_assets) · [thought_sync_bindings](#thought_sync_bindings) · [thought_sync_steps](#thought_sync_steps) · [thought_sync_tasks](#thought_sync_tasks) · [thought_template_assets](#thought_template_assets) · [thought_templates](#thought_templates) · [thought_upload_intents](#thought_upload_intents)
 
 ## project_operation_receipts
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `resource_kind` | `VARCHAR(40)` | NOT NULL；主键第 2 列 | 未声明 |
-| `resource_id` | `VARCHAR(64)` | NOT NULL；主键第 3 列 | 未声明 |
-| `request_id` | `VARCHAR(64)` | NOT NULL；主键第 4 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `resource_kind` | `VARCHAR(40)` | 主键第 2 列，NOT NULL | 未声明 |
+| `resource_id` | `VARCHAR(64)` | 主键第 3 列，NOT NULL | 未声明 |
+| `request_id` | `VARCHAR(64)` | 主键第 4 列，NOT NULL | 未声明 |
 | `fingerprint` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `result` | `JSON` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE project_operation_receipts (
+	owner_user_id VARCHAR(36) NOT NULL,
+	resource_kind VARCHAR(40) NOT NULL,
+	resource_id VARCHAR(64) NOT NULL,
+	request_id VARCHAR(64) NOT NULL,
+	fingerprint VARCHAR(64) NOT NULL,
+	result JSON NOT NULL,
+	created_at DATETIME NOT NULL,
+	PRIMARY KEY (owner_user_id, resource_kind, resource_id, request_id)
+);
+```
+
+</details>
 
 ## thought_archive_imports
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `batch_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
 | `request_key` | `VARCHAR(128)` | — | 未声明 |
 | `source_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `manifest_sha256` | `VARCHAR(64)` | — | 未声明 |
@@ -78,55 +52,111 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `result` | `JSON` | — | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-检查约束：`state IN ('staging', 'retry', 'commit', 'abort', 'published', 'discarded')`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_thought_archive_imports_source_sha256 ON thought_archive_imports(source_sha256)`。
+```sql
+CREATE TABLE thought_archive_imports (
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(32) NOT NULL,
+    request_key VARCHAR(128),
+    source_sha256 VARCHAR(64) NOT NULL,
+    manifest_sha256 VARCHAR(64),
+    state VARCHAR(16) NOT NULL
+        CHECK(state IN ('staging', 'retry', 'commit', 'abort', 'published', 'discarded')),
+    result JSON,
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY (owner_user_id, batch_id),
+    UNIQUE (owner_user_id, request_key)
+);
+CREATE INDEX ix_thought_archive_imports_pending ON thought_archive_imports(state, updated_at);
+CREATE INDEX ix_thought_archive_imports_source_sha256 ON thought_archive_imports(source_sha256);
+```
 
-索引：`CREATE INDEX ix_thought_archive_imports_pending ON thought_archive_imports(state, updated_at)`。
-
-唯一约束：`owner_user_id, request_key`。
+</details>
 
 ## thought_article_members
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `publication_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `note_id` | `VARCHAR(36)` | NOT NULL；主键第 2 列 | 未声明 |
-| `user_id` | `VARCHAR(36)` | NOT NULL；主键第 3 列 | 未声明 |
+| `publication_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `note_id` | `VARCHAR(36)` | 主键第 2 列，NOT NULL | 未声明 |
+| `user_id` | `VARCHAR(36)` | 主键第 3 列，NOT NULL | 未声明 |
 | `role` | `VARCHAR(16)` | NOT NULL | 未声明 |
 
-外键：`publication_id` → `thought_publications.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-外键：`note_id` → `thought_notes.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+```sql
+CREATE TABLE thought_article_members (
+	publication_id VARCHAR(36) NOT NULL,
+	note_id VARCHAR(36) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	role VARCHAR(16) NOT NULL,
+	PRIMARY KEY (publication_id, note_id, user_id),
+	FOREIGN KEY(note_id) REFERENCES thought_notes (id) ON DELETE CASCADE,
+	FOREIGN KEY(publication_id) REFERENCES thought_publications (id) ON DELETE CASCADE
+);
+```
+
+</details>
 
 ## thought_checkpoints
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `note_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `history_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `name` | `VARCHAR(120)` | NOT NULL | 未声明 |
 | `revision` | `INTEGER` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`history_id` → `thought_note_history.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-外键：`note_id` → `thought_notes.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+```sql
+CREATE TABLE thought_checkpoints (
+	id VARCHAR(36) NOT NULL,
+	note_id VARCHAR(36) NOT NULL,
+	history_id VARCHAR(36) NOT NULL,
+	name VARCHAR(120) NOT NULL,
+	revision INTEGER NOT NULL,
+	created_at DATETIME NOT NULL,
+	PRIMARY KEY (id),
+	FOREIGN KEY(note_id) REFERENCES thought_notes (id) ON DELETE CASCADE,
+	FOREIGN KEY(history_id) REFERENCES thought_note_history (id) ON DELETE CASCADE
+);
+```
+
+</details>
 
 ## thought_community_favorites
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `resource_id` | `VARCHAR(200)` | NOT NULL；主键第 2 列 | 未声明 |
+| `user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `resource_id` | `VARCHAR(200)` | 主键第 2 列，NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE thought_community_favorites (
+	user_id VARCHAR(36) NOT NULL,
+	resource_id VARCHAR(200) NOT NULL,
+	PRIMARY KEY (user_id, resource_id)
+);
+```
+
+</details>
 
 ## thought_community_upload_intents
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `batch_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
 | `request_key` | `VARCHAR(64)` | — | 未声明 |
 | `request_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `source_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
@@ -136,38 +166,82 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `result` | `JSON` | — | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-检查约束：`state IN ('staging', 'retry', 'commit', 'abort', 'published', 'discarded')`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_thought_community_upload_intents_request_sha256     ON thought_community_upload_intents(request_sha256)`。
+```sql
+CREATE TABLE thought_community_upload_intents (
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(32) NOT NULL,
+    request_key VARCHAR(64),
+    request_sha256 VARCHAR(64) NOT NULL,
+    source_sha256 VARCHAR(64) NOT NULL,
+    scope JSON NOT NULL,
+    manifest_sha256 VARCHAR(64),
+    state VARCHAR(16) NOT NULL
+        CHECK(state IN ('staging', 'retry', 'commit', 'abort', 'published', 'discarded')),
+    result JSON,
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY (owner_user_id, batch_id),
+    UNIQUE (owner_user_id, request_key)
+);
+CREATE INDEX ix_thought_community_upload_intents_pending
+    ON thought_community_upload_intents(state, updated_at);
+CREATE INDEX ix_thought_community_upload_intents_request_sha256
+    ON thought_community_upload_intents(request_sha256);
+```
 
-索引：`CREATE INDEX ix_thought_community_upload_intents_pending     ON thought_community_upload_intents(state, updated_at)`。
-
-唯一约束：`owner_user_id, request_key`。
+</details>
 
 ## thought_community_uploads
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `note_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `asset_id` | `VARCHAR(36)` | NOT NULL；主键第 2 列 | 未声明 |
+| `note_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `asset_id` | `VARCHAR(36)` | 主键第 2 列，NOT NULL | 未声明 |
 | `user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 
-外键：`note_id` → `thought_notes.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE thought_community_uploads (
+	note_id VARCHAR(36) NOT NULL,
+	asset_id VARCHAR(36) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	PRIMARY KEY (note_id, asset_id),
+	FOREIGN KEY(note_id) REFERENCES thought_notes (id) ON DELETE CASCADE
+);
+```
+
+</details>
 
 ## thought_data_assets
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `note_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `asset_id` | `VARCHAR(36)` | NOT NULL；主键第 2 列 | 未声明 |
+| `note_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `asset_id` | `VARCHAR(36)` | 主键第 2 列，NOT NULL | 未声明 |
 
-外键：`note_id` → `thought_notes.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE thought_data_assets (
+	note_id VARCHAR(36) NOT NULL,
+	asset_id VARCHAR(36) NOT NULL,
+	PRIMARY KEY (note_id, asset_id),
+	FOREIGN KEY(note_id) REFERENCES thought_notes (id) ON DELETE CASCADE
+);
+```
+
+</details>
 
 ## thought_data_changes
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `note_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `revision` | `INTEGER` | NOT NULL | 未声明 |
 | `changes` | `JSON` | NOT NULL | 未声明 |
@@ -175,15 +249,31 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `author_id` | `VARCHAR(36)` | — | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`note_id` → `thought_notes.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-唯一约束：`note_id, revision`。
+```sql
+CREATE TABLE thought_data_changes (
+	id VARCHAR(36) NOT NULL,
+	note_id VARCHAR(36) NOT NULL,
+	revision INTEGER NOT NULL,
+	changes JSON NOT NULL,
+	checkpoint JSON,
+	author_id VARCHAR(36),
+	created_at DATETIME NOT NULL,
+	PRIMARY KEY (id),
+	UNIQUE (note_id, revision),
+	FOREIGN KEY(note_id) REFERENCES thought_notes (id) ON DELETE CASCADE
+);
+```
+
+</details>
 
 ## thought_data_fields
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `table_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `name` | `VARCHAR(120)` | NOT NULL | 未声明 |
 | `type` | `VARCHAR(20)` | NOT NULL | 未声明 |
@@ -191,89 +281,185 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `options` | `JSON` | NOT NULL | 未声明 |
 | `config` | `JSON` | NOT NULL | 未声明 |
 
-外键：`table_id` → `thought_data_tables.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_thought_data_fields_table ON thought_data_fields (table_id)`。
+```sql
+CREATE TABLE thought_data_fields (
+	id VARCHAR(36) NOT NULL,
+	table_id VARCHAR(36) NOT NULL,
+	name VARCHAR(120) NOT NULL,
+	type VARCHAR(20) NOT NULL,
+	position INTEGER NOT NULL,
+	options JSON NOT NULL,
+	config JSON NOT NULL,
+	PRIMARY KEY (id),
+	FOREIGN KEY(table_id) REFERENCES thought_data_tables (id) ON DELETE CASCADE
+);
+CREATE INDEX ix_thought_data_fields_table ON thought_data_fields (table_id);
+```
+
+</details>
 
 ## thought_data_records
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `table_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `position` | `INTEGER` | NOT NULL | 未声明 |
 | `values` | `JSON` | NOT NULL | 未声明 |
 
-外键：`table_id` → `thought_data_tables.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_thought_data_records_table ON thought_data_records (table_id, position)`。
+```sql
+CREATE TABLE thought_data_records (
+	id VARCHAR(36) NOT NULL,
+	table_id VARCHAR(36) NOT NULL,
+	position INTEGER NOT NULL,
+	"values" JSON NOT NULL,
+	PRIMARY KEY (id),
+	FOREIGN KEY(table_id) REFERENCES thought_data_tables (id) ON DELETE CASCADE
+);
+CREATE INDEX ix_thought_data_records_table ON thought_data_records (table_id, position);
+```
+
+</details>
 
 ## thought_data_tables
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `note_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `name` | `VARCHAR(120)` | NOT NULL | 未声明 |
 | `position` | `INTEGER` | NOT NULL | 未声明 |
 | `groups` | `JSON` | NOT NULL | 未声明 |
 
-外键：`note_id` → `thought_notes.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_thought_data_tables_note ON thought_data_tables (note_id)`。
+```sql
+CREATE TABLE thought_data_tables (
+	id VARCHAR(36) NOT NULL,
+	note_id VARCHAR(36) NOT NULL,
+	name VARCHAR(120) NOT NULL,
+	position INTEGER NOT NULL,
+	groups JSON NOT NULL,
+	PRIMARY KEY (id),
+	FOREIGN KEY(note_id) REFERENCES thought_notes (id) ON DELETE CASCADE
+);
+CREATE INDEX ix_thought_data_tables_note ON thought_data_tables (note_id);
+```
+
+</details>
 
 ## thought_data_views
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `table_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `name` | `VARCHAR(120)` | NOT NULL | 未声明 |
 | `type` | `VARCHAR(20)` | NOT NULL | 未声明 |
 | `position` | `INTEGER` | NOT NULL | 未声明 |
 | `config` | `JSON` | NOT NULL | 未声明 |
 
-外键：`table_id` → `thought_data_tables.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_thought_data_views_table ON thought_data_views (table_id)`。
+```sql
+CREATE TABLE thought_data_views (
+	id VARCHAR(36) NOT NULL,
+	table_id VARCHAR(36) NOT NULL,
+	name VARCHAR(120) NOT NULL,
+	type VARCHAR(20) NOT NULL,
+	position INTEGER NOT NULL,
+	config JSON NOT NULL,
+	PRIMARY KEY (id),
+	FOREIGN KEY(table_id) REFERENCES thought_data_tables (id) ON DELETE CASCADE
+);
+CREATE INDEX ix_thought_data_views_table ON thought_data_views (table_id);
+```
+
+</details>
 
 ## thought_document_references
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `note_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `target_id` | `VARCHAR(36)` | NOT NULL；主键第 2 列 | 未声明 |
+| `note_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `target_id` | `VARCHAR(36)` | 主键第 2 列，NOT NULL | 未声明 |
 
-外键：`note_id` → `thought_notes.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_thought_reference_target ON thought_document_references (target_id)`。
+```sql
+CREATE TABLE thought_document_references (
+	note_id VARCHAR(36) NOT NULL,
+	target_id VARCHAR(36) NOT NULL,
+	PRIMARY KEY (note_id, target_id),
+	FOREIGN KEY(note_id) REFERENCES thought_notes (id) ON DELETE CASCADE
+);
+CREATE INDEX ix_thought_reference_target ON thought_document_references (target_id);
+```
+
+</details>
 
 ## thought_history_assets
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `history_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `asset_id` | `VARCHAR(36)` | NOT NULL；主键第 2 列 | 未声明 |
+| `history_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `asset_id` | `VARCHAR(36)` | 主键第 2 列，NOT NULL | 未声明 |
 
-外键：`history_id` → `thought_note_history.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_thought_history_assets_asset ON thought_history_assets (asset_id)`。
+```sql
+CREATE TABLE thought_history_assets (
+	history_id VARCHAR(36) NOT NULL,
+	asset_id VARCHAR(36) NOT NULL,
+	PRIMARY KEY (history_id, asset_id),
+	FOREIGN KEY(history_id) REFERENCES thought_note_history (id) ON DELETE CASCADE
+);
+CREATE INDEX ix_thought_history_assets_asset ON thought_history_assets (asset_id);
+```
+
+</details>
 
 ## thought_import_receipts
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `run_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `dataset` | `VARCHAR(64)` | NOT NULL；主键第 2 列 | 未声明 |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 3 列 | 未声明 |
-| `batch_id` | `VARCHAR(36)` | NOT NULL；主键第 4 列 | 未声明 |
+| `run_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `dataset` | `VARCHAR(64)` | 主键第 2 列，NOT NULL | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 3 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(36)` | 主键第 4 列，NOT NULL | 未声明 |
 | `receipt` | `JSON` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE thought_import_receipts (
+    run_id VARCHAR(36) NOT NULL,
+    dataset VARCHAR(64) NOT NULL,
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(36) NOT NULL,
+    receipt JSON NOT NULL,
+    PRIMARY KEY (run_id, dataset, owner_user_id, batch_id)
+);
+```
+
+</details>
 
 ## thought_knowledge_bases
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `title` | `VARCHAR(120)` | NOT NULL | 未声明 |
 | `description` | `TEXT` | NOT NULL | 未声明 |
@@ -284,24 +470,55 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_thought_knowledge_bases_account ON thought_knowledge_bases (owner_user_id)`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE thought_knowledge_bases (
+	id VARCHAR(36) NOT NULL,
+	owner_user_id VARCHAR(36) NOT NULL,
+	title VARCHAR(120) NOT NULL,
+	description TEXT NOT NULL,
+	cover_asset_id VARCHAR(36),
+	home_note_id VARCHAR(36),
+	revision INTEGER NOT NULL,
+	deleted_at DATETIME,
+	created_at DATETIME NOT NULL,
+	updated_at DATETIME NOT NULL,
+	PRIMARY KEY (id)
+);
+CREATE INDEX ix_thought_knowledge_bases_account ON thought_knowledge_bases (owner_user_id);
+```
+
+</details>
 
 ## thought_note_assets
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `note_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `asset_id` | `VARCHAR(36)` | NOT NULL；主键第 2 列 | 未声明 |
+| `note_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `asset_id` | `VARCHAR(36)` | 主键第 2 列，NOT NULL | 未声明 |
 
-外键：`note_id` → `thought_notes.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_thought_note_assets_asset ON thought_note_assets (asset_id)`。
+```sql
+CREATE TABLE thought_note_assets (
+	note_id VARCHAR(36) NOT NULL,
+	asset_id VARCHAR(36) NOT NULL,
+	PRIMARY KEY (note_id, asset_id),
+	FOREIGN KEY(note_id) REFERENCES thought_notes (id) ON DELETE CASCADE
+);
+CREATE INDEX ix_thought_note_assets_asset ON thought_note_assets (asset_id);
+```
+
+</details>
 
 ## thought_note_history
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `note_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `revision` | `INTEGER` | NOT NULL | 未声明 |
 | `title` | `VARCHAR(240)` | NOT NULL | 未声明 |
@@ -313,17 +530,36 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `source` | `VARCHAR(20)` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`note_id` → `thought_notes.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_thought_history_note_revision ON thought_note_history (note_id, revision)`。
+```sql
+CREATE TABLE thought_note_history (
+	id VARCHAR(36) NOT NULL,
+	note_id VARCHAR(36) NOT NULL,
+	revision INTEGER NOT NULL,
+	title VARCHAR(240) NOT NULL,
+	document JSON NOT NULL,
+	schema_version INTEGER NOT NULL,
+	tags JSON NOT NULL,
+	author_id VARCHAR(36),
+	author_name VARCHAR(120) NOT NULL,
+	source VARCHAR(20) NOT NULL,
+	created_at DATETIME NOT NULL,
+	PRIMARY KEY (id),
+	FOREIGN KEY(note_id) REFERENCES thought_notes (id) ON DELETE CASCADE,
+	UNIQUE (note_id, revision)
+);
+CREATE INDEX ix_thought_history_note_revision ON thought_note_history (note_id, revision);
+```
 
-唯一约束：`note_id, revision`。
+</details>
 
 ## thought_notes
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `knowledge_base_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `parent_id` | `VARCHAR(36)` | — | 未声明 |
@@ -342,49 +578,101 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`knowledge_base_id` → `thought_knowledge_bases.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-外键：`parent_id` → `thought_notes.id`；删除规则 `SET NULL`，更新规则 `NO ACTION`。
+```sql
+CREATE TABLE thought_notes (
+	id VARCHAR(36) NOT NULL,
+	owner_user_id VARCHAR(36) NOT NULL,
+	knowledge_base_id VARCHAR(36) NOT NULL,
+	parent_id VARCHAR(36),
+	position INTEGER NOT NULL,
+	is_home BOOLEAN NOT NULL,
+	title VARCHAR(240) NOT NULL,
+	kind VARCHAR(20) NOT NULL,
+	document JSON NOT NULL,
+	schema_version INTEGER NOT NULL,
+	search_text TEXT NOT NULL,
+	tags JSON NOT NULL,
+	pinned BOOLEAN NOT NULL,
+	favorite BOOLEAN NOT NULL,
+	deleted_at DATETIME,
+	revision INTEGER NOT NULL,
+	created_at DATETIME NOT NULL,
+	updated_at DATETIME NOT NULL,
+	PRIMARY KEY (id),
+	FOREIGN KEY(parent_id) REFERENCES thought_notes (id) ON DELETE SET NULL,
+	FOREIGN KEY(knowledge_base_id) REFERENCES thought_knowledge_bases (id) ON DELETE CASCADE
+);
+CREATE INDEX ix_thought_notes_account_updated ON thought_notes (owner_user_id, updated_at);
+CREATE UNIQUE INDEX ix_thought_notes_home ON thought_notes (knowledge_base_id) WHERE is_home = 1;
+CREATE INDEX ix_thought_notes_knowledge_base ON thought_notes (knowledge_base_id);
+CREATE INDEX ix_thought_notes_parent ON thought_notes (parent_id);
+```
 
-索引：`CREATE INDEX ix_thought_notes_parent ON thought_notes (parent_id)`。
-
-索引：`CREATE INDEX ix_thought_notes_knowledge_base ON thought_notes (knowledge_base_id)`。
-
-唯一索引：`CREATE UNIQUE INDEX ix_thought_notes_home ON thought_notes (knowledge_base_id) WHERE is_home = 1`。
-
-索引：`CREATE INDEX ix_thought_notes_account_updated ON thought_notes (owner_user_id, updated_at)`。
+</details>
 
 ## thought_official_import_receipts
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `user_id` | `VARCHAR(36)` | NOT NULL；主键第 2 列 | 未声明 |
-| `request_id` | `VARCHAR(36)` | NOT NULL；主键第 3 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `user_id` | `VARCHAR(36)` | 主键第 2 列，NOT NULL | 未声明 |
+| `request_id` | `VARCHAR(36)` | 主键第 3 列，NOT NULL | 未声明 |
 | `package_version` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `result` | `JSON` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE thought_official_import_receipts (
+	owner_user_id VARCHAR(36) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	request_id VARCHAR(36) NOT NULL,
+	package_version VARCHAR(64) NOT NULL,
+	result JSON NOT NULL,
+	created_at DATETIME NOT NULL,
+	PRIMARY KEY (owner_user_id, user_id, request_id)
+);
+```
+
+</details>
 
 ## thought_official_sources
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `note_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `note_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `library_key` | `VARCHAR(80)` | NOT NULL | 未声明 |
 | `document_key` | `VARCHAR(80)` | NOT NULL | 未声明 |
 
-外键：`note_id` → `thought_notes.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_thought_official_sources_owner_user_id ON thought_official_sources (owner_user_id)`。
+```sql
+CREATE TABLE thought_official_sources (
+	note_id VARCHAR(36) NOT NULL,
+	owner_user_id VARCHAR(36) NOT NULL,
+	library_key VARCHAR(80) NOT NULL,
+	document_key VARCHAR(80) NOT NULL,
+	PRIMARY KEY (note_id),
+	FOREIGN KEY(note_id) REFERENCES thought_notes (id) ON DELETE CASCADE
+);
+CREATE INDEX ix_thought_official_sources_library_key ON thought_official_sources (library_key);
+CREATE INDEX ix_thought_official_sources_owner_user_id ON thought_official_sources (owner_user_id);
+```
 
-索引：`CREATE INDEX ix_thought_official_sources_library_key ON thought_official_sources (library_key)`。
+</details>
 
 ## thought_publications
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `knowledge_base_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `publisher_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
@@ -398,31 +686,66 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `revision` | `INTEGER` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`knowledge_base_id` → `thought_knowledge_bases.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_thought_publications_owner_user_id ON thought_publications (owner_user_id)`。
+```sql
+CREATE TABLE thought_publications (
+	id VARCHAR(36) NOT NULL,
+	owner_user_id VARCHAR(36) NOT NULL,
+	knowledge_base_id VARCHAR(36) NOT NULL,
+	publisher_id VARCHAR(36) NOT NULL,
+	title VARCHAR(240) NOT NULL,
+	description TEXT NOT NULL,
+	cover_asset_id VARCHAR(36),
+	active BOOLEAN NOT NULL,
+	is_official BOOLEAN NOT NULL,
+	read_only BOOLEAN NOT NULL,
+	editable_platform_roles JSON NOT NULL,
+	revision INTEGER NOT NULL,
+	updated_at DATETIME NOT NULL,
+	PRIMARY KEY (id),
+	UNIQUE (knowledge_base_id),
+	FOREIGN KEY(knowledge_base_id) REFERENCES thought_knowledge_bases (id) ON DELETE CASCADE
+);
+CREATE INDEX ix_thought_publications_owner_user_id ON thought_publications (owner_user_id);
+```
 
-唯一约束：`knowledge_base_id`。
+</details>
 
 ## thought_published_articles
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `publication_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `note_id` | `VARCHAR(36)` | NOT NULL；主键第 2 列 | 未声明 |
+| `publication_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `note_id` | `VARCHAR(36)` | 主键第 2 列，NOT NULL | 未声明 |
 | `visibility` | `VARCHAR(16)` | NOT NULL | 未声明 |
 | `active` | `BOOLEAN` | NOT NULL | 未声明 |
 | `revision` | `INTEGER` | NOT NULL | 未声明 |
 
-外键：`note_id` → `thought_notes.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-外键：`publication_id` → `thought_publications.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+```sql
+CREATE TABLE thought_published_articles (
+	publication_id VARCHAR(36) NOT NULL,
+	note_id VARCHAR(36) NOT NULL,
+	visibility VARCHAR(16) NOT NULL,
+	active BOOLEAN NOT NULL,
+	revision INTEGER NOT NULL,
+	PRIMARY KEY (publication_id, note_id),
+	FOREIGN KEY(publication_id) REFERENCES thought_publications (id) ON DELETE CASCADE,
+	FOREIGN KEY(note_id) REFERENCES thought_notes (id) ON DELETE CASCADE
+);
+```
+
+</details>
 
 ## thought_reading_states
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `resource_id` | `VARCHAR(200)` | NOT NULL | 未声明 |
@@ -430,16 +753,32 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `position` | `JSON` | NOT NULL | 未声明 |
 | `visited_at` | `DATETIME` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_thought_reading_owner ON thought_reading_states (owner_user_id, user_id, visited_at)`。
+<details>
+<summary>建表与索引</summary>
 
-唯一约束：`owner_user_id, user_id, resource_id`。
+```sql
+CREATE TABLE thought_reading_states (
+	id VARCHAR(36) NOT NULL,
+	owner_user_id VARCHAR(36) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	resource_id VARCHAR(200) NOT NULL,
+	title VARCHAR(240) NOT NULL,
+	position JSON NOT NULL,
+	visited_at DATETIME NOT NULL,
+	PRIMARY KEY (id),
+	UNIQUE (owner_user_id, user_id, resource_id)
+);
+CREATE INDEX ix_thought_reading_owner ON thought_reading_states (owner_user_id, user_id, visited_at);
+```
+
+</details>
 
 ## thought_reference_mutations
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `request_id` | `VARCHAR(128)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `request_id` | `VARCHAR(128)` | 主键第 2 列，NOT NULL | 未声明 |
 | `change_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `change` | `JSON` | NOT NULL | 未声明 |
 | `authority` | `TEXT` | NOT NULL | 未声明 |
@@ -451,35 +790,85 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_thought_reference_mutations_state ON thought_reference_mutations (state)`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE thought_reference_mutations (
+    owner_user_id VARCHAR(36) NOT NULL,
+    request_id VARCHAR(128) NOT NULL,
+    change_sha256 VARCHAR(64) NOT NULL,
+    change JSON NOT NULL,
+    authority TEXT NOT NULL,
+    state VARCHAR(16) NOT NULL,
+    asset_intent_id VARCHAR(128),
+    resource_revision INTEGER,
+    deleted BOOLEAN NOT NULL,
+    delivered_result JSON,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY (owner_user_id, request_id)
+);
+CREATE INDEX ix_thought_reference_mutations_state ON thought_reference_mutations (state);
+```
+
+</details>
 
 ## thought_saved_filters
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `name` | `VARCHAR(120)` | NOT NULL | 未声明 |
 | `criteria` | `JSON` | NOT NULL | 未声明 |
 | `revision` | `INTEGER` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_thought_filters_owner ON thought_saved_filters (owner_user_id, user_id)`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE thought_saved_filters (
+	id VARCHAR(36) NOT NULL,
+	owner_user_id VARCHAR(36) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	name VARCHAR(120) NOT NULL,
+	criteria JSON NOT NULL,
+	revision INTEGER NOT NULL,
+	PRIMARY KEY (id)
+);
+CREATE INDEX ix_thought_filters_owner ON thought_saved_filters (owner_user_id, user_id);
+```
+
+</details>
 
 ## thought_sync_assets
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `task_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `asset_id` | `VARCHAR(36)` | NOT NULL；主键第 2 列 | 未声明 |
+| `task_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `asset_id` | `VARCHAR(36)` | 主键第 2 列，NOT NULL | 未声明 |
 
-外键：`task_id` → `thought_sync_tasks.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE thought_sync_assets (
+	task_id VARCHAR(36) NOT NULL,
+	asset_id VARCHAR(36) NOT NULL,
+	PRIMARY KEY (task_id, asset_id),
+	FOREIGN KEY(task_id) REFERENCES thought_sync_tasks (id) ON DELETE CASCADE
+);
+```
+
+</details>
 
 ## thought_sync_bindings
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `note_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `connection_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
@@ -492,34 +881,68 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `last_note_revision` | `INTEGER` | — | 未声明 |
 | `last_synced_at` | `DATETIME` | — | 未声明 |
 
-外键：`note_id` → `thought_notes.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_thought_sync_bindings_owner_user_id ON thought_sync_bindings (owner_user_id)`。
+```sql
+CREATE TABLE thought_sync_bindings (
+	id VARCHAR(36) NOT NULL,
+	owner_user_id VARCHAR(36) NOT NULL,
+	note_id VARCHAR(36) NOT NULL,
+	connection_id VARCHAR(36) NOT NULL,
+	document_id VARCHAR(200) NOT NULL,
+	target_key VARCHAR(240) NOT NULL,
+	url VARCHAR(2048) NOT NULL,
+	title VARCHAR(240) NOT NULL,
+	revision INTEGER NOT NULL,
+	last_fingerprint VARCHAR(64) NOT NULL,
+	last_note_revision INTEGER,
+	last_synced_at DATETIME,
+	PRIMARY KEY (id),
+	UNIQUE (target_key),
+	FOREIGN KEY(note_id) REFERENCES thought_notes (id) ON DELETE CASCADE,
+	UNIQUE (note_id)
+);
+CREATE INDEX ix_thought_sync_bindings_owner_user_id ON thought_sync_bindings (owner_user_id);
+```
 
-唯一约束：`note_id`。
-
-唯一约束：`target_key`。
+</details>
 
 ## thought_sync_steps
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `task_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `kind` | `VARCHAR(32)` | NOT NULL | 未声明 |
 | `status` | `VARCHAR(24)` | NOT NULL | 未声明 |
 | `result` | `JSON` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`task_id` → `thought_sync_tasks.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_thought_sync_steps_task_id ON thought_sync_steps (task_id)`。
+```sql
+CREATE TABLE thought_sync_steps (
+	id VARCHAR(36) NOT NULL,
+	task_id VARCHAR(36) NOT NULL,
+	kind VARCHAR(32) NOT NULL,
+	status VARCHAR(24) NOT NULL,
+	result JSON NOT NULL,
+	created_at DATETIME NOT NULL,
+	PRIMARY KEY (id),
+	FOREIGN KEY(task_id) REFERENCES thought_sync_tasks (id) ON DELETE CASCADE
+);
+CREATE INDEX ix_thought_sync_steps_task_id ON thought_sync_steps (task_id);
+```
+
+</details>
 
 ## thought_sync_tasks
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `note_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `binding_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
@@ -538,30 +961,66 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-唯一索引：`CREATE UNIQUE INDEX uq_thought_sync_active_target ON thought_sync_tasks (target_key) WHERE status IN ('queued','running','needs_review')`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_thought_sync_tasks_owner_user_id ON thought_sync_tasks (owner_user_id)`。
+```sql
+CREATE TABLE thought_sync_tasks (
+	id VARCHAR(36) NOT NULL,
+	owner_user_id VARCHAR(36) NOT NULL,
+	note_id VARCHAR(36) NOT NULL,
+	binding_id VARCHAR(36) NOT NULL,
+	binding_revision INTEGER NOT NULL,
+	connection_id VARCHAR(36) NOT NULL,
+	connection_revision INTEGER NOT NULL,
+	target_key VARCHAR(240) NOT NULL,
+	actor JSON NOT NULL,
+	operation_id VARCHAR(36),
+	note_revision INTEGER NOT NULL,
+	status VARCHAR(24) NOT NULL,
+	content JSON NOT NULL,
+	remote JSON NOT NULL,
+	checkpoint JSON NOT NULL,
+	message TEXT NOT NULL,
+	created_at DATETIME NOT NULL,
+	updated_at DATETIME NOT NULL,
+	PRIMARY KEY (id),
+	UNIQUE (owner_user_id, operation_id)
+);
+CREATE INDEX ix_thought_sync_tasks_note_id ON thought_sync_tasks (note_id);
+CREATE INDEX ix_thought_sync_tasks_owner_user_id ON thought_sync_tasks (owner_user_id);
+CREATE UNIQUE INDEX uq_thought_sync_active_target ON thought_sync_tasks (target_key) WHERE status IN ('queued','running','needs_review');
+```
 
-索引：`CREATE INDEX ix_thought_sync_tasks_note_id ON thought_sync_tasks (note_id)`。
-
-唯一约束：`owner_user_id, operation_id`。
+</details>
 
 ## thought_template_assets
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `template_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `asset_id` | `VARCHAR(36)` | NOT NULL；主键第 2 列 | 未声明 |
+| `template_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `asset_id` | `VARCHAR(36)` | 主键第 2 列，NOT NULL | 未声明 |
 
-外键：`template_id` → `thought_templates.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_thought_template_assets_asset ON thought_template_assets (asset_id)`。
+```sql
+CREATE TABLE thought_template_assets (
+	template_id VARCHAR(36) NOT NULL,
+	asset_id VARCHAR(36) NOT NULL,
+	PRIMARY KEY (template_id, asset_id),
+	FOREIGN KEY(template_id) REFERENCES thought_templates (id) ON DELETE CASCADE
+);
+CREATE INDEX ix_thought_template_assets_asset ON thought_template_assets (asset_id);
+```
+
+</details>
 
 ## thought_templates
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `name` | `VARCHAR(120)` | NOT NULL | 未声明 |
 | `description` | `TEXT` | NOT NULL | 未声明 |
@@ -574,17 +1033,58 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_thought_templates_account ON thought_templates (owner_user_id)`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE thought_templates (
+	id VARCHAR(36) NOT NULL,
+	owner_user_id VARCHAR(36) NOT NULL,
+	name VARCHAR(120) NOT NULL,
+	description TEXT NOT NULL,
+	document JSON NOT NULL,
+	kind VARCHAR(20) NOT NULL,
+	multitable JSON,
+	tags JSON NOT NULL,
+	schema_version INTEGER NOT NULL,
+	revision INTEGER NOT NULL,
+	created_at DATETIME NOT NULL,
+	updated_at DATETIME NOT NULL,
+	PRIMARY KEY (id)
+);
+CREATE INDEX ix_thought_templates_account ON thought_templates (owner_user_id);
+```
+
+</details>
 
 ## thought_upload_intents
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `request_id` | `VARCHAR(128)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `request_id` | `VARCHAR(128)` | 主键第 2 列，NOT NULL | 未声明 |
 | `descriptor_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `descriptor` | `JSON` | NOT NULL | 未声明 |
 | `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
 | `result` | `JSON` | — | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE thought_upload_intents (
+    owner_user_id VARCHAR(36) NOT NULL,
+    request_id VARCHAR(128) NOT NULL,
+    descriptor_sha256 VARCHAR(64) NOT NULL,
+    descriptor JSON NOT NULL,
+    state VARCHAR(16) NOT NULL,
+    result JSON,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY (owner_user_id, request_id)
+);
+```
+
+</details>

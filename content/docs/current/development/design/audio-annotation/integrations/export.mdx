@@ -1,0 +1,22 @@
+---
+title: "按版本导出标注"
+description: "返回文件内容。"
+---
+
+**入口**　标注接口客户端 · `GET /v1/audio-annotation/projects/{project_id}/export` · [接口参考](/docs/current/api/audio-annotation/audio/endpoint-get-v1-audio-annotation-projects-project-id-export/)
+
+核验归属和文档版本。按账号读取项目和文档，版本匹配后编码为 JSON 或 SRT。
+
+```mermaid
+sequenceDiagram
+    participant U as 标注接口客户端
+    participant H as 录音标注服务
+    U->>H: 按版本导出标注
+    H->>H: 核验归属和文档版本
+    H->>H: 按账号读取项目和文档，版本匹配后编码为 JSON 或 SRT
+    H-->>U: 返回文件内容
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`internal/httpapi/annotation.go` · [工作区文件指纹](/course/design-source-baseline.json)

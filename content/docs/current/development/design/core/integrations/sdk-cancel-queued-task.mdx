@@ -1,0 +1,21 @@
+---
+title: "取消尚未执行的任务"
+description: "调用排队取消并取出回执中的任务。"
+---
+
+**程序入口**　`Client.CancelQueuedTask`
+
+调用排队取消并取出回执中的任务。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: CancelQueuedTask
+    participant P as Core 服务能力
+    S->>P: 调用排队取消并取出回执中的任务
+    P-->>S: 取消后的任务快照
+    S-->>A: 取消后的任务快照
+```
+
+实现依据　`packages/go/core-client/cancel_queued.go` · [工作区文件指纹](/course/design-source-baseline.json)

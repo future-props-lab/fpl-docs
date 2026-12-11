@@ -48,11 +48,17 @@ for (const file of (await readdir(input)).filter(file => file.endsWith('.json'))
     for (const entry of operations) {
       const { id, method, path: route } = entry;
       const label = `${method.toUpperCase()} ${route}`;
+      const publishedLabel = `${method.toUpperCase()} ${entry.publicPath ?? route}`;
+      const active = !entry.availability || entry.availability === 'active';
+      const states = { workshop: '工坊素材接口', conditional: '安装授权入口', internal: '进程内调用', unavailable: '当前返回 503', unmounted: '旧地址', 'route-only': '已注册' };
       const summary = summaries[label];
       assert(typeof summary === 'string' && /[\u4e00-\u9fff]/.test(summary) && summary.trim().length >= 4, `${owner}: missing Chinese summary for ${label}`);
       const href = `/docs/current/api/${owner}/${slug}/${id}/`;
-      generated.push(`<a className="api-operation-link" id="${id}" href="${href}"><span className="http-method" data-method="${method.toUpperCase()}">${method.toUpperCase()}</span><code>${escapeMdx(route)}</code><span className="api-operation-summary">${escapeMdx(summary)}</span></a>\n`);
-      const body = `---\ntitle: ${JSON.stringify(label)}\ndescription: ${JSON.stringify(`${title} · ${group}`)}\nfull: true\n---\n\n<OpenApiOperation owner="${owner}" id="${id}" />\n`;
+      generated.push(`<a className="api-operation-link" id="${id}" href="${href}"><span className="http-method" data-method="${method.toUpperCase()}">${method.toUpperCase()}</span><code>${escapeMdx(entry.publicPath ?? route)}</code><span className="api-operation-summary">${escapeMdx(active ? summary : states[entry.availability] + ' · ' + summary)}</span></a>\n`);
+      const evidence = entry.sourcePath ? `实现依据　\`${entry.sourcePath}\`${entry.line ? '，第 ' + entry.line + ' 行' : ''}。\n\n` : '';
+      const content = active ? `${summary}\n\n${evidence}<OpenApiOperation owner="${owner}" id="${id}" />` :
+        `${entry.notice}\n\n${evidence}[查看本产品的接口目录](/docs/current/api/${owner}/)`;
+      const body = `---\ntitle: ${JSON.stringify(publishedLabel)}\ndescription: ${JSON.stringify(`${title} · ${group}${active ? '' : ' · ' + states[entry.availability]}`)}\nfull: true\n---\n\n${content}\n`;
       const pageFile = path.join(folder, `${id}.mdx`);
       generatedFiles.add(pageFile);
       await writeFile(pageFile, body);

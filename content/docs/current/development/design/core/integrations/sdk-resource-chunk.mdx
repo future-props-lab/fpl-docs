@@ -1,0 +1,21 @@
+---
+title: "读取 Core 资源分块"
+description: "提交资源 ID、读取偏移与长度限制。"
+---
+
+**程序入口**　`Client.ResourceChunk` · RPC `resource.chunk`
+
+提交资源 ID、读取偏移与长度限制。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: ResourceChunk
+    participant P as Core 服务能力
+    S->>P: 提交资源 ID、读取偏移与长度限制
+    P-->>S: 资源块及读取进度
+    S-->>A: 资源块及读取进度
+```
+
+实现依据　`packages/go/core-client/execution.go` · [工作区文件指纹](/course/design-source-baseline.json)

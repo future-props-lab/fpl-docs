@@ -1,0 +1,21 @@
+---
+title: "解析模型引用"
+description: "在当前账号的目录中匹配传入的引用。"
+---
+
+**程序入口**　`Client.ResolveModelReference` · RPC `model.resolve-reference`
+
+在当前账号的目录中匹配传入的引用。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: ResolveModelReference
+    participant P as Core 服务能力
+    S->>P: 在当前账号的目录中匹配传入的引用
+    P-->>S: 匹配的模型 ID 或空结果
+    S-->>A: 匹配的模型 ID 或空结果
+```
+
+实现依据　`packages/go/core-client/execution.go` · [工作区文件指纹](/course/design-source-baseline.json)

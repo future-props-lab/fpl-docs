@@ -1,113 +1,34 @@
 ---
 title: 架构与代码地图
-description: 区分产品进程、公共库和连接器，并按固定源码定位组件。
+description: 六个工坊的运行边界、公共代码和数据归属。
 ---
 
-## 从哪一层开始看
+每个工坊启动自己的 Go 业务进程，打开自己的数据目录并装配 Core。桌面壳加载该工坊的 Web 界面。
 
-| 你要回答的问题 | 阅读视图 |
-| --- | --- |
-| Core、工坊和 DSH 分别负责什么 | 本页系统关系图 |
-| 哪些组件在同一进程，怎样启动和通信 | 本页桌面内嵌与独立服务图 |
-| 类和接口怎样连接，如何约定重放与冲突分支 | [UML 接口与时序](./uml.mdx) |
-| 接手一个功能应修改哪些类和端口 | [工坊组件与调用链](./application-components.mdx) |
-| 一次编辑、生成或交接经过哪些步骤 | 各工坊页的关键场景时序图 |
-| 断连、重启或重复请求后如何处理 | [任务与资源协作](./resources-and-tasks.mdx) |
-
-## 系统关系
-
-<ArchitectureDiagram id="system-context" />
-
-
-## 产品运行单元
-
-<ArchitectureDiagram id="desktop-runtime" />
-
-桌面工坊由 Electron 启动自己的 Python 后端，后端内嵌 Core。Core 的复用单位是库和组件；每个产品的业务数据、启动配置和账户状态仍有各自的归属。
-
-```text
-产品 Electron main
-  └─ @fpl/desktop-runtime.runDesktop(productConfig)
-       └─ 产品 Python 进程
-            ├─ 产品 gateway：会话、Origin / CSRF、路由分发
-            ├─ 产品业务组件：项目、画布、素材、渲染、业务任务
-            └─ CoreHost：账号范围内的模型、公共任务与资源
-                 └─ Runtime → 执行适配器 / Store / Resources
-
-产品浏览器窗口
-  ├─ 产品 React 页面 → 产品业务 API
-  └─ @fpl/core-ui → /v1/core → CoreHttp → CoreHost
+```mermaid
+flowchart TD
+    U[桌面或网页界面] -->|当前工坊地址| H[Go HTTP 宿主]
+    H -->|账号与权限| C[进程内 Core]
+    H --> B[工坊业务处理器]
+    B --> D[(本工坊项目库)]
+    B -->|模型与任务| C
+    C --> A[(本工坊账号与任务存储)]
 ```
 
-以上是装配代码说明的调用关系，不表示每一层都是单独部署的服务。证据：[产品桌面入口](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/desktop/main.mjs)、[runDesktop](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/packages/desktop-runtime/index.mjs#L27)、[CoreHttp](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/fpl_core/http.py#L11)、[工坊组件装配](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/service.py#L47)。
+共享源码入口为 `fpl-core/packages/go/apphost/host.go`、`packages/go/apphost/service.go` 和 `packages/go/embedded/provider.go`。
 
-### 独立服务与 DSH 入口
+## 查一个具体流程
 
-<ArchitectureDiagram id="dsh-runtime" />
-
-Core 也提供独立服务及 HTTP / WS 入口。DSH 通过 `DshCore` 和 `CoreConnection` 连接这套入口，向宿主暴露 `ctx.dshCore`。这是另一种运行装配；开发普通桌面工坊功能时，不应由此引入一个额外 Core 子进程。
-
-连接器实现见 [DshCore](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/src/index.ts#L64) 和 [CoreConnection](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/src/connection.ts#L13)。独立服务的完整运行约定见 [Core 运行契约](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/docs/api.md)。
-
-## 仓库与交付边界
-
-Core 维护公共库与正式契约；各工坊维护产品实现与业务 API。`fpl-workspace` 固定跨仓库版本并执行联动验收，`fpl-docs` 维护版本化文档。
-
-## Core 源码分层
-
-<Files>
-<Folder name="fpl-core" defaultOpen>
-<Folder name="python" defaultOpen>
-<Folder name="fpl_core · 产品公开入口" defaultOpen>
-<File name="host.py · CoreOptions / CoreHost" />
-<File name="http.py · CoreHttp ASGI 适配" />
-<File name="adapters.py · EmbeddedPool / 身份适配" />
-<File name="desktop.py · 桌面路由装配" />
-</Folder>
-<Folder name="dsh_core_worker · 内部实现">
-<File name="bridges.py · 登记、作用域与 RPC" />
-<File name="catalog.py · 模型目录与选择" />
-<File name="runtime.py · 校验、调度、取消与恢复" />
-<File name="store.py · 配置、任务与事件" />
-<File name="models.py · 模型执行适配" />
-<File name="resources.py · 资源与分块上传" />
-</Folder>
-</Folder>
-<Folder name="src · DSH 连接器与 TypeScript 契约" />
-<Folder name="web/src · Core React 与生成的 API 类型" />
-<Folder name="packages" defaultOpen>
-<Folder name="core-ui · 产品消费的 UI 包" />
-<Folder name="desktop-runtime · Electron 生命周期" />
-</Folder>
-</Folder>
-</Files>
-
-具体符号与接口见 [Core 组件](./core-components.mdx)、[前端组件](./frontend-components.mdx)。`python/dsh_core_worker` 的路径用于定位 Core 内部修改，不应成为工坊运行时导入目标。
-
-## 工坊的组件分层
-
-以视觉工坊为例，`gateway.py` 接收外部请求，`service.py` 装配组件，`assembly/` 创建业务 ASGI 应用，`contracts/` 描述边界数据，`workshop/` 承载业务行为。`core_models.py` 把产品生成计划转换为 Core 任务，`model_ledger.py` 保存产品侧关联和回执。
-
-这些层的输入输出、持久化责任和六个工坊的入口见[工坊组件与调用链](./application-components.mdx)。不要通过读取另一组件的 SQLite 文件绕过其接口。
+[思绪](./course/workshops/thought/architecture.mdx) · [视频剪辑](./course/workshops/video/architecture.mdx) · [Galgame](./course/workshops/galgame/architecture.mdx) · [演示](./course/workshops/presentation/architecture.mdx) · [录音标注](./course/workshops/annotation/architecture.mdx) · [视觉](./course/workshops/visual/architecture.mdx)
 
 ## 源码基线
 
-<Callout type="info">
+复核对象为 2026-12-10 的各仓库工作区。接口页给出实际处理文件，字段页来自当前 Go 迁移。
 
-本轮以工作区中已固定的提交核对代码，日期为 2026-12-03。这些提交是文档证据基线，不代表新增的软件发布版本。工作树中未提交的修改不纳入描述。
-
-</Callout>
-
-| 仓库 | 固定提交 |
-| --- | --- |
-| `fpl-core` | [`c23a283bc543`](https://github.com/future-props-lab/fpl-core/tree/c23a283bc543178af745a3b5ad185c47fb47a5a8) |
-| `visual-workshop` | [`11a81eccff38`](https://github.com/future-props-lab/visual-workshop/tree/11a81eccff38e169dfe4cb46e0af3569b14bf5de) |
-| `thought-workshop` | [`0c46a0fac83f`](https://github.com/future-props-lab/thought-workshop/tree/0c46a0fac83f412088ac5c5934145035bcf98888) |
-| `video-editor` | [`85685fd26906`](https://github.com/future-props-lab/video-editor/tree/85685fd2690684e650018776dfaf4d67dfb6d147) |
-| `presentation-workshop` | [`2de3cf8270fd`](https://github.com/future-props-lab/presentation-workshop/tree/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22) |
-| `galgame-workshop` | [`2493ecc66a11`](https://github.com/future-props-lab/galgame-workshop/tree/2493ecc66a1142241300e2014cae98b34e39a759) |
-| `audio-annotation` | [`a953dbc06434`](https://github.com/future-props-lab/audio-annotation/tree/a953dbc06434baaccdbf664716cba1cc6c026617) |
-
-Core 与六个工坊均扫描了固定提交快照，并核对各组件页引用的接口与调用代码；工坊 API 摘要来自挂载路由和请求 / 响应类型，再与网关操作目录交叉确认。静态引用可以证明代码依赖，不能替代真实模型执行、桌面安装或跨应用授权验收。本轮未对这些业务流程重新运行集成测试。
-
-新增代码改变接口或调用链时，更新相关组件页和源码提交链接；完整 schema 仍由提供方维护，避免在文档仓库形成第二份契约。
+<span id="从哪一层开始看" />
+<span id="系统关系" />
+<span id="产品运行单元" />
+<span id="独立服务与-dsh-入口" />
+<span id="仓库与交付边界" />
+<span id="core-源码分层" />
+<span id="工坊的组件分层" />

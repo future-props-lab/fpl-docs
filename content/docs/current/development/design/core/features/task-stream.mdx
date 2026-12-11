@@ -1,0 +1,22 @@
+---
+title: "订阅任务输出"
+description: "发送事件流。"
+---
+
+**入口**　任务面板或应用客户端 · `GET /v1/core/tasks/{id}/stream` · [接口参考](/docs/current/api/core/tasks/endpoint-get-v1-tasks-identity-stream/)
+
+检查游标与可见性。读取后续事件并检查结束状态。
+
+```mermaid
+sequenceDiagram
+    participant U as 任务面板或应用客户端
+    participant H as 宿主与内嵌 Core
+    U->>H: 订阅任务输出
+    H->>H: 检查游标与可见性
+    H->>H: 读取后续事件并检查结束状态
+    H-->>U: 发送事件流
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/core_tasks.go` · `internal/httpapi/tasks.go` · [工作区文件指纹](/course/design-source-baseline.json)

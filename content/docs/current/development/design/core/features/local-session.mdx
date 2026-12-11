@@ -1,0 +1,22 @@
+---
+title: "本机桌面登录"
+description: "返回登录结果。"
+---
+
+**入口**　账号与会话 · `POST /v1/app/local-session`
+
+核对桌面登录请求。建立当前工坊的本机会话。
+
+```mermaid
+sequenceDiagram
+    participant U as 账号与会话
+    participant H as 宿主与内嵌 Core
+    U->>H: 本机桌面登录
+    H->>H: 核对桌面登录请求
+    H->>H: 建立当前工坊的本机会话
+    H-->>U: 返回登录结果
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/local_desktop.go` · [工作区文件指纹](/course/design-source-baseline.json)

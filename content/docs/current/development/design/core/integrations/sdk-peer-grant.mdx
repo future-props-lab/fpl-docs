@@ -1,0 +1,21 @@
+---
+title: "申请工坊间调用授权"
+description: "为指定调用请求申请授权。"
+---
+
+**程序入口**　`Client.PeerGrant` · `POST /v1/identity/peer-grant`
+
+为指定调用请求申请授权。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: PeerGrant
+    participant P as Core 服务能力
+    S->>P: 为指定调用请求申请授权
+    P-->>S: 本次授权回执
+    S-->>A: 本次授权回执
+```
+
+实现依据　`packages/go/core-client/client.go` · [工作区文件指纹](/course/design-source-baseline.json)

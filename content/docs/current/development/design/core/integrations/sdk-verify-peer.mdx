@@ -1,0 +1,21 @@
+---
+title: "核验工坊间调用授权"
+description: "向身份服务提交工坊调用授权以核验。"
+---
+
+**程序入口**　`Client.VerifyPeer` · `POST /v1/identity/peer-verify`
+
+向身份服务提交工坊调用授权以核验。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: VerifyPeer
+    participant P as Core 服务能力
+    S->>P: 向身份服务提交工坊调用授权以核验
+    P-->>S: 授权详情和对应账号
+    S-->>A: 授权详情和对应账号
+```
+
+实现依据　`packages/go/core-client/client.go` · [工作区文件指纹](/course/design-source-baseline.json)

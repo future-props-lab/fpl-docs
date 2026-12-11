@@ -1,62 +1,13 @@
 ---
 title: 连接器与集成
-description: DSH Core 方法签名、工坊工具参数映射、资源传输与回执处理。
+description: DSH 如何登记工坊与交接文件。
 ---
 
-## Core 公共方法
+插件调用 `registerApplication` 登记应用。文件交接使用 `importResourceStream`：连接器核对调用方已登记，资源存储校验长度与摘要后返回资源。
 
-`ctx.dshCore` 通过已配对连接提供公共能力，应用先登记，再提交请求。连接层不拥有工坊或 Core 的业务数据库。
+工坊处理自己的接口、项目和数据。按方法查阅[Core 应用集成](../development/design/core/integrations/index.mdx)和[录音标注应用集成](../development/design/audio-annotation/integrations/index.mdx)。实现依据为 `fpl-core/src/index.ts`、`src/resource-store.ts`、各工坊的 `src/index.mjs`。
 
-| 方法签名（省略 Promise 包装） | 返回 / 调用约束 |
-| --- | --- |
-| `registerApplication(application: Application): () => void` | 返回注销函数，绑定插件生命周期；登记应用与工具 |
-| `capabilities(): CapabilityCatalog` | 脱敏连接、用途默认值、可选 generation_options |
-| `submit(request: Execution, signal?: AbortSignal): Task` | 必须先登记 application_id，否则 application_unregistered |
-| `task(id: string): Task` | 当前持久状态、结果与错误 |
-| `events(id: string, after?: number): TaskEvent[]` | after 为已消费的事件序号 |
-| `cancel(id: string): Task` | 显式取消任务，保存返回状态 |
-| `putResource(data): Resource` | name、mime_type、data_base64、application_id |
-| `importResource(data: Uint8Array, metadata, signal?): Resource` | metadata 包含 name、mime_type、application_id |
-| `importResourceStream(source: AsyncIterable<Uint8Array>, metadata, signal?): Resource` | metadata 另需 byte_size，可带 sha256；流式导入 |
-| `resource(id): Resource & {data_base64: string}` | 小资源读取 |
-| `resourceChunk(id, offset?, signal?)` | Resource 加 data_base64、offset、next_offset、eof |
-| `registerIntegrationAdapter(adapter): () => void` | 登记应用拥有的集成适配器，返回注销函数 |
-
-完整类型：[CoreApi 与契约类型](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/src/contracts.ts)。方法实现：[DshCore](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/src/index.ts)。`Execution` 字段与任务状态见[任务与资源](./core-tasks.mdx)；应用身份由配对范围约束，不能通过改参数访问别的应用。
-
-`submit` 返回的是任务回执；随后用 task / events 跟踪。signal 中止后仍要区分“请求未返回”和“任务已取消”，以持久回执为准；需要取消已知任务时调用 cancel。模型生成、工具执行和文件传输不可因网络异常无条件重试。
-
-## 工坊工具怎样映射到 HTTP
-
-各工坊连接器包含两种调用入口：精选的原生工具，以及按操作目录调用的 request 工具。工具名不是 HTTP path，operation_id 也不是自由文本路径；从该版本 list_operations 或原生工具 schema 取得它们。
-
-| 工具参数 | HTTP 映射 |
-| --- | --- |
-| `operation_id` | 定位 src/operations.json 中的 method 与 path |
-| `path` | 路径占位符键值，例如 project_id；由适配器 URL 编码 |
-| `query` | 查询参数，数组逐项加入 URL |
-| `body` | JSON 请求体；传 files 时作为 multipart 的普通字段 |
-| `files` | 表单文件字段 → Core 资源 ID；不是本机路径或任意 URL |
-
-JSON 响应直接作为结构化结果返回；二进制下载由连接器导入为 Core 资源。适配器校验分块 offset、总大小和 SHA-256；输入素材合计限制为 256 MiB。失败代码如 FPL_INVALID_ARGS、FPL_RESOURCE_RECEIPT、FPL_RESOURCE_DIGEST 用于定位参数或传输问题。
-
-映射实现：[applicationRequest](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/src/client.mjs)；工具注册与 request schema：[视频工坊连接器](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/src/index.mjs)。业务字段仍以对应[工坊 API](./applications.mdx)为准；工具层不会绕过业务 revision、request_id 或素材授权。
-
-## 原生工具目录
-
-下表为固定提交的精选工具数量，不代表产品所有 HTTP 操作。原生工具定义包含 inputSchema / outputSchema；提供方修改 HTTP 时，应同步生成并验证连接器定义。
-
-| 工坊 | 精选工具数 | 参数定义 | HTTP 参考 |
-| --- | --- | --- | --- |
-| 思绪 | 7 | [native-tools.json](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/src/native-tools.json) | [业务接口](./thought-workshop/index.mdx) |
-| 视觉 | 8 | [native-tools.json](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/src/native-tools.json) | [业务接口](./visual-workshop/index.mdx) |
-| 视频 | 12 | [native-tools.json](https://github.com/future-props-lab/video-editor/blob/85685fd2690684e650018776dfaf4d67dfb6d147/src/native-tools.json) | [业务接口](./video-editor/index.mdx) |
-| 演示 | 5 | [native-tools.json](https://github.com/future-props-lab/presentation-workshop/blob/2de3cf8270fd7fc7719d2f1acf36e09dedd63d22/src/native-tools.json) | [业务接口](./presentation-workshop/index.mdx) |
-| Galgame | 11 | [native-tools.json](https://github.com/future-props-lab/galgame-workshop/blob/2493ecc66a1142241300e2014cae98b34e39a759/src/native-tools.json) | [业务接口](./galgame-workshop/index.mdx) |
-| 录音标注 | 9 | [native-tools.json](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/src/native-tools.json) | [业务接口](./audio-annotation/index.mdx) |
-
-## 生命周期与集成适配器
-
-`manageLocalService({id, endpoint, installation, serviceDirectory?})` 是连接层的本机生命周期扩展，返回可等待的 start / stop；不通过通用 WS 或 HTTP RPC 向模型开放。插件释放时注销工具并停止它管理的服务。固定安装归属和提供方 CLI 由 Core 校验，连接器不自行启动另一个工坊的私有模块。
-
-集成适配器的 list、export、import、receipt 等方法用于两端独立配置交付。导入结果和执行结果分开保存；未知导入结果先按 request_id 查询 receipt。具体签名和授权范围见 [集成中心协议](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/docs/integrations.md)，运行装配见[Core 组件](../development/core-components.mdx)。
+<span id="core-公共方法" />
+<span id="工坊工具怎样映射到-http" />
+<span id="原生工具目录" />
+<span id="生命周期与集成适配器" />

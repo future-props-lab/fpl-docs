@@ -1,0 +1,21 @@
+---
+title: "查询可用模型选项"
+description: "读取当前账号可用于工坊的各类模型选项。"
+---
+
+**程序入口**　`Client.ModelOptions` · RPC `model.options`
+
+读取当前账号可用于工坊的各类模型选项。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: ModelOptions
+    participant P as Core 服务能力
+    S->>P: 读取当前账号可用于工坊的各类模型选项
+    P-->>S: 分类后的模型选项
+    S-->>A: 分类后的模型选项
+```
+
+实现依据　`packages/go/core-client/execution.go` · [工作区文件指纹](/course/design-source-baseline.json)

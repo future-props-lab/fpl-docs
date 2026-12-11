@@ -1,0 +1,22 @@
+---
+title: "选择转录模型"
+description: "返回转录模型清单。"
+---
+
+**入口**　转录设置 · `GET /v1/model-test/transcription-options`
+
+检查私有读权限。从内嵌 Core 获取模型选项并筛出转录能力。
+
+```mermaid
+sequenceDiagram
+    participant U as 转录设置
+    participant H as 录音标注服务
+    U->>H: 选择转录模型
+    H->>H: 检查私有读权限
+    H->>H: 从内嵌 Core 获取模型选项并筛出转录能力
+    H-->>U: 返回转录模型清单
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`internal/httpapi/models.go` · [工作区文件指纹](/course/design-source-baseline.json)

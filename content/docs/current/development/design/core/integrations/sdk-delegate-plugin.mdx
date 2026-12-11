@@ -1,0 +1,21 @@
+---
+title: "颁发插件会话"
+description: "以当前应用和用户会话请求插件凭据。"
+---
+
+**程序入口**　`Client.DelegatePlugin` · `POST /v1/identity/plugin-session`
+
+以当前应用和用户会话请求插件凭据。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: DelegatePlugin
+    participant P as Core 服务能力
+    S->>P: 以当前应用和用户会话请求插件凭据
+    P-->>S: 插件会话凭据
+    S-->>A: 插件会话凭据
+```
+
+实现依据　`packages/go/core-client/client.go` · [工作区文件指纹](/course/design-source-baseline.json)

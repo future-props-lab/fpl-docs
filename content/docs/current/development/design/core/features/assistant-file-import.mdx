@@ -1,0 +1,22 @@
+---
+title: "导入助手附件"
+description: "返回导入结果。"
+---
+
+**入口**　Amadeus 助手 · `POST /v1/amadeus/conversations/{conversation_id}/imports`
+
+解析导入请求。绑定到所选助手会话。
+
+```mermaid
+sequenceDiagram
+    participant U as Amadeus 助手
+    participant H as 宿主与内嵌 Core
+    U->>H: 导入助手附件
+    H->>H: 解析导入请求
+    H->>H: 绑定到所选助手会话
+    H-->>U: 返回导入结果
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/assistant_files.go` · [工作区文件指纹](/course/design-source-baseline.json)

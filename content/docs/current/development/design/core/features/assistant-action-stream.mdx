@@ -1,0 +1,22 @@
+---
+title: "跟踪助手操作"
+description: "返回事件流。"
+---
+
+**入口**　Amadeus 助手 · `POST /v1/amadeus/conversations/{conversation_id}/actions/{action_id}/execute/stream`
+
+按会话与操作 ID 发起执行。订阅操作执行进度。
+
+```mermaid
+sequenceDiagram
+    participant U as Amadeus 助手
+    participant H as 宿主与内嵌 Core
+    U->>H: 跟踪助手操作
+    H->>H: 按会话与操作 ID 发起执行
+    H->>H: 订阅操作执行进度
+    H-->>U: 返回事件流
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/assistant_action_stream.go` · [工作区文件指纹](/course/design-source-baseline.json)

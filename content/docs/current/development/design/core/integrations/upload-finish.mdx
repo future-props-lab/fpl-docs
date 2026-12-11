@@ -1,0 +1,22 @@
+---
+title: "完成分块上传"
+description: "返回资源记录。"
+---
+
+**入口**　应用上传组件 · `POST /v1/core/rpc · resource.upload.finish`
+
+核验身份并匹配已登记的方法。检查已接收的内容并完成原上传。
+
+```mermaid
+sequenceDiagram
+    participant U as 应用上传组件
+    participant H as 宿主与内嵌 Core
+    U->>H: 完成分块上传
+    H->>H: 核验身份并匹配已登记的方法
+    H->>H: 检查已接收的内容并完成原上传
+    H-->>U: 返回资源记录
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/file_browser_upload.go` · [工作区文件指纹](/course/design-source-baseline.json)

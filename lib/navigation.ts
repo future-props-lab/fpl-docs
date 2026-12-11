@@ -25,18 +25,33 @@ export function getDocumentationSection(pathname: string): DocumentationSection 
 }
 
 export function getDocumentationScope(pathname: string): DocumentationScope {
-  const url = pathname.replace(/\/$/, '');
-  const section = getDocumentationSection(url);
-  if (section === 'api') return getApiScope(url);
-  if (section === 'guides' || section === 'development') {
-    const segments = url.split('/').filter(Boolean);
-    if (segments.length >= 5 && apiScopes.some(([id]) => id === segments[3])) {
-      return segments[3] as DocumentationScope;
+  const url = pathname.split(/[?#]/)[0].replace(/\/$/, '');
+  if (getDocumentationSection(url) === 'api') return getApiScope(url);
+  const slug = url.slice('/docs/'.length).split('/');
+  const canonical = sharedDocumentationSourceSlugs(slug)!;
+  const selected = apiScopes.find(([id]) => slug.length >= 4 && slug[2] === id)?.[0];
+  return articleOwner(canonical) ?? selected ?? 'core';
+}
+
+function articleOwner([, section, chapter, part, detail, field]: string[]): DocumentationScope | undefined {
+  const productId = (value?: string) => apiScopes.find(([id]) => id === value)?.[0];
+  if (section === 'workshops') return productId(chapter);
+  if (section === 'guides' && chapter === 'core') return 'core';
+  if (section !== 'development') return;
+  if (chapter === 'design') return productId(part);
+  if (chapter === 'course') {
+    if (part === 'workshops') {
+      const slug = detail === 'fields' ? field : detail;
+      return apiScopes.find(([id]) => id !== 'core' && workshopChapters[id] === slug)?.[0];
     }
+    // The original course follows the audio annotation application, including its storage subpages.
+    if (part && part !== '11-workshops') return 'audio-annotation';
+    return;
   }
-  // Public entry points default to Core. Internal links carry the explicit
-  // selection, independently of the article being read.
-  return 'core';
+  if (chapter === 'application-components') return 'visual-workshop';
+  if (['core-components', 'model-architecture', 'resources-and-tasks', 'frontend-components'].includes(chapter)) return 'core';
+  const product = apiScopes.find(([id]) => id !== 'core' && chapter === workshopChapters[id] + '-components');
+  return product?.[0];
 }
 
 // Published URLs are the selection state, including on refresh and browser back.
@@ -45,8 +60,8 @@ export function documentationScopeHref(pathname: string, section: DocumentationS
   if (section === 'api') return `${base}/api/${scope}/`;
   const href = section === 'guides' ? (scope === 'core'
     ? `${base}/guides/core/` : `${base}/workshops/${scope}/`) :
-    scope === 'core'
-      ? `${base}/development/course/introduction/`
+    scope === 'core' || scope === 'audio-annotation'
+      ? `${base}/development/design/${scope}/`
       : `${base}/development/course/workshops/${workshopChapters[scope]}/`;
   return scopedDocumentationHref(href, scope);
 }
@@ -104,7 +119,33 @@ export function scopedDocumentationHref(href: string, scope: DocumentationScope)
   const trailing = path.endsWith('/') ? '/' : '';
   const targetSection = section === 'workshops' ? 'guides' : section;
   const targetTail = section === 'workshops' ? ['workshops', ...tail] : tail.length ? tail : ['overview'];
-  return `/docs/${version}/${targetSection}/${scope}/${targetTail.join('/')}${trailing}${suffix}`;
+  const owner = articleOwner(slug) ?? scope;
+  return `/docs/${version}/${targetSection}/${owner}/${targetTail.join('/')}${trailing}${suffix}`;
+}
+
+// Old scope aliases were published for every combination of article and product.
+// Generic course bookmarks open the selected product's corresponding chapter.
+export function legacyScopeRedirect(slug?: string[]) {
+  if (!slug || slug.length < 4 || !['guides', 'development'].includes(slug[1])) return;
+  const owner = apiScopes.find(([id]) => id === slug[2])?.[0];
+  if (!owner) return;
+  const canonical = sharedDocumentationSourceSlugs(slug)!;
+  const target = articleOwner(canonical);
+  if (!target || target === owner) return;
+  const [version, section, chapter, topic] = canonical;
+  if (section === 'development' && chapter === 'course' && topic !== 'workshops' && owner !== 'audio-annotation') {
+    const base = `/docs/${version}/development`;
+    if (owner === 'core') {
+      const page = topic === 'identity' ? '/access/identity' : topic === 'tasks' ? '/collaboration/queue'
+        : topic === 'storage' || topic === 'schema-reference' ? '/data/tables' : '';
+      return scopedDocumentationHref(`${base}/design/core${page}/`, owner);
+    }
+    const page = ({ structure: 'architecture', architecture: 'architecture', startup: 'architecture',
+      requests: 'editing', editing: 'editing', storage: 'data', 'schema-reference': 'data',
+      identity: 'access', tasks: 'runtime', resources: 'runtime' } as Record<string, string>)[topic];
+    return scopedDocumentationHref(`${base}/course/workshops/${workshopChapters[owner]}/${page ? page + '/' : ''}`, owner);
+  }
+  return scopedDocumentationHref('/docs/' + canonical.join('/') + '/', target);
 }
 
 export function contextualDocumentationHref(href: string, pathname: string) {
@@ -132,12 +173,17 @@ export function organizeDocumentationTree(tree: Root): Root {
     if (apiOverview?.type === 'page') {
       return { ...node, index: apiOverview, children: children.filter(item => item !== apiOverview) };
     }
+    const designOverview = children.find(item => item.type === 'page' &&
+      /\/development\/design\/(core|audio-annotation)\/?$/.test(item.url));
+    if (designOverview?.type === 'page') {
+      return { ...node, index: designOverview, children: children.filter(item => item !== designOverview) };
+    }
     const workshopOverview = children.find((item) =>
       item.type === 'page' && /\/course\/workshops\/(thought|visual|video|presentation|galgame|annotation)\/?$/.test(item.url));
     if (workshopOverview?.type === 'page') {
       return { ...node, index: workshopOverview, children: children.filter((item) => item !== workshopOverview) };
     }
-    if (node.name === '开发指南') {
+    if (node.name === '系统设计') {
       // Show the reading sequence directly; the section tab opens its first page.
       children = children.flatMap((child) =>
         child.type === 'folder' && child.children.some((item) =>
@@ -197,7 +243,7 @@ export function scopeWorkshopNavigation(tree: Root, pathname: string): Root {
         navigationPage('使用指南总览', `${base}/guides/`),
         navigationPage(apiScopes.find(([id]) => id === owner)![1], documentationScopeHref(pathname, 'guides', owner)),
         { type: 'separator', name: '开始使用' },
-        ...[...sharedGuidePages, ...(owner === 'core' ? [] : ['core'])].flatMap(slug => node.children.filter(item =>
+        ...sharedGuidePages.flatMap(slug => node.children.filter(item =>
           item.type === 'page' && item.url.replace(/\/$/, '').endsWith(`/guides/${slug}`))),
       ] });
     }
@@ -229,7 +275,7 @@ export function scopeWorkshopNavigation(tree: Root, pathname: string): Root {
       }
       return { ...node, children: node.children.filter(item => item.type === 'page') };
     }
-    if (node.name === '开发指南') {
+    if (node.name === '系统设计' && getDocumentationSection(pathname) === 'development') {
       const workshops = node.children.find((item) => item.type === 'folder' &&
         /\/course\/workshops\/?$/.test(item.index?.url ?? ''));
       if (workshops?.type === 'folder') {
@@ -239,28 +285,36 @@ export function scopeWorkshopNavigation(tree: Root, pathname: string): Root {
         const common = node.children.filter(item => item !== workshops &&
           !(item.type === 'page' && /\/course\/?$/.test(item.url)));
         const base = workshops.index?.url.replace(/\/$/, '');
-        const references = base ? ['shared-data', 'sources', 'fields/assets', 'fields/rendering', 'fields/dispatch']
-          .flatMap(slug => { const page = sourcePage(`${base}/${slug}`); return page ? [page] : []; }) : [];
-        if (active?.type === 'folder' && active.index && workshops.index) {
-          return contextualize({ ...node, children: [
-            navigationPage('返回目录', workshops.index.url.replace(/\/workshops\/?$/, '/')),
-            { ...active.index, name: '工坊概览' },
-            ...active.children.map((item) => item.type === 'page' && typeof item.name === 'string'
-              ? { ...item, name: item.name.replace(/^[^：]+：/, '') } : item),
-            navigationPage('字段参考', workshops.index.url.replace(/\/$/, '') + '/fields/' + activeSlug),
-            { type: 'folder', name: '公共章节', $id: `${node.$id}:common`, children: common },
-            { type: 'folder', name: '公共参考', $id: `${node.$id}:references`, children: references },
+        const design = node.children.find(item => item.type === 'folder' && item.name === '功能设计');
+        const product = design?.type === 'folder' ? design.children.find(item =>
+          item.type === 'folder' && item.index?.url.endsWith('/' + owner)) : undefined;
+        const legacy = common.filter(item => item !== design);
+        const references = base ? ['shared-data', 'sources'].flatMap(slug => {
+          const page = sourcePage(base + '/' + slug);
+          return page ? [page] : [];
+        }) : [];
+        const group = (name: string, children: Node[]): Folder => ({
+          type: 'folder', name, $id: node.$id + ':' + name, defaultOpen: false, children,
+        });
+        if (product?.type === 'folder' && product.index) {
+          return contextualize({ ...node, index: product.index, children: [
+            { ...product.index, name: '系统总览' }, ...product.children.filter(item =>
+              item.type !== 'page' || item.url !== product.index?.url),
+            group('开发与维护', [...(owner === 'audio-annotation' ? legacy : []), ...references]),
           ] });
         }
-        if (owner === 'core') {
-          return contextualize({ ...node, children: [...common,
-            { type: 'folder', name: '公共参考', $id: `${node.$id}:references`, children: references },
+        if (active?.type === 'folder' && active.index && base) {
+          const pages = (suffix: string) => active.children.filter(item =>
+            item.type === 'page' && item.url.endsWith('/' + suffix));
+          return contextualize({ ...node, index: active.index, children: [
+            { ...active.index, name: '系统总览' },
+            group('界面功能', pages('editing')), group('应用集成', [navigationPage('工坊 API 参考', `/docs/${pathname.split('/')[2]}/api/${owner}`)]),
+            group('数据设计', [...pages('data'), navigationPage('字段参考', base + '/fields/' + activeSlug)]),
+            group('协作与调度', pages('runtime')),
+            group('鉴权与隔离', pages('access')),
+            group('开发与维护', [...pages('architecture'), ...references]),
           ] });
         }
-        return { ...node, children: node.children.map((item) => item === workshops ? {
-          ...workshops,
-          children: workshops.children.map((child) => child.type === 'folder' && child.index ? child.index : child),
-        } : item) };
       }
     }
     return { ...node, children: node.children.map(visit) };
@@ -275,7 +329,7 @@ export function scopeWorkshopNavigation(tree: Root, pathname: string): Root {
   const slug = sharedDocumentationSourceSlugs(url.slice('/docs/'.length).split('/'));
   const page = sourcePage(`/docs/${slug?.join('/')}`);
   if (page?.type !== 'page' || !page.$ref) return scoped;
-  const sectionName = { guides: '使用指南', development: '开发指南', api: 'API 参考' }[getDocumentationSection(pathname) ?? 'guides'];
+  const sectionName = { guides: '使用指南', development: '系统设计', api: 'API 参考' }[getDocumentationSection(pathname) ?? 'guides'];
   const version = pathname.split('/')[2];
   let section: Folder | undefined;
   function findSection(nodes: Node[]) {

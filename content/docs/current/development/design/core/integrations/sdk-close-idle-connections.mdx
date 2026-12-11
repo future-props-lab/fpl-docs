@@ -1,0 +1,19 @@
+---
+title: "关闭空闲连接"
+description: "释放客户端传输层持有的空闲连接。"
+---
+
+**程序入口**　`Client.CloseIdleConnections`
+
+释放客户端传输层持有的空闲连接。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: CloseIdleConnections
+    S->>S: 释放客户端传输层持有的空闲连接
+    S-->>A: 调用完成
+```
+
+实现依据　`packages/go/core-client/client.go` · [工作区文件指纹](/course/design-source-baseline.json)

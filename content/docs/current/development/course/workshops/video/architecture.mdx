@@ -1,21 +1,19 @@
 ---
 title: 视频剪辑工坊：架构与组件
-description: 组件职责、源码入口与依赖边界。
+description: 按当前 Go 入口查看编辑、存储和公共能力。
 ---
 
-下表路径均相对 `video-editor`。每个组件只拥有自己的状态，通过明确接口协作。
+视频剪辑工坊由 `fpl-video` 装配。界面请求先经过 apphost，业务接口从会话取得账号，再访问本工坊的项目与时间线。
 
-| 组件 | 代码入口 | 职责 |
-| --- | --- | --- |
-| 前端请求 | `web/src/features/video-editor/api.ts` | 提交时间线命令和渲染请求 |
-| HTTP 入口 | `python/fpl_video/editor/transport/website/timeline.py` | 转交时间线操作 |
-| 编辑规则 | `python/fpl_video/editor/use_cases/edit_timeline.py` | 依赖 TimelineEdits、TimelineAssets 两个端口 |
-| 时间线存储 | `python/fpl_video/editor/timeline.py` | 修订检查、命令重放和原子提交 |
-| 渲染受理 | `python/fpl_video/editor/render_requests.py` | 冻结输入、登记任务与派发记录 |
+```mermaid
+flowchart TD
+    U[视频剪辑编辑器] -->|HTTP| H[apphost 会话检查]
+    H --> A[Timeline 业务接口]
+    A -->|读写项目与时间线| S[工坊业务存储]
+    S --> D[(视频剪辑业务数据库)]
+    H -->|身份核验| C[内嵌 Core]
+```
 
-更细的组件端口和既有验证入口见[组件参考](../../../video-components.mdx)。
+[一次编辑怎样保存](./editing.mdx) · [成片导出与结果](./runtime.mdx) · [数据库表](./data.mdx)
 
-<div className="document-link-list">
-<Card title="返回视频剪辑工坊" href="./index.mdx" description="时间线、预览与成片。" />
-<Card title="源码依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
-</div>
+实现依据（video-editor）　`cmd/fpl-video/main.go` · `internal/httpapi/timeline.go` · `internal/storage/timeline_writes.go`

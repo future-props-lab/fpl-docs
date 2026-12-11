@@ -1,0 +1,22 @@
+---
+title: "添加重叠片段"
+description: "返回保存后的版本。"
+---
+
+**入口**　标注编辑器 · `PUT /v1/audio-annotation/projects/{project_id}/document` · [接口参考](/docs/current/api/audio-annotation/projects/endpoint-put-v1-audio-annotation-projects-project-id-document/)
+
+向当前文档添加与现有片段时间重叠的新片段。编辑先作用于当前草稿，保存时由编辑器统一提交。
+
+```mermaid
+sequenceDiagram
+    participant U as 标注编辑器
+    participant H as 录音标注服务
+    U->>H: 添加重叠片段
+    H->>H: 向当前文档添加与现有片段时间重叠的新片段
+    H->>H: 保存时按当前文档版本提交快照
+    H-->>U: 返回保存后的版本
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　[AudioAnnotationEditorPage.tsx](https://github.com/future-props-lab/audio-annotation/blob/adee40f6d06a3b6796e6f0a9db5d95999b4f657a/web/src/features/audio-annotation/AudioAnnotationEditorPage.tsx) · [useAudioAnnotationEditorController.ts](https://github.com/future-props-lab/audio-annotation/blob/adee40f6d06a3b6796e6f0a9db5d95999b4f657a/web/src/features/audio-annotation/useAudioAnnotationEditorController.ts) · `internal/storage/documents.go` · [工作区文件指纹](/course/design-source-baseline.json)

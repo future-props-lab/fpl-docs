@@ -1,0 +1,21 @@
+---
+title: "核验应用安装"
+description: "将安装信息交给身份服务核对。"
+---
+
+**程序入口**　`Client.VerifyInstallation` · `POST /v1/identity/installation`
+
+SDK 将应用标识、账号、来源和桥接令牌提交给身份服务。该处理器由安装核验配置启用。调用方应处理目标实例未提供此入口的情况。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: VerifyInstallation
+    participant P as Core 服务能力
+    S->>P: 将安装信息交给身份服务核对
+    P-->>S: 安装核验结果
+    S-->>A: 安装核验结果
+```
+
+实现依据　`packages/go/core-client/setup.go` · [工作区文件指纹](/course/design-source-baseline.json)

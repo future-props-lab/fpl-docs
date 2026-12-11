@@ -1,0 +1,24 @@
+---
+title: "执行已审批操作"
+description: "在当前对话的授权范围内执行指定动作。"
+---
+
+**入口**　Amadeus 助手 · `POST /v1/amadeus/conversations/{conversation_id}/actions/{action_id}/execute`
+
+宿主从会话确定账号，分派到 `assistant.execute`。在当前对话的授权范围内执行指定动作。响应关联原动作编号。
+
+```mermaid
+sequenceDiagram
+    participant U as Amadeus 助手
+    participant H as 宿主与内嵌 Core
+    participant R as 助手动作执行器
+    U->>H: 执行已审批操作
+    H->>H: 宿主从会话确定当前账号
+    H->>R: 在当前对话的授权范围内执行指定动作
+    R-->>H: 操作结果
+    H-->>U: 返回结果或错误
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/assistant.go` · `packages/go/protocol/assistant_routes.go` · `internal/httpapi/assistant_turns.go` · [工作区文件指纹](/course/design-source-baseline.json)

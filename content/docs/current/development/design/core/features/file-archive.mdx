@@ -1,0 +1,22 @@
+---
+title: "导入归档"
+description: "返回导入结果。"
+---
+
+**入口**　文件库 · `POST /v1/core/file-library/archive-imports` · [接口参考](/docs/current/api/core/files/endpoint-post-v1-file-library-archive-imports/)
+
+读取导入参数和上传内容。向内嵌 Core 提交文件库导入。
+
+```mermaid
+sequenceDiagram
+    participant U as 文件库
+    participant H as 宿主与内嵌 Core
+    U->>H: 导入归档
+    H->>H: 读取导入参数和上传内容
+    H->>H: 向内嵌 Core 提交文件库导入
+    H-->>U: 返回导入结果
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/file_browser_import.go` · `internal/filebrowser/import.go` · [工作区文件指纹](/course/design-source-baseline.json)

@@ -1,0 +1,21 @@
+---
+title: "查询资源导入记录"
+description: "向资源库查询导入情况。"
+---
+
+**程序入口**　`Client.ResourceImports` · RPC `resource-library.imports`
+
+向资源库查询导入情况。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: ResourceImports
+    participant P as Core 服务能力
+    S->>P: 向资源库查询导入情况
+    P-->>S: 导入记录
+    S-->>A: 导入记录
+```
+
+实现依据　`packages/go/core-client/integration_imports.go` · [工作区文件指纹](/course/design-source-baseline.json)

@@ -1,0 +1,22 @@
+---
+title: "查询交接音频摘要"
+description: "返回 SHA256。"
+---
+
+**入口**　Galgame 工坊 · `GET /_internal/v1/galgame-annotation-audio/{galgame}/{source}/{asset}`
+
+核对来源与素材绑定。读取音频并计算校验值。
+
+```mermaid
+sequenceDiagram
+    participant U as Galgame 工坊
+    participant H as 录音标注服务
+    U->>H: 查询交接音频摘要
+    H->>H: 核对来源与素材绑定
+    H->>H: 读取音频并计算校验值
+    H-->>U: 返回 SHA256
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`internal/httpapi/galgame_source.go` · `internal/httpapi/galgame_source_test.go` · [工作区文件指纹](/course/design-source-baseline.json)

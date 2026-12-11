@@ -1,0 +1,39 @@
+---
+title: "核心表与数据归属"
+description: "从账号到私有任务存储。"
+---
+
+账号决定打开哪一份私有存储。模型连接、模型条目和默认用途保存在配置文档中。查询某个模型时先定位目录记录，再读其 JSON 内容。
+
+```mermaid
+classDiagram
+    class users
+    class auth_sessions
+    class management_api_keys
+    users "1" <-- "*" auth_sessions : user_id
+    users "1" <-- "*" management_api_keys : user_id
+    class Tenant
+    class configs
+    class tasks
+    class events
+    class resources
+    Tenant --> configs : 账号私有库
+    Tenant --> tasks
+    Tenant --> resources
+    tasks <-- events : task_id 业务关联
+```
+
+| 数据 | 定位方式 | 内容 |
+| --- | --- | --- |
+| 会话、管理密钥 | 身份库中的 user_id | 账号归属、有效期和撤销状态 |
+| 模型目录 | configs 的 catalog 键 | JSON 目录和 revision。connections 与 defaults 同事务更新 |
+| 任务 | tasks 的 id | 请求标识、状态、持久化执行数据 |
+| 事件 | events 的 task_id 和 seq | 任务进度与读取游标 |
+| 资源 | resources 的 id | 资源元数据，文件内容由资源服务管理 |
+| 文件夹层级 | configs 的 file_browser_metadata_v1 键 | 保存文件夹和条目归属。旧账号也可从 file-library.sqlite3 读取。两份来源并存时，读取会报错 |
+| 助手会话 | amadeus_conversations.id | 消息、运行和工具操作通过 conversation_id 关联会话。运行事件通过 run_id 找到所属运行 |
+| 工具和技能 | integration_tool_apis、integration_mcp_servers、integration_skills | 工具定义、MCP 服务和技能各自维护记录，技能版本存入 integration_skill_versions |
+
+从功能查看实际读写：[浏览文件库](../features/files.mdx) · [浏览助手会话](../features/assistant-conversations.mdx) · [查看工具 API](../features/tool-apis-list.mdx)。
+
+[migrations.json](https://github.com/future-props-lab/fpl-core/blob/144a04e7a569a34093a1ab87200c744e0be8dc5b/internal/identity/migrations.json) · `internal/tenants/manager.go` · `internal/taskstore/store.go` · [configs.go](https://github.com/future-props-lab/fpl-core/blob/144a04e7a569a34093a1ab87200c744e0be8dc5b/internal/taskstore/configs.go) · `internal/taskstore/file_browser.go` · [internal/assistant/source-schema.json](https://github.com/future-props-lab/fpl-core/blob/144a04e7a569a34093a1ab87200c744e0be8dc5b/internal/assistant/source-schema.json) · [internal/integrations/storage/source-schema.json](https://github.com/future-props-lab/fpl-core/blob/144a04e7a569a34093a1ab87200c744e0be8dc5b/internal/integrations/storage/source-schema.json) · [工作区文件指纹](/course/design-source-baseline.json)

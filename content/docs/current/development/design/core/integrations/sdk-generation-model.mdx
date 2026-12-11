@@ -1,0 +1,21 @@
+---
+title: "解析生成模型"
+description: "按模型选择请求读取账号目录中的规划信息。"
+---
+
+**程序入口**　`Client.GenerationModel` · RPC `model.generation-selection`
+
+按模型选择请求读取账号目录中的规划信息。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: GenerationModel
+    participant P as Core 服务能力
+    S->>P: 按模型选择请求读取账号目录中的规划信息
+    P-->>S: 模型与规划参数
+    S-->>A: 模型与规划参数
+```
+
+实现依据　`packages/go/core-client/generation_model.go` · [工作区文件指纹](/course/design-source-baseline.json)

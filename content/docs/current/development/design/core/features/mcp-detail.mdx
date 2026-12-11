@@ -1,0 +1,22 @@
+---
+title: "查看MCP 服务详情"
+description: "返回公开详情。"
+---
+
+**入口**　集成中心 · `GET /v1/core/integrations/mcp/{id}` · [接口参考](/docs/current/api/core/integrations/endpoint-get-v1-integrations-mcp-integration-id/)
+
+提交配置 ID 并验证浏览器会话。读取指定集成记录。
+
+```mermaid
+sequenceDiagram
+    participant U as 集成中心
+    participant H as 宿主与内嵌 Core
+    U->>H: 查看MCP 服务详情
+    H->>H: 提交配置 ID 并验证浏览器会话
+    H->>H: 读取指定集成记录
+    H-->>U: 返回公开详情
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/integration_configuration.go` · [工作区文件指纹](/course/design-source-baseline.json)

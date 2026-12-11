@@ -1,0 +1,22 @@
+---
+title: "查看编程智能体"
+description: "返回连接目录。"
+---
+
+**入口**　智能体设置 · `GET /v1/core/code-agents` · [接口参考](/docs/current/api/core/agents/endpoint-get-v1-code-agents/)
+
+检查原应用浏览器会话。读取可用 CLI 连接。
+
+```mermaid
+sequenceDiagram
+    participant U as 智能体设置
+    participant H as 宿主与内嵌 Core
+    U->>H: 查看编程智能体
+    H->>H: 检查原应用浏览器会话
+    H->>H: 读取可用 CLI 连接
+    H-->>U: 返回连接目录
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/code_agents.go` · [工作区文件指纹](/course/design-source-baseline.json)

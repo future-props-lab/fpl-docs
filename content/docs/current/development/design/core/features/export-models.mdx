@@ -1,0 +1,22 @@
+---
+title: "导出模型配置"
+description: "返回配置文档。"
+---
+
+**入口**　模型管理 · `GET /v1/core/model-config/export`
+
+验证当前应用会话。根据当前目录生成可导出文档。
+
+```mermaid
+sequenceDiagram
+    participant U as 模型管理
+    participant H as 宿主与内嵌 Core
+    U->>H: 导出模型配置
+    H->>H: 验证当前应用会话
+    H->>H: 根据当前目录生成可导出文档
+    H-->>U: 返回配置文档
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/model_config.go` · `internal/catalog/exchange.go` · [工作区文件指纹](/course/design-source-baseline.json)

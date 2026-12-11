@@ -1,7 +1,11 @@
 ---
 title: "POST /v1/thought-workshop/notes/{note_id}/external-sync/tasks"
-description: "思绪工坊 · 外部同步与核对"
+description: "思绪工坊 · 外部同步与核对 · 当前返回 503"
 full: true
 ---
 
-<OpenApiOperation owner="thought-workshop" id="endpoint-post-v1-thought-workshop-notes-note-id-external-sync-tasks" />
+鉴权通过后返回 503 external_sync_unavailable，当前版本未接通外部同步。
+
+实现依据　`internal/httpapi/unavailable.go`，第 24 行。
+
+[查看本产品的接口目录](/docs/current/api/thought-workshop/)

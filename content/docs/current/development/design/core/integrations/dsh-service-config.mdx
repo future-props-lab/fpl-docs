@@ -1,0 +1,22 @@
+---
+title: "读取本地服务配置"
+description: "返回本地服务配置。"
+---
+
+**入口**　DSH 插件 · `localServiceConfiguration`
+
+校验工坊服务标识。定位运行数据目录与插件凭据文件路径。
+
+```mermaid
+sequenceDiagram
+    participant P as 工坊插件
+    participant D as DSH 运行库
+    P->>D: localServiceConfiguration
+    D->>D: 校验工坊服务标识
+    D->>D: 定位运行数据目录与插件凭据文件路径
+    D-->>P: 返回本地服务配置
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`src/index.ts` · [工作区文件指纹](/course/design-source-baseline.json)

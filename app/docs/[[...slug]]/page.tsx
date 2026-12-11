@@ -7,13 +7,15 @@ import defaultMdxComponents, { createRelativeLink } from 'fumadocs-ui/mdx';
 import { DocumentCard } from '@/components/document-card';
 import type { ComponentProps } from 'react';
 import { DocumentRedirect } from '@/components/document-redirect';
-import { apiScopes, contextualApiHref, contextualDocumentationHref, sharedDocumentationSourceSlugs, scopedDocumentationHref } from '@/lib/navigation';
+import { apiScopes, contextualApiHref, contextualDocumentationHref, sharedDocumentationSourceSlugs, legacyScopeRedirect } from '@/lib/navigation';
 import { getReference } from '@/lib/api/reference';
 import { BookOpen, Code2 } from 'lucide-react';
 const legacyApiRoot = (slug?: string[]) => slug?.length === 2 && slug[0] === 'current' && slug[1] === 'api';
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const { slug } = await props.params;
   if (legacyApiRoot(slug)) return <DocumentRedirect href="/docs/current/api/core/" />;
+  const redirect = legacyScopeRedirect(slug);
+  if (redirect) return <DocumentRedirect href={redirect} />;
   const page = source.getPage(sharedDocumentationSourceSlugs(slug));
   if (!page) notFound();
   const MDX = page.data.body;
@@ -29,7 +31,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
         <div className={isOperation ? 'api-document-actions' : undefined}>
           {operation && <>
             <a href={contextualApiHref(`/docs/${slug![0]}/api/conventions/`, pathname)}><BookOpen aria-hidden="true" />调用约定</a>
-            <a href={operation.source} target="_blank" rel="noreferrer noopener" title={`源码版本 ${reference!.revision}`}><Code2 aria-hidden="true" />查看源码</a>
+            {operation.source && <a href={operation.source} target="_blank" rel="noreferrer noopener" title={`源码版本 ${reference!.revision}`}><Code2 aria-hidden="true" />查看源码</a>}
           </>}
           <MarkdownCopyButton className="document-copy" markdownUrl={`/llms.mdx${page.url}.md`} />
         </div>
@@ -50,14 +52,16 @@ export function generateStaticParams() {
       .map(([owner]) => ({ slug: [slug[0], 'api', owner, 'conventions'] })));
   const scoped = pages.filter(({ slug }) => ['guides', 'workshops', 'development'].includes(slug?.[1] ?? ''))
     .flatMap(({ slug }) => apiScopes.map(([owner]) => ({
-      slug: scopedDocumentationHref(`/docs/${slug.join('/')}`, owner).slice('/docs/'.length).split('/'),
+      slug: [slug[0], slug[1] === 'workshops' ? 'guides' : slug[1], owner,
+        ...(slug[1] === 'workshops' ? slug.slice(1) : slug.length > 2 ? slug.slice(2) : ['overview'])],
     })));
   return [...pages, ...shared, ...scoped, { slug: ['current', 'api'] }];
 }
 export async function generateMetadata(props: PageProps<'/docs/[[...slug]]'>): Promise<Metadata> {
   const { slug } = await props.params;
   if (legacyApiRoot(slug)) return { title: 'FPL Core API' };
-  const page = source.getPage(sharedDocumentationSourceSlugs(slug));
+  const target = legacyScopeRedirect(slug);
+  const page = source.getPage(sharedDocumentationSourceSlugs(target ? target.slice(6).split('/').filter(Boolean) : slug));
   if (!page) notFound();
   return { title: page.data.title, description: page.data.description };
 }

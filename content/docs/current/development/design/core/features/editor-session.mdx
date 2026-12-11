@@ -1,0 +1,22 @@
+---
+title: "维护编辑会话"
+description: "返回会话状态。"
+---
+
+**入口**　编辑器 · `POST /v1/app/editor-session`
+
+确认浏览器账号和会话标识。维护编辑器会话，关闭时清理相关状态。
+
+```mermaid
+sequenceDiagram
+    participant U as 编辑器
+    participant H as 宿主与内嵌 Core
+    U->>H: 维护编辑会话
+    H->>H: 确认浏览器账号和会话标识
+    H->>H: 维护编辑器会话，关闭时清理相关状态
+    H-->>U: 返回会话状态
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/editors.go` · [工作区文件指纹](/course/design-source-baseline.json)

@@ -1,0 +1,22 @@
+---
+title: "导入标注项目"
+description: "返回导入的项目。"
+---
+
+**入口**　项目导入 · `POST /v1/audio-annotation/imports` · [接口参考](/docs/current/api/audio-annotation/projects/endpoint-post-v1-audio-annotation-imports/)
+
+读取导入内容和音频素材。根据音频时长校验内容并创建项目。
+
+```mermaid
+sequenceDiagram
+    participant U as 项目导入
+    participant H as 录音标注服务
+    U->>H: 导入标注项目
+    H->>H: 读取导入内容和音频素材
+    H->>H: 根据音频时长校验内容并创建项目
+    H-->>U: 返回导入的项目
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`internal/httpapi/project_writes.go` · [工作区文件指纹](/course/design-source-baseline.json)

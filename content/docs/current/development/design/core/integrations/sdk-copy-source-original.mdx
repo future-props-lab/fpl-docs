@@ -1,0 +1,21 @@
+---
+title: "复制迁入原件"
+description: "按已核验的原件信息读取内容并写入目标。"
+---
+
+**程序入口**　`Client.CopySourceOriginal`
+
+按已核验的原件信息读取内容并写入目标。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: CopySourceOriginal
+    participant P as Core 服务能力
+    S->>P: 按已核验的原件信息读取内容并写入目标
+    P-->>S: 复制结果
+    S-->>A: 复制结果
+```
+
+实现依据　`packages/go/core-client/source_original.go` · [工作区文件指纹](/course/design-source-baseline.json)

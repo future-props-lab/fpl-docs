@@ -1,0 +1,22 @@
+---
+title: "查看当前账号"
+description: "返回账号信息和权限。"
+---
+
+**入口**　账号菜单 · `GET /v1/core/identity/me` · [接口参考](/docs/current/api/core/identity/endpoint-get-v1-identity-me/)
+
+验证工坊会话。从账号角色计算权限项。
+
+```mermaid
+sequenceDiagram
+    participant U as 账号菜单
+    participant H as 宿主与内嵌 Core
+    U->>H: 查看当前账号
+    H->>H: 验证工坊会话
+    H->>H: 从账号角色计算权限项
+    H-->>U: 返回账号信息和权限
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/core_ui.go` · `packages/go/apphost/host.go` · [工作区文件指纹](/course/design-source-baseline.json)

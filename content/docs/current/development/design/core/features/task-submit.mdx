@@ -1,0 +1,22 @@
+---
+title: "提交模型任务"
+description: "返回已受理任务。"
+---
+
+**入口**　任务面板或应用客户端 · `POST /v1/core/tasks` · [接口参考](/docs/current/api/core/tasks/endpoint-post-v1-tasks/)
+
+用当前应用 ID 固定调用来源。保存输入与执行配置并安排执行。
+
+```mermaid
+sequenceDiagram
+    participant U as 任务面板或应用客户端
+    participant H as 宿主与内嵌 Core
+    U->>H: 提交模型任务
+    H->>H: 用当前应用 ID 固定调用来源
+    H->>H: 保存输入与执行配置并安排执行
+    H-->>U: 返回已受理任务
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/core_tasks.go` · `internal/httpapi/tasks.go` · `internal/execution/broker.go` · [工作区文件指纹](/course/design-source-baseline.json)

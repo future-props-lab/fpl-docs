@@ -1,0 +1,12 @@
+{
+  "title": "Core系统设计",
+  "pages": [
+    "index",
+    "features",
+    "integrations",
+    "data",
+    "collaboration",
+    "access"
+  ],
+  "defaultOpen": false
+}

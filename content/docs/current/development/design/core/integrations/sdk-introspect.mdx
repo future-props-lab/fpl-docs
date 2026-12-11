@@ -1,0 +1,21 @@
+---
+title: "核验用户会话"
+description: "以应用标识和会话令牌向身份服务查询。"
+---
+
+**程序入口**　`Client.Introspect` · `POST /v1/identity/introspect`
+
+以应用标识和会话令牌向身份服务查询。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: Introspect
+    participant P as Core 服务能力
+    S->>P: 以应用标识和会话令牌向身份服务查询
+    P-->>S: 当前会话与账号
+    S-->>A: 当前会话与账号
+```
+
+实现依据　`packages/go/core-client/client.go` · [工作区文件指纹](/course/design-source-baseline.json)

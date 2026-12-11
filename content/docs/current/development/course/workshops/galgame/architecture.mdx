@@ -1,22 +1,19 @@
 ---
 title: Galgame 工坊：架构与组件
-description: 组件职责、源码入口与依赖边界。
+description: 按当前 Go 入口查看编辑、存储和公共能力。
 ---
 
-下表路径均相对 `galgame-workshop`。每个组件只拥有自己的状态，通过明确接口协作。
+Galgame工坊由 `fpl-galgame` 装配。界面请求先经过 apphost，业务接口从会话取得账号，再访问本工坊的剧情与分支。
 
-| 组件 | 代码入口 | 职责 |
-| --- | --- | --- |
-| 项目读取 | `python/fpl_galgame/business/projects.py` | 项目、当前剧情与快照读取 |
-| 剧情写入 | `python/fpl_galgame/business/story_writes.py` | 版本、变换、素材引用与提交 |
-| 操作规则 | `python/fpl_galgame/business/story/operation_values.py` | 变换剧情文档 |
-| 标注导入 | `python/fpl_galgame/business/annotation/annotation_runner.py` | 读取授权原音频、裁切并发布素材 |
-| 视频导出 | `python/fpl_galgame/business/exports/export_runner.py` | 跟踪渲染并登记成片 |
-| 剪辑交接 | `python/fpl_galgame/business/handoffs/handoff_runner.py` | 取得剪辑工坊接收回执 |
+```mermaid
+flowchart TD
+    U[Galgame编辑器] -->|HTTP| H[apphost 会话检查]
+    H --> A[Projects 业务接口]
+    A -->|读写剧情与分支| S[工坊业务存储]
+    S --> D[(Galgame业务数据库)]
+    H -->|身份核验| C[内嵌 Core]
+```
 
-更细的组件端口和既有验证入口见[组件参考](../../../galgame-components.mdx)。
+[一次编辑怎样保存](./editing.mdx) · [标注导入与视频导出](./runtime.mdx) · [数据库表](./data.mdx)
 
-<div className="document-link-list">
-<Card title="返回Galgame 工坊" href="./index.mdx" description="剧情、角色、分支与快照。" />
-<Card title="源码依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
-</div>
+实现依据（galgame-workshop）　`cmd/fpl-galgame/main.go` · `internal/httpapi/projects.go` · `internal/storage/writes.go`

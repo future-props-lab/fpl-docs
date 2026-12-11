@@ -1,0 +1,21 @@
+---
+title: "核对任务账号权限"
+description: "提交账号归属和权限名称。"
+---
+
+**程序入口**　`Client.Allowed` · `POST /v1/identity/task-account`
+
+提交账号归属和权限名称。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: Allowed
+    participant P as Core 服务能力
+    S->>P: 提交账号归属和权限名称
+    P-->>S: 是否允许
+    S-->>A: 是否允许
+```
+
+实现依据　`packages/go/core-client/client.go` · [工作区文件指纹](/course/design-source-baseline.json)

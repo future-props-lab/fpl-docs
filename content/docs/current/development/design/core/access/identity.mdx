@@ -1,0 +1,27 @@
+---
+title: "请求身份与数据归属"
+description: 宿主怎样从请求得到账号、会话与授权范围。
+---
+
+宿主收到受保护请求后，有 Authorization 请求头时进入插件认证。浏览器请求使用本工坊的会话 Cookie。宿主向进程内 Core 核验有效期、账号状态和角色，浏览器写入还要通过同源和 CSRF 检查。
+
+```mermaid
+sequenceDiagram
+    participant U as 工坊浏览器
+    participant H as apphost
+    participant C as 内嵌 Core
+    participant B as 业务处理器
+    U->>H: 请求和本应用的会话 Cookie
+    H->>C: Introspect 核验会话
+    C-->>H: 账号、角色与到期时间
+    opt 写入请求
+    H->>H: 比较 Origin 和 X-CSRF-Token
+    end
+    H->>H: 解析并核验 OwnerID 的归属映射
+    H->>B: 注入 Principal
+    B-->>U: 结果或错误
+```
+
+`OwnerID` 通常是当前账号 ID；显式迁入的账号别名还须通过归属映射核验。各工坊再按操作检查业务权限。
+
+实现依据（fpl-core）　`packages/go/apphost/host.go` · `packages/go/apphost/plugin.go` · `packages/go/embedded/provider.go`

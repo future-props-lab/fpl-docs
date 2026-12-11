@@ -3,7 +3,7 @@ import { searchPath } from 'fumadocs-core/breadcrumb';
 import { getLayoutTabs, isLayoutTabActive } from 'fumadocs-ui/layouts/shared';
 import { apiScopes, getApiScope, contextualApiHref, sharedApiSourceSlugs, scopeWorkshopNavigation,
   documentationScopes, documentationScopeHref, getDocumentationScope, contextualGuideHref,
-  sharedGuideSourceSlugs, sharedGuidePages, sharedDocumentationSourceSlugs,
+  sharedGuideSourceSlugs, sharedGuidePages, sharedDocumentationSourceSlugs, legacyScopeRedirect,
   scopedDocumentationHref, getDocumentationSection, contextualDocumentationHref } from '../lib/navigation.ts';
 import { loadNavigationSource } from './navigation-source.mjs';
 
@@ -22,7 +22,7 @@ function inspect(url) {
   const path = searchPath(scoped.children, url);
   assert.ok(path, `Page missing from scoped navigation: ${url}`);
   const roots = path.filter(node => node.type === 'folder' && node.root);
-  const section = /\/api(?:\/|$)/.test(url) ? 'API 参考' : /\/development(?:\/|$)/.test(url) ? '开发指南' :
+  const section = /\/api(?:\/|$)/.test(url) ? 'API 参考' : /\/development(?:\/|$)/.test(url) ? '系统设计' :
     /\/(guides|workshops)(?:\/|$)/.test(url) ? '使用指南' : undefined;
   if (section) {
     assert.equal(roots.at(-1)?.name, section, `Wrong section: ${url}`);
@@ -70,6 +70,11 @@ for (const [owner] of documentationScopes) {
     inspect(url + '/');
     const sidebar = searchPath(scopeWorkshopNavigation(tree, url).children, url)
       .filter(node => node.type === 'folder' && node.root).at(-1);
+    if (section === 'development') {
+      assert.deepEqual(sidebar.children.map(item => item.name),
+        ['系统总览', '界面功能', '应用集成', '数据设计', '协作与调度', '鉴权与隔离', '开发与维护'],
+        `Missing system design directory for ${owner}`);
+    }
     const links = [];
     function collect(nodes) {
       for (const node of nodes) {
@@ -126,14 +131,61 @@ for (const [owner] of documentationScopes) for (const section of ['guides', 'dev
   const baseline = JSON.stringify(directory(entry));
   for (const page of scopedSourcePages.filter(page => getDocumentationSection(page.url) === section)) {
     const url = contextualDocumentationHref(page.url, entry);
-    assert.equal(getDocumentationScope(url), owner, `Article changes selected scope: ${url}`);
-    assert.equal(JSON.stringify(directory(url)), baseline, `Article rearranges directory: ${url}`);
+    const actual = getDocumentationScope(url);
+    const expected = actual === owner ? baseline : JSON.stringify(directory(documentationScopeHref(url, section, actual)));
+    assert.equal(JSON.stringify(directory(url)), expected, `Article rearranges destination directory: ${url}`);
     const canonical = `/docs/${sharedDocumentationSourceSlugs(url.slice('/docs/'.length).split('/')).join('/')}`;
     assert.equal(canonical, page.url, `Wrong source for scoped article: ${url}`);
     assert.equal(scopedDocumentationHref(url, owner), url, `Scoped article is not idempotent: ${url}`);
     inspect(url);
   }
 }
+// Verify the target source as well as the scope prefix. The original bug passed URL-only checks.
+const chapters = { 'visual-workshop': 'visual', 'thought-workshop': 'thought', 'video-editor': 'video',
+  'presentation-workshop': 'presentation', 'galgame-workshop': 'galgame', 'audio-annotation': 'annotation' };
+const sourceUrls = new Set(source.getPages().map(page => page.url));
+for (const [owner] of documentationScopes) {
+  const entry = documentationScopeHref('/docs/current/development/', 'development', owner);
+  const section = searchPath(scopeWorkshopNavigation(tree, entry).children, entry)
+    .filter(node => node.type === 'folder' && node.root).at(-1);
+  const actualSources = [];
+  function collectSources(nodes) {
+    for (const node of nodes) {
+      if (node.type === 'folder') collectSources([...(node.index ? [node.index] : []), ...node.children]);
+      if (node.type !== 'page') continue;
+      const canonical = sharedDocumentationSourceSlugs(node.url.slice(6).split('/')).join('/');
+      actualSources.push(canonical);
+      assert.ok(sourceUrls.has('/docs/' + canonical), `Missing sidebar document: ${canonical}`);
+      if (canonical.includes('/course/') && !canonical.includes('/course/workshops/')) {
+        assert.equal(owner, 'audio-annotation', `Annotation course in ${owner}: ${canonical}`);
+      }
+      for (const [other, chapter] of Object.entries(chapters)) {
+        if (canonical.includes('/workshops/' + chapter + '/') || canonical.endsWith('/fields/' + chapter)) assert.equal(owner, other);
+      }
+    }
+  }
+  collectSources(section.children);
+  if (owner !== 'core' && owner !== 'audio-annotation') {
+    assert.ok(actualSources.includes('current/development/course/workshops/' + chapters[owner] + '/architecture'));
+    assert.equal(legacyScopeRedirect(['current','development',owner,'course','architecture']),
+      '/docs/current/development/' + owner + '/course/workshops/' + chapters[owner] + '/architecture/');
+  }
+  for (const [other, chapter] of Object.entries(chapters)) {
+    const url = contextualDocumentationHref('/docs/current/development/course/workshops/' + chapter + '/architecture', entry);
+    assert.equal(getDocumentationScope(url), other);
+    assert.equal(getDocumentationScope('/docs/current/workshops/' + other), other);
+  }
+  for (const page of scopedSourcePages) {
+    const [, , version, original, ...tail] = page.url.split('/');
+    const alias = [version, original === 'workshops' ? 'guides' : original, owner,
+      ...(original === 'workshops' ? [original, ...tail] : tail.length ? tail : ['overview'])];
+    const corrected = legacyScopeRedirect(alias);
+    if (!corrected) continue;
+    const target = corrected.slice(6).split('/').filter(Boolean);
+    assert.equal(legacyScopeRedirect(target), undefined, 'Redirect loop: ' + corrected);
+    assert.ok(sourceUrls.has('/docs/' + sharedDocumentationSourceSlugs(target).join('/')), 'Broken legacy alias: ' + alias.join('/'));
+  }
+}
 assert.deepEqual(sharedGuideSourceSlugs(['current', 'guides', 'unknown', 'faq']), ['current', 'guides', 'unknown', 'faq']);
 assert.equal(JSON.stringify(tree), original, 'Navigation mutated the source tree');
-console.log(`通过：${source.getPages().length} 个真实文档页、${aliases.length} 个 API 共享入口、${guideAliases.length} 个指南范围入口、49 组 API 切换、14 个指南选择入口；使用／开发指南全部文章的目录保持稳定，共 ${checks} 次导航检查。`);
+console.log(`通过：${source.getPages().length} 个真实文档页、${aliases.length} 个 API 共享入口、${guideAliases.length} 个指南范围入口、49 组 API 切换、14 个指南选择入口；使用／系统设计全部文章的目录保持稳定，共 ${checks} 次导航检查。`);

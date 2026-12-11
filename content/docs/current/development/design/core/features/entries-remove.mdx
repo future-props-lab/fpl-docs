@@ -1,0 +1,22 @@
+---
+title: "删除文件条目"
+description: "返回文件库操作结果。"
+---
+
+**入口**　文件管理 · `DELETE /v1/core/file-library/entries/{id}` · [接口参考](/docs/current/api/core/files/endpoint-delete-v1-file-library-entries-identity/)
+
+核验会话并解析文件操作。提交 entries 的 remove 变更。
+
+```mermaid
+sequenceDiagram
+    participant U as 文件管理
+    participant H as 宿主与内嵌 Core
+    U->>H: 删除文件条目
+    H->>H: 核验会话并解析文件操作
+    H->>H: 提交 entries 的 remove 变更
+    H-->>U: 返回文件库操作结果
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/file_browser_write.go` · `internal/filebrowserhttp/routes.go` · `internal/filebrowser/change.go` · [工作区文件指纹](/course/design-source-baseline.json)

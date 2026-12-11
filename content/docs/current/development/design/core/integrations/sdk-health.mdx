@@ -1,0 +1,21 @@
+---
+title: "检查 Core 是否就绪"
+description: "读取就绪回执并检查服务名、运行时和实例。"
+---
+
+**程序入口**　`Client.Health` · `GET /ready`
+
+读取就绪回执并检查服务名、运行时和实例。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: Health
+    participant P as Core 服务能力
+    S->>P: 读取就绪回执并检查服务名、运行时和实例
+    P-->>S: 健康状态或错误
+    S-->>A: 健康状态或错误
+```
+
+实现依据　`packages/go/core-client/health.go` · [工作区文件指纹](/course/design-source-baseline.json)

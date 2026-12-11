@@ -1,7 +1,11 @@
 ---
 title: "POST /v1/bridges"
-description: "FPL Core · 连接与交接"
+description: "FPL Core · 连接与交接 · 进程内调用"
 full: true
 ---
 
-<OpenApiOperation owner="core" id="endpoint-post-v1-bridges" />
+此操作由内嵌 Core 的进程内处理器接收。工坊客户端通过 Go SDK 调用。
+
+实现依据　`internal/httpapi/bridges.go`，第 45 行。
+
+[查看本产品的接口目录](/docs/current/api/core/)

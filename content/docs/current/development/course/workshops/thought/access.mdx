@@ -1,0 +1,8 @@
+---
+title: 思绪工坊：鉴权与隔离
+description: 从笔记读写查看账号归属如何进入业务处理。
+---
+
+读取笔记时把会话中的 OwnerID 和笔记 ID 一起传给存储。保存正文或提交批量编辑时，同样传入账号归属，并记录本次编辑者。
+
+实现依据为 `thought-workshop/internal/httpapi/notes.go`。[查看本工坊接口](../../../../api/thought-workshop/index.mdx)

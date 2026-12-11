@@ -1,0 +1,22 @@
+---
+title: "取消集成任务"
+description: "返回取消结果。"
+---
+
+**入口**　集成中心 · `POST /v1/core/integrations/tasks/{id}/cancel`
+
+定位原集成任务。提交取消请求。
+
+```mermaid
+sequenceDiagram
+    participant U as 集成中心
+    participant H as 宿主与内嵌 Core
+    U->>H: 取消集成任务
+    H->>H: 定位原集成任务
+    H->>H: 提交取消请求
+    H-->>U: 返回取消结果
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/integration_execution.go` · [工作区文件指纹](/course/design-source-baseline.json)

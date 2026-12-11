@@ -1,0 +1,24 @@
+---
+title: "添加会话消息"
+description: "把消息加入指定对话。"
+---
+
+**入口**　Amadeus 助手 · `POST /v1/amadeus/conversations/{conversation_id}/messages`
+
+宿主从会话确定账号，分派到 `assistant.message`。把消息加入指定对话。附带引用时逐项校验引用信息。
+
+```mermaid
+sequenceDiagram
+    participant U as Amadeus 助手
+    participant H as 宿主与内嵌 Core
+    participant R as 账号助手记录
+    U->>H: 添加会话消息
+    H->>H: 宿主从会话确定当前账号
+    H->>R: 把消息加入指定对话
+    R-->>H: 操作结果
+    H-->>U: 返回结果或错误
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/assistant.go` · `packages/go/protocol/assistant_routes.go` · `internal/assistant/dispatch.go` · [工作区文件指纹](/course/design-source-baseline.json)

@@ -1,0 +1,22 @@
+---
+title: "停止托管工坊"
+description: "返回服务配置清单。"
+---
+
+**入口**　DSH 插件 · `setup.stop`
+
+核对工坊 ID 与托管设置。调用运行管理器停止服务。
+
+```mermaid
+sequenceDiagram
+    participant P as 工坊插件
+    participant D as DSH 运行库
+    P->>D: setup.stop
+    D->>D: 核对工坊 ID 与托管设置
+    D->>D: 调用运行管理器停止服务
+    D-->>P: 返回服务配置清单
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`src/index.ts` · [工作区文件指纹](/course/design-source-baseline.json)

@@ -3,7 +3,7 @@
   "POST /v1/session": "使用启动票据建立 Core 会话。",
   "GET /v1/state": "读取 Core 运行状态。",
   "GET /v1/applications": "列出可用应用及其目录信息。",
-  "POST /v1/rpc": "按方法名和参数调用 Core RPC。",
+  "POST /v1/rpc": "宿主仅开放文件分段上传的开始、追加、查询、完成与中止操作。",
   "GET /v1/file-library": "分页浏览文件库中的文件。",
   "GET /v1/file-library/folders": "列出文件库文件夹。",
   "POST /v1/file-library/folders": "创建文件库文件夹。",

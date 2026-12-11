@@ -1,0 +1,22 @@
+---
+title: "读取任务事件"
+description: "返回任务事件列表。"
+---
+
+**入口**　任务面板或应用客户端 · `GET /v1/core/tasks/{id}/events` · [接口参考](/docs/current/api/core/tasks/endpoint-get-v1-tasks-identity-events/)
+
+检查事件游标与任务可见性。从游标后查询事件。
+
+```mermaid
+sequenceDiagram
+    participant U as 任务面板或应用客户端
+    participant H as 宿主与内嵌 Core
+    U->>H: 读取任务事件
+    H->>H: 检查事件游标与任务可见性
+    H->>H: 从游标后查询事件
+    H-->>U: 返回任务事件列表
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/core_tasks.go` · `internal/httpapi/tasks.go` · [工作区文件指纹](/course/design-source-baseline.json)

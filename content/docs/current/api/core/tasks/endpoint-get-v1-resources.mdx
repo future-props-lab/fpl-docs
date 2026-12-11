@@ -1,7 +1,11 @@
 ---
 title: "GET /v1/resources"
-description: "FPL Core · 任务与资源"
+description: "FPL Core · 任务与资源 · 进程内调用"
 full: true
 ---
 
-<OpenApiOperation owner="core" id="endpoint-get-v1-resources" />
+此操作由内嵌 Core 的进程内处理器接收。工坊客户端通过 Go SDK 调用。
+
+实现依据　`internal/httpapi/resources.go`，第 14 行。
+
+[查看本产品的接口目录](/docs/current/api/core/)

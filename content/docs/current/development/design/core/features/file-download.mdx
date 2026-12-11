@@ -1,0 +1,22 @@
+---
+title: "打开文件内容"
+description: "返回文件数据。"
+---
+
+**入口**　文件与资源 · `GET /v1/core/file-library/entries/{id}/content` · [接口参考](/docs/current/api/core/files/endpoint-get-v1-file-library-entries-identity-content/)
+
+解析文件标识。读取指定条目的内容。
+
+```mermaid
+sequenceDiagram
+    participant U as 文件与资源
+    participant H as 宿主与内嵌 Core
+    U->>H: 打开文件内容
+    H->>H: 解析文件标识
+    H->>H: 读取指定条目的内容
+    H-->>U: 返回文件数据
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/file_browser_content.go` · [工作区文件指纹](/course/design-source-baseline.json)

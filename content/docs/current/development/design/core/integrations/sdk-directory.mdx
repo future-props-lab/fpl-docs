@@ -1,0 +1,21 @@
+---
+title: "查询账号目录"
+description: "按账号归属和指定 ID 或用户名查找目录项。"
+---
+
+**程序入口**　`Client.Directory` · `POST /v1/identity/directory`
+
+按账号归属和指定 ID 或用户名查找目录项。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: Directory
+    participant P as Core 服务能力
+    S->>P: 按账号归属和指定 ID 或用户名查找目录项
+    P-->>S: 匹配的目录记录
+    S-->>A: 匹配的目录记录
+```
+
+实现依据　`packages/go/core-client/client.go` · [工作区文件指纹](/course/design-source-baseline.json)

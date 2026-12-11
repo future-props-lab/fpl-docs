@@ -1,0 +1,22 @@
+---
+title: "下载 Skill 归档"
+description: "返回 ZIP 文件。"
+---
+
+**入口**　集成中心 · `GET /v1/core/integrations/skills/{id}/versions/{version}/content` · [接口参考](/docs/current/api/core/integrations/endpoint-get-v1-integrations-skills-skill-id-versions-version-content/)
+
+核验原应用浏览器会话。检查 ZIP 长度和摘要后再核验版本权限。
+
+```mermaid
+sequenceDiagram
+    participant U as 集成中心
+    participant H as 宿主与内嵌 Core
+    U->>H: 下载 Skill 归档
+    H->>H: 核验原应用浏览器会话
+    H->>H: 检查 ZIP 长度和摘要后再核验版本权限
+    H-->>U: 返回 ZIP 文件
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/skill_archive.go` · [工作区文件指纹](/course/design-source-baseline.json)

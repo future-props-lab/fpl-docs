@@ -8,7 +8,7 @@ import { ArrowRight, BookOpen, Code2, Braces, Workflow } from 'lucide-react';
 
 const entries = [
   { title: '使用指南', description: '选择应用，完成具体任务，再组织项目流程。', href: '/docs/current/guides/', icon: BookOpen, links: [['快速开始', '/docs/current/guides/quick-start/'], ['产品指南', '/docs/current/workshops/'], ['项目工作流', '/docs/current/guides/workflows/']] },
-  { title: '开发指南', description: '从源码、组件接口到运行链路，参与应用开发。', href: '/docs/current/development/course/introduction/', icon: Code2, links: [['FPL 开发教程', '/docs/current/development/course/introduction/'], ['架构地图', '/docs/current/development/architecture/'], ['工坊组件', '/docs/current/development/application-components/']] },
+  { title: '系统设计', description: '从功能入口查接口、数据存储、权限与协作规则。', href: '/docs/current/development/core/design/core/', icon: Code2, links: [['Core 系统总览', '/docs/current/development/core/design/core/'], ['架构地图', '/docs/current/development/architecture/'], ['工坊组件', '/docs/current/development/application-components/']] },
   { title: 'API 参考', description: '查阅请求、响应、修订规则与正式契约。', href: '/docs/current/api/core/', icon: Braces, links: [['调用约定', '/docs/current/api/conventions/'], ['工坊 API', '/docs/current/api/applications/'], ['Core API', '/docs/current/api/core/']] },
 ];
 const products = [
@@ -32,7 +32,7 @@ export default function Home() {
           <h1>从一个想法，到一整套工作流程。</h1>
           <p className="welcome-description">使用六个独立工坊，理解公共 Core，把应用、素材与项目工作连接起来。</p>
         </div>
-        <div className="welcome-actions"><Link className="welcome-primary" href="/docs/current/guides/quick-start/">开始使用 <ArrowRight size={17} /></Link><Link className="welcome-secondary" href="/docs/current/development/course/introduction/">学习架构 <Code2 size={17} /></Link></div>
+        <div className="welcome-actions"><Link className="welcome-primary" href="/docs/current/guides/quick-start/">开始使用 <ArrowRight size={17} /></Link><Link className="welcome-secondary" href="/docs/current/development/core/design/core/">学习架构 <Code2 size={17} /></Link></div>
       </header>
       <div className="entry-grid">{entries.map(({ title, description, href, icon: Icon, links }) => <section key={href} className="entry">
         <Icon size={23} aria-hidden="true" /><h2><Link href={href}>{title}</Link></h2><p>{description}</p>

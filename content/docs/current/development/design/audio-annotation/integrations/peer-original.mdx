@@ -1,0 +1,22 @@
+---
+title: "读取交接音频原件"
+description: "返回原始音频。"
+---
+
+**入口**　Galgame 工坊 · `GET /_internal/v1/galgame-annotation-audio/{galgame}/{source}/{asset}/original/{sha}`
+
+核对素材、来源和预期摘要。重新核验访问权限后发送音频。
+
+```mermaid
+sequenceDiagram
+    participant U as Galgame 工坊
+    participant H as 录音标注服务
+    U->>H: 读取交接音频原件
+    H->>H: 核对素材、来源和预期摘要
+    H->>H: 重新核验访问权限后发送音频
+    H-->>U: 返回原始音频
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`internal/httpapi/galgame_source.go` · `internal/httpapi/galgame_source_test.go` · [工作区文件指纹](/course/design-source-baseline.json)

@@ -3,25 +3,9 @@ title: 演示工坊 API
 description: 演示工坊的业务路由、请求参数、响应字段与调用顺序。
 ---
 
-业务前缀：`/v1/presentation-workshop`。本页包含 **26 项操作**，对应[源码基线](/docs/current/development/architecture/#源码基线)中的 `2de3cf8270fd`。先阅读[鉴权、修订与错误约定](/docs/current/api/conventions/)，再按下面的业务能力查阅接口。
+此目录按工坊 Go 宿主的路由注册和提供方契约对照。 当前有 26 项操作同时匹配路由与参数契约。各页列出实际处理代码。
 
-## 调用顺序与状态
-
-项目文档保留可编辑的页面、元素、母版与章节。编辑命令按 `expected_revision` 检查快照，`request_id` 关联批次回执。
-
-- 模板：读取模板库 → preview → apply。应用时重新校验文档版本与模板绑定。
-- 导入：先读取 preview 中的问题，再导入项目；跨项目素材需要重新映射，不能复制源项目私有路径。
-- 导出：提交带修订的导出请求 → 服务冻结文档及素材 → 解析母版 → 输出原生文件。PPTX 的文本与对象应保持可编辑。
-
-`element_locked` / `connection_route_limit` 属于编辑规则拒绝；`revision_conflict` 要求处理版本冲突。导出可能返回 `export_busy`（429）、`export_too_large`（413）和 `toc_overflow`（422）；按对应问题调整工程，不循环重放请求。导出响应是文件，不能一律调用 `response.json()`。
-
-实现分工见[演示工坊组件与调用链](/docs/current/development/presentation-components/)。
-
-## 接口目录
-
-按业务分组选择接口，进入后查看参数、必填项、嵌套结构和调用示例。字段取自固定提交的已挂载路由，并与公开操作目录核对；运行时仍执行鉴权、修订及业务校验。
-
-OpenAPI 自动声明的 422 响应不代表所有业务错误；错误包装见[调用约定](/docs/current/api/conventions/#错误处理)。
+[会话与写请求约定](/docs/current/api/conventions/)
 
 {/* API-INDEX:START */}
 

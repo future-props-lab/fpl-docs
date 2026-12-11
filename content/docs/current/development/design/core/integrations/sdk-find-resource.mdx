@@ -1,0 +1,21 @@
+---
+title: "核对已上传资源"
+description: "用名称、媒体类型、长度和摘要匹配原上传。"
+---
+
+**程序入口**　`Client.FindResource` · RPC `resource.find`
+
+用名称、媒体类型、长度和摘要匹配原上传。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: FindResource
+    participant P as Core 服务能力
+    S->>P: 用名称、媒体类型、长度和摘要匹配原上传
+    P-->>S: 匹配的资源或空结果
+    S-->>A: 匹配的资源或空结果
+```
+
+实现依据　`packages/go/core-client/execution.go` · [工作区文件指纹](/course/design-source-baseline.json)

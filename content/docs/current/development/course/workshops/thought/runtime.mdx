@@ -1,27 +1,22 @@
 ---
 title: 思绪工坊：写作与外部同步
-description: 模型事件、笔记保存与同步回执的边界。
+description: 备份、社区发布与外部同步的服务入口与返回结果。
 ---
 
-写作模型通过 `WritingModels` 端口接入，输出事件与保存笔记是两个动作。外部同步通过 `SyncRunner` 记录步骤；超时后核对原回执，不能直接认定远端未写入。
+网页读取可用写作模型时，请求 `GET /v1/thought-workshop/models`。处理器用当前会话读取 Core 模型选项，只返回支持 chat 的模型标识和名称。笔记的保存与模型选项查询分开。
 
-社区权限按文章检查。批量导出、官方导入和同步不能扩大原有授权范围。
+```mermaid
+sequenceDiagram
+    participant H as 思绪接口
+    participant C as 内嵌 Core
+    participant U as 笔记编辑器
+    U->>H: 查询写作模型
+    H->>C: 读取当前账号的模型选项
+    H-->>U: 支持 chat 的模型
+    U->>H: 请求外部同步预览
+    H-->>U: 503，外部同步暂不可用
+```
 
-## 写作结果怎样进入笔记
+外部同步的绑定、预览、提交和核对路由在通过鉴权后均返回 `503 external_sync_unavailable`。用户仍可使用工坊独立的备份和导出功能。
 
-`WritingModels` 负责模型选择与事件流，编辑器接收 `delta / complete / error`。生成完成后，保存仍要经过笔记操作接口及版本校验。
-
-因此，模型输出、编辑器中的内容、数据库中的笔记是三个阶段。流式输出不能直接绕过笔记保存流程。
-
-## 同步为什么先预览
-
-预览固定文章、绑定和远端版本；提交时复核预览有效期与远端指纹。任一方变化，都需要重新预览。
-
-`SyncRunner` 持久化步骤，再通过 Core 执行远端操作。超时只表示结果未知，后续应按原任务核对回执，不能立即重新覆盖远端内容。
-
-更细的端口与调用入口见[写作链路](../../../thought-components.mdx#写作链路)和[外部同步链路](../../../thought-components.mdx#外部同步链路)。
-
-<div className="document-link-list">
-<Card title="返回思绪工坊" href="./index.mdx" description="笔记、知识库与多维表。" />
-<Card title="源码依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
-</div>
+实现依据（thought-workshop）　`cmd/fpl-thought/main.go` · `internal/httpapi/community.go` · `internal/httpapi/unavailable.go` · `internal/httpapi/thought.go`

@@ -1,0 +1,8 @@
+---
+title: Galgame 工坊：鉴权与隔离
+description: 从剧情项目查看账号归属如何进入业务处理。
+---
+
+剧情项目列表使用当前会话的 OwnerID。升级立绘时，处理器复核授权，再将所属账号、项目 ID 和预期版本交给存储。
+
+实现依据为 `galgame-workshop/internal/httpapi/projects.go`。[查看本工坊接口](../../../../api/galgame-workshop/index.mdx)

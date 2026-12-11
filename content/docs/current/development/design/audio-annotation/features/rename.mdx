@@ -1,0 +1,22 @@
+---
+title: "重命名项目"
+description: "返回新项目概要。"
+---
+
+**入口**　项目名称 · `PATCH /v1/audio-annotation/projects/{project_id}` · [接口参考](/docs/current/api/audio-annotation/projects/endpoint-patch-v1-audio-annotation-projects-project-id/)
+
+核对项目版本和归属。更新项目标题与版本。
+
+```mermaid
+sequenceDiagram
+    participant U as 项目名称
+    participant H as 录音标注服务
+    U->>H: 重命名项目
+    H->>H: 核对项目版本和归属
+    H->>H: 更新项目标题与版本
+    H-->>U: 返回新项目概要
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`internal/httpapi/annotation.go` · [工作区文件指纹](/course/design-source-baseline.json)

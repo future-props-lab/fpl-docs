@@ -1,0 +1,22 @@
+---
+title: "读取标注来源"
+description: "返回来源信息。"
+---
+
+**入口**　Galgame 工坊 · `GET /_internal/v1/galgame-annotation-source/{galgame}/{source}`
+
+校验 Galgame 调用方和用户范围。按账号读取标注来源。
+
+```mermaid
+sequenceDiagram
+    participant U as Galgame 工坊
+    participant H as 录音标注服务
+    U->>H: 读取标注来源
+    H->>H: 校验 Galgame 调用方和用户范围
+    H->>H: 按账号读取标注来源
+    H-->>U: 返回来源信息
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`internal/httpapi/galgame_source.go` · `internal/httpapi/galgame_source_test.go` · [工作区文件指纹](/course/design-source-baseline.json)

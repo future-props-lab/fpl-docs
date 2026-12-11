@@ -1,0 +1,22 @@
+---
+title: "核对任务状态"
+description: "返回任务状态。"
+---
+
+**入口**　模型测试页或应用客户端 · `POST /v1/core/tasks/{id}/reconcile`
+
+根据原任务 ID 核对执行结果。刷新可恢复的任务状态。
+
+```mermaid
+sequenceDiagram
+    participant U as 模型测试页或应用客户端
+    participant H as 宿主与内嵌 Core
+    U->>H: 核对任务状态
+    H->>H: 根据原任务 ID 核对执行结果
+    H->>H: 刷新可恢复的任务状态
+    H-->>U: 返回任务状态
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`web/src/features/models/conversation/ModelTestPage.tsx` · `packages/go/apphost/core_tasks.go` · `internal/httpapi/tasks.go` · [工作区文件指纹](/course/design-source-baseline.json)

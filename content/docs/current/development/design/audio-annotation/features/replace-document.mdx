@@ -1,0 +1,28 @@
+---
+title: "保存字幕"
+description: "返回新快照并刷新编辑器版本。"
+---
+
+**入口**　标注编辑器 · `PUT /v1/audio-annotation/projects/{project_id}/document` · [接口参考](/docs/current/api/audio-annotation/projects/endpoint-put-v1-audio-annotation-projects-project-id-document/)
+
+把本地标注草稿连同读取时的版本提交。数据库仅在版本匹配时保存。若另一窗口已提交更新，旧版本提交会收到冲突，原有数据得以保留。
+
+```mermaid
+sequenceDiagram
+    participant U as 标注编辑器
+    participant H as 标注服务
+    participant D as 标注数据库
+    U->>H: PUT 整份文档与预期版本
+    H->>H: 检查写权限和项目归属
+    H->>D: 校验时长并按旧版本更新文档
+    alt 更新成功
+        H-->>U: 新快照与版本号
+    else 版本冲突
+        H-->>U: 409 和当前快照
+        U->>U: 暂停自动保存，保留草稿
+    end
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　[useAudioAnnotationEditorController.ts](https://github.com/future-props-lab/audio-annotation/blob/adee40f6d06a3b6796e6f0a9db5d95999b4f657a/web/src/features/audio-annotation/useAudioAnnotationEditorController.ts) · [api.ts](https://github.com/future-props-lab/audio-annotation/blob/adee40f6d06a3b6796e6f0a9db5d95999b4f657a/web/src/features/audio-annotation/api.ts) · `internal/storage/documents.go` · `internal/storage/documents_test.go` · [工作区文件指纹](/course/design-source-baseline.json)

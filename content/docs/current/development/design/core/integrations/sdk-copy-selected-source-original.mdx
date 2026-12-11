@@ -1,0 +1,21 @@
+---
+title: "复制已选定的原件"
+description: "先比对选定大小和摘要，再读取同一原件。"
+---
+
+**程序入口**　`Client.CopySelectedSourceOriginal`
+
+先比对选定大小和摘要，再读取同一原件。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: CopySelectedSourceOriginal
+    participant P as Core 服务能力
+    S->>P: 先比对选定大小和摘要，再读取同一原件
+    P-->>S: 经核对的原件和复制结果
+    S-->>A: 经核对的原件和复制结果
+```
+
+实现依据　`packages/go/core-client/source_original.go` · [工作区文件指纹](/course/design-source-baseline.json)

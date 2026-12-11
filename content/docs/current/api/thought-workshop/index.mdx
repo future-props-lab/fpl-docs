@@ -3,23 +3,9 @@ title: 思绪工坊 API
 description: 思绪工坊的业务路由、请求参数、响应字段与调用顺序。
 ---
 
-业务前缀：`/v1/thought-workshop`。本页包含 **93 项操作**，对应[源码基线](/docs/current/development/architecture/#源码基线)中的 `0c46a0fac83f`。先阅读[鉴权、修订与错误约定](/docs/current/api/conventions/)，再按下面的业务能力查阅接口。
+此目录按工坊 Go 宿主的路由注册和提供方契约对照。 当前有 79 项操作同时匹配路由与参数契约。各页列出实际处理代码。
 
-## 调用顺序与状态
-
-- 创建内容：先读取知识库及其修订，再创建笔记；`expected_knowledge_revision` 属于知识库，不能填笔记的 `revision`。
-- 正文编辑：读取笔记 → 提交 `operations` → 保存响应修订。正文操作带 `request_id`，多维表 `BatchIn` 不带该字段，不能按正文协议重放多维表写入。
-- 外部同步：读取绑定 → 生成 preview → 提交同步任务 → 按任务 ID 查询；结果未知时使用 reconcile 核对远端。预览绑定文章、目标与远端版本，变化后应重新预览。
-- 社区接口同时检查发布物与逐篇笔记的权限。能读知识库不等于能修改社区文章；社区引用与原件下载也经过授权。
-- assistant 返回写作事件流，文本生成与笔记保存是两步。客户端消费事件后仍通过笔记编辑接口保存。
-
-并发冲突保留本地输入，读取当前快照后处理；素材引用、笔记写入和回执由服务端协调。具体端口与事务见[编辑与同步调用链](/docs/current/development/thought-components/)。
-
-## 接口目录
-
-按业务分组选择接口，进入后查看参数、必填项、嵌套结构和调用示例。字段取自固定提交的已挂载路由，并与公开操作目录核对；运行时仍执行鉴权、修订及业务校验。
-
-OpenAPI 自动声明的 422 响应不代表所有业务错误；错误包装见[调用约定](/docs/current/api/conventions/#错误处理)。
+[会话与写请求约定](/docs/current/api/conventions/)
 
 {/* API-INDEX:START */}
 
@@ -151,9 +137,9 @@ OpenAPI 自动声明的 422 响应不代表所有业务错误；错误包装见[
 
 <a className="api-operation-link" id="endpoint-post-v1-thought-workshop-imports" href="/docs/current/api/thought-workshop/transfer/endpoint-post-v1-thought-workshop-imports/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/imports</code><span className="api-operation-summary">导入备份或文档内容。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-markdown-convert" href="/docs/current/api/thought-workshop/transfer/endpoint-post-v1-thought-workshop-markdown-convert/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/markdown/convert</code><span className="api-operation-summary">转换 Markdown 文档内容。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-markdown-convert" href="/docs/current/api/thought-workshop/transfer/endpoint-post-v1-thought-workshop-markdown-convert/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/markdown/convert</code><span className="api-operation-summary">旧地址 · 转换 Markdown 文档内容。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-notes-note-id-export" href="/docs/current/api/thought-workshop/transfer/endpoint-get-v1-thought-workshop-notes-note-id-export/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/export</code><span className="api-operation-summary">导出指定笔记的内容。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-notes-note-id-export" href="/docs/current/api/thought-workshop/transfer/endpoint-get-v1-thought-workshop-notes-note-id-export/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/export</code><span className="api-operation-summary">旧地址 · 导出指定笔记的内容。</span></a>
 
 <a className="api-operation-link" id="endpoint-get-v1-thought-workshop-knowledge-bases-project-id-export-snapshot" href="/docs/current/api/thought-workshop/transfer/endpoint-get-v1-thought-workshop-knowledge-bases-project-id-export-snapshot/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/knowledge-bases/&#123;project_id&#125;/export-snapshot</code><span className="api-operation-summary">导出知识库快照。</span></a>
 
@@ -169,7 +155,7 @@ OpenAPI 自动声明的 422 响应不代表所有业务错误；错误包装见[
 
 <a className="api-operation-link" id="endpoint-get-v1-thought-workshop-models" href="/docs/current/api/thought-workshop/writing/endpoint-get-v1-thought-workshop-models/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/models</code><span className="api-operation-summary">列出写作助手可用的模型。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-assistant" href="/docs/current/api/thought-workshop/writing/endpoint-post-v1-thought-workshop-notes-note-id-assistant/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/assistant</code><span className="api-operation-summary">调用笔记写作助手。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-assistant" href="/docs/current/api/thought-workshop/writing/endpoint-post-v1-thought-workshop-notes-note-id-assistant/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/assistant</code><span className="api-operation-summary">旧地址 · 调用笔记写作助手。</span></a>
 
 </div>
 
@@ -177,19 +163,19 @@ OpenAPI 自动声明的 422 响应不代表所有业务错误；错误包装见[
 
 <div className="api-operation-list">
 
-<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-notes-note-id-external-sync" href="/docs/current/api/thought-workshop/sync/endpoint-get-v1-thought-workshop-notes-note-id-external-sync/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/external-sync</code><span className="api-operation-summary">读取笔记与外部服务的同步状态。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-notes-note-id-external-sync" href="/docs/current/api/thought-workshop/sync/endpoint-get-v1-thought-workshop-notes-note-id-external-sync/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/external-sync</code><span className="api-operation-summary">当前返回 503 · 读取笔记与外部服务的同步状态。</span></a>
 
-<a className="api-operation-link" id="endpoint-delete-v1-thought-workshop-notes-note-id-external-sync-binding" href="/docs/current/api/thought-workshop/sync/endpoint-delete-v1-thought-workshop-notes-note-id-external-sync-binding/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/external-sync/binding</code><span className="api-operation-summary">解除笔记的外部同步绑定。</span></a>
+<a className="api-operation-link" id="endpoint-delete-v1-thought-workshop-notes-note-id-external-sync-binding" href="/docs/current/api/thought-workshop/sync/endpoint-delete-v1-thought-workshop-notes-note-id-external-sync-binding/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/external-sync/binding</code><span className="api-operation-summary">当前返回 503 · 解除笔记的外部同步绑定。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-notes-note-id-external-sync-tasks-task-id" href="/docs/current/api/thought-workshop/sync/endpoint-get-v1-thought-workshop-notes-note-id-external-sync-tasks-task-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/external-sync/tasks/&#123;task_id&#125;</code><span className="api-operation-summary">查询外部同步任务状态。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-notes-note-id-external-sync-tasks-task-id" href="/docs/current/api/thought-workshop/sync/endpoint-get-v1-thought-workshop-notes-note-id-external-sync-tasks-task-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/external-sync/tasks/&#123;task_id&#125;</code><span className="api-operation-summary">当前返回 503 · 查询外部同步任务状态。</span></a>
 
-<a className="api-operation-link" id="endpoint-put-v1-thought-workshop-notes-note-id-external-sync-binding" href="/docs/current/api/thought-workshop/sync/endpoint-put-v1-thought-workshop-notes-note-id-external-sync-binding/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/external-sync/binding</code><span className="api-operation-summary">设置笔记的外部同步绑定。</span></a>
+<a className="api-operation-link" id="endpoint-put-v1-thought-workshop-notes-note-id-external-sync-binding" href="/docs/current/api/thought-workshop/sync/endpoint-put-v1-thought-workshop-notes-note-id-external-sync-binding/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/external-sync/binding</code><span className="api-operation-summary">当前返回 503 · 设置笔记的外部同步绑定。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-external-sync-preview" href="/docs/current/api/thought-workshop/sync/endpoint-post-v1-thought-workshop-notes-note-id-external-sync-preview/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/external-sync/preview</code><span className="api-operation-summary">预览外部同步将产生的变更。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-external-sync-preview" href="/docs/current/api/thought-workshop/sync/endpoint-post-v1-thought-workshop-notes-note-id-external-sync-preview/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/external-sync/preview</code><span className="api-operation-summary">当前返回 503 · 预览外部同步将产生的变更。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-external-sync-tasks" href="/docs/current/api/thought-workshop/sync/endpoint-post-v1-thought-workshop-notes-note-id-external-sync-tasks/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/external-sync/tasks</code><span className="api-operation-summary">提交笔记外部同步任务。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-external-sync-tasks" href="/docs/current/api/thought-workshop/sync/endpoint-post-v1-thought-workshop-notes-note-id-external-sync-tasks/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/external-sync/tasks</code><span className="api-operation-summary">当前返回 503 · 提交笔记外部同步任务。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-external-sync-tasks-task-id-reconcile" href="/docs/current/api/thought-workshop/sync/endpoint-post-v1-thought-workshop-notes-note-id-external-sync-tasks-task-id-reconcile/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/external-sync/tasks/&#123;task_id&#125;/reconcile</code><span className="api-operation-summary">核对外部同步任务的执行结果。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-notes-note-id-external-sync-tasks-task-id-reconcile" href="/docs/current/api/thought-workshop/sync/endpoint-post-v1-thought-workshop-notes-note-id-external-sync-tasks-task-id-reconcile/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/notes/&#123;note_id&#125;/external-sync/tasks/&#123;task_id&#125;/reconcile</code><span className="api-operation-summary">当前返回 503 · 核对外部同步任务的执行结果。</span></a>
 
 </div>
 
@@ -229,7 +215,7 @@ OpenAPI 自动声明的 422 响应不代表所有业务错误；错误包装见[
 
 <a className="api-operation-link" id="endpoint-post-v1-thought-workshop-community-publications-publication-id-notes-note-id-uploads" href="/docs/current/api/thought-workshop/community/endpoint-post-v1-thought-workshop-community-publications-publication-id-notes-note-id-uploads/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/community/publications/&#123;publication_id&#125;/notes/&#123;note_id&#125;/uploads</code><span className="api-operation-summary">向社区笔记上传素材。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-community-official-import" href="/docs/current/api/thought-workshop/community/endpoint-post-v1-thought-workshop-community-official-import/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/community/official-import</code><span className="api-operation-summary">导入官方知识库内容。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-thought-workshop-community-official-import" href="/docs/current/api/thought-workshop/community/endpoint-post-v1-thought-workshop-community-official-import/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/community/official-import</code><span className="api-operation-summary">当前返回 503 · 导入官方知识库内容。</span></a>
 
 <a className="api-operation-link" id="endpoint-put-v1-thought-workshop-community-libraries-library-id-publication" href="/docs/current/api/thought-workshop/community/endpoint-put-v1-thought-workshop-community-libraries-library-id-publication/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/thought-workshop/community/libraries/&#123;library_id&#125;/publication</code><span className="api-operation-summary">设置知识库的社区发布状态。</span></a>
 
@@ -241,11 +227,11 @@ OpenAPI 自动声明的 422 响应不代表所有业务错误；错误包装见[
 
 <a className="api-operation-link" id="endpoint-put-v1-thought-workshop-community-publications-publication-id-permissions" href="/docs/current/api/thought-workshop/community/endpoint-put-v1-thought-workshop-community-publications-publication-id-permissions/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/thought-workshop/community/publications/&#123;publication_id&#125;/permissions</code><span className="api-operation-summary">修改社区发布内容的访问权限。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-community-official-import-preview" href="/docs/current/api/thought-workshop/community/endpoint-get-v1-thought-workshop-community-official-import-preview/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/community/official-import/preview</code><span className="api-operation-summary">预览官方知识库导入。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-community-official-import-preview" href="/docs/current/api/thought-workshop/community/endpoint-get-v1-thought-workshop-community-official-import-preview/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/community/official-import/preview</code><span className="api-operation-summary">当前返回 503 · 预览官方知识库导入。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-community-official-import-request-id" href="/docs/current/api/thought-workshop/community/endpoint-get-v1-thought-workshop-community-official-import-request-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/community/official-import/&#123;request_id&#125;</code><span className="api-operation-summary">查询官方知识库导入回执。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-community-official-import-request-id" href="/docs/current/api/thought-workshop/community/endpoint-get-v1-thought-workshop-community-official-import-request-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/community/official-import/&#123;request_id&#125;</code><span className="api-operation-summary">当前返回 503 · 查询官方知识库导入回执。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-community-official-links-library-key" href="/docs/current/api/thought-workshop/community/endpoint-get-v1-thought-workshop-community-official-links-library-key/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/community/official-links/&#123;library_key&#125;</code><span className="api-operation-summary">解析官方知识库的旧版链接。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-thought-workshop-community-official-links-library-key" href="/docs/current/api/thought-workshop/community/endpoint-get-v1-thought-workshop-community-official-links-library-key/"><span className="http-method" data-method="GET">GET</span><code>/v1/thought-workshop/community/official-links/&#123;library_key&#125;</code><span className="api-operation-summary">当前返回 503 · 解析官方知识库的旧版链接。</span></a>
 
 <a className="api-operation-link" id="endpoint-post-v1-thought-workshop-community-publications-publication-id-references" href="/docs/current/api/thought-workshop/community/endpoint-post-v1-thought-workshop-community-publications-publication-id-references/"><span className="http-method" data-method="POST">POST</span><code>/v1/thought-workshop/community/publications/&#123;publication_id&#125;/references</code><span className="api-operation-summary">解析社区发布内容中的引用目标。</span></a>
 

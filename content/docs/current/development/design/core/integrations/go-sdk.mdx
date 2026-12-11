@@ -1,0 +1,93 @@
+---
+title: Go SDK 方法索引
+description: 从当前 Go 客户端的公开方法定位到功能说明。
+---
+
+工坊使用 `packages/go/core-client` 访问 Core。表中列出 `*Client` 的导出方法。同一功能经 SDK 和界面调用时，可沿同一功能页核对数据与行为。
+
+| 客户端方法 | 功能说明 |
+| --- | --- |
+| `AbortUpload` | [中止分块上传](../integrations/upload-abort.mdx) |
+| `Allowed` | [核对任务账号权限](./sdk-allowed.mdx) |
+| `AppendUpload` | [追加资源分块](../integrations/upload-append.mdx) |
+| `ApplicationID` | [读取应用标识](./sdk-application-id.mdx) |
+| `Assistant` | [浏览助手会话](../features/assistant-conversations.mdx) |
+| `AssistantActionStream` | [跟踪助手操作](../features/assistant-action-stream.mdx) |
+| `AssistantFileContent` | [下载助手会话文件](../features/assistant-file-read.mdx) |
+| `BeginUpload` | [开始分块上传](../integrations/upload-begin.mdx) |
+| `CallIntegration` | [调用工具 API](../features/tool-apis-call.mdx) |
+| `CancelIntegrationTask` | [取消集成任务](../features/integration-cancel.mdx) |
+| `CancelQueued` | [取得排队取消回执](./sdk-cancel-queued.mdx) |
+| `CancelQueuedTask` | [取消尚未执行的任务](./sdk-cancel-queued-task.mdx) |
+| `CancelTask` | [取消任务](../features/task-cancel.mdx) |
+| `CloseIdleConnections` | [关闭空闲连接](./sdk-close-idle-connections.mdx) |
+| `CodeAgents` | [查看编程智能体](../features/agents.mdx) |
+| `ContinueAgent` | [补充智能体输入](../features/task-input.mdx) |
+| `CoordinateApplication` | [协调工坊生命周期](./sdk-coordinate-application.mdx) |
+| `CopyResource` | [打开文件内容](../features/file-download.mdx) |
+| `CopySelectedSourceOriginal` | [复制已选定的原件](./sdk-copy-selected-source-original.mdx) |
+| `CopySourceOriginal` | [复制迁入原件](./sdk-copy-source-original.mdx) |
+| `DelegatePlugin` | [颁发插件会话](./sdk-delegate-plugin.mdx) |
+| `Directory` | [查询账号目录](./sdk-directory.mdx) |
+| `EnableCodeAgent` | [启用编程智能体](../features/agent-enable.mdx) |
+| `Exchange` | [用票据建立会话](../features/session.mdx) |
+| `ExportModelConfig` | [导出模型配置](../features/export-models.mdx) |
+| `FileLibraryContent` | [打开文件内容](../features/file-download.mdx) |
+| `FileLibraryEntry` | [读取文件库条目](./sdk-file-library-entry.mdx) |
+| `FileLibraryExportPlan` | [导出文件夹](../features/folder-export.mdx) |
+| `FileLibraryFolders` | [浏览文件夹](../features/folders.mdx) |
+| `FileLibraryImportStatus` | [查询文件导入进度](../features/file-import-status.mdx) |
+| `FileLibraryPage` | [浏览文件库](../features/files.mdx) |
+| `FindResource` | [核对已上传资源](./sdk-find-resource.mdx) |
+| `FindTask` | [找回已提交任务](./sdk-find-task.mdx) |
+| `FinishUpload` | [完成分块上传](../integrations/upload-finish.mdx) |
+| `GenerationModel` | [解析生成模型](./sdk-generation-model.mdx) |
+| `GenerationOptions` | [查询生成选项](./sdk-generation-options.mdx) |
+| `Health` | [检查 Core 是否就绪](./sdk-health.mdx) |
+| `ImportAssistantFile` | [导入助手附件](../features/assistant-file-import.mdx) |
+| `ImportFileLibrary` | [导入归档](../features/file-archive.mdx) |
+| `ImportModelConfig` | [导入模型配置](../features/import-models.mdx) |
+| `IntegrationCatalog` | [查看工具 API](../features/tool-apis-list.mdx) |
+| `IntegrationRecord` | [查看工具 API详情](../features/tool-apis-detail.mdx) |
+| `IntegrationTask` | [读取集成任务](../features/integration-task.mdx) |
+| `IntegrationTaskEvents` | [读取集成任务事件](../features/integration-events.mdx) |
+| `IntegrationTools` | [查看 MCP 工具清单](../features/mcp-tools.mdx) |
+| `IntegrationValidationAttempts` | [查看集成验证记录](../features/check-log.mdx) |
+| `Introspect` | [核验用户会话](./sdk-introspect.mdx) |
+| `LocalDesktopSession` | [本机桌面登录](../features/local-session.mdx) |
+| `ModelCatalog` | [查看模型目录](../features/catalog.mdx) |
+| `ModelCategories` | [查看模型类别](../features/categories.mdx) |
+| `ModelOptions` | [查询可用模型选项](./sdk-model-options.mdx) |
+| `ModelReference` | [取得可转移的模型引用](./sdk-model-reference.mdx) |
+| `MutateFileLibrary` | [创建文件夹](../features/folders-create.mdx) |
+| `MutateIntegration` | [添加工具 API](../features/tool-apis-create.mdx) |
+| `MutateModelCatalog` | [新增模型连接](../features/provider-new.mdx) |
+| `Peer` | [发送工坊间请求](./sdk-peer.mdx) |
+| `PeerGrant` | [申请工坊间调用授权](./sdk-peer-grant.mdx) |
+| `PutResource` | [上传任务资源](../features/resource-upload.mdx) |
+| `ReadSkill` | [查看 Skill 文本](../features/skill-content.mdx) |
+| `ReauthenticateApplication` | [重新验证密码](../features/reauth.mdx) |
+| `ReconcileIntegrationValidation` | [核对集成验证结果](../features/check-reconcile.mdx) |
+| `ReconcileTask` | [核对任务状态](../features/task-reconcile.mdx) |
+| `ResolveModelReference` | [解析模型引用](./sdk-resolve-model-reference.mdx) |
+| `ResourceBytes` | [打开文件内容](../features/file-download.mdx) |
+| `ResourceCatalog` | [浏览来源目录](../features/source-catalog.mdx) |
+| `ResourceChunk` | [读取 Core 资源分块](./sdk-resource-chunk.mdx) |
+| `ResourceImports` | [查询资源导入记录](./sdk-resource-imports.mdx) |
+| `Revoke` | [退出应用](../features/logout.mdx) |
+| `SaveModelDefaults` | [设置默认模型](../features/defaults.mdx) |
+| `SkillArchive` | [下载 Skill 归档](../features/skill-archive.mdx) |
+| `SkillMedia` | [预览 Skill 媒体](../features/skill-media.mdx) |
+| `SourceOriginal` | [读取迁入原件信息](./sdk-source-original.mdx) |
+| `SourcePublication` | [核对来源发布记录](./sdk-source-publication.mdx) |
+| `Submit` | [提交模型任务](../features/task-submit.mdx) |
+| `Task` | [查看任务结果](../features/task-detail.mdx) |
+| `TaskEvents` | [读取任务事件](../features/task-events.mdx) |
+| `Tasks` | [查看任务列表](../features/task-list.mdx) |
+| `TranscriptionParameters` | [解析语音转录参数](./sdk-transcription-parameters.mdx) |
+| `TranscriptionSource` | [读取转录任务来源](./sdk-transcription-source.mdx) |
+| `UploadSkill` | [安装 Skill](../features/skill-upload.mdx) |
+| `UploadStatus` | [核对上传偏移](../integrations/upload-status.mdx) |
+| `ValidateIntegration` | [验证MCP 服务](../features/mcp-validate.mdx) |
+| `VerifyInstallation` | [核验应用安装](./sdk-verify-installation.mdx) |
+| `VerifyPeer` | [核验工坊间调用授权](./sdk-verify-peer.mdx) |

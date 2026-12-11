@@ -1,30 +1,26 @@
 ---
 title: 视觉工坊：生成任务与输出
-description: 输入快照、生成任务与素材交付的区别。
+description: 生成受理、后台执行和结果核对。
 ---
 
-生成流程由 `GenerationIntake` 受理：准备输入、登记计划，再向模型适配器发出准备请求。`GenerationRunner` 跟踪后续状态，输出交付成功后才能成为可用素材。
+提交生成请求时，调用方提供固定的 `X-FPL-Operation-ID`。工坊保存本次受理信息，再交给后台执行。连接断开后，可以用原编号查询 `GET /v1/visual-workshop/generation-requests/{request}`。
 
-Core 任务、视觉业务任务和节点输出是三个对象。模型完成不等于素材已登记，也不等于用户已选择它作为最终版本。
+```mermaid
+sequenceDiagram
+    participant U as 视觉编辑器
+    participant H as GenerationWrites
+    participant I as 生成受理 Intake
+    participant M as 后台管理器
+    participant C as 内嵌 Core
+    U->>H: 提交生成输入和操作编号
+    H->>I: 取得后台授权并受理项目请求
+    I-->>H: 受理记录
+    H->>M: Enqueue
+    H-->>U: 返回本次受理结果
+    M->>C: 协调模型执行
+    M->>M: 跟踪执行并处理输出
+```
 
-## 准备、派发、发布
+HTTP 返回受理结果时，模型仍可能在执行。工坊通过结果处理组件取得输出并登记原件。后台管理器持有独立于此次 HTTP 连接的运行上下文。
 
-| 阶段 | 组件 | 产物 |
-| --- | --- | --- |
-| 受理 | `GenerationIntake` | 业务任务、冻结输入和生成计划 |
-| 准备与激活 | `ModelLedger` | 产品计划与 Core 请求的对应关系 |
-| 派发 | `CoreDispatch` | 发送意图、Core 任务 ID |
-| 发布 | `GenerationOutput` | 校验后的原件、输出历史与画布关联 |
-
-计划准备成功不代表模型已经执行。派发先保存发送意图，再提交 Core 任务并记录回执；连接中断时保留未知状态，恢复后核对原任务。
-
-## 模型完成后还剩什么
-
-`GenerationOutput` 下载原件并核对 MIME、长度和 SHA-256，随后登记工坊素材和输出历史。下载失败或业务版本冲突时，不能仅凭 Core 的完成状态更新画布。
-
-组件方法与源码链接见[生成请求链路](../../../application-components.mdx#一次生成请求的完整链路)。
-
-<div className="document-link-list">
-<Card title="返回视觉工坊" href="./index.mdx" description="画布、分镜与生成结果。" />
-<Card title="源码依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
-</div>
+实现依据为 `visual-workshop/internal/httpapi/generation_writes.go`、`internal/generationrun/manager.go` 和 `internal/generationresult/materialize.go`。[视觉工坊架构](./architecture.mdx)

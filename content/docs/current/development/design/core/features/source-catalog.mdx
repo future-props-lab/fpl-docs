@@ -1,0 +1,22 @@
+---
+title: "浏览来源目录"
+description: "返回查询结果。"
+---
+
+**入口**　资源库 · `GET /v1/core/resource-sources/{source}/catalog` · [接口参考](/docs/current/api/core/resources/endpoint-get-v1-resource-sources-source-id-catalog/)
+
+验证当前会话。读取该来源的目录。
+
+```mermaid
+sequenceDiagram
+    participant U as 资源库
+    participant H as 宿主与内嵌 Core
+    U->>H: 浏览来源目录
+    H->>H: 验证当前会话
+    H->>H: 读取该来源的目录
+    H-->>U: 返回查询结果
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/resource_catalog.go` · `internal/httpapi/resource_catalog.go` · [工作区文件指纹](/course/design-source-baseline.json)

@@ -1,0 +1,24 @@
+---
+title: "保存会话文件"
+description: "按对话、文件种类及文件名写入内容。"
+---
+
+**入口**　Amadeus 助手 · `PUT /v1/amadeus/conversations/{conversation_id}/files/{kind}/{name}`
+
+宿主从会话确定账号，分派到 `assistant.file-write`。按对话、文件种类及文件名写入内容。请求携带 content 和 expected_sha256。
+
+```mermaid
+sequenceDiagram
+    participant U as Amadeus 助手
+    participant H as 宿主与内嵌 Core
+    participant R as 对话文件记录
+    U->>H: 保存会话文件
+    H->>H: 宿主从会话确定当前账号
+    H->>R: 按对话、文件种类及文件名写入内容
+    R-->>H: 操作结果
+    H-->>U: 返回结果或错误
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/assistant.go` · `packages/go/protocol/assistant_routes.go` · `internal/assistant/dispatch.go` · [工作区文件指纹](/course/design-source-baseline.json)

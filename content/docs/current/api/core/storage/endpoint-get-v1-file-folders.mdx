@@ -1,7 +1,11 @@
 ---
 title: "GET /v1/file-folders"
-description: "FPL Core · 存储管理"
+description: "FPL Core · 存储管理 · 工坊素材接口"
 full: true
 ---
 
-<OpenApiOperation owner="core" id="endpoint-get-v1-file-folders" />
+六个工坊均装配 assetapi.Library。这个地址从当前工坊的素材库读取当前账号的文件夹，成功时返回 items 数组。传 project_id 时，工坊还需装配项目文件适配器。
+
+实现依据　`packages/go/apphost/assetapi/library.go`，第 252 行。
+
+[查看本产品的接口目录](/docs/current/api/core/)

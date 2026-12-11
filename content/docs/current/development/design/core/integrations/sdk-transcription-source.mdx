@@ -1,0 +1,21 @@
+---
+title: "读取转录任务来源"
+description: "按任务标识取得可导入的原音频引用与转录数据。"
+---
+
+**程序入口**　`Client.TranscriptionSource` · RPC `transcription.source`
+
+按任务标识取得可导入的原音频引用与转录数据。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: TranscriptionSource
+    participant P as Core 服务能力
+    S->>P: 按任务标识取得可导入的原音频引用与转录数据
+    P-->>S: 转录来源描述
+    S-->>A: 转录来源描述
+```
+
+实现依据　`packages/go/core-client/transcription.go` · [工作区文件指纹](/course/design-source-baseline.json)

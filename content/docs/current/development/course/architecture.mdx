@@ -12,7 +12,7 @@ description: 区分桌面入口、公共服务、工坊服务与嵌入组件。
 ```mermaid
 flowchart TB
     accTitle: 录音标注与 Core 的组件关系
-    accDescr: 标注进程内包含 apphost、业务接口、存储和素材组件。Core 是独立服务，各自持有数据库。
+    accDescr: 标注进程内包含 apphost、业务接口、存储和素材组件。内嵌 Core 和工坊业务分别管理自己的数据。
     UI[录音标注界面] -->|HTTP| Host
     subgraph W[录音标注 Go 进程]
         Host[apphost 身份外层] --> API[Annotation 接口]
@@ -20,8 +20,8 @@ flowchart TB
         API --> Media[media 与素材组件]
         API --> Client[Core client]
         Host --> Client
+        Client --> Core[内嵌 Core]
     end
-    Client -->|HTTP| Core[Core 服务]
     Store --> DB[(标注数据库)]
     Media --> Assets[(工坊素材库与文件)]
     Core --> CoreDB[(Core 数据)]
@@ -73,4 +73,4 @@ classDiagram
 
 统一桌面入口负责应用管理体验；窗口、服务进程、业务数据各有生命周期。关闭窗口不等于删除项目，也不能证明远端任务已停止。Go 服务的启动流程见下一章；完整桌面安装与生命周期链不在本图中展开。
 
-源码：录音标注 `cmd/fpl-annotation/main.go`、`internal/httpapi/annotation.go`；Core `apphost/host.go`。
+源码：录音标注 `cmd/fpl-annotation/main.go`、`internal/httpapi/annotation.go`；Core `packages/go/apphost/host.go`。

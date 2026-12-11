@@ -1,24 +1,20 @@
 ---
 title: 各工坊源码依据
-description: 说明实现语言、迁移范围与字段提取方法。
+description: 怎样核对六个工坊的业务路由、字段和时序图。
 ---
 
-本文组采用 **2026-12-04 工作树源码快照**，不是发布声明。文件路径与 SHA-256 见[源码指纹清单](/course/workshop-source-baseline.json)。
+当前架构与业务调用链对应各工坊的 Go 工作区。字段页按实际迁移顺序建临时 SQLite 库，读取列、默认值、外键和索引。
 
-| 工坊 | 本文调用链 | 数据结构 |
+| 工坊 | 服务装配入口 | 字段 |
 | --- | --- | --- |
-| 思绪、视觉、视频剪辑、Galgame | Python 业务实现 | Go 登记的历史业务迁移 |
-| 演示、录音标注 | 当前 Go 业务实现 | 业务迁移及公共素材组件的后续迁移 |
+| 思绪 | `thought-workshop/cmd/fpl-thought/main.go` | [业务表](./fields/thought.mdx) |
+| 视频剪辑 | `video-editor/cmd/fpl-video/main.go` | [业务表](./fields/video.mdx) |
+| Galgame | `galgame-workshop/cmd/fpl-galgame/main.go` | [业务表](./fields/galgame.mdx) |
+| 演示 | `presentation-workshop/cmd/fpl-presentation/main.go` | [业务表](./fields/presentation.mdx) |
+| 录音标注 | `audio-annotation/cmd/fpl-annotation/main.go` | [业务表](./fields/annotation.mdx) |
+| 视觉 | `visual-workshop/cmd/fpl-visual/main.go` | [业务表](./fields/visual.mdx) |
 
-## 核对方法
+图中的业务步骤以对应章节列出的路由、存储和执行代码为依据。
 
-- 组件名、方法名和代码片段来自实际文件；时序图表示源码中的正常路径，不冒充联调运行记录。
-- 将每个库的迁移按顺序应用到独立的内存 SQLite，读取最终列、外键及索引；因此已删除的历史表不会列入当前字段表。
-- 六份素材、渲染历史分组单独比较，确认相同后合并参考。公共 Go 素材迁移中的上传回执另外计入。
-- 字段表中的默认值、NOT NULL、CHECK 和外键是 SQL 声明。请求模型、文档 schema 和业务规则可能有额外校验。
-
-## 阅读边界
-
-接口章节只摘出关键入口，完整接口以提供方契约为准。现有 API 页面采用各自标注的固定基线，与新 Go 开发实现不能无条件互换。数据字典是实现说明，不是允许其他工坊直接读写数据库的契约。
-
-[返回工坊实现](./index.mdx)
+<span id="核对方法" />
+<span id="阅读边界" />

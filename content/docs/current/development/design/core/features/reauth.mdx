@@ -1,0 +1,22 @@
+---
+title: "重新验证密码"
+description: "验证成功返回 204。"
+---
+
+**入口**　账号设置 · `POST /v1/core/auth/reauth`
+
+校验原应用浏览器会话。提交密码再次核验身份。
+
+```mermaid
+sequenceDiagram
+    participant U as 账号设置
+    participant H as 宿主与内嵌 Core
+    U->>H: 重新验证密码
+    H->>H: 校验原应用浏览器会话
+    H->>H: 提交密码再次核验身份
+    H-->>U: 验证成功返回 204
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/application_password.go` · [application_password.go](https://github.com/future-props-lab/fpl-core/blob/144a04e7a569a34093a1ab87200c744e0be8dc5b/internal/identity/application_password.go) · [工作区文件指纹](/course/design-source-baseline.json)

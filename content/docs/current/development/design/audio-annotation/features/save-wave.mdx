@@ -1,0 +1,22 @@
+---
+title: "保存波形"
+description: "返回波形新版本。"
+---
+
+**入口**　波形视图 · `PUT /v1/audio-annotation/projects/{project_id}/waveform` · [接口参考](/docs/current/api/audio-annotation/audio/endpoint-put-v1-audio-annotation-projects-project-id-waveform/)
+
+核对时长、波形和预期版本。更新项目波形数据。
+
+```mermaid
+sequenceDiagram
+    participant U as 波形视图
+    participant H as 录音标注服务
+    U->>H: 保存波形
+    H->>H: 核对时长、波形和预期版本
+    H->>H: 更新项目波形数据
+    H-->>U: 返回波形新版本
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`internal/httpapi/annotation.go` · [工作区文件指纹](/course/design-source-baseline.json)

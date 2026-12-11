@@ -1,121 +1,27 @@
 ---
 title: 思绪工坊组件与调用链
-description: 笔记、多维表、知识库、社区授权与外部同步的组件接口和协作边界。
+description: 思绪工坊 Go 服务的装配、业务数据和编辑流程。
 ---
 
-本页对应 `thought-workshop` 的[固定源码基线](./architecture.mdx#源码基线)。HTTP 请求字段、响应与全部业务路由见[思绪工坊 API](../api/thought-workshop/index.mdx)。
+笔记正文、修订历史与社区发布分别保存在思绪工坊。
 
-<Tabs items={["组件与职责", "接口与调用链", "协作与验证"]} updateAnchor>
+| 要追的代码 | 阅读入口 |
+| --- | --- |
+| 应用怎样装配 | [架构与组件](./course/workshops/thought/architecture.mdx) |
+| 一次写入与冲突 | [编辑流程](./course/workshops/thought/editing.mdx) |
+| 后台处理和交付 | [运行流程](./course/workshops/thought/runtime.mdx) |
+| 核心表与关联 | [数据设计](./course/workshops/thought/data.mdx) |
 
-<Tab value="组件与职责" id="dev-1" keepMounted>
+## 一次编辑的调用顺序
 
-## 组件依赖图
+<ArchitectureDiagram id="thought-edit" />
 
-<ArchitectureDiagram id="thought-components" />
+实现依据（thought-workshop）　`cmd/fpl-thought/main.go`
 
-
-
-## 组件地图
-
-入口 [create_app](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/assembly/application/application.py#L70) 装配数据库、身份、素材引用、写作模型和同步后台任务；路由层只把已授权请求转交这些组件。
-
-| 组件 | 源码 / 主要符号 | 输入输出与拥有的状态 |
-| --- | --- | --- |
-| 笔记与历史 | [Notes](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/notes.py#L50)、[History](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/history.py#L33) | 笔记、修订、历史快照；`get / put / restore_history` |
-| 内容编辑 | [apply_operations](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/operations.py#L60) | `ThoughtOperationsIn` → `ThoughtNoteOut`；内容变换与操作回执 |
-| 素材引用事务 | [note_retention.py](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/note_retention.py) | 保存、还原和删除时维护素材引用；不能只更新笔记 JSON |
-| 知识库与目录 | [KnowledgeBases](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/knowledge.py#L24)、[Directory](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/directory.py#L22) | 库修订、父子目录、移动和排序 |
-| 多维表 | [mutate_table_with_references](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/multitable_retention.py#L13)、[query_http.py](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/multitable/query_http.py) | 表结构、记录、批次、查询、CSV 和历史 |
-| 检索与复用 | [ReusableContent](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/knowledge_tools/reuse.py#L47)、[references.py](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/knowledge_tools/references.py) | 模板、复制快照、反向引用和引用重映射 |
-| 社区发布 | [Community](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/publication/use_cases.py#L19)、[access.py](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/publication/access.py) | 逐篇文章可见性、成员角色、出版物配置 |
-| 写作模型端口 | [WritingModels](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/writing.py#L19)、[HttpWritingModels](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/writing_models.py#L20) | 模型选择与事件流；不持有供应商凭据 |
-| 外部同步 | [SyncRunner](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/synchronization/sync_runner.py#L49) | 本地同步任务、步骤和待核对结果；远端凭据归 Core |
-| 备份与原件交付 | [ArchiveDelivery](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/archives/archive_delivery.py#L55) | 归档原件、引用和交付状态，保持笔记与附件关联 |
-
-</Tab>
-
-<Tab value="接口与调用链" id="dev-2" keepMounted>
-
-## 编辑接口与事务边界
-
-<ArchitectureDiagram id="thought-save" />
-
-`ThoughtOperationsIn` 包含 `expected_revision`、`request_id` 和 `operations`。`ThoughtContentOperation` 用 `path` 定位文档内容节点，支持插入、替换、删除、移动、文本替换以及 marks / attrs 修改。它与多维表的 `BatchIn` 是两套命令，不能互换。
-
-正式类型：[内容操作 schema](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/schemas/operations.py)、[多维表 schema](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/multitable/schemas.py)。
-
-```text
-POST /notes/{note_id}/operations
-  → mutations_http.apply_note_operations
-  → apply_operations_with_references
-      读当前笔记 → 查原请求回执 → 检查 expected_revision
-      → operations.transform → 引用检查与 prepare
-      → Notes.put(commit=False)
-      → 写操作回执 + 引用决策 → session.commit
-  → ThoughtNoteOut（含当前修订）
-```
-
-源代码见 [HTTP 入口](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/transport/mutations_http.py#L204) 和 [引用协调层](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/note_retention.py#L144)。该 HTTP 路径直接调用 `operations.transform`，由引用协调层完成提交；独立的 `operations.apply_operations` 不是这条路径的下一跳。内容规则可由一人维护，存储与引用协调由另一人维护；交付接口必须包含原请求重放、修订冲突和素材授权失败。操作回执与笔记更新不能分成两个独立提交。
-
-`Notes` 与 `Directory` 维护不同修订：新建笔记需要所属知识库及 `expected_knowledge_revision`，修改笔记使用笔记修订；不能拿知识库 revision 覆盖笔记 revision。
-
-
-## 写作链路
-
-```text
-POST /notes/{note_id}/assistant
-  → writing_http.assistant → assistant.prepare / writing_events
-  → WritingModels.select / events
-  → HttpWritingModels：用途绑定授权 + 流式请求
-  → 本产品 core_models → Core 公共任务
-  → delta / complete / error 返回编辑器
-```
-
-入口 [assistant](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/writing_http.py#L42)，准备与事件组织 [assistant.py](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/assistant.py)，Core 适配 [writing](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/core_models.py#L143)。写作生成结果和用户保存笔记是不同动作；接入层的流式输出不应直接绕过笔记 CAS 保存流程。
-
-`WritingModels` 是可替换协议：模型列表、选择和事件由适配器负责；业务准备负责笔记版本、动作与输入内容。测试可替换这一端口，验证拒绝访问、错误事件和中断，而不调用真实模型。
-
-
-## 外部同步链路
-
-```text
-绑定目标 → preview（固定文章、绑定和远端版本）
-  → submit_task（明确确认替换、复核远端、冻结素材）
-  → 同步意图登记 + 本地任务提交
-  → SyncRunner.execute / next_step / perform
-  → Core external.* 执行与回执
-  → settle；未知结果进入 reconcile
-```
-
-[submit_task](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/synchronization/sync_submit.py#L67) 会检查预览有效期、文章与绑定修订，并核对远端指纹；文章或远端内容变化都需要重新预览。[TaskSyncTransport](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/synchronization/sync_transport.py#L52) 负责步骤调用；[reconcile_task](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/python/fpl_thought/business/synchronization/sync_reconcile.py#L19) 负责结果核对。
-
-本地 `operation_id`、预览 ID、远端文档版本和 Core 步骤回执各有含义。UI 可以展示进度，但不能凭超时宣称远端未写入。社区发布与外部同步的授权也不能互相替代。
-
-</Tab>
-
-<Tab value="协作与验证" id="dev-3" keepMounted>
-
-## 前端组件分工
-
-| 范围 | 入口 | 应交付行为 |
-| --- | --- | --- |
-| 应用导航与未保存保护 | [ThoughtApplication](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/web/src/app/entries/ThoughtApplication.tsx) | 切换笔记 / 社区前处理未保存内容 |
-| 笔记与领域 API | [api.ts](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/web/src/features/thought-workshop/api.ts)、[module.ts](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/web/src/features/thought-workshop/module.ts) | 版本化保存、错误反馈、原请求关联 |
-| 多维表 | `web/src/features/thought-workshop/multitable/` | 表结构与记录命令、查询、历史，不复用正文操作协议 |
-| 社区与官方内容 | `community/`、`official/` | 逐篇权限和官方导入的显式操作 |
-| 外部同步 | `external-sync/` | 绑定、预览、确认、进度和待核对状态 |
-
-
-## 分工与验证
-
-- 编辑组件：[文档结构测试](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/tests/upstream/test_thought_document.py)、[存储测试](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/tests/upstream/test_thought_service_storage.py)；验证 CAS、回执与引用一起提交。
-- 知识库与复用：[知识工具测试](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/tests/upstream/test_thought_knowledge_tools.py)、[归档引用测试](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/tests/upstream/test_thought_archive_references.py)。
-- 写作接入：[写作边界测试](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/tests/upstream/test_thought_writing_boundary.py)；使用替身验证模型端口，不把测试通过等同于供应商可用。
-- 社区授权：[社区素材协议测试](https://github.com/future-props-lab/thought-workshop/blob/0c46a0fac83f412088ac5c5934145035bcf98888/tests/upstream/test_community_asset_protocol.py)；不得因批量导出扩大逐篇授权。
-
-运行入口为本仓库 `pnpm test:python`、`pnpm test:plugin` 和 `pnpm build:web`。外部同步需要额外提供固定版本、预览指纹和真实步骤回执的联调证据。
-
-
-</Tab>
-
-</Tabs>
+<span id="组件依赖图" />
+<span id="组件地图" />
+<span id="编辑接口与事务边界" />
+<span id="写作链路" />
+<span id="外部同步链路" />
+<span id="前端组件分工" />
+<span id="分工与验证" />

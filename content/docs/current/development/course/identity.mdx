@@ -13,7 +13,7 @@ description: 理解应用身份、用户会话和数据归属如何进入请求�
 | 用户会话 | 让 Core 确认当前账号与会话是否有效 |
 | `OwnerID` | 限定工坊数据库中可访问的数据 |
 
-Core 客户端持有应用配对配置。用户登录后，工坊保存 HttpOnly 会话 Cookie；业务代码通过 `apphost.Current` 取得请求身份。
+录音标注启动时装配内嵌 Core。宿主使用当前工坊的身份组件核验会话。用户登录后，工坊保存 HttpOnly 会话 Cookie；业务代码通过 `apphost.Current` 取得请求身份。
 
 ## 请求怎样获得身份
 
@@ -23,7 +23,7 @@ sequenceDiagram
     accDescr: apphost 向 Core 核验会话，为写请求校验 Origin 和 CSRF，再将 Principal 交给业务接口。
     participant U as 界面
     participant H as apphost.Host
-    participant C as Core
+    participant C as 同进程内嵌 Core
     participant A as Annotation
     participant S as Store
     U->>H: 请求与会话 Cookie
@@ -52,4 +52,4 @@ Core 明确拒绝会话，工坊返回 `401 core_identity_revoked`；Core 暂不
 
 创建和转录涉及音频处理，耗时步骤之后还会调用 `refresh` 再核验会话。已在开始时通过检查，不表示之后可以忽略账号状态。
 
-源码：Core `apphost/host.go`；录音标注 `internal/httpapi/annotation.go`、`internal/httpapi/project_writes.go`。
+源码：Core `packages/go/apphost/host.go`；录音标注 `internal/httpapi/annotation.go`、`internal/httpapi/project_writes.go`。

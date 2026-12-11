@@ -1,7 +1,8 @@
 {
-  "title": "开发指南",
+  "title": "系统设计",
   "root": true,
   "pages": [
+    "design",
     "course"
   ]
 }

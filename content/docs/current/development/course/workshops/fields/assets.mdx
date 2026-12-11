@@ -3,108 +3,100 @@ title: 素材库字段参考
 description: 按实际迁移核对字段、默认值、键、约束和索引。
 ---
 
-共 **36 张表、240 个字段**。依据 `fpl-core/apphost/assets/schema.json 与 schema.go`，将迁移顺序应用到临时 SQLite 后提取，不读取用户业务数据。
-
-<div className="document-link-list">
-<Card title="返回设计说明" href="../shared-data.mdx" description="区分业务数据、素材引用、渲染任务和 Core 任务派发。" />
-<Card title="源码与版本依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
-</div>
-
-<DocumentNote title="字段阅读约定">
-
-下表的“声明”只列 SQL 中的约束。未声明默认值不等于默认空字符串；SQLite 的非整数主键也不能一律推断为 `NOT NULL`。JSON 内部字段由文档 schema 约束，不是独立 SQL 列。
-
-</DocumentNote>
+当前工作区登记 **36 张表、240 个字段**。依据 `audio-annotation/internal/schema/registry.go` 的迁移顺序，在空 SQLite 库中建表后读取列、键和索引。下方的建表语句保留外键及检查约束。
 
 ## 表索引
 
-- [asset_content_fingerprints](#asset_content_fingerprints)
-- [asset_dedupe_canonical_pins](#asset_dedupe_canonical_pins)
-- [asset_dedupe_operations](#asset_dedupe_operations)
-- [asset_file_deletions](#asset_file_deletions)
-- [asset_galgame_archive_batches](#asset_galgame_archive_batches)
-- [asset_galgame_archive_files](#asset_galgame_archive_files)
-- [asset_galgame_upload_receipts](#asset_galgame_upload_receipts)
-- [asset_galgame_upload_stages](#asset_galgame_upload_stages)
-- [asset_import_receipts](#asset_import_receipts)
-- [asset_model_output_receipts](#asset_model_output_receipts)
-- [asset_motion_archive_batches](#asset_motion_archive_batches)
-- [asset_motion_archive_files](#asset_motion_archive_files)
-- [asset_motion_file_write_receipts](#asset_motion_file_write_receipts)
-- [asset_prepared_pins](#asset_prepared_pins)
-- [asset_presentation_archive_batches](#asset_presentation_archive_batches)
-- [asset_presentation_archive_files](#asset_presentation_archive_files)
-- [asset_reference_intents](#asset_reference_intents)
-- [asset_reference_pins](#asset_reference_pins)
-- [asset_reference_receipts](#asset_reference_receipts)
-- [asset_reference_sets](#asset_reference_sets)
-- [asset_thought_archive_batches](#asset_thought_archive_batches)
-- [asset_thought_archive_files](#asset_thought_archive_files)
-- [asset_thought_upload_receipts](#asset_thought_upload_receipts)
-- [asset_upload_receipts](#asset_upload_receipts)
-- [asset_video_archive_batches](#asset_video_archive_batches)
-- [asset_video_archive_files](#asset_video_archive_files)
-- [asset_video_file_write_receipts](#asset_video_file_write_receipts)
-- [asset_video_output_history](#asset_video_output_history)
-- [asset_video_segment_handoff_batches](#asset_video_segment_handoff_batches)
-- [asset_video_segment_handoff_files](#asset_video_segment_handoff_files)
-- [asset_visual_archive_batches](#asset_visual_archive_batches)
-- [asset_visual_archive_files](#asset_visual_archive_files)
-- [asset_visual_project_links](#asset_visual_project_links)
-- [asset_visual_upload_stages](#asset_visual_upload_stages)
-- [visual_asset_folders](#visual_asset_folders)
-- [visual_assets](#visual_assets)
+[asset_content_fingerprints](#asset_content_fingerprints) · [asset_dedupe_canonical_pins](#asset_dedupe_canonical_pins) · [asset_dedupe_operations](#asset_dedupe_operations) · [asset_file_deletions](#asset_file_deletions) · [asset_galgame_archive_batches](#asset_galgame_archive_batches) · [asset_galgame_archive_files](#asset_galgame_archive_files) · [asset_galgame_upload_receipts](#asset_galgame_upload_receipts) · [asset_galgame_upload_stages](#asset_galgame_upload_stages) · [asset_import_receipts](#asset_import_receipts) · [asset_model_output_receipts](#asset_model_output_receipts) · [asset_motion_archive_batches](#asset_motion_archive_batches) · [asset_motion_archive_files](#asset_motion_archive_files) · [asset_motion_file_write_receipts](#asset_motion_file_write_receipts) · [asset_prepared_pins](#asset_prepared_pins) · [asset_presentation_archive_batches](#asset_presentation_archive_batches) · [asset_presentation_archive_files](#asset_presentation_archive_files) · [asset_reference_intents](#asset_reference_intents) · [asset_reference_pins](#asset_reference_pins) · [asset_reference_receipts](#asset_reference_receipts) · [asset_reference_sets](#asset_reference_sets) · [asset_thought_archive_batches](#asset_thought_archive_batches) · [asset_thought_archive_files](#asset_thought_archive_files) · [asset_thought_upload_receipts](#asset_thought_upload_receipts) · [asset_upload_receipts](#asset_upload_receipts) · [asset_video_archive_batches](#asset_video_archive_batches) · [asset_video_archive_files](#asset_video_archive_files) · [asset_video_file_write_receipts](#asset_video_file_write_receipts) · [asset_video_output_history](#asset_video_output_history) · [asset_video_segment_handoff_batches](#asset_video_segment_handoff_batches) · [asset_video_segment_handoff_files](#asset_video_segment_handoff_files) · [asset_visual_archive_batches](#asset_visual_archive_batches) · [asset_visual_archive_files](#asset_visual_archive_files) · [asset_visual_project_links](#asset_visual_project_links) · [asset_visual_upload_stages](#asset_visual_upload_stages) · [visual_asset_folders](#visual_asset_folders) · [visual_assets](#visual_assets)
 
 ## asset_content_fingerprints
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `asset_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `asset_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `descriptor` | `JSON` | NOT NULL | 未声明 |
 | `sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 
-外键：`asset_id` → `visual_assets.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_asset_content_fingerprints_sha256 ON asset_content_fingerprints(sha256)`。
+```sql
+CREATE TABLE asset_content_fingerprints (
+    asset_id VARCHAR(36) NOT NULL PRIMARY KEY,
+    owner_user_id VARCHAR(36) NOT NULL,
+    descriptor JSON NOT NULL,
+    sha256 VARCHAR(64) NOT NULL,
+    FOREIGN KEY(asset_id) REFERENCES visual_assets(id) ON DELETE CASCADE
+);
+CREATE INDEX ix_asset_content_fingerprints_owner_user_id
+    ON asset_content_fingerprints(owner_user_id);
+CREATE INDEX ix_asset_content_fingerprints_sha256 ON asset_content_fingerprints(sha256);
+```
 
-索引：`CREATE INDEX ix_asset_content_fingerprints_owner_user_id     ON asset_content_fingerprints(owner_user_id)`。
+</details>
 
 ## asset_dedupe_canonical_pins
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `operation_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `content_key` | `VARCHAR(64)` | NOT NULL；主键第 2 列 | 未声明 |
+| `operation_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `content_key` | `VARCHAR(64)` | 主键第 2 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `asset_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 
-外键：`asset_id` → `visual_assets.id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_asset_dedupe_canonical_pins_asset_id ON asset_dedupe_canonical_pins(asset_id)`。
+```sql
+CREATE TABLE asset_dedupe_canonical_pins (
+    operation_id VARCHAR(36) NOT NULL,
+    content_key VARCHAR(64) NOT NULL,
+    owner_user_id VARCHAR(36) NOT NULL,
+    asset_id VARCHAR(36) NOT NULL,
+    PRIMARY KEY(operation_id, content_key),
+    FOREIGN KEY(asset_id) REFERENCES visual_assets(id) ON DELETE RESTRICT
+);
+CREATE INDEX ix_asset_dedupe_canonical_pins_asset_id ON asset_dedupe_canonical_pins(asset_id);
+CREATE INDEX ix_asset_dedupe_canonical_pins_owner_user_id ON asset_dedupe_canonical_pins(owner_user_id);
+```
 
-索引：`CREATE INDEX ix_asset_dedupe_canonical_pins_owner_user_id ON asset_dedupe_canonical_pins(owner_user_id)`。
+</details>
 
 ## asset_dedupe_operations
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `request_id` | `VARCHAR(80)` | NOT NULL | 未声明 |
 | `revision` | `INTEGER` | NOT NULL | 未声明 |
 | `document` | `JSON` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_asset_dedupe_operations_owner_user_id ON asset_dedupe_operations(owner_user_id)`。
+<details>
+<summary>建表与索引</summary>
 
-唯一约束：`owner_user_id, request_id`。
+```sql
+CREATE TABLE asset_dedupe_operations (
+    id VARCHAR(36) NOT NULL PRIMARY KEY,
+    owner_user_id VARCHAR(36) NOT NULL,
+    request_id VARCHAR(80) NOT NULL,
+    revision INTEGER NOT NULL,
+    document JSON NOT NULL,
+    created_at DATETIME NOT NULL,
+    UNIQUE(owner_user_id, request_id)
+);
+CREATE INDEX ix_asset_dedupe_operations_owner_user_id ON asset_dedupe_operations(owner_user_id);
+```
+
+</details>
 
 ## asset_file_deletions
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `asset_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `asset_snapshot` | `JSON` | NOT NULL | 未声明 |
@@ -113,79 +105,171 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_asset_file_deletions_status ON asset_file_deletions(status)`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_asset_file_deletions_owner_user_id ON asset_file_deletions(owner_user_id)`。
+```sql
+CREATE TABLE asset_file_deletions (
+    id VARCHAR(36) NOT NULL PRIMARY KEY,
+    owner_user_id VARCHAR(36) NOT NULL,
+    asset_id VARCHAR(36) NOT NULL UNIQUE,
+    asset_snapshot JSON NOT NULL,
+    status VARCHAR(16) NOT NULL,
+    error_code VARCHAR(64) NOT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL
+);
+CREATE INDEX ix_asset_file_deletions_owner_user_id ON asset_file_deletions(owner_user_id);
+CREATE INDEX ix_asset_file_deletions_status ON asset_file_deletions(status);
+```
 
-唯一约束：`asset_id`。
+</details>
 
 ## asset_galgame_archive_batches
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `batch_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
 | `source_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `manifest_sha256` | `VARCHAR(64)` | — | 未声明 |
 | `projections` | `JSON` | — | 未声明 |
 | `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-检查约束：`state IN ('staging', 'sealed', 'published', 'aborted')`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE asset_galgame_archive_batches (
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(32) NOT NULL,
+    source_sha256 VARCHAR(64) NOT NULL,
+    manifest_sha256 VARCHAR(64),
+    projections JSON,
+    state VARCHAR(16) NOT NULL CHECK(state IN ('staging', 'sealed', 'published', 'aborted')),
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY(owner_user_id, batch_id)
+);
+```
+
+</details>
 
 ## asset_galgame_archive_files
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `batch_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
-| `ordinal` | `INTEGER` | NOT NULL；主键第 3 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
+| `ordinal` | `INTEGER` | 主键第 3 列，NOT NULL | 未声明 |
 | `asset_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `descriptor_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `metadata_snapshot` | `JSON` | NOT NULL | 未声明 |
 
-外键：`owner_user_id` → `asset_galgame_archive_batches.owner_user_id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-外键：`batch_id` → `asset_galgame_archive_batches.batch_id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+```sql
+CREATE TABLE asset_galgame_archive_files (
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(32) NOT NULL,
+    ordinal INTEGER NOT NULL,
+    asset_id VARCHAR(36) NOT NULL UNIQUE,
+    descriptor_sha256 VARCHAR(64) NOT NULL,
+    metadata_snapshot JSON NOT NULL,
+    PRIMARY KEY(owner_user_id, batch_id, ordinal),
+    FOREIGN KEY(owner_user_id, batch_id)
+        REFERENCES asset_galgame_archive_batches(owner_user_id, batch_id) ON DELETE RESTRICT
+);
+```
 
-唯一约束：`asset_id`。
+</details>
 
 ## asset_galgame_upload_receipts
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `request_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `request_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `fingerprint` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `result` | `JSON` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE asset_galgame_upload_receipts (
+    owner_user_id VARCHAR(36) NOT NULL,
+    request_id VARCHAR(32) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    fingerprint VARCHAR(64) NOT NULL,
+    result JSON NOT NULL,
+    PRIMARY KEY (owner_user_id, request_id)
+);
+```
+
+</details>
 
 ## asset_galgame_upload_stages
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `request_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `request_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `fingerprint` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `storage_keys` | `JSON` | NOT NULL | 未声明 |
 | `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
 
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE asset_galgame_upload_stages (
+    owner_user_id VARCHAR(36) NOT NULL,
+    request_id VARCHAR(32) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    fingerprint VARCHAR(64) NOT NULL,
+    storage_keys JSON NOT NULL,
+    state VARCHAR(16) NOT NULL,
+    PRIMARY KEY (owner_user_id, request_id)
+);
+```
+
+</details>
+
 ## asset_import_receipts
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `run_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `dataset` | `VARCHAR(64)` | NOT NULL；主键第 2 列 | 未声明 |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 3 列 | 未声明 |
-| `batch_id` | `VARCHAR(36)` | NOT NULL；主键第 4 列 | 未声明 |
+| `run_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `dataset` | `VARCHAR(64)` | 主键第 2 列，NOT NULL | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 3 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(36)` | 主键第 4 列，NOT NULL | 未声明 |
 | `receipt` | `JSON` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE asset_import_receipts (
+    run_id VARCHAR(36) NOT NULL,
+    dataset VARCHAR(64) NOT NULL,
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(36) NOT NULL,
+    receipt JSON NOT NULL,
+    PRIMARY KEY (run_id, dataset, owner_user_id, batch_id)
+);
+```
+
+</details>
 
 ## asset_model_output_receipts
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `source_task_id` | `VARCHAR(128)` | NOT NULL | 未声明 |
 | `descriptor_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
@@ -193,103 +277,201 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `result` | `JSON` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_asset_model_output_receipts_owner_user_id     ON asset_model_output_receipts(owner_user_id)`。
+<details>
+<summary>建表与索引</summary>
 
-唯一约束：`owner_user_id, source_task_id, descriptor_sha256`。
+```sql
+CREATE TABLE asset_model_output_receipts (
+    id VARCHAR(36) NOT NULL PRIMARY KEY,
+    owner_user_id VARCHAR(36) NOT NULL,
+    source_task_id VARCHAR(128) NOT NULL,
+    descriptor_sha256 VARCHAR(64) NOT NULL,
+    content_sha256 VARCHAR(64) NOT NULL,
+    result JSON NOT NULL,
+    created_at DATETIME NOT NULL,
+    UNIQUE(owner_user_id, source_task_id, descriptor_sha256)
+);
+CREATE INDEX ix_asset_model_output_receipts_owner_user_id
+    ON asset_model_output_receipts(owner_user_id);
+```
+
+</details>
 
 ## asset_motion_archive_batches
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `batch_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
 | `source_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `manifest_sha256` | `VARCHAR(64)` | — | 未声明 |
 | `projections` | `JSON` | — | 未声明 |
 | `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-检查约束：`state IN ('staging', 'sealed', 'published', 'aborted')`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE asset_motion_archive_batches (
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(32) NOT NULL,
+    source_sha256 VARCHAR(64) NOT NULL,
+    manifest_sha256 VARCHAR(64),
+    projections JSON,
+    state VARCHAR(16) NOT NULL CHECK(state IN ('staging', 'sealed', 'published', 'aborted')),
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY(owner_user_id, batch_id)
+);
+```
+
+</details>
 
 ## asset_motion_archive_files
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `batch_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
-| `ordinal` | `INTEGER` | NOT NULL；主键第 3 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
+| `ordinal` | `INTEGER` | 主键第 3 列，NOT NULL | 未声明 |
 | `asset_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `descriptor_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `metadata_snapshot` | `JSON` | NOT NULL | 未声明 |
 
-外键：`owner_user_id` → `asset_motion_archive_batches.owner_user_id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-外键：`batch_id` → `asset_motion_archive_batches.batch_id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+```sql
+CREATE TABLE asset_motion_archive_files (
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(32) NOT NULL,
+    ordinal INTEGER NOT NULL,
+    asset_id VARCHAR(36) NOT NULL UNIQUE,
+    descriptor_sha256 VARCHAR(64) NOT NULL,
+    metadata_snapshot JSON NOT NULL,
+    PRIMARY KEY(owner_user_id, batch_id, ordinal),
+    FOREIGN KEY(owner_user_id, batch_id)
+        REFERENCES asset_motion_archive_batches(owner_user_id, batch_id) ON DELETE RESTRICT
+);
+```
 
-唯一约束：`asset_id`。
+</details>
 
 ## asset_motion_file_write_receipts
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `request_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `request_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `fingerprint` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `result` | `JSON` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE asset_motion_file_write_receipts (
+    owner_user_id VARCHAR(36) NOT NULL,
+    request_id VARCHAR(32) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    fingerprint VARCHAR(64) NOT NULL,
+    result JSON NOT NULL,
+    PRIMARY KEY (owner_user_id, request_id)
+);
+```
+
+</details>
 
 ## asset_prepared_pins
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `intent_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `asset_id` | `VARCHAR(36)` | NOT NULL；主键第 2 列 | 未声明 |
+| `intent_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `asset_id` | `VARCHAR(36)` | 主键第 2 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 
-外键：`asset_id` → `visual_assets.id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-外键：`intent_id` → `asset_reference_intents.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+```sql
+CREATE TABLE asset_prepared_pins (
+    intent_id VARCHAR(36) NOT NULL REFERENCES asset_reference_intents(id) ON DELETE CASCADE,
+    asset_id VARCHAR(36) NOT NULL REFERENCES visual_assets(id) ON DELETE RESTRICT,
+    owner_user_id VARCHAR(36) NOT NULL,
+    PRIMARY KEY(intent_id, asset_id)
+);
+CREATE INDEX ix_asset_prepared_pins_asset_id ON asset_prepared_pins(asset_id);
+CREATE INDEX ix_asset_prepared_pins_owner_user_id ON asset_prepared_pins(owner_user_id);
+```
 
-索引：`CREATE INDEX ix_asset_prepared_pins_owner_user_id ON asset_prepared_pins(owner_user_id)`。
-
-索引：`CREATE INDEX ix_asset_prepared_pins_asset_id ON asset_prepared_pins(asset_id)`。
+</details>
 
 ## asset_presentation_archive_batches
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `batch_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
 | `source_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `manifest_sha256` | `VARCHAR(64)` | — | 未声明 |
 | `projections` | `JSON` | — | 未声明 |
 | `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-检查约束：`state IN ('staging', 'sealed', 'published', 'aborted')`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE asset_presentation_archive_batches (
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(32) NOT NULL,
+    source_sha256 VARCHAR(64) NOT NULL,
+    manifest_sha256 VARCHAR(64),
+    projections JSON,
+    state VARCHAR(16) NOT NULL CHECK(state IN ('staging', 'sealed', 'published', 'aborted')),
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY(owner_user_id, batch_id)
+);
+```
+
+</details>
 
 ## asset_presentation_archive_files
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `batch_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
-| `ordinal` | `INTEGER` | NOT NULL；主键第 3 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
+| `ordinal` | `INTEGER` | 主键第 3 列，NOT NULL | 未声明 |
 | `asset_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `descriptor_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `metadata_snapshot` | `JSON` | NOT NULL | 未声明 |
 
-外键：`owner_user_id` → `asset_presentation_archive_batches.owner_user_id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-外键：`batch_id` → `asset_presentation_archive_batches.batch_id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+```sql
+CREATE TABLE asset_presentation_archive_files (
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(32) NOT NULL,
+    ordinal INTEGER NOT NULL,
+    asset_id VARCHAR(36) NOT NULL UNIQUE,
+    descriptor_sha256 VARCHAR(64) NOT NULL,
+    metadata_snapshot JSON NOT NULL,
+    PRIMARY KEY(owner_user_id, batch_id, ordinal),
+    FOREIGN KEY(owner_user_id, batch_id)
+        REFERENCES asset_presentation_archive_batches(owner_user_id, batch_id) ON DELETE RESTRICT
+);
+```
 
-唯一约束：`asset_id`。
+</details>
 
 ## asset_reference_intents
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `service_id` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `request_id` | `VARCHAR(128)` | NOT NULL | 未声明 |
@@ -305,35 +487,63 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`reference_set_id` → `asset_reference_sets.id`；删除规则 `NO ACTION`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_asset_reference_intents_state ON asset_reference_intents(state)`。
+```sql
+CREATE TABLE asset_reference_intents (
+    id VARCHAR(36) NOT NULL PRIMARY KEY,
+    owner_user_id VARCHAR(36) NOT NULL,
+    service_id VARCHAR(64) NOT NULL,
+    request_id VARCHAR(128) NOT NULL,
+    reference_set_id VARCHAR(36) NOT NULL REFERENCES asset_reference_sets(id),
+    expected_resource_revision INTEGER NOT NULL,
+    payload_sha256 VARCHAR(64) NOT NULL,
+    state VARCHAR(16) NOT NULL,
+    prepared_result JSON NOT NULL,
+    committed_revision INTEGER,
+    committed_deleted BOOLEAN,
+    committed_result JSON,
+    aborted_result JSON,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    UNIQUE(owner_user_id, service_id, request_id)
+);
+CREATE INDEX ix_asset_reference_intents_owner_user_id ON asset_reference_intents(owner_user_id);
+CREATE INDEX ix_asset_reference_intents_state ON asset_reference_intents(state);
+```
 
-索引：`CREATE INDEX ix_asset_reference_intents_owner_user_id ON asset_reference_intents(owner_user_id)`。
-
-唯一约束：`owner_user_id, service_id, request_id`。
+</details>
 
 ## asset_reference_pins
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `reference_set_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `asset_id` | `VARCHAR(36)` | NOT NULL；主键第 2 列 | 未声明 |
+| `reference_set_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `asset_id` | `VARCHAR(36)` | 主键第 2 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 
-外键：`asset_id` → `visual_assets.id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-外键：`reference_set_id` → `asset_reference_sets.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+```sql
+CREATE TABLE asset_reference_pins (
+    reference_set_id VARCHAR(36) NOT NULL REFERENCES asset_reference_sets(id) ON DELETE CASCADE,
+    asset_id VARCHAR(36) NOT NULL REFERENCES visual_assets(id) ON DELETE RESTRICT,
+    owner_user_id VARCHAR(36) NOT NULL,
+    PRIMARY KEY(reference_set_id, asset_id)
+);
+CREATE INDEX ix_asset_reference_pins_asset_id ON asset_reference_pins(asset_id);
+CREATE INDEX ix_asset_reference_pins_owner_user_id ON asset_reference_pins(owner_user_id);
+```
 
-索引：`CREATE INDEX ix_asset_reference_pins_asset_id ON asset_reference_pins(asset_id)`。
-
-索引：`CREATE INDEX ix_asset_reference_pins_owner_user_id ON asset_reference_pins(owner_user_id)`。
+</details>
 
 ## asset_reference_receipts
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `service_id` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `request_id` | `VARCHAR(128)` | NOT NULL | 未声明 |
@@ -341,15 +551,30 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `result` | `JSON` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_asset_reference_receipts_owner_user_id ON asset_reference_receipts(owner_user_id)`。
+<details>
+<summary>建表与索引</summary>
 
-唯一约束：`owner_user_id, service_id, request_id`。
+```sql
+CREATE TABLE asset_reference_receipts (
+    id VARCHAR(36) NOT NULL PRIMARY KEY,
+    owner_user_id VARCHAR(36) NOT NULL,
+    service_id VARCHAR(64) NOT NULL,
+    request_id VARCHAR(128) NOT NULL,
+    payload_sha256 VARCHAR(64) NOT NULL,
+    result JSON NOT NULL,
+    created_at DATETIME NOT NULL,
+    UNIQUE(owner_user_id, service_id, request_id)
+);
+CREATE INDEX ix_asset_reference_receipts_owner_user_id ON asset_reference_receipts(owner_user_id);
+```
+
+</details>
 
 ## asset_reference_sets
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `service_id` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `resource_kind` | `VARCHAR(64)` | NOT NULL | 未声明 |
@@ -360,185 +585,377 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `deleted` | `BOOLEAN` | NOT NULL | `0` |
 | `scope_project_id` | `VARCHAR(128)` | — | 未声明 |
 
-索引：`CREATE INDEX ix_asset_reference_sets_owner_user_id ON asset_reference_sets(owner_user_id)`。
+<details>
+<summary>建表与索引</summary>
 
-唯一约束：`owner_user_id, service_id, resource_kind, resource_id`。
+```sql
+CREATE TABLE asset_reference_sets (
+    id VARCHAR(36) NOT NULL PRIMARY KEY,
+    owner_user_id VARCHAR(36) NOT NULL,
+    service_id VARCHAR(64) NOT NULL,
+    resource_kind VARCHAR(64) NOT NULL,
+    resource_id VARCHAR(128) NOT NULL,
+    resource_revision INTEGER NOT NULL,
+    revision INTEGER NOT NULL,
+    updated_at DATETIME NOT NULL, deleted BOOLEAN NOT NULL DEFAULT 0, scope_project_id VARCHAR(128),
+    UNIQUE(owner_user_id, service_id, resource_kind, resource_id)
+);
+CREATE INDEX ix_asset_reference_sets_owner_user_id ON asset_reference_sets(owner_user_id);
+```
+
+</details>
 
 ## asset_thought_archive_batches
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `batch_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
 | `source_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `manifest_sha256` | `VARCHAR(64)` | — | 未声明 |
 | `projections` | `JSON` | — | 未声明 |
 | `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-检查约束：`state IN ('staging', 'sealed', 'published', 'aborted')`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE asset_thought_archive_batches (
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(32) NOT NULL,
+    source_sha256 VARCHAR(64) NOT NULL,
+    manifest_sha256 VARCHAR(64),
+    projections JSON,
+    state VARCHAR(16) NOT NULL CHECK(state IN ('staging', 'sealed', 'published', 'aborted')),
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY(owner_user_id, batch_id)
+);
+```
+
+</details>
 
 ## asset_thought_archive_files
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `batch_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
-| `ordinal` | `INTEGER` | NOT NULL；主键第 3 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
+| `ordinal` | `INTEGER` | 主键第 3 列，NOT NULL | 未声明 |
 | `asset_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `descriptor_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `metadata_snapshot` | `JSON` | NOT NULL | 未声明 |
 
-外键：`owner_user_id` → `asset_thought_archive_batches.owner_user_id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-外键：`batch_id` → `asset_thought_archive_batches.batch_id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+```sql
+CREATE TABLE asset_thought_archive_files (
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(32) NOT NULL,
+    ordinal INTEGER NOT NULL,
+    asset_id VARCHAR(36) NOT NULL UNIQUE,
+    descriptor_sha256 VARCHAR(64) NOT NULL,
+    metadata_snapshot JSON NOT NULL,
+    PRIMARY KEY(owner_user_id, batch_id, ordinal),
+    FOREIGN KEY(owner_user_id, batch_id)
+        REFERENCES asset_thought_archive_batches(owner_user_id, batch_id) ON DELETE RESTRICT
+);
+```
 
-唯一约束：`asset_id`。
+</details>
 
 ## asset_thought_upload_receipts
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `request_id` | `VARCHAR(128)` | NOT NULL | 未声明 |
 | `descriptor_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `result` | `JSON` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_asset_thought_upload_receipts_owner_user_id     ON asset_thought_upload_receipts(owner_user_id)`。
+<details>
+<summary>建表与索引</summary>
 
-唯一约束：`owner_user_id, request_id`。
+```sql
+CREATE TABLE asset_thought_upload_receipts (
+    id VARCHAR(36) NOT NULL PRIMARY KEY,
+    owner_user_id VARCHAR(36) NOT NULL,
+    request_id VARCHAR(128) NOT NULL,
+    descriptor_sha256 VARCHAR(64) NOT NULL,
+    result JSON NOT NULL,
+    created_at DATETIME NOT NULL,
+    UNIQUE(owner_user_id, request_id)
+);
+CREATE INDEX ix_asset_thought_upload_receipts_owner_user_id
+    ON asset_thought_upload_receipts(owner_user_id);
+```
+
+</details>
 
 ## asset_upload_receipts
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `TEXT` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `TEXT` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `TEXT` | NOT NULL | 未声明 |
 | `fingerprint` | `TEXT` | NOT NULL | 未声明 |
 | `asset_id` | `TEXT` | NOT NULL | 未声明 |
 | `result` | `JSON` | NOT NULL | 未声明 |
 | `created_at` | `TEXT` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_asset_upload_receipts_owner ON asset_upload_receipts(owner_user_id)`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE asset_upload_receipts (
+    id TEXT NOT NULL PRIMARY KEY,
+    owner_user_id TEXT NOT NULL,
+    fingerprint TEXT NOT NULL,
+    asset_id TEXT NOT NULL,
+    result JSON NOT NULL,
+    created_at TEXT NOT NULL
+);
+CREATE INDEX ix_asset_upload_receipts_owner ON asset_upload_receipts(owner_user_id);
+```
+
+</details>
 
 ## asset_video_archive_batches
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `batch_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
 | `source_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `manifest_sha256` | `VARCHAR(64)` | — | 未声明 |
 | `projections` | `JSON` | — | 未声明 |
 | `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-检查约束：`state IN ('staging', 'sealed', 'published', 'aborted')`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE asset_video_archive_batches (
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(32) NOT NULL,
+    source_sha256 VARCHAR(64) NOT NULL,
+    manifest_sha256 VARCHAR(64),
+    projections JSON,
+    state VARCHAR(16) NOT NULL CHECK(state IN ('staging', 'sealed', 'published', 'aborted')),
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY(owner_user_id, batch_id)
+);
+```
+
+</details>
 
 ## asset_video_archive_files
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `batch_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
-| `ordinal` | `INTEGER` | NOT NULL；主键第 3 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
+| `ordinal` | `INTEGER` | 主键第 3 列，NOT NULL | 未声明 |
 | `asset_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `descriptor_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `metadata_snapshot` | `JSON` | NOT NULL | 未声明 |
 
-外键：`owner_user_id` → `asset_video_archive_batches.owner_user_id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-外键：`batch_id` → `asset_video_archive_batches.batch_id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+```sql
+CREATE TABLE asset_video_archive_files (
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(32) NOT NULL,
+    ordinal INTEGER NOT NULL,
+    asset_id VARCHAR(36) NOT NULL UNIQUE,
+    descriptor_sha256 VARCHAR(64) NOT NULL,
+    metadata_snapshot JSON NOT NULL,
+    PRIMARY KEY(owner_user_id, batch_id, ordinal),
+    FOREIGN KEY(owner_user_id, batch_id)
+        REFERENCES asset_video_archive_batches(owner_user_id, batch_id) ON DELETE RESTRICT
+);
+```
 
-唯一约束：`asset_id`。
+</details>
 
 ## asset_video_file_write_receipts
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `request_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `request_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `fingerprint` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `result` | `JSON` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE asset_video_file_write_receipts (
+    owner_user_id VARCHAR(36) NOT NULL,
+    request_id VARCHAR(32) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    fingerprint VARCHAR(64) NOT NULL,
+    result JSON NOT NULL,
+    PRIMARY KEY (owner_user_id, request_id)
+);
+```
+
+</details>
 
 ## asset_video_output_history
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 2 列，NOT NULL | 未声明 |
 | `record` | `JSON` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE asset_video_output_history (
+    owner_user_id VARCHAR(36) NOT NULL,
+    id VARCHAR(36) NOT NULL,
+    record JSON NOT NULL,
+    PRIMARY KEY (owner_user_id, id)
+);
+```
+
+</details>
 
 ## asset_video_segment_handoff_batches
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `batch_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
 | `source_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `scope` | `JSON` | NOT NULL | 未声明 |
 | `manifest` | `JSON` | NOT NULL | 未声明 |
 | `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-检查约束：`state IN ('staging', 'sealed', 'published', 'aborted')`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE asset_video_segment_handoff_batches (
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(32) NOT NULL,
+    source_sha256 VARCHAR(64) NOT NULL,
+    scope JSON NOT NULL,
+    manifest JSON NOT NULL,
+    state VARCHAR(16) NOT NULL CHECK(state IN ('staging', 'sealed', 'published', 'aborted')),
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY(owner_user_id, batch_id)
+);
+```
+
+</details>
 
 ## asset_video_segment_handoff_files
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `batch_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
-| `ordinal` | `INTEGER` | NOT NULL；主键第 3 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
+| `ordinal` | `INTEGER` | 主键第 3 列，NOT NULL | 未声明 |
 | `asset_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `descriptor_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `metadata_snapshot` | `JSON` | NOT NULL | 未声明 |
 
-外键：`owner_user_id` → `asset_video_segment_handoff_batches.owner_user_id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-外键：`batch_id` → `asset_video_segment_handoff_batches.batch_id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+```sql
+CREATE TABLE asset_video_segment_handoff_files (
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(32) NOT NULL,
+    ordinal INTEGER NOT NULL,
+    asset_id VARCHAR(36) NOT NULL UNIQUE,
+    descriptor_sha256 VARCHAR(64) NOT NULL,
+    metadata_snapshot JSON NOT NULL,
+    PRIMARY KEY(owner_user_id, batch_id, ordinal),
+    FOREIGN KEY(owner_user_id, batch_id)
+        REFERENCES asset_video_segment_handoff_batches(owner_user_id, batch_id) ON DELETE RESTRICT
+);
+```
 
-唯一约束：`asset_id`。
+</details>
 
 ## asset_visual_archive_batches
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `batch_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
 | `source_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `manifest_sha256` | `VARCHAR(64)` | — | 未声明 |
 | `projections` | `JSON` | — | 未声明 |
 | `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-检查约束：`state IN ('staging', 'sealed', 'published', 'aborted')`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE asset_visual_archive_batches (
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(32) NOT NULL,
+    source_sha256 VARCHAR(64) NOT NULL,
+    manifest_sha256 VARCHAR(64),
+    projections JSON,
+    state VARCHAR(16) NOT NULL CHECK(state IN ('staging', 'sealed', 'published', 'aborted')),
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY(owner_user_id, batch_id)
+);
+```
+
+</details>
 
 ## asset_visual_archive_files
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `batch_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
-| `ordinal` | `INTEGER` | NOT NULL；主键第 3 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
+| `ordinal` | `INTEGER` | 主键第 3 列，NOT NULL | 未声明 |
 | `asset_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `descriptor_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `metadata_snapshot` | `JSON` | NOT NULL | 未声明 |
 
-外键：`owner_user_id` → `asset_visual_archive_batches.owner_user_id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-外键：`batch_id` → `asset_visual_archive_batches.batch_id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+```sql
+CREATE TABLE asset_visual_archive_files (
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(32) NOT NULL,
+    ordinal INTEGER NOT NULL,
+    asset_id VARCHAR(36) NOT NULL UNIQUE,
+    descriptor_sha256 VARCHAR(64) NOT NULL,
+    metadata_snapshot JSON NOT NULL,
+    PRIMARY KEY(owner_user_id, batch_id, ordinal),
+    FOREIGN KEY(owner_user_id, batch_id)
+        REFERENCES asset_visual_archive_batches(owner_user_id, batch_id) ON DELETE RESTRICT
+);
+```
 
-唯一约束：`asset_id`。
+</details>
 
 ## asset_visual_project_links
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `asset_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
@@ -548,23 +965,36 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`folder_id` → `visual_asset_folders.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-外键：`asset_id` → `visual_assets.id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+```sql
+CREATE TABLE asset_visual_project_links (
+    id VARCHAR(36) NOT NULL PRIMARY KEY,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    asset_id VARCHAR(36) NOT NULL REFERENCES visual_assets(id) ON DELETE RESTRICT,
+    folder_id VARCHAR(36) REFERENCES visual_asset_folders(id) ON DELETE CASCADE,
+    display_name VARCHAR(255) NOT NULL,
+    revision INTEGER NOT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    UNIQUE(owner_user_id, project_id, asset_id)
+);
+CREATE INDEX ix_asset_visual_project_links_asset_id ON asset_visual_project_links(asset_id);
+CREATE INDEX ix_asset_visual_project_links_owner_user_id
+    ON asset_visual_project_links(owner_user_id);
+CREATE INDEX ix_asset_visual_project_links_project_folder
+    ON asset_visual_project_links(owner_user_id, project_id, folder_id);
+```
 
-索引：`CREATE INDEX ix_asset_visual_project_links_project_folder     ON asset_visual_project_links(owner_user_id, project_id, folder_id)`。
-
-索引：`CREATE INDEX ix_asset_visual_project_links_asset_id ON asset_visual_project_links(asset_id)`。
-
-索引：`CREATE INDEX ix_asset_visual_project_links_owner_user_id     ON asset_visual_project_links(owner_user_id)`。
-
-唯一约束：`owner_user_id, project_id, asset_id`。
+</details>
 
 ## asset_visual_upload_stages
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `intent_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `intent_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(128)` | NOT NULL | 未声明 |
 | `descriptor` | `JSON` | NOT NULL | 未声明 |
@@ -572,17 +1002,33 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `originals` | `JSON` | NOT NULL | 未声明 |
 | `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
 
-外键：`intent_id` → `asset_reference_intents.id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-检查约束：`         state IN ('reserved','writing','sealed','published','canceling','aborted')     `。
+```sql
+CREATE TABLE asset_visual_upload_stages (
+    intent_id VARCHAR(36) NOT NULL PRIMARY KEY
+        REFERENCES asset_reference_intents(id) ON DELETE RESTRICT,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(128) NOT NULL,
+    descriptor JSON NOT NULL,
+    storage_keys JSON NOT NULL,
+    originals JSON NOT NULL,
+    state VARCHAR(16) NOT NULL CHECK (
+        state IN ('reserved','writing','sealed','published','canceling','aborted')
+    )
+);
+CREATE INDEX ix_asset_visual_upload_stages_owner_user_id
+    ON asset_visual_upload_stages(owner_user_id);
+```
 
-索引：`CREATE INDEX ix_asset_visual_upload_stages_owner_user_id     ON asset_visual_upload_stages(owner_user_id)`。
+</details>
 
 ## visual_asset_folders
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | — | 未声明 |
 | `parent_id` | `VARCHAR(36)` | — | 未声明 |
@@ -591,19 +1037,36 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`parent_id` → `visual_asset_folders.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-唯一索引：`CREATE UNIQUE INDEX ux_visual_asset_folders_scope_parent_name     ON visual_asset_folders(         owner_user_id, ifnull(project_id, ''), ifnull(parent_id, ''), lower(name)     )`。
+```sql
+CREATE TABLE visual_asset_folders (
+    id VARCHAR(36) NOT NULL PRIMARY KEY,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36),
+    parent_id VARCHAR(36) REFERENCES visual_asset_folders(id) ON DELETE CASCADE,
+    name VARCHAR(120) NOT NULL,
+    revision INTEGER NOT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL
+);
+CREATE INDEX ix_visual_asset_folders_owner_user_id ON visual_asset_folders(owner_user_id);
+CREATE INDEX ix_visual_asset_folders_project_parent
+    ON visual_asset_folders(project_id, parent_id, created_at);
+CREATE UNIQUE INDEX ux_visual_asset_folders_scope_parent_name
+    ON visual_asset_folders(
+        owner_user_id, ifnull(project_id, ''), ifnull(parent_id, ''), lower(name)
+    );
+```
 
-索引：`CREATE INDEX ix_visual_asset_folders_project_parent     ON visual_asset_folders(project_id, parent_id, created_at)`。
-
-索引：`CREATE INDEX ix_visual_asset_folders_owner_user_id ON visual_asset_folders(owner_user_id)`。
+</details>
 
 ## visual_assets
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | — | 未声明 |
 | `galgame_project_id` | `VARCHAR(36)` | — | 未声明 |
@@ -621,14 +1084,36 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`folder_id` → `visual_asset_folders.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_visual_assets_motion_project     ON visual_assets(motion_compositor_project_id, updated_at)`。
+```sql
+CREATE TABLE visual_assets (
+    id VARCHAR(36) NOT NULL PRIMARY KEY,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36),
+    galgame_project_id VARCHAR(36),
+    video_editor_project_id VARCHAR(36),
+    motion_compositor_project_id VARCHAR(36),
+    folder_id VARCHAR(36) REFERENCES visual_asset_folders(id) ON DELETE CASCADE,
+    original_filename VARCHAR(255) NOT NULL,
+    display_name VARCHAR(255) NOT NULL,
+    storage_key VARCHAR(64) NOT NULL UNIQUE,
+    storage_version INTEGER NOT NULL,
+    media_kind VARCHAR(16) NOT NULL,
+    mime_type VARCHAR(120) NOT NULL,
+    byte_size INTEGER NOT NULL,
+    revision INTEGER NOT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL
+);
+CREATE INDEX ix_visual_assets_motion_project
+    ON visual_assets(motion_compositor_project_id, updated_at);
+CREATE INDEX ix_visual_assets_owner_user_id ON visual_assets(owner_user_id);
+CREATE INDEX ix_visual_assets_project_folder_updated
+    ON visual_assets(project_id, folder_id, updated_at, created_at);
+CREATE INDEX ix_visual_assets_video_editor_project
+    ON visual_assets(video_editor_project_id, updated_at);
+```
 
-索引：`CREATE INDEX ix_visual_assets_video_editor_project     ON visual_assets(video_editor_project_id, updated_at)`。
-
-索引：`CREATE INDEX ix_visual_assets_project_folder_updated     ON visual_assets(project_id, folder_id, updated_at, created_at)`。
-
-索引：`CREATE INDEX ix_visual_assets_owner_user_id ON visual_assets(owner_user_id)`。
-
-唯一约束：`storage_key`。
+</details>

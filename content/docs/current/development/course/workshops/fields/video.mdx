@@ -3,34 +3,41 @@ title: 视频剪辑工坊字段参考
 description: 按实际迁移核对字段、默认值、键、约束和索引。
 ---
 
-共 **13 张表、115 个字段**。依据 `video-editor/internal/schema/legacy.json`，将迁移顺序应用到临时 SQLite 后提取，不读取用户业务数据。
-
-<div className="document-link-list">
-<Card title="返回设计说明" href="../video/index.mdx" description="时间线、预览与成片。" />
-<Card title="源码与版本依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
-</div>
-
-<DocumentNote title="字段阅读约定">
-
-下表的“声明”只列 SQL 中的约束。未声明默认值不等于默认空字符串；SQLite 的非整数主键也不能一律推断为 `NOT NULL`。JSON 内部字段由文档 schema 约束，不是独立 SQL 列。
-
-</DocumentNote>
+当前工作区登记 **21 张表、173 个字段**。依据 `video-editor/internal/schema/registry.go` 的迁移顺序，在空 SQLite 库中建表后读取列、键和索引。下方的建表语句保留外键及检查约束。
 
 ## 表索引
 
-- [video_asset_intakes](#video_asset_intakes)
-- [video_editor_asset_metadata](#video_editor_asset_metadata)
-- [video_editor_operation_batches](#video_editor_operation_batches)
-- [video_editor_projects](#video_editor_projects)
-- [video_editor_tasks](#video_editor_tasks)
-- [video_editor_timelines](#video_editor_timelines)
-- [video_import_batches](#video_import_batches)
-- [video_media_dispatches](#video_media_dispatches)
-- [video_migration_receipts](#video_migration_receipts)
-- [video_motion_handoffs](#video_motion_handoffs)
-- [video_reference_mutations](#video_reference_mutations)
-- [video_render_dispatches](#video_render_dispatches)
-- [video_segment_deliveries](#video_segment_deliveries)
+[project_operation_receipts](#project_operation_receipts) · [video_asset_intakes](#video_asset_intakes) · [video_editor_asset_metadata](#video_editor_asset_metadata) · [video_editor_operation_batches](#video_editor_operation_batches) · [video_editor_projects](#video_editor_projects) · [video_editor_tasks](#video_editor_tasks) · [video_editor_timelines](#video_editor_timelines) · [video_go_asset_intakes_v1](#video_go_asset_intakes_v1) · [video_go_export_attempts_v1](#video_go_export_attempts_v1) · [video_go_export_removals_v1](#video_go_export_removals_v1) · [video_go_media_attempts_v1](#video_go_media_attempts_v1) · [video_go_project_removals_v1](#video_go_project_removals_v1) · [video_go_segment_handoffs_v1](#video_go_segment_handoffs_v1) · [video_go_snapshot_imports_v1](#video_go_snapshot_imports_v1) · [video_import_batches](#video_import_batches) · [video_media_dispatches](#video_media_dispatches) · [video_migration_receipts](#video_migration_receipts) · [video_motion_handoffs](#video_motion_handoffs) · [video_reference_mutations](#video_reference_mutations) · [video_render_dispatches](#video_render_dispatches) · [video_segment_deliveries](#video_segment_deliveries)
+
+## project_operation_receipts
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `owner_user_id` | `VARCHAR(128)` | 主键第 1 列，NOT NULL | 未声明 |
+| `resource_kind` | `VARCHAR(40)` | 主键第 2 列，NOT NULL | 未声明 |
+| `resource_id` | `VARCHAR(64)` | 主键第 3 列，NOT NULL | 未声明 |
+| `request_id` | `VARCHAR(64)` | 主键第 4 列，NOT NULL | 未声明 |
+| `fingerprint` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `result` | `JSON` | NOT NULL | 未声明 |
+| `created_at` | `DATETIME` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE project_operation_receipts (
+ owner_user_id VARCHAR(128) NOT NULL,
+ resource_kind VARCHAR(40) NOT NULL,
+ resource_id VARCHAR(64) NOT NULL,
+ request_id VARCHAR(64) NOT NULL,
+ fingerprint VARCHAR(64) NOT NULL,
+ result JSON NOT NULL,
+ created_at DATETIME NOT NULL,
+ PRIMARY KEY(owner_user_id,resource_kind,resource_id,request_id)
+);
+```
+
+</details>
 
 ## video_asset_intakes
 
@@ -45,11 +52,24 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
 | `checked_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`project_id` → `video_editor_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-检查约束：`state IN ('pending', 'settled', 'rejected')`。
+```sql
+CREATE TABLE video_asset_intakes (
+    id VARCHAR(32) PRIMARY KEY,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL REFERENCES video_editor_projects(id) ON DELETE CASCADE,
+    target_path VARCHAR(512) NOT NULL,
+    assertion TEXT NOT NULL,
+    expected_count INTEGER NOT NULL,
+    state VARCHAR(16) NOT NULL CHECK(state IN ('pending', 'settled', 'rejected')),
+    checked_at DATETIME NOT NULL
+);
+CREATE INDEX ix_video_asset_intakes_pending ON video_asset_intakes(state, checked_at);
+```
 
-索引：`CREATE INDEX ix_video_asset_intakes_pending ON video_asset_intakes(state, checked_at)`。
+</details>
 
 ## video_editor_asset_metadata
 
@@ -69,9 +89,30 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`project_id` → `video_editor_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_video_editor_asset_project   ON video_editor_asset_metadata(project_id, created_at)`。
+```sql
+CREATE TABLE video_editor_asset_metadata (
+    asset_id VARCHAR(36) PRIMARY KEY,
+    project_id VARCHAR(36) NOT NULL REFERENCES video_editor_projects(id) ON DELETE CASCADE,
+    processing_status VARCHAR(16) NOT NULL,
+    probe JSON NOT NULL,
+    fingerprint VARCHAR(64) NOT NULL,
+    proxy_filename VARCHAR(255),
+    thumbnail_filename VARCHAR(255),
+    waveform_filename VARCHAR(255),
+    error TEXT,
+    default_effects JSON NOT NULL,
+    revision INTEGER NOT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL
+);
+CREATE INDEX ix_video_editor_asset_project
+  ON video_editor_asset_metadata(project_id, created_at);
+```
+
+</details>
 
 ## video_editor_operation_batches
 
@@ -86,11 +127,26 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `operations` | `JSON` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`project_id` → `video_editor_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_video_editor_operation_project_created   ON video_editor_operation_batches(project_id, created_at)`。
+```sql
+CREATE TABLE video_editor_operation_batches (
+    id VARCHAR(36) PRIMARY KEY,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL REFERENCES video_editor_projects(id) ON DELETE CASCADE,
+    request_id VARCHAR(64) NOT NULL,
+    base_revision INTEGER NOT NULL,
+    result_revision INTEGER NOT NULL,
+    operations JSON NOT NULL,
+    created_at DATETIME NOT NULL,
+    UNIQUE (project_id, request_id)
+);
+CREATE INDEX ix_video_editor_operation_project_created
+  ON video_editor_operation_batches(project_id, created_at);
+```
 
-唯一约束：`project_id, request_id`。
+</details>
 
 ## video_editor_projects
 
@@ -108,9 +164,28 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-检查约束：`revision >= 0`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_video_editor_projects_account_updated   ON video_editor_projects (owner_user_id, updated_at)`。
+```sql
+CREATE TABLE video_editor_projects (
+    id VARCHAR(36) PRIMARY KEY,
+    owner_user_id VARCHAR(36) NOT NULL,
+    title VARCHAR(120) NOT NULL,
+    status VARCHAR(16) NOT NULL,
+    revision INTEGER NOT NULL CHECK (revision >= 0),
+    source_application VARCHAR(32),
+    source_project_id VARCHAR(36),
+    source_revision INTEGER,
+    source_compiler_version VARCHAR(64),
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL
+);
+CREATE INDEX ix_video_editor_projects_account_updated
+  ON video_editor_projects (owner_user_id, updated_at);
+```
+
+</details>
 
 ## video_editor_tasks
 
@@ -135,13 +210,36 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `started_at` | `DATETIME` | — | 未声明 |
 | `finished_at` | `DATETIME` | — | 未声明 |
 
-外键：`project_id` → `video_editor_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_video_editor_tasks_project_created ON video_editor_tasks(project_id, created_at)`。
+```sql
+CREATE TABLE video_editor_tasks (
+    id VARCHAR(36) PRIMARY KEY,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL REFERENCES video_editor_projects(id) ON DELETE CASCADE,
+    request_id VARCHAR(64) NOT NULL,
+    kind VARCHAR(16) NOT NULL,
+    status VARCHAR(16) NOT NULL,
+    progress INTEGER NOT NULL,
+    request_payload JSON NOT NULL,
+    snapshot_document JSON NOT NULL,
+    result_detail JSON NOT NULL,
+    output_asset_id VARCHAR(36),
+    error TEXT,
+    cancel_requested BOOLEAN NOT NULL,
+    revision INTEGER NOT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    started_at DATETIME,
+    finished_at DATETIME,
+    UNIQUE (project_id, request_id)
+);
+CREATE INDEX ix_video_editor_tasks_project_created ON video_editor_tasks(project_id, created_at);
+CREATE INDEX ix_video_editor_tasks_status_created ON video_editor_tasks(status, created_at);
+```
 
-索引：`CREATE INDEX ix_video_editor_tasks_status_created ON video_editor_tasks(status, created_at)`。
-
-唯一约束：`project_id, request_id`。
+</details>
 
 ## video_editor_timelines
 
@@ -152,16 +250,238 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `revision` | `INTEGER` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`project_id` → `video_editor_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-检查约束：`revision >= 0`。
+```sql
+CREATE TABLE video_editor_timelines (
+    project_id VARCHAR(36) PRIMARY KEY REFERENCES video_editor_projects(id) ON DELETE CASCADE,
+    document JSON NOT NULL,
+    revision INTEGER NOT NULL CHECK (revision >= 0),
+    updated_at DATETIME NOT NULL
+);
+```
+
+</details>
+
+## video_go_asset_intakes_v1
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `intake_id` | `VARCHAR(32)` | 主键第 1 列，NOT NULL | 未声明 |
+| `nonce_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `binding_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `operation` | `VARCHAR(8)` | NOT NULL | 未声明 |
+| `phase` | `VARCHAR(24)` | NOT NULL | 未声明 |
+| `frozen` | `JSON` | NOT NULL | 未声明 |
+| `observation` | `JSON` | — | 未声明 |
+| `created_at` | `DATETIME` | NOT NULL | 未声明 |
+| `updated_at` | `DATETIME` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE video_go_asset_intakes_v1 (
+ intake_id VARCHAR(32) PRIMARY KEY NOT NULL REFERENCES video_asset_intakes(id) ON DELETE CASCADE,
+ nonce_sha256 VARCHAR(64) NOT NULL,
+ binding_sha256 VARCHAR(64) NOT NULL,
+ operation VARCHAR(8) NOT NULL,
+ phase VARCHAR(24) NOT NULL,
+ frozen JSON NOT NULL,
+ observation JSON,
+ created_at DATETIME NOT NULL,
+ updated_at DATETIME NOT NULL
+);
+CREATE INDEX ix_go_video_asset_intake_phase ON video_go_asset_intakes_v1(phase,updated_at);
+```
+
+</details>
+
+## video_go_export_attempts_v1
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `task_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `nonce_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `binding_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `phase` | `VARCHAR(16)` | NOT NULL | 未声明 |
+| `observation` | `JSON` | — | 未声明 |
+| `created_at` | `DATETIME` | NOT NULL | 未声明 |
+| `updated_at` | `DATETIME` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE video_go_export_attempts_v1 (
+ task_id VARCHAR(36) PRIMARY KEY NOT NULL REFERENCES video_editor_tasks(id) ON DELETE CASCADE,
+ owner_user_id VARCHAR(36) NOT NULL,
+ project_id VARCHAR(36) NOT NULL,
+ nonce_sha256 VARCHAR(64) NOT NULL,
+ binding_sha256 VARCHAR(64) NOT NULL,
+ phase VARCHAR(16) NOT NULL,
+ observation JSON,
+ created_at DATETIME NOT NULL,
+ updated_at DATETIME NOT NULL
+);
+CREATE INDEX ix_go_video_export_attempt_phase ON video_go_export_attempts_v1(phase, updated_at);
+```
+
+</details>
+
+## video_go_export_removals_v1
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `task_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `binding_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `nonce_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `receipt_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `removed_at` | `DATETIME` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE video_go_export_removals_v1 (
+ task_id VARCHAR(36) PRIMARY KEY NOT NULL,
+ owner_user_id VARCHAR(36) NOT NULL,
+ project_id VARCHAR(36) NOT NULL,
+ binding_sha256 VARCHAR(64) NOT NULL,
+ nonce_sha256 VARCHAR(64) NOT NULL,
+ receipt_sha256 VARCHAR(64) NOT NULL,
+ removed_at DATETIME NOT NULL
+);
+```
+
+</details>
+
+## video_go_media_attempts_v1
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `task_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `intake_id` | `VARCHAR(32)` | — | 未声明 |
+| `nonce_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `binding_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `phase` | `VARCHAR(24)` | NOT NULL | 未声明 |
+| `frozen` | `JSON` | NOT NULL | 未声明 |
+| `observation` | `JSON` | — | 未声明 |
+| `created_at` | `DATETIME` | NOT NULL | 未声明 |
+| `updated_at` | `DATETIME` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE video_go_media_attempts_v1 (
+ task_id VARCHAR(36) PRIMARY KEY NOT NULL REFERENCES video_editor_tasks(id) ON DELETE CASCADE,
+ intake_id VARCHAR(32),
+ nonce_sha256 VARCHAR(64) NOT NULL,
+ binding_sha256 VARCHAR(64) NOT NULL,
+ phase VARCHAR(24) NOT NULL,
+ frozen JSON NOT NULL,
+ observation JSON,
+ created_at DATETIME NOT NULL,
+ updated_at DATETIME NOT NULL
+);
+CREATE INDEX ix_go_video_media_attempt_phase ON video_go_media_attempts_v1(phase,updated_at);
+```
+
+</details>
+
+## video_go_project_removals_v1
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `project_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `project_revision` | `INTEGER` | NOT NULL | 未声明 |
+| `timeline_revision` | `INTEGER` | NOT NULL | 未声明 |
+| `project_request` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `timeline_request` | `VARCHAR(64)` | NOT NULL | 未声明 |
+| `phase` | `VARCHAR(16)` | NOT NULL | 未声明 |
+| `removed_at` | `DATETIME` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE video_go_project_removals_v1 (
+ owner_user_id VARCHAR(36) NOT NULL,
+ project_id VARCHAR(36) PRIMARY KEY NOT NULL REFERENCES video_editor_projects(id) ON DELETE RESTRICT,
+ project_revision INTEGER NOT NULL,
+ timeline_revision INTEGER NOT NULL,
+ project_request VARCHAR(64) NOT NULL,
+ timeline_request VARCHAR(64) NOT NULL,
+ phase VARCHAR(16) NOT NULL CHECK(phase IN ('committed','completed')),
+ removed_at DATETIME NOT NULL
+);
+```
+
+</details>
+
+## video_go_segment_handoffs_v1
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `task_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `connection_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
+| `scope` | `JSON` | NOT NULL | 未声明 |
+| `manifest` | `JSON` | NOT NULL | 未声明 |
+| `receipt` | `JSON` | — | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE video_go_segment_handoffs_v1 (
+ task_id VARCHAR(36) PRIMARY KEY NOT NULL REFERENCES video_editor_tasks(id) ON DELETE RESTRICT,
+ owner_user_id VARCHAR(36) NOT NULL,
+ connection_id VARCHAR(36) NOT NULL,
+ scope JSON NOT NULL,
+ manifest JSON NOT NULL,
+ receipt JSON
+);
+```
+
+</details>
+
+## video_go_snapshot_imports_v1
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
+| `source_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE video_go_snapshot_imports_v1 (
+ owner_user_id VARCHAR(36) NOT NULL,
+ batch_id VARCHAR(32) NOT NULL,
+ source_sha256 VARCHAR(64) NOT NULL,
+ PRIMARY KEY(owner_user_id,batch_id),
+ FOREIGN KEY(owner_user_id,batch_id) REFERENCES video_import_batches(owner_user_id,batch_id) ON DELETE RESTRICT
+);
+```
+
+</details>
 
 ## video_import_batches
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `batch_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
 | `source_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `manifest_sha256` | `VARCHAR(64)` | — | 未声明 |
 | `result` | `JSON` | — | 未声明 |
@@ -169,13 +489,32 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 | `handoff_archive_sha256` | `VARCHAR(64)` | — | 未声明 |
 
-检查约束：`state IN ('staging', 'commit', 'abort', 'published', 'discarded')`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_video_import_batches_handoff_source     ON video_import_batches(owner_user_id, source_sha256)     WHERE handoff_archive_sha256 IS NOT NULL`。
+```sql
+CREATE TABLE video_import_batches (
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(32) NOT NULL,
+    source_sha256 VARCHAR(64) NOT NULL,
+    manifest_sha256 VARCHAR(64),
+    result JSON,
+    state VARCHAR(16) NOT NULL
+      CHECK(state IN ('staging', 'commit', 'abort', 'published', 'discarded')),
+    updated_at DATETIME NOT NULL, handoff_archive_sha256 VARCHAR(64),
+    PRIMARY KEY (owner_user_id, batch_id)
+);
+CREATE UNIQUE INDEX ix_video_import_batches_active
+  ON video_import_batches (owner_user_id, source_sha256)
+  WHERE state IN ('staging', 'commit');
+CREATE INDEX ix_video_import_batches_delivery
+  ON video_import_batches (state, updated_at);
+CREATE INDEX ix_video_import_batches_handoff_source
+    ON video_import_batches(owner_user_id, source_sha256)
+    WHERE handoff_archive_sha256 IS NOT NULL;
+```
 
-索引：`CREATE INDEX ix_video_import_batches_delivery   ON video_import_batches (state, updated_at)`。
-
-唯一索引：`CREATE UNIQUE INDEX ix_video_import_batches_active   ON video_import_batches (owner_user_id, source_sha256)   WHERE state IN ('staging', 'commit')`。
+</details>
 
 ## video_media_dispatches
 
@@ -188,21 +527,48 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `checked_at` | `DATETIME` | NOT NULL | 未声明 |
 | `historical` | `BOOLEAN` | NOT NULL | `0` |
 
-检查约束：`historical IN (0, 1)`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_video_media_dispatch_project_asset ON video_media_dispatches(project_id, asset_id)`。
+```sql
+CREATE TABLE video_media_dispatches (
+    task_id VARCHAR(36) PRIMARY KEY,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    asset_id VARCHAR(36) NOT NULL,
+    checked_at DATETIME NOT NULL
+, historical BOOLEAN NOT NULL DEFAULT 0 CHECK(historical IN (0, 1)));
+CREATE INDEX ix_video_media_dispatch_checked ON video_media_dispatches(checked_at);
+CREATE INDEX ix_video_media_dispatch_project_asset ON video_media_dispatches(project_id, asset_id);
+```
 
-索引：`CREATE INDEX ix_video_media_dispatch_checked ON video_media_dispatches(checked_at)`。
+</details>
 
 ## video_migration_receipts
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `run_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `dataset` | `VARCHAR(64)` | NOT NULL；主键第 2 列 | 未声明 |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 3 列 | 未声明 |
-| `batch_id` | `VARCHAR(36)` | NOT NULL；主键第 4 列 | 未声明 |
+| `run_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `dataset` | `VARCHAR(64)` | 主键第 2 列，NOT NULL | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 3 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(36)` | 主键第 4 列，NOT NULL | 未声明 |
 | `receipt` | `JSON` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE video_migration_receipts (
+    run_id VARCHAR(36) NOT NULL,
+    dataset VARCHAR(64) NOT NULL,
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(36) NOT NULL,
+    receipt JSON NOT NULL,
+    PRIMARY KEY (run_id, dataset, owner_user_id, batch_id)
+);
+```
+
+</details>
 
 ## video_motion_handoffs
 
@@ -219,18 +585,33 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `error` | `VARCHAR(128)` | — | 未声明 |
 | `checked_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`project_id` → `video_editor_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-检查约束：`state IN ('pending', 'completed', 'failed')`。
+```sql
+CREATE TABLE video_motion_handoffs (
+    id VARCHAR(32) PRIMARY KEY,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL REFERENCES video_editor_projects(id) ON DELETE CASCADE,
+    source_path VARCHAR(512) NOT NULL,
+    payload JSON NOT NULL,
+    output_descriptor JSON NOT NULL,
+    output_asset_id VARCHAR(36),
+    state VARCHAR(16) NOT NULL CHECK(state IN ('pending', 'completed', 'failed')),
+    error VARCHAR(128),
+    checked_at DATETIME NOT NULL
+);
+CREATE INDEX ix_video_motion_handoffs_pending ON video_motion_handoffs(state, checked_at);
+```
 
-索引：`CREATE INDEX ix_video_motion_handoffs_pending ON video_motion_handoffs(state, checked_at)`。
+</details>
 
 ## video_reference_mutations
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `request_id` | `VARCHAR(128)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `request_id` | `VARCHAR(128)` | 主键第 2 列，NOT NULL | 未声明 |
 | `change_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `change` | `JSON` | NOT NULL | 未声明 |
 | `authority` | `TEXT` | NOT NULL | 未声明 |
@@ -242,7 +623,30 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_video_reference_mutations_state     ON video_reference_mutations (state)`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE video_reference_mutations (
+    owner_user_id VARCHAR(36) NOT NULL,
+    request_id VARCHAR(128) NOT NULL,
+    change_sha256 VARCHAR(64) NOT NULL,
+    change JSON NOT NULL,
+    authority TEXT NOT NULL,
+    state VARCHAR(16) NOT NULL,
+    asset_intent_id VARCHAR(128),
+    resource_revision INTEGER,
+    deleted BOOLEAN NOT NULL,
+    delivered_result JSON,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY (owner_user_id, request_id)
+);
+CREATE INDEX ix_video_reference_mutations_state
+    ON video_reference_mutations (state);
+```
+
+</details>
 
 ## video_render_dispatches
 
@@ -255,7 +659,22 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `settled` | `BOOLEAN` | NOT NULL | 未声明 |
 | `checked_at` | `DATETIME` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_video_render_dispatch_checked ON video_render_dispatches(checked_at)`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE video_render_dispatches (
+    task_id VARCHAR(36) PRIMARY KEY,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    frozen JSON NOT NULL,
+    settled BOOLEAN NOT NULL,
+    checked_at DATETIME NOT NULL
+);
+CREATE INDEX ix_video_render_dispatch_checked ON video_render_dispatches(checked_at);
+```
+
+</details>
 
 ## video_segment_deliveries
 
@@ -268,6 +687,20 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
 | `error` | `TEXT` | — | 未声明 |
 
-检查约束：`state IN ('preparing','commit','abort','published','aborted')`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_video_segment_deliveries_project     ON video_segment_deliveries (owner_user_id, project_id, state)`。
+```sql
+CREATE TABLE video_segment_deliveries (
+    task_id VARCHAR(36) PRIMARY KEY,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    scope_sha256 VARCHAR(64) NOT NULL,
+    state VARCHAR(16) NOT NULL CHECK(state IN ('preparing','commit','abort','published','aborted')),
+    error TEXT
+);
+CREATE INDEX ix_video_segment_deliveries_project
+    ON video_segment_deliveries (owner_user_id, project_id, state);
+```
+
+</details>

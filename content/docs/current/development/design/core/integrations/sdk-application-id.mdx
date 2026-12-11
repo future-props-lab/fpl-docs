@@ -1,0 +1,19 @@
+---
+title: "读取应用标识"
+description: "读取客户端绑定的应用标识。"
+---
+
+**程序入口**　`Client.ApplicationID`
+
+读取客户端绑定的应用标识。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: ApplicationID
+    S->>S: 读取客户端绑定的应用标识
+    S-->>A: 应用 ID
+```
+
+实现依据　`packages/go/core-client/client.go` · [工作区文件指纹](/course/design-source-baseline.json)

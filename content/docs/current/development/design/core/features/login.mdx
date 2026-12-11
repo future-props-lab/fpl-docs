@@ -1,0 +1,22 @@
+---
+title: "打开应用登录页"
+description: "返回登录地址。"
+---
+
+**入口**　账号与会话 · `POST /v1/app/login`
+
+检查请求来源。生成短期登录状态并设置 Cookie。
+
+```mermaid
+sequenceDiagram
+    participant U as 账号与会话
+    participant H as 宿主与内嵌 Core
+    U->>H: 打开应用登录页
+    H->>H: 检查请求来源
+    H->>H: 生成短期登录状态并设置 Cookie
+    H-->>U: 返回登录地址
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/host.go` · [工作区文件指纹](/course/design-source-baseline.json)

@@ -1,7 +1,11 @@
 ---
 title: "GET /v1/thought-workshop/community/official-import/preview"
-description: "思绪工坊 · 社区、发布与权限"
+description: "思绪工坊 · 社区、发布与权限 · 当前返回 503"
 full: true
 ---
 
-<OpenApiOperation owner="thought-workshop" id="endpoint-get-v1-thought-workshop-community-official-import-preview" />
+鉴权通过后返回 503 official_import_unavailable，当前版本未接通官方内容导入。
+
+实现依据　`internal/httpapi/unavailable.go`，第 35 行。
+
+[查看本产品的接口目录](/docs/current/api/thought-workshop/)

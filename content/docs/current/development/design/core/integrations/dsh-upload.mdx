@@ -1,0 +1,22 @@
+---
+title: "交接文件"
+description: "返回资源 ID 与 SHA256。"
+---
+
+**入口**　DSH 连接器 · `importResourceStream`
+
+校验已注册的调用方和声明大小。写入临时文件并按长度和摘要验证后发布。
+
+```mermaid
+sequenceDiagram
+    participant A as 工坊插件
+    participant D as DSH 连接器
+    A->>D: importResourceStream
+    D->>D: 校验已注册的调用方和声明大小
+    D->>D: 写入临时文件并按长度和摘要验证后发布
+    D-->>A: 返回资源 ID 与 SHA256
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`src/index.ts` · [resource-store.ts](https://github.com/future-props-lab/fpl-core/blob/144a04e7a569a34093a1ab87200c744e0be8dc5b/src/resource-store.ts) · [工作区文件指纹](/course/design-source-baseline.json)

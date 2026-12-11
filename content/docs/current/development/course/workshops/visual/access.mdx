@@ -1,0 +1,8 @@
+---
+title: 视觉工坊：鉴权与隔离
+description: 从画布操作查看账号归属如何进入业务处理。
+---
+
+画布操作处理器从会话获取 OwnerID，按该账号和项目 ID 请求保存，并在返回成功响应前再次复核授权。
+
+实现依据为 `visual-workshop/internal/httpapi/canvas_operations.go`。[查看本工坊接口](../../../../api/visual-workshop/index.mdx)

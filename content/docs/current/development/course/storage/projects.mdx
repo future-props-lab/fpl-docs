@@ -25,8 +25,8 @@ duration_ms INTEGER NOT NULL CHECK (duration_ms > 0 AND duration_ms <= 3600000)
 erDiagram
     accTitle: 标注项目的实际外键
     accDescr: 文档与波形以 project_id 为主键和外键，引用项目。音频素材不在此库中建立外键。
-    audio_annotation_projects ||--o| audio_annotation_documents : project_id
-    audio_annotation_projects ||--o| audio_annotation_waveforms : project_id
+    audio_annotation_projects |o--o| audio_annotation_documents : project_id
+    audio_annotation_projects |o--o| audio_annotation_waveforms : project_id
     audio_annotation_projects {
         varchar id PK
         varchar owner_user_id

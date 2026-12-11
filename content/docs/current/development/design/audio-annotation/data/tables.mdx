@@ -1,0 +1,32 @@
+---
+title: "标注数据库与表关系"
+description: "项目、文档、波形和原音频各自存什么。"
+---
+
+打开项目时用项目 ID 读取标注文档和波形。原音频由素材库持有，项目仅保存 asset_id。编辑字幕更新文档版本，重命名更新项目版本。
+
+```mermaid
+erDiagram
+    accTitle: 录音标注工坊核心表关系
+    accDescr: 只展示所选表中真实声明的 SQL 外键，JSON 引用不画为外键。
+    audio_annotation_projects {
+        string id PK
+        string asset_id
+        string title
+        int revision
+    }
+    audio_annotation_documents {
+        string project_id PK,FK
+        int revision
+    }
+    audio_annotation_projects |o--o| audio_annotation_documents : project_id
+    audio_annotation_waveforms {
+        string project_id PK,FK
+        int revision
+    }
+    audio_annotation_projects |o--o| audio_annotation_waveforms : project_id
+```
+
+说话人、片段与自定义情绪存放在文档 JSON 中。批量编辑的请求指纹和结果存入 project_operation_receipts，与文档同一事务提交。
+
+[完整字段参考](/docs/current/development/course/workshops/fields/annotation/) · `internal/storage/projects.go`

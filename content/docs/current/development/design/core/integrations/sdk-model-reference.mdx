@@ -1,0 +1,21 @@
+---
+title: "取得可转移的模型引用"
+description: "按模型 ID 向目录查询公开引用。"
+---
+
+**程序入口**　`Client.ModelReference` · RPC `model.reference`
+
+按模型 ID 向目录查询公开引用。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: ModelReference
+    participant P as Core 服务能力
+    S->>P: 按模型 ID 向目录查询公开引用
+    P-->>S: 模型引用或空结果
+    S-->>A: 模型引用或空结果
+```
+
+实现依据　`packages/go/core-client/execution.go` · [工作区文件指纹](/course/design-source-baseline.json)

@@ -11,7 +11,7 @@ description: 核心表关系、字段用途与完整字段参考。
 | `galgame_asset_settings / metadata` | 素材在本产品中的设置与补充信息 |
 | 转录、导入、视频导出及交接表 | 各自保存任务状态、源版本、结果与交付信息 |
 
-保存剧情时，`StoryWrites._save` 会同时收集当前文档和历史快照里的素材。项目已标为 completed 后再次编辑，会将项目改回 draft；剧情和项目的 revision 分别维护。
+保存剧情时，`Store.save` 会同时收集当前文档和历史快照里的素材。项目已标为 completed 后再次编辑，会将项目改回 draft；剧情和项目的 revision 分别维护。
 
 ```mermaid
 erDiagram
@@ -45,7 +45,7 @@ erDiagram
 
 图只画实际 SQL 外键；可空声明见字段参考。没有连线不代表没有业务联系。
 
-Galgame 工坊业务库有 **20 张表、190 个字段**。完整的字段、默认值、外键、检查约束和索引见[字段参考](../fields/galgame.mdx)。素材、渲染及派发数据见[公共数据组件](../shared-data.mdx)。
+Galgame 工坊当前业务库含 **22 张表、199 个字段**。完整的字段、默认值、外键、检查约束和索引见[字段参考](../fields/galgame.mdx)。素材、渲染及派发数据见[公共数据组件](../shared-data.mdx)。
 
 <div className="document-link-list">
 <Card title="返回Galgame 工坊" href="./index.mdx" description="剧情、角色、分支与快照。" />

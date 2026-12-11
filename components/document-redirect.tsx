@@ -6,6 +6,6 @@ import Link from 'next/link';
 
 export function DocumentRedirect({ href }: { href: string }) {
   const router = useRouter();
-  useEffect(() => { router.replace(href); }, [href, router]);
-  return <main className="p-8"><Link href={href}>进入 FPL Core API</Link></main>;
+  useEffect(() => { router.replace(href + window.location.search + window.location.hash); }, [href, router]);
+  return <main className="p-8"><Link href={href}>打开目标文档</Link></main>;
 }

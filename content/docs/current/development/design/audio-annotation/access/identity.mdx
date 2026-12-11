@@ -1,0 +1,25 @@
+---
+title: "请求身份与数据归属"
+description: "从工坊会话确认用户和访问范围。"
+---
+
+工坊浏览器提交会话 Cookie。宿主通过内嵌 Core 核验账号和有效期，写请求还要通过 Origin 与 CSRF 校验。录音标注使用服务端解析出的 OwnerID 查询数据，读操作要求私有读权限，写操作还需写权限。插件凭据走独立的认证入口。
+
+```mermaid
+sequenceDiagram
+    participant U as 工坊浏览器
+    participant H as 应用宿主
+    participant C as 同进程内嵌 Core
+    participant S as 业务处理
+    U->>H: 带会话提交请求
+    H->>C: 核验会话和账号
+    C-->>H: 身份及有效期
+    opt 浏览器写入
+        H->>H: 校验来源及 CSRF
+    end
+    H->>S: 带已确认身份进入业务
+    S->>S: 按权限和账号归属处理
+    S-->>U: 数据或错误
+```
+
+`packages/go/apphost/host.go` · `internal/httpapi/annotation.go` · `cmd/fpl-annotation/main.go`

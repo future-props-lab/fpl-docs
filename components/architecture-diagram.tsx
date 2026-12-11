@@ -20,7 +20,7 @@ function Label({ text, x, y, width = 32, className = '' }: { text: string; x: nu
   return <text x={x} y={y} textAnchor="middle" className={className}>{lines(text, width).map((line, i) => <tspan key={i} x={x} dy={i ? 19 : 0}>{line}</tspan>)}</text>;
 }
 export function ArchitectureDiagram({ id }: { id: keyof typeof diagrams }) {
-  const diagram: Diagram = diagrams[id];
+  const diagram = diagrams[id] as Diagram;
   if (!diagram) throw new Error(`Unknown architecture diagram: ${id}`);
   const width = diagram.type === 'structure' ? diagram.width : diagram.actors.length * 220;
   const height = diagram.type === 'structure' ? diagram.height : 115 + diagram.steps.length * 76;
@@ -51,15 +51,8 @@ export function ArchitectureDiagram({ id }: { id: keyof typeof diagrams }) {
         </>}
       </svg>
     </DiagramViewport>
-    {id === 'system-context' && <section className="architecture-modules" aria-label={`${diagram.title}模块说明`}>
-      <h3>模块说明</h3>
-      <dl>{sources.map((node, i) => <div key={i}>
-        <dt>{node.title}{node.href && <a href={node.href} target="_blank" rel="noreferrer noopener" aria-label={`${node.title}源码`}>源码 ↗</a>}</dt>
-        <dd>{node.detail}</dd>
-      </div>)}</dl>
-    </section>}
     <Accordions className="architecture-text" keepMounted><Accordion title="调用关系明细" id={`${id}-sources`}>
-      {id !== 'system-context' && <><p>{diagram.description}</p><dl>{sources.map((node, i) => <div key={i}><dt>{node.href ? <a href={node.href} target="_blank" rel="noreferrer noopener">{node.title}</a> : node.title}</dt><dd>{node.detail}</dd></div>)}</dl></>}
+      <p>{diagram.description}</p><dl>{sources.map((node, i) => <div key={i}><dt>{node.href ? <a href={node.href} target="_blank" rel="noreferrer noopener">{node.title}</a> : node.title}</dt><dd>{node.detail}</dd></div>)}</dl>
       <p>{diagram.legend}</p>
       {diagram.type === 'structure' ? <ul>{diagram.edges.map((edge, i) => <li key={i}>{diagram.nodes.find(n => n.id === edge.from)?.title} → {diagram.nodes.find(n => n.id === edge.to)?.title}：{edge.label}</li>)}</ul> : <ol>{diagram.steps.map((step, i) => <li key={i}>{'note' in step ? step.note : `${diagram.actors[step.from].title} → ${diagram.actors[step.to].title}：${step.label}`}</li>)}</ol>}
     </Accordion></Accordions>

@@ -1,0 +1,22 @@
+---
+title: "导入转录结果"
+description: "返回新标注项目。"
+---
+
+**入口**　转录导入 · `POST /v1/audio-annotation/transcription-imports` · [接口参考](/docs/current/api/audio-annotation/transcription/endpoint-post-v1-audio-annotation-transcription-imports/)
+
+按来源读取任务结果或传入的 JSON。按音频时长构建片段并创建项目。
+
+```mermaid
+sequenceDiagram
+    participant U as 转录导入
+    participant H as 录音标注服务
+    U->>H: 导入转录结果
+    H->>H: 按来源读取任务结果或传入的 JSON
+    H->>H: 按音频时长构建片段并创建项目
+    H-->>U: 返回新标注项目
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`internal/httpapi/transcription_import.go` · [工作区文件指纹](/course/design-source-baseline.json)

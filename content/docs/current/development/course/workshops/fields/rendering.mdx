@@ -3,34 +3,18 @@ title: 渲染库字段参考
 description: 按实际迁移核对字段、默认值、键、约束和索引。
 ---
 
-共 **6 张表、62 个字段**。依据 `六工坊 internal/schema/legacy.json 的 rendering 分组`，将迁移顺序应用到临时 SQLite 后提取，不读取用户业务数据。
-
-<div className="document-link-list">
-<Card title="返回设计说明" href="../shared-data.mdx" description="区分业务数据、素材引用、渲染任务和 Core 任务派发。" />
-<Card title="源码与版本依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
-</div>
-
-<DocumentNote title="字段阅读约定">
-
-下表的“声明”只列 SQL 中的约束。未声明默认值不等于默认空字符串；SQLite 的非整数主键也不能一律推断为 `NOT NULL`。JSON 内部字段由文档 schema 约束，不是独立 SQL 列。
-
-</DocumentNote>
+当前工作区登记 **6 张表、62 个字段**。依据 `audio-annotation/internal/schema/registry.go` 的迁移顺序，在空 SQLite 库中建表后读取列、键和索引。下方的建表语句保留外键及检查约束。
 
 ## 表索引
 
-- [galgame_export_jobs](#galgame_export_jobs)
-- [motion_render_jobs](#motion_render_jobs)
-- [rendering_history_manifests](#rendering_history_manifests)
-- [rendering_migration_receipts](#rendering_migration_receipts)
-- [video_export_jobs](#video_export_jobs)
-- [video_media_jobs](#video_media_jobs)
+[galgame_export_jobs](#galgame_export_jobs) · [motion_render_jobs](#motion_render_jobs) · [rendering_history_manifests](#rendering_history_manifests) · [rendering_migration_receipts](#rendering_migration_receipts) · [video_export_jobs](#video_export_jobs) · [video_media_jobs](#video_media_jobs)
 
 ## galgame_export_jobs
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 2 列，NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `request_path` | `VARCHAR(512)` | NOT NULL | 未声明 |
 | `fingerprint` | `VARCHAR(64)` | NOT NULL | 未声明 |
@@ -47,14 +31,41 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `released` | `BOOLEAN` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_galgame_export_jobs_pending ON galgame_export_jobs(status, created_at)`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE galgame_export_jobs (
+    owner_user_id VARCHAR(36) NOT NULL,
+    id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    request_path VARCHAR(512) NOT NULL,
+    fingerprint VARCHAR(64) NOT NULL,
+    assertion TEXT NOT NULL,
+    input_assertion TEXT NOT NULL,
+    payload JSON NOT NULL,
+    status VARCHAR(16) NOT NULL,
+    phase VARCHAR(16) NOT NULL,
+    progress INTEGER NOT NULL,
+    rendered_ms INTEGER NOT NULL,
+    media JSON,
+    error TEXT,
+    cancel_requested BOOLEAN NOT NULL,
+    released BOOLEAN NOT NULL,
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY(owner_user_id, id)
+);
+CREATE INDEX ix_galgame_export_jobs_pending ON galgame_export_jobs(status, created_at);
+```
+
+</details>
 
 ## motion_render_jobs
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(128)` | NOT NULL；主键第 1 列 | 未声明 |
-| `id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(128)` | 主键第 1 列，NOT NULL | 未声明 |
+| `id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(128)` | NOT NULL | 未声明 |
 | `request_path` | `VARCHAR(512)` | NOT NULL | 未声明 |
 | `assertion` | `TEXT` | NOT NULL | 未声明 |
@@ -66,33 +77,86 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `cancel_requested` | `BOOLEAN` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX motion_render_queue ON motion_render_jobs(status, created_at)`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE motion_render_jobs (
+    owner_user_id VARCHAR(128) NOT NULL,
+    id VARCHAR(32) NOT NULL,
+    project_id VARCHAR(128) NOT NULL,
+    request_path VARCHAR(512) NOT NULL,
+    assertion TEXT NOT NULL,
+    payload JSON NOT NULL,
+    status VARCHAR(16) NOT NULL,
+    progress INTEGER NOT NULL,
+    outputs JSON NOT NULL,
+    error TEXT,
+    cancel_requested BOOLEAN NOT NULL,
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY (owner_user_id, id)
+);
+CREATE INDEX motion_render_queue ON motion_render_jobs(status, created_at);
+```
+
+</details>
 
 ## rendering_history_manifests
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `dataset` | `VARCHAR(64)` | NOT NULL；主键第 2 列 | 未声明 |
-| `id` | `VARCHAR(128)` | NOT NULL；主键第 3 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `dataset` | `VARCHAR(64)` | 主键第 2 列，NOT NULL | 未声明 |
+| `id` | `VARCHAR(128)` | 主键第 3 列，NOT NULL | 未声明 |
 | `manifest` | `JSON` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE rendering_history_manifests (
+    owner_user_id VARCHAR(36) NOT NULL,
+    dataset VARCHAR(64) NOT NULL,
+    id VARCHAR(128) NOT NULL,
+    manifest JSON NOT NULL,
+    PRIMARY KEY (owner_user_id, dataset, id)
+);
+```
+
+</details>
 
 ## rendering_migration_receipts
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `run_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `dataset` | `VARCHAR(64)` | NOT NULL；主键第 2 列 | 未声明 |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 3 列 | 未声明 |
-| `batch_id` | `VARCHAR(36)` | NOT NULL；主键第 4 列 | 未声明 |
+| `run_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `dataset` | `VARCHAR(64)` | 主键第 2 列，NOT NULL | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 3 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(36)` | 主键第 4 列，NOT NULL | 未声明 |
 | `receipt` | `JSON` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE rendering_migration_receipts (
+    run_id VARCHAR(36) NOT NULL,
+    dataset VARCHAR(64) NOT NULL,
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(36) NOT NULL,
+    receipt JSON NOT NULL,
+    PRIMARY KEY (run_id, dataset, owner_user_id, batch_id)
+);
+```
+
+</details>
 
 ## video_export_jobs
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(128)` | NOT NULL；主键第 1 列 | 未声明 |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(128)` | 主键第 1 列，NOT NULL | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 2 列，NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(128)` | NOT NULL | 未声明 |
 | `request_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `payload` | `JSON` | NOT NULL | 未声明 |
@@ -105,14 +169,37 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `cancel_requested` | `BOOLEAN` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_video_export_jobs_queue ON video_export_jobs(status, created_at)`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE video_export_jobs (
+    owner_user_id VARCHAR(128) NOT NULL,
+    id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(128) NOT NULL,
+    request_sha256 VARCHAR(64) NOT NULL,
+    payload JSON NOT NULL,
+    status VARCHAR(16) NOT NULL,
+    progress INTEGER NOT NULL,
+    probe JSON NOT NULL,
+    sealed_output JSON,
+    result JSON,
+    error TEXT,
+    cancel_requested BOOLEAN NOT NULL,
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY (owner_user_id, id)
+);
+CREATE INDEX ix_video_export_jobs_queue ON video_export_jobs(status, created_at);
+```
+
+</details>
 
 ## video_media_jobs
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(128)` | NOT NULL；主键第 1 列 | 未声明 |
-| `id` | `VARCHAR(128)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(128)` | 主键第 1 列，NOT NULL | 未声明 |
+| `id` | `VARCHAR(128)` | 主键第 2 列，NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(128)` | NOT NULL | 未声明 |
 | `asset_id` | `VARCHAR(128)` | NOT NULL | 未声明 |
 | `status` | `VARCHAR(16)` | NOT NULL | 未声明 |
@@ -123,4 +210,25 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `cancel_requested` | `BOOLEAN` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_video_media_jobs_status_created ON video_media_jobs(status, created_at)`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE video_media_jobs (
+    owner_user_id VARCHAR(128) NOT NULL,
+    id VARCHAR(128) NOT NULL,
+    project_id VARCHAR(128) NOT NULL,
+    asset_id VARCHAR(128) NOT NULL,
+    status VARCHAR(16) NOT NULL,
+    probe JSON NOT NULL,
+    fingerprint VARCHAR(64) NOT NULL,
+    outputs JSON NOT NULL,
+    error TEXT,
+    cancel_requested BOOLEAN NOT NULL,
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY (owner_user_id, id)
+);
+CREATE INDEX ix_video_media_jobs_status_created ON video_media_jobs(status, created_at);
+```
+
+</details>

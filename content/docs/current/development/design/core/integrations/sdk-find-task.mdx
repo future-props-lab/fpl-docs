@@ -1,0 +1,21 @@
+---
+title: "找回已提交任务"
+description: "按会话标识和原请求编号查询。"
+---
+
+**程序入口**　`Client.FindTask` · RPC `task.find`
+
+按会话标识和原请求编号查询。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: FindTask
+    participant P as Core 服务能力
+    S->>P: 按会话标识和原请求编号查询
+    P-->>S: 已有任务或空结果
+    S-->>A: 已有任务或空结果
+```
+
+实现依据　`packages/go/core-client/execution.go` · [工作区文件指纹](/course/design-source-baseline.json)

@@ -1,0 +1,21 @@
+---
+title: "协调工坊生命周期"
+description: "提交应用标识、动作与操作标识。"
+---
+
+**程序入口**　`Client.CoordinateApplication`
+
+提交应用标识、动作与操作标识。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: CoordinateApplication
+    participant P as Core 服务能力
+    S->>P: 提交应用标识、动作与操作标识
+    P-->>S: 运行协调回执
+    S-->>A: 运行协调回执
+```
+
+实现依据　`packages/go/core-client/lifecycle.go` · [工作区文件指纹](/course/design-source-baseline.json)

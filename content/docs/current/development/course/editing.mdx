@@ -26,7 +26,7 @@ classDiagram
     accTitle: 编辑输入与文档快照
     accDescr: Batch 包含操作列表；Snapshot 嵌入 Content；Content 包含说话人与片段。省略非关键成员。
     class Batch {
-        +Expected int64
+        +Expected *int64
         +RequestID string
     }
     class Operation {
@@ -100,4 +100,4 @@ sequenceDiagram
 
 文档和回执在同一事务中保存，避免“内容已改，回执却没记录”。整份替换接口 `PUT .../document` 也检查版本，但没有这套编辑请求回执；不能把两者的重试行为混为一谈。
 
-源码：`audio-annotation/internal/document/edit.go`、`internal/storage/documents.go`；`fpl-kit/entityedit/edit.go`。
+源码：`audio-annotation/internal/document/edit.go`、`internal/storage/documents.go`；`fpl-core/packages/go/toolkit/entityedit/edit.go`。

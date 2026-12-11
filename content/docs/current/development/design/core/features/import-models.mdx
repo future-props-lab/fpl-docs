@@ -1,0 +1,22 @@
+---
+title: "导入模型配置"
+description: "返回导入结果。"
+---
+
+**入口**　模型管理 · `POST /v1/core/model-config/imports`
+
+验证当前应用会话。校验导入文档与目标目录版本。
+
+```mermaid
+sequenceDiagram
+    participant U as 模型管理
+    participant H as 宿主与内嵌 Core
+    U->>H: 导入模型配置
+    H->>H: 验证当前应用会话
+    H->>H: 校验导入文档与目标目录版本
+    H-->>U: 返回导入结果
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/model_config.go` · `internal/catalog/exchange.go` · [工作区文件指纹](/course/design-source-baseline.json)

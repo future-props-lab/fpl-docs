@@ -1,0 +1,22 @@
+---
+title: "查看已注册应用"
+description: "返回工坊列表。"
+---
+
+**入口**　DSH 连接器 · `invoke(state)`
+
+读取当前进程的注册项。提取应用标识和看板入口。
+
+```mermaid
+sequenceDiagram
+    participant A as 工坊插件
+    participant D as DSH 连接器
+    A->>D: invoke(state)
+    D->>D: 读取当前进程的注册项
+    D->>D: 提取应用标识和看板入口
+    D-->>A: 返回工坊列表
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`src/index.ts` · [工作区文件指纹](/course/design-source-baseline.json)

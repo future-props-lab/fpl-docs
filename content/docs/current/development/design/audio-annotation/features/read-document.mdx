@@ -1,0 +1,22 @@
+---
+title: "打开标注文档"
+description: "返回说话人和片段。"
+---
+
+**入口**　标注编辑器 · `GET /v1/audio-annotation/projects/{project_id}/document` · [接口参考](/docs/current/api/audio-annotation/projects/endpoint-get-v1-audio-annotation-projects-project-id-document/)
+
+核对账号归属。读取当前文档及其修订版本。
+
+```mermaid
+sequenceDiagram
+    participant U as 标注编辑器
+    participant H as 录音标注服务
+    U->>H: 打开标注文档
+    H->>H: 核对账号归属
+    H->>H: 读取当前文档及其修订版本
+    H-->>U: 返回说话人和片段
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`internal/httpapi/annotation.go` · [工作区文件指纹](/course/design-source-baseline.json)

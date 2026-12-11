@@ -1,0 +1,40 @@
+---
+title: "批量提交标注编辑"
+description: "返回操作结果。"
+---
+
+**入口**　应用调用方 · `POST /v1/audio-annotation/projects/{project_id}/document/operations` · [接口参考](/docs/current/api/audio-annotation/projects/endpoint-post-v1-audio-annotation-projects-project-id-document-operations/)
+
+客户端提交操作列表、预期版本和请求编号。匹配原回执时可重放，同编号不同输入或文档版本变化会返回 409。
+
+```mermaid
+sequenceDiagram
+    accTitle: 编辑事务与重复请求
+    accDescr: 先核对归属和原请求回执，再比较版本、生成候选文档，最后原子保存文档与回执。
+    participant H as Annotation
+    participant S as Store.EditDocument
+    participant D as SQLite 事务
+    participant T as document.Transform
+    H->>S: owner、project、Batch
+    S->>S: 校验输入，计算 fingerprint
+    S->>D: 检查项目归属，查询 request_id
+    alt 已有回执
+        D-->>S: 原 fingerprint 与结果
+        S-->>H: 相同输入返回原结果，不同输入返回 409
+    else 新请求
+        S->>D: 读取文档与 revision
+        alt 版本不一致
+            S-->>H: 409 revision_conflict
+        else 版本一致
+            S->>T: Transform(current, batch, duration)
+            T-->>S: 校验后的候选文档
+            S->>D: 按旧 revision 更新文档
+            S->>D: 写操作回执并提交
+            S-->>H: 新 Snapshot
+        end
+    end
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`internal/storage/documents.go` · `internal/storage/documents_test.go` · `internal/httpapi/annotation.go` · [工作区文件指纹](/course/design-source-baseline.json)

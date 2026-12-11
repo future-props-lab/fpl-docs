@@ -1,0 +1,22 @@
+---
+title: "查看集成验证记录"
+description: "返回检查历史。"
+---
+
+**入口**　集成中心 · `GET /v1/core/integrations/validation-attempts` · [接口参考](/docs/current/api/core/integrations/endpoint-get-v1-integrations-validation-attempts/)
+
+核验当前会话。按数量上限读取验证记录。
+
+```mermaid
+sequenceDiagram
+    participant U as 集成中心
+    participant H as 宿主与内嵌 Core
+    U->>H: 查看集成验证记录
+    H->>H: 核验当前会话
+    H->>H: 按数量上限读取验证记录
+    H-->>U: 返回检查历史
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/integrations_ui.go` · [工作区文件指纹](/course/design-source-baseline.json)

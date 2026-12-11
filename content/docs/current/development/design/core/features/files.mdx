@@ -1,0 +1,22 @@
+---
+title: "浏览文件库"
+description: "返回文件条目。"
+---
+
+**入口**　文件与资源 · `GET /v1/core/file-library` · [接口参考](/docs/current/api/core/files/endpoint-get-v1-file-library/)
+
+解析浏览与筛选参数。读取当前账号的文件库页。
+
+```mermaid
+sequenceDiagram
+    participant U as 文件与资源
+    participant H as 宿主与内嵌 Core
+    U->>H: 浏览文件库
+    H->>H: 解析浏览与筛选参数
+    H->>H: 读取当前账号的文件库页
+    H-->>U: 返回文件条目
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/file_browser.go` · [工作区文件指纹](/course/design-source-baseline.json)

@@ -1,0 +1,22 @@
+---
+title: "查看模型目录"
+description: "返回连接与模型。"
+---
+
+**入口**　模型管理 · `GET /v1/core/model-providers` · [接口参考](/docs/current/api/core/models/endpoint-get-v1-model-providers/)
+
+读取当前账号的模型目录。核验会话后读取结果。
+
+```mermaid
+sequenceDiagram
+    participant U as 模型管理
+    participant H as 宿主与内嵌 Core
+    U->>H: 查看模型目录
+    H->>H: 读取当前账号的模型目录
+    H->>H: 核验会话后读取结果
+    H-->>U: 返回连接与模型
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/core_catalog.go` · [catalog.go](https://github.com/future-props-lab/fpl-core/blob/144a04e7a569a34093a1ab87200c744e0be8dc5b/internal/catalog/catalog.go) · [工作区文件指纹](/course/design-source-baseline.json)

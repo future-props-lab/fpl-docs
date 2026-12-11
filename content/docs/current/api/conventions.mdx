@@ -1,91 +1,30 @@
 ---
 title: 调用、修订与错误
-description: 工坊 HTTP 的会话、CSRF、请求编码、并发控制和未知结果处理。
+description: 工坊 HTTP 的会话、写入保护和业务冲突。
 ---
 
-## 选择调用入口
+应用 HTTP 地址取自当前工坊实例。会话 cookie 绑定此工坊；有 Authorization 请求头时宿主转入插件鉴权。业务接口按账号归属和所需权限处理。
 
-| 调用方 | 入口 | 身份与职责 |
-| --- | --- | --- |
-| 工坊前端 | 本产品的 `/v1/产品名/*` | 产品 session cookie；写操作携带 `X-CSRF-Token` |
-| DSH 工坊连接器 | 同一业务前缀，操作目录限定的方法和路径 | 使用产品初始化的专用插件凭据，身份由产品确认 |
-| Core 独立看板 | Core 的 `/v1/*` | Core 本机会话；写操作使用 `X-Core-CSRF` |
-| 内嵌 Core UI | 产品的 `/v1/core/*` 适配入口 | 外层产品会话及 `X-CSRF-Token`；由产品网关保护 |
-| 跨工坊后端交接 | 提供方公开的交接协议 | Core 应用授权与请求绑定授权；不传递浏览器 cookie |
-
-<Callout type="info">
-
-工坊的本机 Host 校验要求实际监听的 `127.0.0.1:端口`，浏览器写请求的 Origin 也必须匹配。不要将文档站端口用作业务服务端口，也不要把 `localhost` 与 `127.0.0.1` 的会话混用。浏览器应通过产品已有登录流程建立会话，使用该产品 API 客户端取得 CSRF 值。
-
-</Callout>
-
-插件凭据只用于相应产品连接器，不是模型供应商 API key。`/_internal`、peer 入口与任意内部 Python 模块不属于通用客户端接口。实现参考：[产品网关鉴权](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/gateway.py#L72)、[Core 运行契约](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/docs/api.md)。
-
-## 请求与响应编码
-
-- 路径参数需要 URL 编码；列表、过滤器、分页等字段放入接口声明的 query。
-- JSON 请求使用 `Content-Type: application/json`。上传若声明 `multipart/form-data`，由 `FormData` 自动设置 boundary，不能手动固定该请求头。
-- schema 中省略字段与传 `null` 有区别。尤其 PATCH，省略通常保留原值，显式 `null` 可能清空或被拒绝；以具体字段及校验器为准。
-- 文件下载读取 Blob / 字节流和响应头；任务事件使用流式读取。没有响应模型的路由不会因工具默认显示 JSON 就自动变成 JSON 协议。
-- 时间、修订和 ID 不跨工坊推断：音频标注范围使用毫秒，视频时间线中的时间字段按视频 schema 声明；也不能用项目修订替代文档修订。
-
-下面是在**已登录的录音标注页面**调用创建接口的示例。`csrfToken` 由本产品客户端提供，`assetId` 必须是当前账号可读取的音频原件 ID；示例不会建立登录会话。
-
-```ts
-async function createAnnotationProject(csrfToken: string, assetId: string) {
-  const response = await fetch('/v1/audio-annotation/projects', {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: {
-      'Content-Type': 'application/json',
-      'X-CSRF-Token': csrfToken,
-    },
-    body: JSON.stringify({ title: '对白标注', asset_id: assetId }),
-  });
-  const result = await response.json();
-  if (!response.ok) {
-    throw new Error(result.detail ?? result.code ?? `HTTP ${response.status}`);
-  }
-  return result; // 保存 id、revision 与 document_revision，各自用于对应命令。
-}
+```mermaid
+sequenceDiagram
+    participant U as 浏览器
+    participant H as apphost
+    participant C as 内嵌 Core
+    participant B as 业务处理器
+    U->>H: 发送会话和业务请求
+    H->>C: Introspect 核验会话
+    opt 浏览器写入
+    H->>H: 检查 Origin 与 CSRF
+    end
+    H->>B: 传递 Principal 和 OwnerID
+    B-->>U: 结果或错误
 ```
 
-## 修订与请求回执
+浏览器写请求带同源 Origin 和 `X-CSRF-Token`。具有应用凭据的程序应按具体入口的协议调用。支持版本控制的写入在预期版本落后时返回冲突；支持请求回执的操作可用原编号核对。具体字段和错误语义见对应业务页。
 
-| 接口族 | 并发字段 | 原请求关联 | 注意 |
-| --- | --- | --- | --- |
-| 思绪正文操作 | `expected_revision` | `request_id` | 与知识库修订、多维表命令分开 |
-| 思绪多维表批次 | `expected_revision` | `BatchIn` 未声明 request_id | 不能套用正文回执重放策略 |
-| 视频时间线操作 | `expectedRevision` | `requestId` | 原请求重放返回当前快照 |
-| 演示文档操作 | `expected_revision` | `request_id` | 锁定元素与连线规则仍会拒绝命令 |
-| Galgame 剧情操作 | `expected_revision` | `request_id` | operations 与 settings 由剧情协议解释 |
-| 录音标注文档操作 | `expected_revision` | `request_id` | 原请求重放返回原操作结果 |
-| 视觉生成与其他异步任务 | 按具体接口声明 | 按创建命令与回执声明 | 任务完成与结果落入项目可能分阶段 |
+共享源码入口为 `fpl-core/packages/go/apphost/host.go`、`packages/go/apphost/service.go` 和 `packages/go/embedded/provider.go`。
 
-读快照 → 生成命令与请求标识 → 保存待确认请求 → 提交 → 保存服务端回执。409 后保留本地输入，再获取当前快照处理冲突；不要只把 revision 改为最新值后自动覆盖。
-
-并非所有 POST 都支持幂等。只有提供方明确实现的命令才可用同一请求标识核对或重放；不能换一个 ID 来“解决”未知结果。对供应商请求、远端同步和跨工坊交接，先查已保存任务 / 回执，再由用户决定下一步。更详细的状态归属见[任务与资源协作](../development/resources-and-tasks.mdx)。
-
-## 错误处理
-
-工坊业务异常通常经过统一包装，主要字段如下。网关在业务路由之前也可能直接返回较短的 `{code, detail?}`，客户端不能假定每个错误都有下面所有字段。
-
-| 字段 | 含义 |
-| --- | --- |
-| `type`、`title`、`status` | 问题类型、可读标题与 HTTP 状态 |
-| `detail`、`instance` | 说明与当前请求路径 |
-| `code` | 客户端用于分支处理的错误码 |
-| `errors` | 参数校验失败时的字段定位信息 |
-| `expected_revision`、`current_revision`、`current` | 部分修订冲突返回的预期版本、当前版本及快照 |
-
-| 情况 | 客户端行为 |
-| --- | --- |
-| 401 / 会话失效 | 恢复产品登录；保留编辑内容 |
-| 403 / Host、Origin、CSRF 或业务权限拒绝 | 修正调用身份与入口；不循环重试 |
-| 404 / `operation_not_found` | 检查方法、路径和运行版本是否登记该操作 |
-| 409 / `revision_conflict` | 读取当前快照，显式处理冲突 |
-| 422 / `validation_error` | 用 errors 定位字段；业务校验也可能使用自己的 code |
-| 503 / `storage_busy`、`storage_unavailable` | 尊重 Retry-After；写结果未知时仍先查回执 |
-| 网络断开、超时 | 不能等同于“服务没有执行”；先查询已有任务或请求结果 |
-
-字段包装实现见 [业务错误包装](https://github.com/future-props-lab/audio-annotation/blob/a953dbc06434baaccdbf664716cba1cc6c026617/python/fpl_annotation/runtime/http/problem_details.py#L12)。接口卡片从声明的请求 / 响应模型提取摘要，自动声明的 `HTTPValidationError` 不能替代实际产品异常处理器；业务错误码还应查看对应处理器调用的用例。
+<span id="选择调用入口" />
+<span id="请求与响应编码" />
+<span id="修订与请求回执" />
+<span id="错误处理" />

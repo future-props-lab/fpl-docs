@@ -1,21 +1,29 @@
 ---
 title: 视觉工坊：架构与组件
-description: 组件职责、源码入口与依赖边界。
+description: 从视觉画布看 HTTP、项目存储和生成执行的边界。
 ---
 
-下表路径均相对 `visual-workshop`。每个组件只拥有自己的状态，通过明确接口协作。
+视觉编辑器把画布改动提交给 `fpl-visual`。这个 Go 进程装配工坊路由与内嵌 Core。画布保存走视觉项目库，生成请求另由工坊的后台任务管理器接手。
 
-| 组件 | 代码入口 | 职责 |
-| --- | --- | --- |
-| 界面 | `web/src/app/entries/VisualApplication.tsx` | 项目导航与编辑界面 |
-| 画布 HTTP | `python/fpl_visual/workshop/transport/projects_http.py` | 接收项目和画布操作 |
-| 画布写入 | `python/fpl_visual/workshop/canvas_writes.py` | 协调版本、节点规则和素材引用 |
-| 生成受理 | `python/fpl_visual/workshop/generation/generation_intake.py` | 冻结输入并准备业务生成计划 |
-| 生成跟踪 | `python/fpl_visual/workshop/generation/generation_runner.py` | 跟踪执行及后续结果处理 |
+```mermaid
+flowchart TD
+    UI[视觉编辑器] -->|提交画布操作| H[视觉工坊 HTTP 路由]
+    UI -->|提交生成请求| H
+    subgraph V[视觉工坊 Go 进程]
+      H -->|CanvasOperations| S[视觉项目存储]
+      H -->|GenerationWrites| I[生成受理 Intake]
+      I --> T[生成请求存储]
+      H -->|受理成功后入队| M[后台管理器 Manager]
+      M -->|执行模型任务| C[内嵌 Core]
+      M --> R[生成结果处理]
+    end
+    S -->|画布与操作回执| D[(视觉业务数据库)]
+```
 
-更细的组件端口和既有验证入口见[组件参考](../../../application-components.mdx)。
+| 想查的行为 | 视觉工坊源码入口 |
+| --- | --- |
+| 路由、存储和内嵌 Core 怎样连接 | `cmd/fpl-visual/main.go` 的 `definition` |
+| 编辑器保存画布时写了什么 | `internal/httpapi/canvas_operations.go` → `internal/storage/canvas_operations.go` |
+| 生成请求何时进入后台 | `internal/httpapi/generation_writes.go` → `internal/generationrun/manager.go` |
 
-<div className="document-link-list">
-<Card title="返回视觉工坊" href="./index.mdx" description="画布、分镜与生成结果。" />
-<Card title="源码依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
-</div>
+[画布保存与版本冲突](./editing.mdx) · [生成任务与输出](./runtime.mdx) · [视觉工坊 API](../../../../api/visual-workshop/index.mdx)

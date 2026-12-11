@@ -1,0 +1,24 @@
+---
+title: "取消助手运行"
+description: "按账号、对话和运行编号调用 Turns.Cancel。"
+---
+
+**入口**　Amadeus 助手 · `POST /v1/amadeus/conversations/{conversation_id}/runs/{run_id}/cancel`
+
+宿主从会话确定账号，分派到 `assistant.cancel`。按账号、对话和运行编号调用 Turns.Cancel。执行器未连接时返回 503。
+
+```mermaid
+sequenceDiagram
+    participant U as Amadeus 助手
+    participant H as 宿主与内嵌 Core
+    participant R as 助手运行执行器
+    U->>H: 取消助手运行
+    H->>H: 宿主从会话确定当前账号
+    H->>R: 按账号、对话和运行编号调用 Turns.Cancel
+    R-->>H: 操作结果
+    H-->>U: 返回结果或错误
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/assistant.go` · `packages/go/protocol/assistant_routes.go` · `internal/httpapi/assistant_turns.go` · [工作区文件指纹](/course/design-source-baseline.json)

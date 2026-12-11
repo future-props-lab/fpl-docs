@@ -1,58 +1,28 @@
 ---
 title: Galgame 工坊：编辑与接口
-description: 沿一次写入理解调用链、请求与版本校验。
+description: 从剧情编辑批次跟到版本检查和事务提交。
 ---
 
-HTTP 写路径由 `StoryWrites` 直接协调。另一个可替换的 `DocumentEdits` 端口不是这条路径的下一跳，不能把两条实现画成串联。
+入口为 `POST /v1/galgame-workshop/projects/{project}/story/operations`。处理器将账号、目标 ID 与剧情编辑批次传给 `Store.Operations`。同一请求重试时先核对已有回执，新请求则检查剧情版本。
 
 ```mermaid
 sequenceDiagram
-    accTitle: Galgame 工坊的实际写入链
-    accDescr: 正常写入路径；原操作重放与失败处理见图后说明。
-    participant H as projects_http
-    participant W as StoryWrites
-    participant P as Projects
-    participant R as 素材引用组件
-    participant D as Galgame 数据库
-    H->>W: apply_operations
-    W->>P: story(project_id)
-    W->>D: replay 原请求
-    W->>W: 版本检查、transform、_save
-    W->>R: prepare 当前与快照素材
-    W->>R: commit_source
-    R->>D: 事务保存剧情、引用与回执
-    W-->>H: GalgameStoryDocumentOut
+    participant U as Galgame编辑器
+    participant H as 工坊接口
+    participant S as 编辑服务与存储
+    U->>H: 提交目标、请求编号和预期版本
+    H->>S: 传入账号与编辑批次
+    alt 已有匹配回执
+    S-->>H: 返回已有结果
+    else 预期版本已过期
+    S-->>H: 返回版本冲突
+    else 可以写入
+    S->>S: 应用编辑并提交剧情文档、素材引用和操作回执
+    S-->>H: 保存后的剧情
+    end
+    H-->>U: 编辑结果或冲突信息
 ```
 
-`python/fpl_galgame/business/story_writes.py` 中的实际代码：
+[表与关联](./data.mdx) · [鉴权规则](./access.mdx)
 
-```python
-saved = await replay(self.session, **key)
-if saved is not None:
-    return GalgameStoryDocumentOut.model_validate(saved)
-```
-
-## 关键接口
-
-先看业务对象和版本字段，再查完整请求类型。路径中的 ID 是占位符，字段名保持接口原样。
-
-| 接口 | 输入或用途 |
-| --- | --- |
-| `GET /v1/galgame-workshop/projects/{project_id}/story` | 读取当前剧情 |
-| `POST /v1/galgame-workshop/projects/{project_id}/story/operations` | expected_revision、request_id 和剧情操作 |
-| `GET /v1/galgame-workshop/projects/{project_id}/story/snapshots` | 列出历史快照 |
-| `POST /v1/galgame-workshop/projects/{project_id}/story/snapshots/{snapshot_id}/restore` | 基于当前版本恢复指定快照 |
-| `GET /v1/galgame-workshop/projects/{project_id}/story/report` | 检查剧情路线及可播放性 |
-
-完整 HTTP 参考见[Galgame 工坊 API](../../../../api/galgame-workshop/index.mdx)。该参考采用页内标注的契约基线；Go 路由占位符可能写作 `{project}`，与 `{project_id}` 表示同一类路径参数。
-
-## 修改时核对什么
-
-- 修改角色、场景或素材 ID 时同时检查剧情引用。
-- 快照恢复仍需版本检查，不能覆盖并发编辑。
-- 转录结果不明时查询原任务，避免重复提交。
-
-<div className="document-link-list">
-<Card title="返回Galgame 工坊" href="./index.mdx" description="剧情、角色、分支与快照。" />
-<Card title="源码依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
-</div>
+实现依据（galgame-workshop）　`internal/httpapi/projects.go` · `internal/storage/writes.go`

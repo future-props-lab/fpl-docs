@@ -1,0 +1,21 @@
+---
+title: "读取文件库条目"
+description: "按文件标识读取元数据。"
+---
+
+**程序入口**　`Client.FileLibraryEntry` · RPC `file-library.entry`
+
+按文件标识读取元数据。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: FileLibraryEntry
+    participant P as Core 服务能力
+    S->>P: 按文件标识读取元数据
+    P-->>S: 文件条目
+    S-->>A: 文件条目
+```
+
+实现依据　`packages/go/core-client/file_browser.go` · [工作区文件指纹](/course/design-source-baseline.json)

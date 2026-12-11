@@ -1,0 +1,24 @@
+---
+title: "查看会话文件"
+description: "按对话编号列出文件。"
+---
+
+**入口**　Amadeus 助手 · `GET /v1/amadeus/conversations/{conversation_id}/files`
+
+宿主从会话确定账号，分派到 `assistant.file-list`。按对话编号列出文件。结果位于 items 数组。
+
+```mermaid
+sequenceDiagram
+    participant U as Amadeus 助手
+    participant H as 宿主与内嵌 Core
+    participant R as 对话文件记录
+    U->>H: 查看会话文件
+    H->>H: 宿主从会话确定当前账号
+    H->>R: 按对话编号列出文件
+    R-->>H: 操作结果
+    H-->>U: 返回结果或错误
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/assistant.go` · `packages/go/protocol/assistant_routes.go` · `internal/assistant/dispatch.go` · [工作区文件指纹](/course/design-source-baseline.json)

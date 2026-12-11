@@ -39,7 +39,7 @@ sequenceDiagram
 
 ## 引擎怎样接入
 
-音频裁剪使用 `mediatools` 调用本机工具。更通用的子进程封装位于 `fpl-kit/engine`，负责进程与 JSON 消息传输；它不理解“字幕片段”这类业务对象。
+音频裁剪使用 `mediatools` 调用本机工具。更通用的子进程封装位于 `fpl-core/packages/go/toolkit/engine`，负责进程与 JSON 消息传输；它不理解“字幕片段”这类业务对象。
 
 引擎是否成功、输出能否采用，仍由调用它的工坊校验。工具进程退出与业务数据提交是两个步骤。
 
@@ -49,4 +49,4 @@ sequenceDiagram
 
 这是通过公开接口取得资源并建立本地业务记录。其他工坊的交接路径应分别核对，不能从这一条路径推断所有工坊已经互通。
 
-源码：录音标注 `internal/httpapi/transcription_import.go`、`internal/storage/project_writes.go`；Core `apphost/retention/source.go`、`apphost/mediatools/audio.go`；`fpl-kit/engine/process_unix.go`。
+源码：录音标注 `internal/httpapi/transcription_import.go`、`internal/storage/project_writes.go`；Core `packages/go/apphost/retention/source.go`、`packages/go/apphost/mediatools/audio.go`；`fpl-core/packages/go/toolkit/engine/process_unix.go`。

@@ -1,0 +1,21 @@
+---
+title: "取得排队取消回执"
+description: "核对会话和原任务是否属于当前应用且尚未发出。"
+---
+
+**程序入口**　`Client.CancelQueued` · RPC `task.cancel`
+
+核对会话和原任务是否属于当前应用且尚未发出。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: CancelQueued
+    participant P as Core 服务能力
+    S->>P: 核对会话和原任务是否属于当前应用且尚未发出
+    P-->>S: 绑定原任务和请求的取消回执
+    S-->>A: 绑定原任务和请求的取消回执
+```
+
+实现依据　`packages/go/core-client/cancel_queued.go` · [工作区文件指纹](/course/design-source-baseline.json)

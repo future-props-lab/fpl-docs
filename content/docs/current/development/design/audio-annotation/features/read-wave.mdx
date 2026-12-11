@@ -1,0 +1,22 @@
+---
+title: "读取波形"
+description: "返回各声道峰值。"
+---
+
+**入口**　波形视图 · `GET /v1/audio-annotation/projects/{project_id}/waveform` · [接口参考](/docs/current/api/audio-annotation/audio/endpoint-get-v1-audio-annotation-projects-project-id-waveform/)
+
+按账号和项目定位音频。读取波形及其独立版本。
+
+```mermaid
+sequenceDiagram
+    participant U as 波形视图
+    participant H as 录音标注服务
+    U->>H: 读取波形
+    H->>H: 按账号和项目定位音频
+    H->>H: 读取波形及其独立版本
+    H-->>U: 返回各声道峰值
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`internal/httpapi/annotation.go` · [工作区文件指纹](/course/design-source-baseline.json)

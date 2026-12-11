@@ -1,0 +1,22 @@
+---
+title: "按版本下载片段音频"
+description: "返回文件内容。"
+---
+
+**入口**　标注接口客户端 · `GET /v1/audio-annotation/projects/{project_id}/segments/{segment_id}/audio` · [接口参考](/docs/current/api/audio-annotation/audio/endpoint-get-v1-audio-annotation-projects-project-id-segments-segment-id-audio/)
+
+核验归属和文档版本。核实文档版本、片段范围和音频归属后，裁剪原音频供下载。
+
+```mermaid
+sequenceDiagram
+    participant U as 标注接口客户端
+    participant H as 录音标注服务
+    U->>H: 按版本下载片段音频
+    H->>H: 核验归属和文档版本
+    H->>H: 核实文档版本、片段范围和音频归属后，裁剪原音频供下载
+    H-->>U: 返回文件内容
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`internal/httpapi/project_writes.go` · [工作区文件指纹](/course/design-source-baseline.json)

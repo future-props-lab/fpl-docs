@@ -1,0 +1,23 @@
+---
+title: "模型任务怎样排队"
+description: "配置保存冲突与模型执行名额分别处理。"
+---
+
+模型任务先持久化，再等待执行名额。每个模型执行器有 **4 个名额**。获得名额后再次核验任务归属、凭据和应用授权，然后将 queued 更新为 running。这个限制作用于当前执行器，代码没有承诺多个账号间按提交时间全局排序。
+
+```mermaid
+stateDiagram-v2
+    accTitle: Core 执行任务的主要状态
+    accDescr: queued 进入 running，执行可完成、明确失败或结果未确认；排队和运行时均可本地取消。
+    [*] --> queued: 受理并持久化
+    queued --> running: 获得执行名额
+    running --> completed: 确认结果
+    running --> failed: 明确失败
+    running --> interrupted: 结果未确认
+    queued --> cancelled: 取消
+    running --> cancelled: 本地取消
+```
+
+运行中取消记录本地状态。上游是否已收到请求、重启后能否继续，要根据任务归属和已有回执判断。保存模型配置走目录版本校验，旧版本提交返回冲突。
+
+`internal/execution/broker.go` · [recovery.go](https://github.com/future-props-lab/fpl-core/blob/144a04e7a569a34093a1ab87200c744e0be8dc5b/internal/taskstore/recovery.go) · `internal/tenants/manager.go`

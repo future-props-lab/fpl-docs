@@ -1,0 +1,31 @@
+---
+title: "转录上传片段"
+description: "返回识别文本。"
+---
+
+**入口**　片段转录 · `POST /v1/audio-annotation/projects/{project_id}/segment-transcriptions` · [接口参考](/docs/current/api/audio-annotation/transcription/endpoint-post-v1-audio-annotation-projects-project-id-segment-transcriptions/)
+
+编辑器从所选时间范围导出 WAV，连同模型和目标语言提交。结果为空时保留原文。若目标文字在等待期间改变，界面保留识别结果供核对。目标仍匹配时，结果写入本地草稿，再走正常的文档保存。
+
+```mermaid
+sequenceDiagram
+    participant U as 片段编辑器
+    participant A as 录音标注服务
+    participant D as 派发记录
+    participant C as 内嵌 Core
+    U->>A: 片段 WAV、模型和语言
+    A->>D: 登记并绑定本次转录
+    D->>C: 上传资源，提交或等待原任务
+    C-->>A: 识别文本
+    A-->>U: 返回本次结果
+    alt 目标仍匹配且文本非空
+        U->>U: 更新本地字幕草稿
+        U->>A: 按文档版本保存
+    else 目标变化
+        U->>U: 保留现有编辑并提示
+    end
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`internal/httpapi/transcription.go` · [工作区文件指纹](/course/design-source-baseline.json) · `web/src/features/audio-annotation/segmentTranscription.tsx`

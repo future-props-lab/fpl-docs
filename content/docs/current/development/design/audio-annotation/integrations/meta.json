@@ -1,0 +1,17 @@
+{
+  "title": "应用集成",
+  "pages": [
+    "index",
+    "peer-source",
+    "peer-digest",
+    "peer-original",
+    "save-captions",
+    "transcribe-saved",
+    "tools",
+    "describe",
+    "request",
+    "export",
+    "segment-audio"
+  ],
+  "defaultOpen": false
+}

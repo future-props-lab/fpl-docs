@@ -1,0 +1,22 @@
+---
+title: "读取交接文件"
+description: "返回资源与 Base64 数据。"
+---
+
+**入口**　DSH 连接器 · `resource`
+
+按 ID 校验文件与回执。校验摘要并读取小文件。
+
+```mermaid
+sequenceDiagram
+    participant A as 工坊插件
+    participant D as DSH 连接器
+    A->>D: resource
+    D->>D: 按 ID 校验文件与回执
+    D->>D: 校验摘要并读取小文件
+    D-->>A: 返回资源与 Base64 数据
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`src/index.ts` · [resource-store.ts](https://github.com/future-props-lab/fpl-core/blob/144a04e7a569a34093a1ab87200c744e0be8dc5b/src/resource-store.ts) · [工作区文件指纹](/course/design-source-baseline.json)

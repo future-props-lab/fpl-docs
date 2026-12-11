@@ -1,0 +1,21 @@
+---
+title: "发送工坊间请求"
+description: "为目标请求取得授权并发送给对方应用。"
+---
+
+**程序入口**　`Client.Peer`
+
+为目标请求取得授权并发送给对方应用。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: Peer
+    participant P as 目标工坊
+    S->>P: 为目标请求取得授权并发送给对方应用
+    P-->>S: 对方服务的响应
+    S-->>A: 对方服务的响应
+```
+
+实现依据　`packages/go/core-client/peer.go` · [工作区文件指纹](/course/design-source-baseline.json)

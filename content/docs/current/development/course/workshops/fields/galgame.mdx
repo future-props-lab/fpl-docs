@@ -3,41 +3,31 @@ title: Galgame 工坊字段参考
 description: 按实际迁移核对字段、默认值、键、约束和索引。
 ---
 
-共 **20 张表、190 个字段**。依据 `galgame-workshop/internal/schema/legacy.json`，将迁移顺序应用到临时 SQLite 后提取，不读取用户业务数据。
-
-<div className="document-link-list">
-<Card title="返回设计说明" href="../galgame/index.mdx" description="剧情、角色、分支与快照。" />
-<Card title="源码与版本依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
-</div>
-
-<DocumentNote title="字段阅读约定">
-
-下表的“声明”只列 SQL 中的约束。未声明默认值不等于默认空字符串；SQLite 的非整数主键也不能一律推断为 `NOT NULL`。JSON 内部字段由文档 schema 约束，不是独立 SQL 列。
-
-</DocumentNote>
+当前工作区登记 **22 张表、199 个字段**。依据 `galgame-workshop/internal/schema/registry.go` 的迁移顺序，在空 SQLite 库中建表后读取列、键和索引。下方的建表语句保留外键及检查约束。
 
 ## 表索引
 
-- [galgame_annotation_authorizations](#galgame_annotation_authorizations)
-- [galgame_annotation_import_tasks](#galgame_annotation_import_tasks)
-- [galgame_asr_dispatches](#galgame_asr_dispatches)
-- [galgame_asset_metadata](#galgame_asset_metadata)
-- [galgame_asset_settings](#galgame_asset_settings)
-- [galgame_asset_transcription_tasks](#galgame_asset_transcription_tasks)
-- [galgame_certification_receipts](#galgame_certification_receipts)
-- [galgame_handoff_dispatches](#galgame_handoff_dispatches)
-- [galgame_migration_receipts](#galgame_migration_receipts)
-- [galgame_project_asset_references](#galgame_project_asset_references)
-- [galgame_snapshot_import_batches](#galgame_snapshot_import_batches)
-- [galgame_story_documents](#galgame_story_documents)
-- [galgame_story_reference_mutations](#galgame_story_reference_mutations)
-- [galgame_story_snapshots](#galgame_story_snapshots)
-- [galgame_upload_intakes](#galgame_upload_intakes)
-- [galgame_video_dispatches](#galgame_video_dispatches)
-- [galgame_video_editor_handoffs](#galgame_video_editor_handoffs)
-- [galgame_video_export_tasks](#galgame_video_export_tasks)
-- [galgame_workshop_projects](#galgame_workshop_projects)
-- [project_operation_receipts](#project_operation_receipts)
+[dispatch](#dispatch) · [galgame_annotation_authorizations](#galgame_annotation_authorizations) · [galgame_annotation_import_tasks](#galgame_annotation_import_tasks) · [galgame_asr_dispatches](#galgame_asr_dispatches) · [galgame_asset_metadata](#galgame_asset_metadata) · [galgame_asset_settings](#galgame_asset_settings) · [galgame_asset_transcription_tasks](#galgame_asset_transcription_tasks) · [galgame_certification_receipts](#galgame_certification_receipts) · [galgame_handoff_dispatches](#galgame_handoff_dispatches) · [galgame_migration_receipts](#galgame_migration_receipts) · [galgame_project_asset_references](#galgame_project_asset_references) · [galgame_snapshot_import_batches](#galgame_snapshot_import_batches) · [galgame_story_documents](#galgame_story_documents) · [galgame_story_reference_mutations](#galgame_story_reference_mutations) · [galgame_story_snapshots](#galgame_story_snapshots) · [galgame_upload_intakes](#galgame_upload_intakes) · [galgame_video_dispatches](#galgame_video_dispatches) · [galgame_video_editor_handoffs](#galgame_video_editor_handoffs) · [galgame_video_export_tasks](#galgame_video_export_tasks) · [galgame_workshop_projects](#galgame_workshop_projects) · [integration_intent](#integration_intent) · [project_operation_receipts](#project_operation_receipts)
+
+## dispatch
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `id` | `TEXT` | 主键第 1 列 | 未声明 |
+| `owner` | `TEXT` | NOT NULL | 未声明 |
+| `fingerprint` | `TEXT` | NOT NULL | 未声明 |
+| `status` | `TEXT` | NOT NULL | 未声明 |
+| `task_id` | `TEXT` | — | 未声明 |
+| `result` | `TEXT` | — | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE dispatch (id TEXT PRIMARY KEY, owner TEXT NOT NULL, fingerprint TEXT NOT NULL, status TEXT NOT NULL, task_id TEXT, result TEXT);
+```
+
+</details>
 
 ## galgame_annotation_authorizations
 
@@ -47,13 +37,25 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `assertion` | `TEXT` | NOT NULL | 未声明 |
 
-外键：`task_id` → `galgame_annotation_import_tasks.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE galgame_annotation_authorizations (
+    task_id VARCHAR(36) PRIMARY KEY
+        REFERENCES galgame_annotation_import_tasks(id) ON DELETE CASCADE,
+    owner_user_id VARCHAR(36) NOT NULL,
+    assertion TEXT NOT NULL
+);
+```
+
+</details>
 
 ## galgame_annotation_import_tasks
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `source_project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
@@ -71,13 +73,39 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `started_at` | `DATETIME` | — | 未声明 |
 | `finished_at` | `DATETIME` | — | 未声明 |
 
-外键：`project_id` → `galgame_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_galgame_annotation_import_tasks_project_status ON galgame_annotation_import_tasks     (project_id, status, created_at)`。
+```sql
+CREATE TABLE galgame_annotation_import_tasks (
+    id VARCHAR(36) NOT NULL,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    source_project_id VARCHAR(36) NOT NULL,
+    request_id VARCHAR(64) NOT NULL,
+    expected_source_revision INTEGER NOT NULL,
+    expected_story_revision INTEGER NOT NULL,
+    request_payload JSON NOT NULL,
+    status VARCHAR(24) NOT NULL,
+    progress INTEGER NOT NULL,
+    result_detail JSON NOT NULL,
+    error TEXT,
+    revision INTEGER NOT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    started_at DATETIME,
+    finished_at DATETIME,
+    PRIMARY KEY (id),
+    FOREIGN KEY(project_id) REFERENCES galgame_workshop_projects (id) ON DELETE CASCADE,
+    UNIQUE (owner_user_id, project_id, request_id)
+);
+CREATE INDEX ix_galgame_annotation_import_tasks_owner_user_id ON galgame_annotation_import_tasks
+    (owner_user_id);
+CREATE INDEX ix_galgame_annotation_import_tasks_project_status ON galgame_annotation_import_tasks
+    (project_id, status, created_at);
+```
 
-索引：`CREATE INDEX ix_galgame_annotation_import_tasks_owner_user_id ON galgame_annotation_import_tasks     (owner_user_id)`。
-
-唯一约束：`owner_user_id, project_id, request_id`。
+</details>
 
 ## galgame_asr_dispatches
 
@@ -92,15 +120,31 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `input` | `JSON` | — | 未声明 |
 | `checked_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`task_id` → `galgame_asset_transcription_tasks.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_galgame_asr_dispatches_checked_at ON galgame_asr_dispatches(checked_at)`。
+```sql
+CREATE TABLE galgame_asr_dispatches (
+    task_id VARCHAR(36) PRIMARY KEY
+        REFERENCES galgame_asset_transcription_tasks(id) ON DELETE CASCADE,
+    owner_user_id VARCHAR(36) NOT NULL,
+    assertion TEXT NOT NULL,
+    asset_revision INTEGER NOT NULL,
+    transcript_revision INTEGER NOT NULL,
+    byte_limit INTEGER NOT NULL,
+    input JSON,
+    checked_at DATETIME NOT NULL
+);
+CREATE INDEX ix_galgame_asr_dispatches_checked_at ON galgame_asr_dispatches(checked_at);
+```
+
+</details>
 
 ## galgame_asset_metadata
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `asset_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `asset_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `category` | `VARCHAR(32)` | NOT NULL | 未声明 |
 | `virtual_path` | `VARCHAR(512)` | NOT NULL | 未声明 |
@@ -117,28 +161,70 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `transcript_segments` | `JSON` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`project_id` → `galgame_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_galgame_asset_metadata_project_path ON galgame_asset_metadata (project_id,     virtual_path)`。
+```sql
+CREATE TABLE galgame_asset_metadata (
+    asset_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    category VARCHAR(32) NOT NULL,
+    virtual_path VARCHAR(512) NOT NULL,
+    packaging_policy VARCHAR(16) NOT NULL,
+    checksum_sha256 VARCHAR(64),
+    width INTEGER,
+    height INTEGER,
+    duration_ms INTEGER,
+    transcript TEXT,
+    transcript_language VARCHAR(16),
+    transcript_status VARCHAR(16) NOT NULL,
+    transcript_source VARCHAR(16),
+    transcript_revision INTEGER NOT NULL,
+    transcript_segments JSON NOT NULL,
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY (asset_id),
+    FOREIGN KEY(project_id) REFERENCES galgame_workshop_projects (id) ON DELETE CASCADE
+);
+CREATE INDEX ix_galgame_asset_metadata_project_path ON galgame_asset_metadata (project_id,
+    virtual_path);
+```
+
+</details>
 
 ## galgame_asset_settings
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `project_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `project_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `asr_model_id` | `VARCHAR(36)` | — | 未声明 |
 | `default_language` | `VARCHAR(16)` | NOT NULL | 未声明 |
 | `concurrency` | `INTEGER` | NOT NULL | 未声明 |
 | `revision` | `INTEGER` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`project_id` → `galgame_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE galgame_asset_settings (
+    project_id VARCHAR(36) NOT NULL,
+    asr_model_id VARCHAR(36),
+    default_language VARCHAR(16) NOT NULL,
+    concurrency INTEGER NOT NULL,
+    revision INTEGER NOT NULL,
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY (project_id),
+    FOREIGN KEY(project_id) REFERENCES galgame_workshop_projects (id) ON DELETE CASCADE
+);
+```
+
+</details>
 
 ## galgame_asset_transcription_tasks
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `asset_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
@@ -157,18 +243,46 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `started_at` | `DATETIME` | — | 未声明 |
 | `finished_at` | `DATETIME` | — | 未声明 |
 
-外键：`project_id` → `galgame_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_galgame_asset_transcription_tasks_project_status ON     galgame_asset_transcription_tasks (project_id, status, created_at)`。
+```sql
+CREATE TABLE galgame_asset_transcription_tasks (
+    id VARCHAR(36) NOT NULL,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    asset_id VARCHAR(36) NOT NULL,
+    provider_id VARCHAR(36),
+    provider_name VARCHAR(120) NOT NULL,
+    model_id VARCHAR(36),
+    model_slug VARCHAR(160) NOT NULL,
+    language VARCHAR(16) NOT NULL,
+    force BOOLEAN NOT NULL,
+    status VARCHAR(16) NOT NULL,
+    result_text TEXT,
+    result_segments JSON NOT NULL,
+    error TEXT,
+    revision INTEGER NOT NULL,
+    created_at DATETIME NOT NULL,
+    started_at DATETIME,
+    finished_at DATETIME,
+    PRIMARY KEY (id),
+    FOREIGN KEY(project_id) REFERENCES galgame_workshop_projects (id) ON DELETE CASCADE
+);
+CREATE INDEX ix_galgame_asset_transcription_tasks_owner_user_id ON
+    galgame_asset_transcription_tasks (owner_user_id);
+CREATE INDEX ix_galgame_asset_transcription_tasks_project_status ON
+    galgame_asset_transcription_tasks (project_id, status, created_at);
+```
 
-索引：`CREATE INDEX ix_galgame_asset_transcription_tasks_owner_user_id ON     galgame_asset_transcription_tasks (owner_user_id)`。
+</details>
 
 ## galgame_certification_receipts
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 2 列，NOT NULL | 未声明 |
 | `fingerprint` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `result` | `JSON` | NOT NULL | 未声明 |
 | `authority` | `VARCHAR(8192)` | — | 未声明 |
@@ -176,7 +290,26 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `audit_proof` | `VARCHAR(8192)` | — | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_galgame_certification_receipts_pending     ON galgame_certification_receipts (audit_event_id, created_at)`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE galgame_certification_receipts (
+    owner_user_id VARCHAR(36) NOT NULL,
+    id VARCHAR(36) NOT NULL,
+    fingerprint VARCHAR(64) NOT NULL,
+    result JSON NOT NULL,
+    authority VARCHAR(8192),
+    audit_event_id VARCHAR(36),
+    audit_proof VARCHAR(8192),
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY (owner_user_id, id)
+);
+CREATE INDEX ix_galgame_certification_receipts_pending
+    ON galgame_certification_receipts (audit_event_id, created_at);
+```
+
+</details>
 
 ## galgame_handoff_dispatches
 
@@ -190,66 +323,141 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `video_assertion` | `TEXT` | — | 未声明 |
 | `checked_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`task_id` → `galgame_video_editor_handoffs.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_galgame_handoff_dispatches_checked_at ON galgame_handoff_dispatches(checked_at)`。
+```sql
+CREATE TABLE galgame_handoff_dispatches (
+    task_id VARCHAR(36) PRIMARY KEY
+        REFERENCES galgame_video_editor_handoffs(id) ON DELETE CASCADE,
+    owner_user_id VARCHAR(36) NOT NULL,
+    assertion TEXT NOT NULL,
+    plan JSON NOT NULL,
+    media JSON,
+    video_assertion TEXT,
+    checked_at DATETIME NOT NULL
+);
+CREATE INDEX ix_galgame_handoff_dispatches_checked_at ON galgame_handoff_dispatches(checked_at);
+```
+
+</details>
 
 ## galgame_migration_receipts
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `run_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `dataset` | `VARCHAR(64)` | NOT NULL；主键第 2 列 | 未声明 |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 3 列 | 未声明 |
-| `batch_id` | `VARCHAR(36)` | NOT NULL；主键第 4 列 | 未声明 |
+| `run_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `dataset` | `VARCHAR(64)` | 主键第 2 列，NOT NULL | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 3 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(36)` | 主键第 4 列，NOT NULL | 未声明 |
 | `receipt` | `JSON` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE galgame_migration_receipts (
+    run_id VARCHAR(36) NOT NULL,
+    dataset VARCHAR(64) NOT NULL,
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(36) NOT NULL,
+    receipt JSON NOT NULL,
+    PRIMARY KEY (run_id, dataset, owner_user_id, batch_id)
+);
+```
+
+</details>
 
 ## galgame_project_asset_references
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `asset_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`project_id` → `galgame_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_galgame_project_asset_references_asset ON galgame_project_asset_references     (asset_id)`。
+```sql
+CREATE TABLE galgame_project_asset_references (
+    id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    asset_id VARCHAR(36) NOT NULL,
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY(project_id) REFERENCES galgame_workshop_projects (id) ON DELETE CASCADE,
+    UNIQUE (project_id, asset_id)
+);
+CREATE INDEX ix_galgame_project_asset_references_asset ON galgame_project_asset_references
+    (asset_id);
+```
 
-唯一约束：`project_id, asset_id`。
+</details>
 
 ## galgame_snapshot_import_batches
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `batch_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
 | `source_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `manifest_sha256` | `VARCHAR(64)` | — | 未声明 |
 | `result` | `JSON` | — | 未声明 |
 | `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-检查约束：`state IN ('staging', 'commit', 'published', 'abort', 'discarded')`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE galgame_snapshot_import_batches (
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(32) NOT NULL,
+    source_sha256 VARCHAR(64) NOT NULL,
+    manifest_sha256 VARCHAR(64),
+    result JSON,
+    state VARCHAR(16) NOT NULL
+        CHECK(state IN ('staging', 'commit', 'published', 'abort', 'discarded')),
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY(owner_user_id, batch_id)
+);
+```
+
+</details>
 
 ## galgame_story_documents
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `project_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `project_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `document` | `JSON` | NOT NULL | 未声明 |
 | `revision` | `INTEGER` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`project_id` → `galgame_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE galgame_story_documents (
+    project_id VARCHAR(36) NOT NULL,
+    document JSON NOT NULL,
+    revision INTEGER NOT NULL,
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY (project_id),
+    FOREIGN KEY(project_id) REFERENCES galgame_workshop_projects (id) ON DELETE CASCADE
+);
+```
+
+</details>
 
 ## galgame_story_reference_mutations
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `request_id` | `VARCHAR(128)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `request_id` | `VARCHAR(128)` | 主键第 2 列，NOT NULL | 未声明 |
 | `change_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `change` | `JSON` | NOT NULL | 未声明 |
 | `authority` | `TEXT` | NOT NULL | 未声明 |
@@ -261,22 +469,61 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_galgame_story_reference_mutations_state     ON galgame_story_reference_mutations (state)`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE galgame_story_reference_mutations (
+    owner_user_id VARCHAR(36) NOT NULL,
+    request_id VARCHAR(128) NOT NULL,
+    change_sha256 VARCHAR(64) NOT NULL,
+    change JSON NOT NULL,
+    authority TEXT NOT NULL,
+    state VARCHAR(16) NOT NULL,
+    asset_intent_id VARCHAR(128),
+    resource_revision INTEGER,
+    deleted BOOLEAN NOT NULL,
+    delivered_result JSON,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY (owner_user_id, request_id)
+);
+CREATE INDEX ix_galgame_story_reference_mutations_state
+    ON galgame_story_reference_mutations (state);
+```
+
+</details>
 
 ## galgame_story_snapshots
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `story_revision` | `INTEGER` | NOT NULL | 未声明 |
 | `reason` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `document` | `JSON` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`project_id` → `galgame_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_galgame_story_snapshots_project_created ON galgame_story_snapshots (project_id,     created_at)`。
+```sql
+CREATE TABLE galgame_story_snapshots (
+    id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    story_revision INTEGER NOT NULL,
+    reason VARCHAR(64) NOT NULL,
+    document JSON NOT NULL,
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY(project_id) REFERENCES galgame_workshop_projects (id) ON DELETE CASCADE
+);
+CREATE INDEX ix_galgame_story_snapshots_project_created ON galgame_story_snapshots (project_id,
+    created_at);
+```
+
+</details>
 
 ## galgame_upload_intakes
 
@@ -294,11 +541,28 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `checked_at` | `DATETIME` | NOT NULL | 未声明 |
 | `receipt` | `JSON` | — | 未声明 |
 
-外键：`project_id` → `galgame_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_galgame_upload_intakes_project     ON galgame_upload_intakes(owner_user_id, project_id, state)`。
+```sql
+CREATE TABLE galgame_upload_intakes (
+    id VARCHAR(32) PRIMARY KEY,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL REFERENCES galgame_workshop_projects(id) ON DELETE CASCADE,
+    target_path VARCHAR(512) NOT NULL,
+    assertion TEXT NOT NULL,
+    category VARCHAR(32) NOT NULL,
+    planned JSON NOT NULL,
+    manifest JSON NOT NULL,
+    state VARCHAR(16) NOT NULL,
+    checked_at DATETIME NOT NULL
+, receipt JSON);
+CREATE INDEX ix_galgame_upload_intakes_pending ON galgame_upload_intakes(state, checked_at);
+CREATE INDEX ix_galgame_upload_intakes_project
+    ON galgame_upload_intakes(owner_user_id, project_id, state);
+```
 
-索引：`CREATE INDEX ix_galgame_upload_intakes_pending ON galgame_upload_intakes(state, checked_at)`。
+</details>
 
 ## galgame_video_dispatches
 
@@ -312,15 +576,29 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `media` | `JSON` | — | 未声明 |
 | `checked_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`task_id` → `galgame_video_export_tasks.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_galgame_video_dispatches_checked_at ON galgame_video_dispatches(checked_at)`。
+```sql
+CREATE TABLE galgame_video_dispatches (
+    task_id VARCHAR(36) PRIMARY KEY REFERENCES galgame_video_export_tasks(id) ON DELETE CASCADE,
+    owner_user_id VARCHAR(36) NOT NULL,
+    assertion TEXT NOT NULL,
+    plan JSON NOT NULL,
+    upload_id VARCHAR(32),
+    media JSON,
+    checked_at DATETIME NOT NULL
+);
+CREATE INDEX ix_galgame_video_dispatches_checked_at ON galgame_video_dispatches(checked_at);
+```
+
+</details>
 
 ## galgame_video_editor_handoffs
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `snapshot_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
@@ -339,21 +617,47 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `started_at` | `DATETIME` | — | 未声明 |
 | `finished_at` | `DATETIME` | — | 未声明 |
 
-外键：`snapshot_id` → `galgame_story_snapshots.id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-外键：`project_id` → `galgame_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+```sql
+CREATE TABLE galgame_video_editor_handoffs (
+    id VARCHAR(36) NOT NULL,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    snapshot_id VARCHAR(36) NOT NULL,
+    request_id VARCHAR(64) NOT NULL,
+    story_revision INTEGER NOT NULL,
+    request_payload JSON NOT NULL,
+    status VARCHAR(16) NOT NULL,
+    progress INTEGER NOT NULL,
+    result_detail JSON NOT NULL,
+    output_project_id VARCHAR(36),
+    cancel_requested BOOLEAN NOT NULL,
+    error TEXT,
+    revision INTEGER NOT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    started_at DATETIME,
+    finished_at DATETIME,
+    PRIMARY KEY (id),
+    FOREIGN KEY(project_id) REFERENCES galgame_workshop_projects (id) ON DELETE CASCADE,
+    FOREIGN KEY(snapshot_id) REFERENCES galgame_story_snapshots (id) ON DELETE RESTRICT,
+    UNIQUE (owner_user_id, project_id, request_id)
+);
+CREATE INDEX ix_galgame_video_editor_handoffs_owner_user_id ON galgame_video_editor_handoffs
+    (owner_user_id);
+CREATE INDEX ix_galgame_video_editor_handoffs_project_status ON galgame_video_editor_handoffs
+    (project_id, status, created_at);
+```
 
-索引：`CREATE INDEX ix_galgame_video_editor_handoffs_project_status ON galgame_video_editor_handoffs     (project_id, status, created_at)`。
-
-索引：`CREATE INDEX ix_galgame_video_editor_handoffs_owner_user_id ON galgame_video_editor_handoffs     (owner_user_id)`。
-
-唯一约束：`owner_user_id, project_id, request_id`。
+</details>
 
 ## galgame_video_export_tasks
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `snapshot_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
@@ -372,22 +676,48 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `started_at` | `DATETIME` | — | 未声明 |
 | `finished_at` | `DATETIME` | — | 未声明 |
 
-外键：`snapshot_id` → `galgame_story_snapshots.id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-外键：`project_id` → `galgame_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+```sql
+CREATE TABLE galgame_video_export_tasks (
+    id VARCHAR(36) NOT NULL,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    snapshot_id VARCHAR(36) NOT NULL,
+    request_id VARCHAR(64) NOT NULL,
+    story_revision INTEGER NOT NULL,
+    request_payload JSON NOT NULL,
+    status VARCHAR(16) NOT NULL,
+    progress INTEGER NOT NULL,
+    result_detail JSON NOT NULL,
+    output_asset_id VARCHAR(36),
+    cancel_requested BOOLEAN NOT NULL,
+    error TEXT,
+    revision INTEGER NOT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    started_at DATETIME,
+    finished_at DATETIME,
+    PRIMARY KEY (id),
+    FOREIGN KEY(project_id) REFERENCES galgame_workshop_projects (id) ON DELETE CASCADE,
+    FOREIGN KEY(snapshot_id) REFERENCES galgame_story_snapshots (id) ON DELETE RESTRICT,
+    UNIQUE (owner_user_id, project_id, request_id)
+);
+CREATE INDEX ix_galgame_video_export_tasks_owner_user_id ON galgame_video_export_tasks
+    (owner_user_id);
+CREATE INDEX ix_galgame_video_export_tasks_project_status ON galgame_video_export_tasks
+    (project_id, status, created_at);
+```
 
-索引：`CREATE INDEX ix_galgame_video_export_tasks_project_status ON galgame_video_export_tasks     (project_id, status, created_at)`。
-
-索引：`CREATE INDEX ix_galgame_video_export_tasks_owner_user_id ON galgame_video_export_tasks     (owner_user_id)`。
-
-唯一约束：`owner_user_id, project_id, request_id`。
+</details>
 
 ## galgame_workshop_projects
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
 | `is_official` | `BOOLEAN` | NOT NULL | 未声明 |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `title` | `VARCHAR(120)` | NOT NULL | 未声明 |
 | `status` | `VARCHAR(16)` | NOT NULL | 未声明 |
@@ -395,20 +725,73 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_galgame_workshop_projects_updated_at ON galgame_workshop_projects (updated_at,     created_at)`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_galgame_workshop_projects_owner_user_id ON galgame_workshop_projects     (owner_user_id)`。
+```sql
+CREATE TABLE galgame_workshop_projects (
+    is_official BOOLEAN NOT NULL,
+    id VARCHAR(36) NOT NULL,
+    owner_user_id VARCHAR(36) NOT NULL,
+    title VARCHAR(120) NOT NULL,
+    status VARCHAR(16) NOT NULL,
+    revision INTEGER NOT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY (id)
+);
+CREATE INDEX ix_galgame_workshop_projects_owner_user_id ON galgame_workshop_projects
+    (owner_user_id);
+CREATE INDEX ix_galgame_workshop_projects_updated_at ON galgame_workshop_projects (updated_at,
+    created_at);
+```
+
+</details>
+
+## integration_intent
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `id` | `TEXT` | 主键第 1 列 | 未声明 |
+| `owner` | `TEXT` | NOT NULL | 未声明 |
+| `actor` | `TEXT` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE integration_intent (id TEXT PRIMARY KEY,owner TEXT NOT NULL,actor TEXT NOT NULL);
+```
+
+</details>
 
 ## project_operation_receipts
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `resource_kind` | `VARCHAR(40)` | NOT NULL；主键第 2 列 | 未声明 |
-| `resource_id` | `VARCHAR(64)` | NOT NULL；主键第 3 列 | 未声明 |
-| `request_id` | `VARCHAR(64)` | NOT NULL；主键第 4 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `resource_kind` | `VARCHAR(40)` | 主键第 2 列，NOT NULL | 未声明 |
+| `resource_id` | `VARCHAR(64)` | 主键第 3 列，NOT NULL | 未声明 |
+| `request_id` | `VARCHAR(64)` | 主键第 4 列，NOT NULL | 未声明 |
 | `fingerprint` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `result` | `JSON` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-检查约束：`resource_kind = 'galgame'`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE project_operation_receipts (
+    owner_user_id VARCHAR(36) NOT NULL,
+    resource_kind VARCHAR(40) NOT NULL,
+    resource_id VARCHAR(64) NOT NULL,
+    request_id VARCHAR(64) NOT NULL,
+    fingerprint VARCHAR(64) NOT NULL,
+    result JSON NOT NULL,
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY (owner_user_id, resource_kind, resource_id, request_id),
+    CHECK (resource_kind = 'galgame')
+);
+```
+
+</details>

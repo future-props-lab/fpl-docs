@@ -1,0 +1,22 @@
+---
+title: "注册工坊"
+description: "返回注销回调。"
+---
+
+**入口**　DSH 连接器 · `registerApplication`
+
+校验工具名和应用描述。在进程内登记应用与工具。
+
+```mermaid
+sequenceDiagram
+    participant A as 工坊插件
+    participant D as DSH 连接器
+    A->>D: registerApplication
+    D->>D: 校验工具名和应用描述
+    D->>D: 在进程内登记应用与工具
+    D-->>A: 返回注销回调
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`src/index.ts` · [工作区文件指纹](/course/design-source-baseline.json)

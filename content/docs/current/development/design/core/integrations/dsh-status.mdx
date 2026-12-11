@@ -1,0 +1,22 @@
+---
+title: "查询工坊服务配置"
+description: "返回工坊服务清单。"
+---
+
+**入口**　DSH 连接器 · `invoke(setup.status)`
+
+遍历已登记服务。读取运行模式与端点。
+
+```mermaid
+sequenceDiagram
+    participant A as 工坊插件
+    participant D as DSH 连接器
+    A->>D: invoke(setup.status)
+    D->>D: 遍历已登记服务
+    D->>D: 读取运行模式与端点
+    D-->>A: 返回工坊服务清单
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`src/index.ts` · [工作区文件指纹](/course/design-source-baseline.json)

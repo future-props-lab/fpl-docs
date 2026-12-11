@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import type { OpenAPIPageProps } from 'fumadocs-openapi/ui';
 
 type Document = NonNullable<Extract<OpenAPIPageProps, { payload: unknown }>['payload']['bundled']>;
-export type ReferenceEntry = { id: string; method: string; path: string; group: string; source: string };
+export type ReferenceEntry = { id: string; method: string; path: string; group: string; source: string; publicPath?: string; sourcePath?: string };
 export type Reference = { owner: string; title: string; revision: string; source: string; entries: ReferenceEntry[]; document: Document };
 const owners = ['core', 'thought-workshop', 'visual-workshop', 'video-editor', 'presentation-workshop', 'galgame-workshop', 'audio-annotation'];
 const cache = new Map<string, Reference>();
@@ -47,7 +47,7 @@ export function getOperation(owner: string, id: string, version = 'current') {
   }
   visit(item);
   if (document.components?.securitySchemes) components.securitySchemes = document.components.securitySchemes;
-  const bundled = structuredClone({ ...document, paths: { [entry.path]: item }, components }) as Document;
+  const bundled = structuredClone({ ...document, paths: { [entry.publicPath ?? entry.path]: item }, components }) as Document;
   // Pydantic generates display titles such as "Asset Id" for primitive fields.
   // Keep model names, but show the actual primitive type in the schema UI.
   function displayTypes(value: unknown) {
@@ -68,10 +68,10 @@ export function getOperation(owner: string, id: string, version = 'current') {
     for (const part of object.$ref.slice(2).split('/')) target = (target as Record<string, unknown>)[part.replaceAll('~1', '/').replaceAll('~0', '~')];
     return target as Record<string, unknown>;
   }
-  const operation = bundled.paths![entry.path]![entry.method as keyof typeof original] as Record<string, unknown>;
+  const operation = bundled.paths![entry.publicPath ?? entry.path]![entry.method as keyof typeof original] as Record<string, unknown>;
   // A documentation-only server variable drives every native code generator.
   bundled.servers = [{ url: '{baseUrl}', variables: { baseUrl: { default: 'https://api.example.invalid' } } }];
-  delete bundled.paths![entry.path]!.servers;
+  delete bundled.paths![entry.publicPath ?? entry.path]!.servers;
   delete operation.servers;
   // Localize framework-generated labels only; provider-authored descriptions stay intact.
   for (const raw of Object.values(operation.responses ?? {})) {
@@ -101,7 +101,7 @@ export function getOperation(owner: string, id: string, version = 'current') {
 export function apiMarkdown(raw: string): string {
   return raw.replace(/<OpenApiOperation owner="([^"]+)" id="([^"]+)"(?: version="([^"]+)")?\s*\/>/g, (_, owner: string, id: string, version = 'current') => {
     const { reference, entry, bundled } = getOperation(owner, id, version);
-    return `[查看源码 ${reference.revision.slice(0, 12)}](${entry.source}) · [调用约定](/docs/${version}/api/${owner === 'core' ? '' : `${owner}/`}conventions/)\n\n## ${entry.method.toUpperCase()} ${entry.path}\n\n接口与字段定义：\n\n\`\`\`json\n${JSON.stringify({ paths: bundled.paths, components: bundled.components }, null, 2)}\n\`\`\``;
+    return `${entry.source ? `[查看源码 ${reference.revision.slice(0, 12)}](${entry.source}) · ` : ''} [调用约定](/docs/${version}/api/${owner === 'core' ? '' : `${owner}/`}conventions/)\n\n## ${entry.method.toUpperCase()} ${entry.publicPath ?? entry.path}\n\n接口与字段定义：\n\n\`\`\`json\n${JSON.stringify({ paths: bundled.paths, components: bundled.components }, null, 2)}\n\`\`\``;
   });
 }
 

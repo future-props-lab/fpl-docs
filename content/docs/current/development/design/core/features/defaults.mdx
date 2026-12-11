@@ -1,0 +1,22 @@
+---
+title: "设置默认模型"
+description: "返回新目录。"
+---
+
+**入口**　模型管理 · `PUT /v1/core/model-catalog/defaults` · [接口参考](/docs/current/api/core/models/endpoint-put-v1-model-catalog-defaults/)
+
+核对目录版本并更新默认用途。按目录版本写入 `configs`。版本冲突返回 409。
+
+```mermaid
+sequenceDiagram
+    participant U as 模型管理
+    participant H as 宿主与内嵌 Core
+    U->>H: 设置默认模型
+    H->>H: 核对目录版本并更新默认用途
+    H->>H: 按目录版本写入 configs
+    H-->>U: 返回新目录
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/core_catalog.go` · [catalog.go](https://github.com/future-props-lab/fpl-core/blob/144a04e7a569a34093a1ab87200c744e0be8dc5b/internal/catalog/catalog.go) · [configs.go](https://github.com/future-props-lab/fpl-core/blob/144a04e7a569a34093a1ab87200c744e0be8dc5b/internal/taskstore/configs.go) · [defaults.go](https://github.com/future-props-lab/fpl-core/blob/144a04e7a569a34093a1ab87200c744e0be8dc5b/internal/catalog/defaults.go) · [工作区文件指纹](/course/design-source-baseline.json)

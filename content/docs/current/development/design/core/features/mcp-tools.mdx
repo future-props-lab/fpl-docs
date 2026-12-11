@@ -1,0 +1,22 @@
+---
+title: "查看 MCP 工具清单"
+description: "返回工具列表。"
+---
+
+**入口**　集成中心 · `GET /v1/core/integrations/mcp/{id}/tools` · [接口参考](/docs/current/api/core/integrations/endpoint-get-v1-integrations-mcp-integration-id-tools/)
+
+核验原应用浏览器会话。读取选中服务的工具清单。
+
+```mermaid
+sequenceDiagram
+    participant U as 集成中心
+    participant H as 宿主与内嵌 Core
+    U->>H: 查看 MCP 工具清单
+    H->>H: 核验原应用浏览器会话
+    H->>H: 读取选中服务的工具清单
+    H-->>U: 返回工具列表
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/integration_configuration.go` · [工作区文件指纹](/course/design-source-baseline.json)

@@ -35,7 +35,7 @@ description: 沿真实代码定位接口、扩展字段、接入模型与验证�
 
 先看 Core 是否已有所需能力。工坊通过公开客户端选择模型、准备输入、提交任务，不自行读取供应商密钥。
 
-若要扩展 Core 驱动，入口是实际的 `execution.Driver` 接口：
+若要扩展 Core 驱动，接口定义见 `fpl-core/internal/execution/broker.go`。
 
 ```go
 type Driver interface {

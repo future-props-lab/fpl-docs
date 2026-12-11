@@ -1,0 +1,22 @@
+---
+title: "创建标注项目"
+description: "返回项目概要。"
+---
+
+**入口**　新建项目 · `POST /v1/audio-annotation/projects` · [接口参考](/docs/current/api/audio-annotation/projects/endpoint-post-v1-audio-annotation-projects/)
+
+检查音频素材归属与时长。创建项目并初始化标注文档。
+
+```mermaid
+sequenceDiagram
+    participant U as 新建项目
+    participant H as 录音标注服务
+    U->>H: 创建标注项目
+    H->>H: 检查音频素材归属与时长
+    H->>H: 创建项目并初始化标注文档
+    H-->>U: 返回项目概要
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`internal/httpapi/project_writes.go` · [工作区文件指纹](/course/design-source-baseline.json)

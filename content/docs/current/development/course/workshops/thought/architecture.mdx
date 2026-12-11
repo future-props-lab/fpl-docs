@@ -1,21 +1,19 @@
 ---
 title: 思绪工坊：架构与组件
-description: 组件职责、源码入口与依赖边界。
+description: 按当前 Go 入口查看编辑、存储和公共能力。
 ---
 
-下表路径均相对 `thought-workshop`。每个组件只拥有自己的状态，通过明确接口协作。
+思绪工坊由 `fpl-thought` 装配。界面请求先经过 apphost，业务接口从会话取得账号，再访问本工坊的笔记与知识库。
 
-| 组件 | 代码入口 | 职责 |
-| --- | --- | --- |
-| 界面与请求 | `web/src/features/thought-workshop/api.ts` | 组织笔记与多维表请求 |
-| 写入协调 | `python/fpl_thought/business/note_retention.py` | 把正文、回执和素材引用放入同一提交 |
-| 正文规则 | `python/fpl_thought/business/operations.py` | 按路径变换内容节点 |
-| 笔记存储 | `python/fpl_thought/business/notes.py` | 账号过滤、修订与笔记持久化 |
-| 外部同步 | `python/fpl_thought/business/synchronization/sync_runner.py` | 持久化同步步骤并核对远端结果 |
+```mermaid
+flowchart TD
+    U[思绪编辑器] -->|HTTP| H[apphost 会话检查]
+    H --> A[Thought 业务接口]
+    A -->|读写笔记与知识库| S[工坊业务存储]
+    S --> D[(思绪业务数据库)]
+    H -->|身份核验| C[内嵌 Core]
+```
 
-更细的组件端口和既有验证入口见[组件参考](../../../thought-components.mdx)。
+[一次编辑怎样保存](./editing.mdx) · [备份、社区发布与外部同步](./runtime.mdx) · [数据库表](./data.mdx)
 
-<div className="document-link-list">
-<Card title="返回思绪工坊" href="./index.mdx" description="笔记、知识库与多维表。" />
-<Card title="源码依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
-</div>
+实现依据（thought-workshop）　`cmd/fpl-thought/main.go` · `internal/httpapi/notes.go` · `internal/storage/notes.go`

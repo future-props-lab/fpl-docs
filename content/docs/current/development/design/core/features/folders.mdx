@@ -1,0 +1,22 @@
+---
+title: "浏览文件夹"
+description: "返回文件夹列表。"
+---
+
+**入口**　文件与资源 · `GET /v1/core/file-library/folders` · [接口参考](/docs/current/api/core/files/endpoint-get-v1-file-library-folders/)
+
+核验会话。查询文件库目录。
+
+```mermaid
+sequenceDiagram
+    participant U as 文件与资源
+    participant H as 宿主与内嵌 Core
+    U->>H: 浏览文件夹
+    H->>H: 核验会话
+    H->>H: 查询文件库目录
+    H-->>U: 返回文件夹列表
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/file_browser.go` · [工作区文件指纹](/course/design-source-baseline.json)

@@ -1,0 +1,35 @@
+---
+title: "转录已保存片段"
+description: "返回操作结果。"
+---
+
+**入口**　应用调用方 · `POST /v1/audio-annotation/projects/{project_id}/segments/{segment_id}/transcribe-saved` · [接口参考](/docs/current/api/audio-annotation/transcription/endpoint-post-v1-audio-annotation-projects-project-id-segments-segment-id-transcribe-saved/)
+
+调用方提交片段标识和预期文档版本。工坊从源文件裁音，等待 Core 返回识别结果，随后由调用方决定是否写入文档。
+
+```mermaid
+sequenceDiagram
+    accTitle: 已保存片段的转录调用
+    accDescr: 标注服务读取片段并裁剪音频，经 dispatch 保存调用阶段、上传资源和提交 Core 任务，完成后返回识别结果。
+    participant A as Annotation
+    participant T as Transcription
+    participant R as dispatch.Runner
+    participant C as Core
+    A->>A: 校验文档 revision，裁剪片段
+    A->>T: execute(operationID, input, audio)
+    T->>C: ModelOptions、TranscriptionParameters
+    C-->>T: 可用模型与解析后的参数
+    T->>R: Start(固定输入与请求)
+    R->>R: 保存调用记录
+    R->>C: PutResource、Submit
+    C-->>R: 资源和任务 ID
+    T->>R: Wait(原任务)
+    R->>C: 查询 Task
+    C-->>R: completed 与结果
+    T->>R: Complete(识别结果)
+    T-->>A: text、model_id、log_id
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`internal/httpapi/transcription.go` · `internal/httpapi/project_writes.go` · [工作区文件指纹](/course/design-source-baseline.json)

@@ -1,76 +1,31 @@
 ---
 title: 任务与资源协作
-description: 具体说明 Core 执行状态、产品关联账本、幂等范围、失败恢复和资源交接。
+description: Core 任务状态与资源读取的实际调用入口。
 ---
 
-## 哪一层拥有哪些状态
+需要恢复的工坊流程通过请求标识关联业务记录与 Core 任务。恢复时可用原请求查询已受理的任务。取得资源后，工坊继续验证和登记自己的项目结果。
 
-| 状态 | 所有者 / 实现 | 消费方保存什么 |
-| --- | --- | --- |
-| 公共任务与执行事件 | Core [Store](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/store.py#L22) | Core task ID、原 request ID、最后确认的状态与事件游标 |
-| 产品生成计划和 Core 关联 | 视觉工坊 [ModelLedger](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/model_ledger.py#L36) | 计划 digest、owner、项目、发送意图、Core 回执和 uncertain 标记 |
-| 项目、画布、分镜、输出历史 | 产品业务组件 | 业务版本、输入快照、素材 / 输出关系 |
-| 公共资源原件与元数据 | Core [Resources](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/resources.py#L16) | 受控资源 ID 与校验信息 |
-| 产品素材和归档 | 工坊素材 / 输出组件 | 业务素材 ID、来源信息与保留关系 |
 
-产品账本不是 Core 任务表的副本；它记录业务操作与执行任务之间的关系。需要改变执行状态时调用 Core，不能通过修改产品状态宣称远端已经取消。
+模型任务先持久化，再等待执行名额。每个模型执行器有 **4 个名额**。获得名额后再次核验任务归属、凭据和应用授权，然后将 queued 更新为 running。这个限制作用于当前执行器，代码没有承诺多个账号间按提交时间全局排序。
 
-## 请求幂等的准确范围
-
-`Store.replay()` 和 `Store.admit()` 使用 `(application_id, session_id)` 加 `request_id` 查找已有请求，并比较规范化请求的 SHA-256 指纹。相同键和相同输入返回原任务；相同键而输入改变，返回 `idempotency_conflict`。
-
-bridge 在进入 Runtime 前还会给应用标识加作用域。调用方保存自己的产品、会话、请求 ID，内部作用域由 Core 处理。
-
-源码：[replay](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/store.py#L70)、[admit](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/store.py#L83)、[提交作用域](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/bridges.py#L179)。
-
-### 提交结果未知时怎样处理
-
-1. 保留原输入、原 request ID 和“结果未知”状态。
-2. 使用对应公开入口按原请求核对回执；bridge 的 `task.find` 按 application / session / request 查找。
-3. 找到回执后绑定原 Core task ID，再查询状态或事件。
-4. 没找到时继续保留待核对状态，结合具体接口的查询范围和记录保留规则处理；不能据此直接认定供应商未执行。
-
-当前 [task.find](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/bridges.py#L114) 读取 `Store.tasks()` 的任务集合，该实现默认最多返回最近 500 条。它不是无限历史搜索；调用方不能把一次空结果当成永久不存在的证明。
-
-视觉工坊对应实现是“先记录 dispatch，再发请求”；重启时未确认的发送会标记 uncertain，而不是自动重复提交。见 [recover_unconfirmed](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/model_ledger.py#L168)。
-
-## 状态、事件与恢复
-
-<ArchitectureDiagram id="task-recovery" />
-
-公开任务状态包含 `queued`、`running`、`processing`、`recoverable`、`completed`、`failed`、`cancelled`、`interrupted`，定义见 [TaskStatus](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/src/contracts.ts#L19)。这些状态不应被解释为所有任务都会按同一线性顺序经过。
-
-| 情况 | 已核对的处理 | 产品如何显示 / 协作 |
-| --- | --- | --- |
-| 状态改变 | `Store.update()` 写入 `task_status` 事件 | 更新原任务，而非创建另一条业务记录 |
-| 获取后续事件 | `Store.events(id, after)` 按递增 `seq` 返回，单次最多 500 条 | 保存最后处理的游标，继续读取；渲染需能处理重连 |
-| 有供应商任务回执或结果 URL | `Store.recover()` 标记为 recoverable | 显示可恢复执行，保留原任务关联 |
-| 执行中断且没有可靠回执 | 一般转为 interrupted；queued 有单独恢复路径 | 不把恢复页面动作变成新提交 |
-| `task.resume` | 检查可恢复回执；本地任务有专门分支 | 按接口结果处理 `not_recoverable` 等错误 |
-| `task.cancel` | 标记取消并取消本地运行协程 | 本地取消不能单独证明供应商已经退款或停止计费 |
-
-源码：[事件读取](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/store.py#L156)、[Store.recover](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/store.py#L165)、[task.resume](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/runtime.py#L252)、[task.cancel](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/dsh_core_worker/runtime.py#L239)。
-
-## 资源上传与业务引用
-
-Core 的资源实现提供 `put()`、`describe()`、`chunk()` 及 `upload(action, params)`。业务层消费公开的资源 RPC / HTTP，不访问 Core 内部文件路径。
-
-视觉工坊 `originals()` 将输入原件上传到 Core，[input_receipt](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/model_ledger.py#L111) 保存上传和资源回执；准备执行时将业务素材 ID 转为 Core resource ID。结果侧由 [GenerationOutput.download](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/python/fpl_visual/workshop/generation/generation_output.py#L40) 校验原件的长度、MIME 和 SHA-256。
-
-```text
-产品素材 ID
-  → 受控读取原件
-  → Core 上传回执 / resource ID
-  → Execution.resource_ids 与参数引用
-  → Core 生成结果
-  → 受控下载 + 内容校验
-  → 产品输出历史 / 素材 / 画布关系
+```mermaid
+stateDiagram-v2
+    accTitle: Core 执行任务的主要状态
+    accDescr: queued 进入 running，执行可完成、明确失败或结果未确认；排队和运行时均可本地取消。
+    [*] --> queued: 受理并持久化
+    queued --> running: 获得执行名额
+    running --> completed: 确认结果
+    running --> failed: 明确失败
+    running --> interrupted: 结果未确认
+    queued --> cancelled: 取消
+    running --> cancelled: 本地取消
 ```
 
-两端各自维护删除与保留规则。只把 Core 资源 ID 写入画布，不能代替产品的结果入库、来源关系和恢复记录。
+[找回任务](./design/core/integrations/sdk-find-task.mdx) · [分块读取资源](./design/core/integrations/sdk-resource-chunk.mdx) · [查看任务事件](./design/core/features/task-events.mdx)
 
-## 联调要交付的证据
-
-选择一个真实业务输入，记录业务计划 ID、request ID、Core task ID 和产品输出 ID，覆盖成功、重复请求、发送后断连、结果下载失败、账户撤销和进程重启。每个失败点都应能回答：哪一层有最终状态、下一步应查询谁、是否可能重复执行。
-
-已有测试入口包括 [Core runtime](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/tests/test_runtime.py)、[Core resource library](https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/python/tests/test_resource_library.py)、[产品 Core 生成适配](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/tests/test_core_generation.py)、[产品输出恢复](https://github.com/future-props-lab/visual-workshop/blob/11a81eccff38e169dfe4cb46e0af3569b14bf5de/tests/test_output_input_recovery.py)。测试范围随改动选择；跨产品交接还需在工作区固定版本组合上验证。
+<span id="哪一层拥有哪些状态" />
+<span id="请求幂等的准确范围" />
+<span id="提交结果未知时怎样处理" />
+<span id="状态、事件与恢复" />
+<span id="资源上传与业务引用" />
+<span id="联调要交付的证据" />

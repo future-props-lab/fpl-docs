@@ -1,0 +1,22 @@
+---
+title: "添加工具 API"
+description: "返回操作结果。"
+---
+
+**入口**　集成中心 · `POST /v1/core/integrations/tool-apis` · [接口参考](/docs/current/api/core/integrations/endpoint-post-v1-integrations-tool-apis/)
+
+核验会话并选择工具 API。以原应用浏览器会话提交配置变更。
+
+```mermaid
+sequenceDiagram
+    participant U as 集成中心
+    participant H as 宿主与内嵌 Core
+    U->>H: 添加工具 API
+    H->>H: 核验会话并选择工具 API
+    H->>H: 以原应用浏览器会话提交配置变更
+    H-->>U: 返回操作结果
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/integration_configuration.go` · [工作区文件指纹](/course/design-source-baseline.json)

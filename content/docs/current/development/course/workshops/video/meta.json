@@ -5,6 +5,7 @@
     "architecture",
     "editing",
     "data",
-    "runtime"
+    "runtime",
+    "access"
   ]
 }

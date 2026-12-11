@@ -1,0 +1,22 @@
+---
+title: "打开标注项目"
+description: "返回项目详情。"
+---
+
+**入口**　项目列表 · `GET /v1/audio-annotation/projects/{project_id}` · [接口参考](/docs/current/api/audio-annotation/projects/endpoint-get-v1-audio-annotation-projects-project-id/)
+
+按账号与项目 ID 查找。读取项目与音频概要。
+
+```mermaid
+sequenceDiagram
+    participant U as 项目列表
+    participant H as 录音标注服务
+    U->>H: 打开标注项目
+    H->>H: 按账号与项目 ID 查找
+    H->>H: 读取项目与音频概要
+    H-->>U: 返回项目详情
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`internal/httpapi/annotation.go` · [工作区文件指纹](/course/design-source-baseline.json)

@@ -1,0 +1,8 @@
+---
+title: 视频剪辑工坊：鉴权与隔离
+description: 从剪辑项目查看账号归属如何进入业务处理。
+---
+
+项目列表用当前会话的 OwnerID 筛选。删除项目时，处理器把账号、项目 ID、预期版本与授权复核函数一起交给删除服务。
+
+实现依据为 `video-editor/internal/httpapi/projects.go`。[查看本工坊接口](../../../../api/video-editor/index.mdx)

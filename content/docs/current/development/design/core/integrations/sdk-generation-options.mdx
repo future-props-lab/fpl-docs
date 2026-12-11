@@ -1,0 +1,21 @@
+---
+title: "查询生成选项"
+description: "读取当前账号可用的生成能力。"
+---
+
+**程序入口**　`Client.GenerationOptions` · RPC `model.generation-options`
+
+读取当前账号可用的生成能力。
+
+```mermaid
+sequenceDiagram
+    participant A as 调用工坊
+    participant S as Go 客户端
+    A->>S: GenerationOptions
+    participant P as Core 服务能力
+    S->>P: 读取当前账号可用的生成能力
+    P-->>S: 可选模型与参数
+    S-->>A: 可选模型与参数
+```
+
+实现依据　`packages/go/core-client/generation_options.go` · [工作区文件指纹](/course/design-source-baseline.json)

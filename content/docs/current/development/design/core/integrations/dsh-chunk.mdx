@@ -1,0 +1,22 @@
+---
+title: "分块读取交接文件"
+description: "返回数据块与结束标志。"
+---
+
+**入口**　DSH 连接器 · `resourceChunk`
+
+校验资源和读取偏移。读取至多 1 MiB 并计算下一偏移。
+
+```mermaid
+sequenceDiagram
+    participant A as 工坊插件
+    participant D as DSH 连接器
+    A->>D: resourceChunk
+    D->>D: 校验资源和读取偏移
+    D->>D: 读取至多 1 MiB 并计算下一偏移
+    D-->>A: 返回数据块与结束标志
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`src/index.ts` · [resource-store.ts](https://github.com/future-props-lab/fpl-core/blob/144a04e7a569a34093a1ab87200c744e0be8dc5b/src/resource-store.ts) · [工作区文件指纹](/course/design-source-baseline.json)

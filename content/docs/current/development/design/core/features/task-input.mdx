@@ -1,0 +1,22 @@
+---
+title: "补充智能体输入"
+description: "返回更新后的任务。"
+---
+
+**入口**　任务面板或应用客户端 · `POST /v1/core/tasks/{id}/input`
+
+解析 AgentInput。交给 ContinueAgent 继续原任务。
+
+```mermaid
+sequenceDiagram
+    participant U as 任务面板或应用客户端
+    participant H as 宿主与内嵌 Core
+    U->>H: 补充智能体输入
+    H->>H: 解析 AgentInput
+    H->>H: 交给 ContinueAgent 继续原任务
+    H-->>U: 返回更新后的任务
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/core_tasks.go` · `internal/httpapi/tasks.go` · [工作区文件指纹](/course/design-source-baseline.json)

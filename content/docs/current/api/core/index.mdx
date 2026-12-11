@@ -3,27 +3,9 @@ title: FPL Core API
 description: 身份与授权、模型、任务、资源和集成的公共接口。
 ---
 
-Core 提供 FPL 的公共能力。本页收录 **201 项 HTTP 操作**，对应源码基线 `c23a283bc543`；各工坊自己的项目、文档与编辑接口通过右上角选择器单独查阅。
+Core 随工坊进程运行。下表区分工坊对外 HTTP 入口、进程内操作、来源安装授权、工坊素材接口和当前未挂载的旧地址。 当前有 95 项操作同时匹配路由与参数契约。各页列出实际处理代码。
 
-## 调用入口
-
-独立 Core 使用 `/v1/*`，运行实例的 `/v1/openapi.json` 提供正式契约。工坊内嵌 Core 使用产品的 `/v1/core/*` 适配入口，并由工坊网关检查身份与权限。
-
-独立 Core 的写请求使用 `X-Core-CSRF`；工坊网关使用产品会话与 `X-CSRF-Token`。详见[调用约定](/docs/current/api/conventions/)。
-
-## 任务与集成
-
-提交任务后保存任务 ID，通过事件或查询读取结果；HTTP 成功不等于任务已完成。恢复与重试见[任务与资源调用流程](/docs/current/api/core-tasks/)。
-
-跨应用调用也可以通过 [DSH 连接器](/docs/current/api/connectors/)。它与本页的 HTTP 接口分别说明，不能直接互换鉴权方式。
-
-## 版本与定义
-
-<div className="document-link-list">
-<Card title="提供方 OpenAPI" href="https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/web/src/generated/openapi.json" description="查看接口路径、参数与响应结构的正式定义。" />
-<Card title="运行契约" href="https://github.com/future-props-lab/fpl-core/blob/c23a283bc543178af745a3b5ad185c47fb47a5a8/docs/api.md" description="查阅 Core 的运行方式与接口约定。" />
-<Card title="组件与实现" href="/docs/current/development/core-components/" description="了解组件职责、源码入口与调用关系。" />
-</div>
+[会话与写请求约定](/docs/current/api/conventions/)
 
 {/* API-INDEX:START */}
 
@@ -35,7 +17,7 @@ Core 提供 FPL 的公共能力。本页收录 **201 项 HTTP 操作**，对应�
 
 <a className="api-operation-link" id="endpoint-post-v1-identity-logout" href="/docs/current/api/core/identity/endpoint-post-v1-identity-logout/"><span className="http-method" data-method="POST">POST</span><code>/v1/identity/logout</code><span className="api-operation-summary">退出当前账号会话。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-identity-me" href="/docs/current/api/core/identity/endpoint-get-v1-identity-me/"><span className="http-method" data-method="GET">GET</span><code>/v1/identity/me</code><span className="api-operation-summary">读取当前账号资料与权限。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-identity-me" href="/docs/current/api/core/identity/endpoint-get-v1-identity-me/"><span className="http-method" data-method="GET">GET</span><code>/v1/core/identity/me</code><span className="api-operation-summary">读取当前账号资料与权限。</span></a>
 
 <a className="api-operation-link" id="endpoint-get-v1-identity-accounts" href="/docs/current/api/core/identity/endpoint-get-v1-identity-accounts/"><span className="http-method" data-method="GET">GET</span><code>/v1/identity/accounts</code><span className="api-operation-summary">列出账号及其资料。</span></a>
 
@@ -73,7 +55,7 @@ Core 提供 FPL 的公共能力。本页收录 **201 项 HTTP 操作**，对应�
 
 <a className="api-operation-link" id="endpoint-post-v1-identity-task-account" href="/docs/current/api/core/identity/endpoint-post-v1-identity-task-account/"><span className="http-method" data-method="POST">POST</span><code>/v1/identity/task-account</code><span className="api-operation-summary">读取任务所属账号并检查指定权限。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-identity-bridge" href="/docs/current/api/core/identity/endpoint-post-v1-identity-bridge/"><span className="http-method" data-method="POST">POST</span><code>/v1/identity/bridge</code><span className="api-operation-summary">为已登录应用创建并绑定 Core 连接。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-identity-bridge" href="/docs/current/api/core/identity/endpoint-post-v1-identity-bridge/"><span className="http-method" data-method="POST">POST</span><code>/v1/identity/bridge</code><span className="api-operation-summary">旧地址 · 为已登录应用创建并绑定 Core 连接。</span></a>
 
 </div>
 
@@ -81,13 +63,13 @@ Core 提供 FPL 的公共能力。本页收录 **201 项 HTTP 操作**，对应�
 
 <div className="api-operation-list">
 
-<a className="api-operation-link" id="endpoint-get-v1-session" href="/docs/current/api/core/session/endpoint-get-v1-session/"><span className="http-method" data-method="GET">GET</span><code>/v1/session</code><span className="api-operation-summary">读取当前会话信息。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-session" href="/docs/current/api/core/session/endpoint-get-v1-session/"><span className="http-method" data-method="GET">GET</span><code>/v1/session</code><span className="api-operation-summary">进程内调用 · 读取当前会话信息。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-session" href="/docs/current/api/core/session/endpoint-post-v1-session/"><span className="http-method" data-method="POST">POST</span><code>/v1/session</code><span className="api-operation-summary">使用启动票据建立 Core 会话。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-session" href="/docs/current/api/core/session/endpoint-post-v1-session/"><span className="http-method" data-method="POST">POST</span><code>/v1/session</code><span className="api-operation-summary">旧地址 · 使用启动票据建立 Core 会话。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-state" href="/docs/current/api/core/session/endpoint-get-v1-state/"><span className="http-method" data-method="GET">GET</span><code>/v1/state</code><span className="api-operation-summary">读取 Core 运行状态。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-state" href="/docs/current/api/core/session/endpoint-get-v1-state/"><span className="http-method" data-method="GET">GET</span><code>/v1/state</code><span className="api-operation-summary">旧地址 · 读取 Core 运行状态。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-session-local" href="/docs/current/api/core/session/endpoint-post-v1-session-local/"><span className="http-method" data-method="POST">POST</span><code>/v1/session/local</code><span className="api-operation-summary">建立本机所有者会话。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-session-local" href="/docs/current/api/core/session/endpoint-post-v1-session-local/"><span className="http-method" data-method="POST">POST</span><code>/v1/session/local</code><span className="api-operation-summary">进程内调用 · 建立本机所有者会话。</span></a>
 
 </div>
 
@@ -95,7 +77,7 @@ Core 提供 FPL 的公共能力。本页收录 **201 项 HTTP 操作**，对应�
 
 <div className="api-operation-list">
 
-<a className="api-operation-link" id="endpoint-get-v1-applications" href="/docs/current/api/core/applications/endpoint-get-v1-applications/"><span className="http-method" data-method="GET">GET</span><code>/v1/applications</code><span className="api-operation-summary">列出可用应用及其目录信息。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-applications" href="/docs/current/api/core/applications/endpoint-get-v1-applications/"><span className="http-method" data-method="GET">GET</span><code>/v1/applications</code><span className="api-operation-summary">进程内调用 · 列出可用应用及其目录信息。</span></a>
 
 </div>
 
@@ -103,121 +85,121 @@ Core 提供 FPL 的公共能力。本页收录 **201 项 HTTP 操作**，对应�
 
 <div className="api-operation-list">
 
-<a className="api-operation-link" id="endpoint-get-v1-model-test-realtime-options" href="/docs/current/api/core/models/endpoint-get-v1-model-test-realtime-options/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/realtime-options</code><span className="api-operation-summary">读取实时模型测试的可用选项。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-model-test-realtime-options" href="/docs/current/api/core/models/endpoint-get-v1-model-test-realtime-options/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/realtime-options</code><span className="api-operation-summary">旧地址 · 读取实时模型测试的可用选项。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-model-providers" href="/docs/current/api/core/models/endpoint-get-v1-model-providers/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-providers</code><span className="api-operation-summary">列出模型提供方及其模型。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-model-providers" href="/docs/current/api/core/models/endpoint-get-v1-model-providers/"><span className="http-method" data-method="GET">GET</span><code>/v1/core/model-providers</code><span className="api-operation-summary">列出模型提供方及其模型。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-model-providers" href="/docs/current/api/core/models/endpoint-post-v1-model-providers/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-providers</code><span className="api-operation-summary">添加模型提供方。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-model-providers" href="/docs/current/api/core/models/endpoint-post-v1-model-providers/"><span className="http-method" data-method="POST">POST</span><code>/v1/core/model-providers</code><span className="api-operation-summary">添加模型提供方。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-model-categories" href="/docs/current/api/core/models/endpoint-get-v1-model-categories/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-categories</code><span className="api-operation-summary">列出模型能力分类。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-model-categories" href="/docs/current/api/core/models/endpoint-get-v1-model-categories/"><span className="http-method" data-method="GET">GET</span><code>/v1/core/model-categories</code><span className="api-operation-summary">列出模型能力分类。</span></a>
 
-<a className="api-operation-link" id="endpoint-delete-v1-model-providers-provider-id" href="/docs/current/api/core/models/endpoint-delete-v1-model-providers-provider-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/model-providers/&#123;provider_id&#125;</code><span className="api-operation-summary">删除模型提供方。</span></a>
+<a className="api-operation-link" id="endpoint-delete-v1-model-providers-provider-id" href="/docs/current/api/core/models/endpoint-delete-v1-model-providers-provider-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/core/model-providers/&#123;provider_id&#125;</code><span className="api-operation-summary">删除模型提供方。</span></a>
 
-<a className="api-operation-link" id="endpoint-patch-v1-model-providers-provider-id" href="/docs/current/api/core/models/endpoint-patch-v1-model-providers-provider-id/"><span className="http-method" data-method="PATCH">PATCH</span><code>/v1/model-providers/&#123;provider_id&#125;</code><span className="api-operation-summary">修改模型提供方配置。</span></a>
+<a className="api-operation-link" id="endpoint-patch-v1-model-providers-provider-id" href="/docs/current/api/core/models/endpoint-patch-v1-model-providers-provider-id/"><span className="http-method" data-method="PATCH">PATCH</span><code>/v1/core/model-providers/&#123;provider_id&#125;</code><span className="api-operation-summary">修改模型提供方配置。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-model-providers-provider-id-enabled" href="/docs/current/api/core/models/endpoint-post-v1-model-providers-provider-id-enabled/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-providers/&#123;provider_id&#125;/enabled</code><span className="api-operation-summary">启用或停用模型提供方。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-model-providers-provider-id-enabled" href="/docs/current/api/core/models/endpoint-post-v1-model-providers-provider-id-enabled/"><span className="http-method" data-method="POST">POST</span><code>/v1/core/model-providers/&#123;provider_id&#125;/enabled</code><span className="api-operation-summary">启用或停用模型提供方。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-model-providers-provider-id-models" href="/docs/current/api/core/models/endpoint-post-v1-model-providers-provider-id-models/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-providers/&#123;provider_id&#125;/models</code><span className="api-operation-summary">为提供方添加模型条目。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-model-providers-provider-id-models" href="/docs/current/api/core/models/endpoint-post-v1-model-providers-provider-id-models/"><span className="http-method" data-method="POST">POST</span><code>/v1/core/model-providers/&#123;provider_id&#125;/models</code><span className="api-operation-summary">为提供方添加模型条目。</span></a>
 
-<a className="api-operation-link" id="endpoint-delete-v1-model-entries-model-id" href="/docs/current/api/core/models/endpoint-delete-v1-model-entries-model-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/model-entries/&#123;model_id&#125;</code><span className="api-operation-summary">删除指定模型条目。</span></a>
+<a className="api-operation-link" id="endpoint-delete-v1-model-entries-model-id" href="/docs/current/api/core/models/endpoint-delete-v1-model-entries-model-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/core/model-entries/&#123;model_id&#125;</code><span className="api-operation-summary">删除指定模型条目。</span></a>
 
-<a className="api-operation-link" id="endpoint-patch-v1-model-entries-model-id" href="/docs/current/api/core/models/endpoint-patch-v1-model-entries-model-id/"><span className="http-method" data-method="PATCH">PATCH</span><code>/v1/model-entries/&#123;model_id&#125;</code><span className="api-operation-summary">修改模型条目配置。</span></a>
+<a className="api-operation-link" id="endpoint-patch-v1-model-entries-model-id" href="/docs/current/api/core/models/endpoint-patch-v1-model-entries-model-id/"><span className="http-method" data-method="PATCH">PATCH</span><code>/v1/core/model-entries/&#123;model_id&#125;</code><span className="api-operation-summary">修改模型条目配置。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-model-suppliers" href="/docs/current/api/core/models/endpoint-post-v1-model-suppliers/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-suppliers</code><span className="api-operation-summary">添加模型供应商。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-model-suppliers" href="/docs/current/api/core/models/endpoint-post-v1-model-suppliers/"><span className="http-method" data-method="POST">POST</span><code>/v1/core/model-suppliers</code><span className="api-operation-summary">添加模型供应商。</span></a>
 
-<a className="api-operation-link" id="endpoint-delete-v1-model-suppliers-supplier-id" href="/docs/current/api/core/models/endpoint-delete-v1-model-suppliers-supplier-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/model-suppliers/&#123;supplier_id&#125;</code><span className="api-operation-summary">删除模型供应商。</span></a>
+<a className="api-operation-link" id="endpoint-delete-v1-model-suppliers-supplier-id" href="/docs/current/api/core/models/endpoint-delete-v1-model-suppliers-supplier-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/core/model-suppliers/&#123;supplier_id&#125;</code><span className="api-operation-summary">删除模型供应商。</span></a>
 
-<a className="api-operation-link" id="endpoint-patch-v1-model-suppliers-supplier-id" href="/docs/current/api/core/models/endpoint-patch-v1-model-suppliers-supplier-id/"><span className="http-method" data-method="PATCH">PATCH</span><code>/v1/model-suppliers/&#123;supplier_id&#125;</code><span className="api-operation-summary">修改模型供应商配置。</span></a>
+<a className="api-operation-link" id="endpoint-patch-v1-model-suppliers-supplier-id" href="/docs/current/api/core/models/endpoint-patch-v1-model-suppliers-supplier-id/"><span className="http-method" data-method="PATCH">PATCH</span><code>/v1/core/model-suppliers/&#123;supplier_id&#125;</code><span className="api-operation-summary">修改模型供应商配置。</span></a>
 
-<a className="api-operation-link" id="endpoint-put-v1-model-catalog-defaults" href="/docs/current/api/core/models/endpoint-put-v1-model-catalog-defaults/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/model-catalog/defaults</code><span className="api-operation-summary">设置各项能力使用的默认模型。</span></a>
+<a className="api-operation-link" id="endpoint-put-v1-model-catalog-defaults" href="/docs/current/api/core/models/endpoint-put-v1-model-catalog-defaults/"><span className="http-method" data-method="PUT">PUT</span><code>/v1/core/model-catalog/defaults</code><span className="api-operation-summary">设置各项能力使用的默认模型。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-local-models" href="/docs/current/api/core/models/endpoint-get-v1-local-models/"><span className="http-method" data-method="GET">GET</span><code>/v1/local-models</code><span className="api-operation-summary">列出本地模型。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-local-models" href="/docs/current/api/core/models/endpoint-get-v1-local-models/"><span className="http-method" data-method="GET">GET</span><code>/v1/local-models</code><span className="api-operation-summary">旧地址 · 列出本地模型。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-local-models-attach" href="/docs/current/api/core/models/endpoint-post-v1-local-models-attach/"><span className="http-method" data-method="POST">POST</span><code>/v1/local-models/attach</code><span className="api-operation-summary">接入本地模型。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-local-models-attach" href="/docs/current/api/core/models/endpoint-post-v1-local-models-attach/"><span className="http-method" data-method="POST">POST</span><code>/v1/local-models/attach</code><span className="api-operation-summary">旧地址 · 接入本地模型。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-model-test-conversations" href="/docs/current/api/core/models/endpoint-get-v1-model-test-conversations/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/conversations</code><span className="api-operation-summary">列出模型测试会话。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-model-test-conversations" href="/docs/current/api/core/models/endpoint-get-v1-model-test-conversations/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/conversations</code><span className="api-operation-summary">旧地址 · 列出模型测试会话。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-model-test-conversations" href="/docs/current/api/core/models/endpoint-post-v1-model-test-conversations/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/conversations</code><span className="api-operation-summary">创建模型测试会话。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-model-test-conversations" href="/docs/current/api/core/models/endpoint-post-v1-model-test-conversations/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/conversations</code><span className="api-operation-summary">旧地址 · 创建模型测试会话。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-model-test-conversations-conversation-id" href="/docs/current/api/core/models/endpoint-get-v1-model-test-conversations-conversation-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/conversations/&#123;conversation_id&#125;</code><span className="api-operation-summary">读取测试会话及其消息。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-model-test-conversations-conversation-id" href="/docs/current/api/core/models/endpoint-get-v1-model-test-conversations-conversation-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/conversations/&#123;conversation_id&#125;</code><span className="api-operation-summary">旧地址 · 读取测试会话及其消息。</span></a>
 
-<a className="api-operation-link" id="endpoint-delete-v1-model-test-conversations-conversation-id" href="/docs/current/api/core/models/endpoint-delete-v1-model-test-conversations-conversation-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/model-test/conversations/&#123;conversation_id&#125;</code><span className="api-operation-summary">删除模型测试会话。</span></a>
+<a className="api-operation-link" id="endpoint-delete-v1-model-test-conversations-conversation-id" href="/docs/current/api/core/models/endpoint-delete-v1-model-test-conversations-conversation-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/model-test/conversations/&#123;conversation_id&#125;</code><span className="api-operation-summary">旧地址 · 删除模型测试会话。</span></a>
 
-<a className="api-operation-link" id="endpoint-patch-v1-model-test-conversations-conversation-id" href="/docs/current/api/core/models/endpoint-patch-v1-model-test-conversations-conversation-id/"><span className="http-method" data-method="PATCH">PATCH</span><code>/v1/model-test/conversations/&#123;conversation_id&#125;</code><span className="api-operation-summary">修改模型测试会话配置。</span></a>
+<a className="api-operation-link" id="endpoint-patch-v1-model-test-conversations-conversation-id" href="/docs/current/api/core/models/endpoint-patch-v1-model-test-conversations-conversation-id/"><span className="http-method" data-method="PATCH">PATCH</span><code>/v1/model-test/conversations/&#123;conversation_id&#125;</code><span className="api-operation-summary">旧地址 · 修改模型测试会话配置。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-model-test-conversations-conversation-id-messages-stream" href="/docs/current/api/core/models/endpoint-post-v1-model-test-conversations-conversation-id-messages-stream/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/conversations/&#123;conversation_id&#125;/messages/stream</code><span className="api-operation-summary">发送测试消息并流式接收回复。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-model-test-conversations-conversation-id-messages-stream" href="/docs/current/api/core/models/endpoint-post-v1-model-test-conversations-conversation-id-messages-stream/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/conversations/&#123;conversation_id&#125;/messages/stream</code><span className="api-operation-summary">旧地址 · 发送测试消息并流式接收回复。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-model-test-conversations-conversation-id-regenerate-stream" href="/docs/current/api/core/models/endpoint-post-v1-model-test-conversations-conversation-id-regenerate-stream/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/conversations/&#123;conversation_id&#125;/regenerate/stream</code><span className="api-operation-summary">重新生成测试回复并读取输出流。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-model-test-conversations-conversation-id-regenerate-stream" href="/docs/current/api/core/models/endpoint-post-v1-model-test-conversations-conversation-id-regenerate-stream/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/conversations/&#123;conversation_id&#125;/regenerate/stream</code><span className="api-operation-summary">旧地址 · 重新生成测试回复并读取输出流。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-model-test-conversations-conversation-id-stop" href="/docs/current/api/core/models/endpoint-post-v1-model-test-conversations-conversation-id-stop/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/conversations/&#123;conversation_id&#125;/stop</code><span className="api-operation-summary">停止测试会话当前的生成过程。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-model-test-conversations-conversation-id-stop" href="/docs/current/api/core/models/endpoint-post-v1-model-test-conversations-conversation-id-stop/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/conversations/&#123;conversation_id&#125;/stop</code><span className="api-operation-summary">旧地址 · 停止测试会话当前的生成过程。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-model-test-conversations-conversation-id-attachments" href="/docs/current/api/core/models/endpoint-post-v1-model-test-conversations-conversation-id-attachments/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/conversations/&#123;conversation_id&#125;/attachments</code><span className="api-operation-summary">向测试会话上传附件。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-model-test-conversations-conversation-id-attachments" href="/docs/current/api/core/models/endpoint-post-v1-model-test-conversations-conversation-id-attachments/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/conversations/&#123;conversation_id&#125;/attachments</code><span className="api-operation-summary">旧地址 · 向测试会话上传附件。</span></a>
 
-<a className="api-operation-link" id="endpoint-delete-v1-model-test-conversations-conversation-id-attachments-attachment-id" href="/docs/current/api/core/models/endpoint-delete-v1-model-test-conversations-conversation-id-attachments-attachment-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/model-test/conversations/&#123;conversation_id&#125;/attachments/&#123;attachment_id&#125;</code><span className="api-operation-summary">删除测试会话中的附件。</span></a>
+<a className="api-operation-link" id="endpoint-delete-v1-model-test-conversations-conversation-id-attachments-attachment-id" href="/docs/current/api/core/models/endpoint-delete-v1-model-test-conversations-conversation-id-attachments-attachment-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/model-test/conversations/&#123;conversation_id&#125;/attachments/&#123;attachment_id&#125;</code><span className="api-operation-summary">旧地址 · 删除测试会话中的附件。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-model-test-conversations-conversation-id-attachments-attachment-id-content" href="/docs/current/api/core/models/endpoint-get-v1-model-test-conversations-conversation-id-attachments-attachment-id-content/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/conversations/&#123;conversation_id&#125;/attachments/&#123;attachment_id&#125;/content</code><span className="api-operation-summary">读取测试会话附件的内容。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-model-test-conversations-conversation-id-attachments-attachment-id-content" href="/docs/current/api/core/models/endpoint-get-v1-model-test-conversations-conversation-id-attachments-attachment-id-content/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/conversations/&#123;conversation_id&#125;/attachments/&#123;attachment_id&#125;/content</code><span className="api-operation-summary">旧地址 · 读取测试会话附件的内容。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-model-test-generation-options" href="/docs/current/api/core/models/endpoint-get-v1-model-test-generation-options/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/generation-options</code><span className="api-operation-summary">读取生成任务的模型与参数选项。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-model-test-generation-options" href="/docs/current/api/core/models/endpoint-get-v1-model-test-generation-options/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/generation-options</code><span className="api-operation-summary">旧地址 · 读取生成任务的模型与参数选项。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-model-test-generation-assets-backfill-status" href="/docs/current/api/core/models/endpoint-get-v1-model-test-generation-assets-backfill-status/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/generation-assets/backfill-status</code><span className="api-operation-summary">查询生成素材的回填状态。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-model-test-generation-assets-backfill-status" href="/docs/current/api/core/models/endpoint-get-v1-model-test-generation-assets-backfill-status/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/generation-assets/backfill-status</code><span className="api-operation-summary">旧地址 · 查询生成素材的回填状态。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-model-test-generation-assets-backfill" href="/docs/current/api/core/models/endpoint-post-v1-model-test-generation-assets-backfill/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/generation-assets/backfill</code><span className="api-operation-summary">回填已有生成任务的素材。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-model-test-generation-assets-backfill" href="/docs/current/api/core/models/endpoint-post-v1-model-test-generation-assets-backfill/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/generation-assets/backfill</code><span className="api-operation-summary">旧地址 · 回填已有生成任务的素材。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-model-test-generation-assets-cleanup" href="/docs/current/api/core/models/endpoint-post-v1-model-test-generation-assets-cleanup/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/generation-assets/cleanup</code><span className="api-operation-summary">清理生成素材。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-model-test-generation-assets-cleanup" href="/docs/current/api/core/models/endpoint-post-v1-model-test-generation-assets-cleanup/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/generation-assets/cleanup</code><span className="api-operation-summary">旧地址 · 清理生成素材。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-model-test-generation-tasks" href="/docs/current/api/core/models/endpoint-get-v1-model-test-generation-tasks/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/generation-tasks</code><span className="api-operation-summary">列出模型测试中的生成任务。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-model-test-generation-tasks" href="/docs/current/api/core/models/endpoint-get-v1-model-test-generation-tasks/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/generation-tasks</code><span className="api-operation-summary">旧地址 · 列出模型测试中的生成任务。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-model-test-generation-tasks" href="/docs/current/api/core/models/endpoint-post-v1-model-test-generation-tasks/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/generation-tasks</code><span className="api-operation-summary">创建模型测试生成任务。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-model-test-generation-tasks" href="/docs/current/api/core/models/endpoint-post-v1-model-test-generation-tasks/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/generation-tasks</code><span className="api-operation-summary">旧地址 · 创建模型测试生成任务。</span></a>
 
-<a className="api-operation-link" id="endpoint-delete-v1-model-test-generation-tasks-task-id" href="/docs/current/api/core/models/endpoint-delete-v1-model-test-generation-tasks-task-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/model-test/generation-tasks/&#123;task_id&#125;</code><span className="api-operation-summary">删除模型测试生成任务。</span></a>
+<a className="api-operation-link" id="endpoint-delete-v1-model-test-generation-tasks-task-id" href="/docs/current/api/core/models/endpoint-delete-v1-model-test-generation-tasks-task-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/model-test/generation-tasks/&#123;task_id&#125;</code><span className="api-operation-summary">旧地址 · 删除模型测试生成任务。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-model-test-generation-tasks-task-id-content" href="/docs/current/api/core/models/endpoint-get-v1-model-test-generation-tasks-task-id-content/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/generation-tasks/&#123;task_id&#125;/content</code><span className="api-operation-summary">读取生成任务的结果文件。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-model-test-generation-tasks-task-id-content" href="/docs/current/api/core/models/endpoint-get-v1-model-test-generation-tasks-task-id-content/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/generation-tasks/&#123;task_id&#125;/content</code><span className="api-operation-summary">旧地址 · 读取生成任务的结果文件。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-model-test-generation-tasks-task-id-retry-materialization" href="/docs/current/api/core/models/endpoint-post-v1-model-test-generation-tasks-task-id-retry-materialization/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/generation-tasks/&#123;task_id&#125;/retry-materialization</code><span className="api-operation-summary">重试将生成结果保存为本地素材。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-model-test-generation-tasks-task-id-retry-materialization" href="/docs/current/api/core/models/endpoint-post-v1-model-test-generation-tasks-task-id-retry-materialization/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/generation-tasks/&#123;task_id&#125;/retry-materialization</code><span className="api-operation-summary">旧地址 · 重试将生成结果保存为本地素材。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-model-test-generation-assets" href="/docs/current/api/core/models/endpoint-post-v1-model-test-generation-assets/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/generation-assets</code><span className="api-operation-summary">上传生成任务使用的素材。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-model-test-generation-assets" href="/docs/current/api/core/models/endpoint-post-v1-model-test-generation-assets/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/generation-assets</code><span className="api-operation-summary">旧地址 · 上传生成任务使用的素材。</span></a>
 
-<a className="api-operation-link" id="endpoint-delete-v1-model-test-generation-assets-asset-id" href="/docs/current/api/core/models/endpoint-delete-v1-model-test-generation-assets-asset-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/model-test/generation-assets/&#123;asset_id&#125;</code><span className="api-operation-summary">删除指定生成素材。</span></a>
+<a className="api-operation-link" id="endpoint-delete-v1-model-test-generation-assets-asset-id" href="/docs/current/api/core/models/endpoint-delete-v1-model-test-generation-assets-asset-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/model-test/generation-assets/&#123;asset_id&#125;</code><span className="api-operation-summary">旧地址 · 删除指定生成素材。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-model-test-generation-assets-asset-id-content" href="/docs/current/api/core/models/endpoint-get-v1-model-test-generation-assets-asset-id-content/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/generation-assets/&#123;asset_id&#125;/content</code><span className="api-operation-summary">读取生成素材的文件内容。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-model-test-generation-assets-asset-id-content" href="/docs/current/api/core/models/endpoint-get-v1-model-test-generation-assets-asset-id-content/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/generation-assets/&#123;asset_id&#125;/content</code><span className="api-operation-summary">旧地址 · 读取生成素材的文件内容。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-model-test-transcription-options" href="/docs/current/api/core/models/endpoint-get-v1-model-test-transcription-options/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/transcription-options</code><span className="api-operation-summary">读取转录测试的模型与参数选项。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-model-test-transcription-options" href="/docs/current/api/core/models/endpoint-get-v1-model-test-transcription-options/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/transcription-options</code><span className="api-operation-summary">旧地址 · 读取转录测试的模型与参数选项。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-model-test-transcription-tasks" href="/docs/current/api/core/models/endpoint-get-v1-model-test-transcription-tasks/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/transcription-tasks</code><span className="api-operation-summary">列出语音转录测试任务。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-model-test-transcription-tasks" href="/docs/current/api/core/models/endpoint-get-v1-model-test-transcription-tasks/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/transcription-tasks</code><span className="api-operation-summary">旧地址 · 列出语音转录测试任务。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-model-test-transcription-tasks" href="/docs/current/api/core/models/endpoint-post-v1-model-test-transcription-tasks/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/transcription-tasks</code><span className="api-operation-summary">创建语音转录测试任务。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-model-test-transcription-tasks" href="/docs/current/api/core/models/endpoint-post-v1-model-test-transcription-tasks/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/transcription-tasks</code><span className="api-operation-summary">旧地址 · 创建语音转录测试任务。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-model-test-transcription-tasks-upload" href="/docs/current/api/core/models/endpoint-post-v1-model-test-transcription-tasks-upload/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/transcription-tasks/upload</code><span className="api-operation-summary">上传音频并创建转录测试任务。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-model-test-transcription-tasks-upload" href="/docs/current/api/core/models/endpoint-post-v1-model-test-transcription-tasks-upload/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-test/transcription-tasks/upload</code><span className="api-operation-summary">旧地址 · 上传音频并创建转录测试任务。</span></a>
 
-<a className="api-operation-link" id="endpoint-delete-v1-model-test-transcription-tasks-task-id" href="/docs/current/api/core/models/endpoint-delete-v1-model-test-transcription-tasks-task-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/model-test/transcription-tasks/&#123;task_id&#125;</code><span className="api-operation-summary">删除语音转录测试任务。</span></a>
+<a className="api-operation-link" id="endpoint-delete-v1-model-test-transcription-tasks-task-id" href="/docs/current/api/core/models/endpoint-delete-v1-model-test-transcription-tasks-task-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/model-test/transcription-tasks/&#123;task_id&#125;</code><span className="api-operation-summary">旧地址 · 删除语音转录测试任务。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-model-test-transcription-tasks-task-id-input-content" href="/docs/current/api/core/models/endpoint-get-v1-model-test-transcription-tasks-task-id-input-content/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/transcription-tasks/&#123;task_id&#125;/input-content</code><span className="api-operation-summary">读取转录任务的输入音频。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-model-test-transcription-tasks-task-id-input-content" href="/docs/current/api/core/models/endpoint-get-v1-model-test-transcription-tasks-task-id-input-content/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-test/transcription-tasks/&#123;task_id&#125;/input-content</code><span className="api-operation-summary">旧地址 · 读取转录任务的输入音频。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-model-inference-video-enhancements" href="/docs/current/api/core/models/endpoint-get-v1-model-inference-video-enhancements/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-inference/video-enhancements</code><span className="api-operation-summary">列出视频增强任务。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-model-inference-video-enhancements" href="/docs/current/api/core/models/endpoint-get-v1-model-inference-video-enhancements/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-inference/video-enhancements</code><span className="api-operation-summary">旧地址 · 列出视频增强任务。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-model-inference-video-enhancements" href="/docs/current/api/core/models/endpoint-post-v1-model-inference-video-enhancements/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-inference/video-enhancements</code><span className="api-operation-summary">创建视频增强任务。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-model-inference-video-enhancements" href="/docs/current/api/core/models/endpoint-post-v1-model-inference-video-enhancements/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-inference/video-enhancements</code><span className="api-operation-summary">旧地址 · 创建视频增强任务。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-model-inference-video-enhancements-task-id-actions" href="/docs/current/api/core/models/endpoint-post-v1-model-inference-video-enhancements-task-id-actions/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-inference/video-enhancements/&#123;task_id&#125;/actions</code><span className="api-operation-summary">控制指定视频增强任务。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-model-inference-video-enhancements-task-id-actions" href="/docs/current/api/core/models/endpoint-post-v1-model-inference-video-enhancements-task-id-actions/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-inference/video-enhancements/&#123;task_id&#125;/actions</code><span className="api-operation-summary">旧地址 · 控制指定视频增强任务。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-model-inference-options" href="/docs/current/api/core/models/endpoint-get-v1-model-inference-options/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-inference/options</code><span className="api-operation-summary">读取模型推理的可用选项。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-model-inference-options" href="/docs/current/api/core/models/endpoint-get-v1-model-inference-options/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-inference/options</code><span className="api-operation-summary">旧地址 · 读取模型推理的可用选项。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-model-inference-tasks" href="/docs/current/api/core/models/endpoint-get-v1-model-inference-tasks/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-inference/tasks</code><span className="api-operation-summary">列出模型推理任务。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-model-inference-tasks" href="/docs/current/api/core/models/endpoint-get-v1-model-inference-tasks/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-inference/tasks</code><span className="api-operation-summary">旧地址 · 列出模型推理任务。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-model-inference-tasks" href="/docs/current/api/core/models/endpoint-post-v1-model-inference-tasks/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-inference/tasks</code><span className="api-operation-summary">创建模型推理任务。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-model-inference-tasks" href="/docs/current/api/core/models/endpoint-post-v1-model-inference-tasks/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-inference/tasks</code><span className="api-operation-summary">旧地址 · 创建模型推理任务。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-model-inference-tasks-task-id-content" href="/docs/current/api/core/models/endpoint-get-v1-model-inference-tasks-task-id-content/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-inference/tasks/&#123;task_id&#125;/content</code><span className="api-operation-summary">下载模型推理结果。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-model-inference-tasks-task-id-content" href="/docs/current/api/core/models/endpoint-get-v1-model-inference-tasks-task-id-content/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-inference/tasks/&#123;task_id&#125;/content</code><span className="api-operation-summary">旧地址 · 下载模型推理结果。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-model-inference-tasks-task-id-save-to-library" href="/docs/current/api/core/models/endpoint-post-v1-model-inference-tasks-task-id-save-to-library/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-inference/tasks/&#123;task_id&#125;/save-to-library</code><span className="api-operation-summary">将模型推理结果保存到资源库。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-model-inference-tasks-task-id-save-to-library" href="/docs/current/api/core/models/endpoint-post-v1-model-inference-tasks-task-id-save-to-library/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-inference/tasks/&#123;task_id&#125;/save-to-library</code><span className="api-operation-summary">旧地址 · 将模型推理结果保存到资源库。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-model-inference-assets" href="/docs/current/api/core/models/endpoint-post-v1-model-inference-assets/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-inference/assets</code><span className="api-operation-summary">上传模型推理使用的素材。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-model-inference-assets" href="/docs/current/api/core/models/endpoint-post-v1-model-inference-assets/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-inference/assets</code><span className="api-operation-summary">旧地址 · 上传模型推理使用的素材。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-model-inference-assets-import" href="/docs/current/api/core/models/endpoint-post-v1-model-inference-assets-import/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-inference/assets/import</code><span className="api-operation-summary">导入模型推理使用的素材。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-model-inference-assets-import" href="/docs/current/api/core/models/endpoint-post-v1-model-inference-assets-import/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-inference/assets/import</code><span className="api-operation-summary">旧地址 · 导入模型推理使用的素材。</span></a>
 
-<a className="api-operation-link" id="endpoint-delete-v1-model-inference-assets-asset-id" href="/docs/current/api/core/models/endpoint-delete-v1-model-inference-assets-asset-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/model-inference/assets/&#123;asset_id&#125;</code><span className="api-operation-summary">删除模型推理素材。</span></a>
+<a className="api-operation-link" id="endpoint-delete-v1-model-inference-assets-asset-id" href="/docs/current/api/core/models/endpoint-delete-v1-model-inference-assets-asset-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/model-inference/assets/&#123;asset_id&#125;</code><span className="api-operation-summary">旧地址 · 删除模型推理素材。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-model-inference-assets-asset-id-content" href="/docs/current/api/core/models/endpoint-get-v1-model-inference-assets-asset-id-content/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-inference/assets/&#123;asset_id&#125;/content</code><span className="api-operation-summary">读取模型推理素材的文件内容。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-model-inference-assets-asset-id-content" href="/docs/current/api/core/models/endpoint-get-v1-model-inference-assets-asset-id-content/"><span className="http-method" data-method="GET">GET</span><code>/v1/model-inference/assets/&#123;asset_id&#125;/content</code><span className="api-operation-summary">旧地址 · 读取模型推理素材的文件内容。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-model-entries-model-id-test" href="/docs/current/api/core/models/endpoint-post-v1-model-entries-model-id-test/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-entries/&#123;model_id&#125;/test</code><span className="api-operation-summary">测试指定模型的调用能力。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-model-entries-model-id-test" href="/docs/current/api/core/models/endpoint-post-v1-model-entries-model-id-test/"><span className="http-method" data-method="POST">POST</span><code>/v1/model-entries/&#123;model_id&#125;/test</code><span className="api-operation-summary">旧地址 · 测试指定模型的调用能力。</span></a>
 
 </div>
 
@@ -225,23 +207,23 @@ Core 提供 FPL 的公共能力。本页收录 **201 项 HTTP 操作**，对应�
 
 <div className="api-operation-list">
 
-<a className="api-operation-link" id="endpoint-get-v1-tasks" href="/docs/current/api/core/tasks/endpoint-get-v1-tasks/"><span className="http-method" data-method="GET">GET</span><code>/v1/tasks</code><span className="api-operation-summary">列出任务及其执行状态。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-tasks" href="/docs/current/api/core/tasks/endpoint-get-v1-tasks/"><span className="http-method" data-method="GET">GET</span><code>/v1/core/tasks</code><span className="api-operation-summary">列出任务及其执行状态。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-tasks" href="/docs/current/api/core/tasks/endpoint-post-v1-tasks/"><span className="http-method" data-method="POST">POST</span><code>/v1/tasks</code><span className="api-operation-summary">提交模型、智能体或集成任务。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-tasks" href="/docs/current/api/core/tasks/endpoint-post-v1-tasks/"><span className="http-method" data-method="POST">POST</span><code>/v1/core/tasks</code><span className="api-operation-summary">提交模型、智能体或集成任务。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-tasks-identity" href="/docs/current/api/core/tasks/endpoint-get-v1-tasks-identity/"><span className="http-method" data-method="GET">GET</span><code>/v1/tasks/&#123;identity&#125;</code><span className="api-operation-summary">读取任务进度、状态和结果。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-tasks-identity" href="/docs/current/api/core/tasks/endpoint-get-v1-tasks-identity/"><span className="http-method" data-method="GET">GET</span><code>/v1/core/tasks/&#123;identity&#125;</code><span className="api-operation-summary">读取任务进度、状态和结果。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-tasks-identity-cancel" href="/docs/current/api/core/tasks/endpoint-post-v1-tasks-identity-cancel/"><span className="http-method" data-method="POST">POST</span><code>/v1/tasks/&#123;identity&#125;/cancel</code><span className="api-operation-summary">请求取消指定任务。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-tasks-identity-cancel" href="/docs/current/api/core/tasks/endpoint-post-v1-tasks-identity-cancel/"><span className="http-method" data-method="POST">POST</span><code>/v1/core/tasks/&#123;identity&#125;/cancel</code><span className="api-operation-summary">请求取消指定任务。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-tasks-identity-events" href="/docs/current/api/core/tasks/endpoint-get-v1-tasks-identity-events/"><span className="http-method" data-method="GET">GET</span><code>/v1/tasks/&#123;identity&#125;/events</code><span className="api-operation-summary">读取指定任务的事件记录。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-tasks-identity-events" href="/docs/current/api/core/tasks/endpoint-get-v1-tasks-identity-events/"><span className="http-method" data-method="GET">GET</span><code>/v1/core/tasks/&#123;identity&#125;/events</code><span className="api-operation-summary">读取指定任务的事件记录。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-tasks-identity-stream" href="/docs/current/api/core/tasks/endpoint-get-v1-tasks-identity-stream/"><span className="http-method" data-method="GET">GET</span><code>/v1/tasks/&#123;identity&#125;/stream</code><span className="api-operation-summary">订阅指定任务的实时输出。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-tasks-identity-stream" href="/docs/current/api/core/tasks/endpoint-get-v1-tasks-identity-stream/"><span className="http-method" data-method="GET">GET</span><code>/v1/core/tasks/&#123;identity&#125;/stream</code><span className="api-operation-summary">订阅指定任务的实时输出。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-resources" href="/docs/current/api/core/tasks/endpoint-get-v1-resources/"><span className="http-method" data-method="GET">GET</span><code>/v1/resources</code><span className="api-operation-summary">列出已登记的资源。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-resources" href="/docs/current/api/core/tasks/endpoint-get-v1-resources/"><span className="http-method" data-method="GET">GET</span><code>/v1/resources</code><span className="api-operation-summary">进程内调用 · 列出已登记的资源。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-resources" href="/docs/current/api/core/tasks/endpoint-post-v1-resources/"><span className="http-method" data-method="POST">POST</span><code>/v1/resources</code><span className="api-operation-summary">上传并登记资源文件。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-resources" href="/docs/current/api/core/tasks/endpoint-post-v1-resources/"><span className="http-method" data-method="POST">POST</span><code>/v1/core/resources</code><span className="api-operation-summary">上传并登记资源文件。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-resources-identity-content" href="/docs/current/api/core/tasks/endpoint-get-v1-resources-identity-content/"><span className="http-method" data-method="GET">GET</span><code>/v1/resources/&#123;identity&#125;/content</code><span className="api-operation-summary">读取或下载指定资源的内容。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-resources-identity-content" href="/docs/current/api/core/tasks/endpoint-get-v1-resources-identity-content/"><span className="http-method" data-method="GET">GET</span><code>/v1/core/resources/&#123;identity&#125;/content</code><span className="api-operation-summary">读取或下载指定资源的内容。</span></a>
 
 </div>
 
@@ -249,29 +231,29 @@ Core 提供 FPL 的公共能力。本页收录 **201 项 HTTP 操作**，对应�
 
 <div className="api-operation-list">
 
-<a className="api-operation-link" id="endpoint-get-v1-file-library" href="/docs/current/api/core/files/endpoint-get-v1-file-library/"><span className="http-method" data-method="GET">GET</span><code>/v1/file-library</code><span className="api-operation-summary">分页浏览文件库中的文件。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-file-library" href="/docs/current/api/core/files/endpoint-get-v1-file-library/"><span className="http-method" data-method="GET">GET</span><code>/v1/core/file-library</code><span className="api-operation-summary">分页浏览文件库中的文件。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-file-library-folders" href="/docs/current/api/core/files/endpoint-get-v1-file-library-folders/"><span className="http-method" data-method="GET">GET</span><code>/v1/file-library/folders</code><span className="api-operation-summary">列出文件库文件夹。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-file-library-folders" href="/docs/current/api/core/files/endpoint-get-v1-file-library-folders/"><span className="http-method" data-method="GET">GET</span><code>/v1/core/file-library/folders</code><span className="api-operation-summary">列出文件库文件夹。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-file-library-folders" href="/docs/current/api/core/files/endpoint-post-v1-file-library-folders/"><span className="http-method" data-method="POST">POST</span><code>/v1/file-library/folders</code><span className="api-operation-summary">创建文件库文件夹。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-file-library-folders" href="/docs/current/api/core/files/endpoint-post-v1-file-library-folders/"><span className="http-method" data-method="POST">POST</span><code>/v1/core/file-library/folders</code><span className="api-operation-summary">创建文件库文件夹。</span></a>
 
-<a className="api-operation-link" id="endpoint-patch-v1-file-library-folders-identity" href="/docs/current/api/core/files/endpoint-patch-v1-file-library-folders-identity/"><span className="http-method" data-method="PATCH">PATCH</span><code>/v1/file-library/folders/&#123;identity&#125;</code><span className="api-operation-summary">修改文件夹名称或父目录。</span></a>
+<a className="api-operation-link" id="endpoint-patch-v1-file-library-folders-identity" href="/docs/current/api/core/files/endpoint-patch-v1-file-library-folders-identity/"><span className="http-method" data-method="PATCH">PATCH</span><code>/v1/core/file-library/folders/&#123;identity&#125;</code><span className="api-operation-summary">修改文件夹名称或父目录。</span></a>
 
-<a className="api-operation-link" id="endpoint-delete-v1-file-library-folders-identity" href="/docs/current/api/core/files/endpoint-delete-v1-file-library-folders-identity/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/file-library/folders/&#123;identity&#125;</code><span className="api-operation-summary">删除指定文件夹。</span></a>
+<a className="api-operation-link" id="endpoint-delete-v1-file-library-folders-identity" href="/docs/current/api/core/files/endpoint-delete-v1-file-library-folders-identity/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/core/file-library/folders/&#123;identity&#125;</code><span className="api-operation-summary">删除指定文件夹。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-file-library-entries-identity-content" href="/docs/current/api/core/files/endpoint-get-v1-file-library-entries-identity-content/"><span className="http-method" data-method="GET">GET</span><code>/v1/file-library/entries/&#123;identity&#125;/content</code><span className="api-operation-summary">读取或下载文件内容。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-file-library-entries-identity-content" href="/docs/current/api/core/files/endpoint-get-v1-file-library-entries-identity-content/"><span className="http-method" data-method="GET">GET</span><code>/v1/core/file-library/entries/&#123;identity&#125;/content</code><span className="api-operation-summary">读取或下载文件内容。</span></a>
 
-<a className="api-operation-link" id="endpoint-patch-v1-file-library-entries-identity" href="/docs/current/api/core/files/endpoint-patch-v1-file-library-entries-identity/"><span className="http-method" data-method="PATCH">PATCH</span><code>/v1/file-library/entries/&#123;identity&#125;</code><span className="api-operation-summary">修改文件名称、所属文件夹或元数据。</span></a>
+<a className="api-operation-link" id="endpoint-patch-v1-file-library-entries-identity" href="/docs/current/api/core/files/endpoint-patch-v1-file-library-entries-identity/"><span className="http-method" data-method="PATCH">PATCH</span><code>/v1/core/file-library/entries/&#123;identity&#125;</code><span className="api-operation-summary">修改文件名称、所属文件夹或元数据。</span></a>
 
-<a className="api-operation-link" id="endpoint-delete-v1-file-library-entries-identity" href="/docs/current/api/core/files/endpoint-delete-v1-file-library-entries-identity/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/file-library/entries/&#123;identity&#125;</code><span className="api-operation-summary">删除文件库中的指定文件。</span></a>
+<a className="api-operation-link" id="endpoint-delete-v1-file-library-entries-identity" href="/docs/current/api/core/files/endpoint-delete-v1-file-library-entries-identity/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/core/file-library/entries/&#123;identity&#125;</code><span className="api-operation-summary">删除文件库中的指定文件。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-file-library-imports-request-id" href="/docs/current/api/core/files/endpoint-get-v1-file-library-imports-request-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/file-library/imports/&#123;request_id&#125;</code><span className="api-operation-summary">查询文件导入请求的处理状态。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-file-library-imports-request-id" href="/docs/current/api/core/files/endpoint-get-v1-file-library-imports-request-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/core/file-library/imports/&#123;request_id&#125;</code><span className="api-operation-summary">查询文件导入请求的处理状态。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-file-library-folder-export" href="/docs/current/api/core/files/endpoint-get-v1-file-library-folder-export/"><span className="http-method" data-method="GET">GET</span><code>/v1/file-library/folder-export</code><span className="api-operation-summary">导出指定文件夹。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-file-library-folder-export" href="/docs/current/api/core/files/endpoint-get-v1-file-library-folder-export/"><span className="http-method" data-method="GET">GET</span><code>/v1/core/file-library/folder-export</code><span className="api-operation-summary">导出指定文件夹。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-file-library-archive-imports" href="/docs/current/api/core/files/endpoint-post-v1-file-library-archive-imports/"><span className="http-method" data-method="POST">POST</span><code>/v1/file-library/archive-imports</code><span className="api-operation-summary">将归档文件导入文件库。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-file-library-archive-imports" href="/docs/current/api/core/files/endpoint-post-v1-file-library-archive-imports/"><span className="http-method" data-method="POST">POST</span><code>/v1/core/file-library/archive-imports</code><span className="api-operation-summary">将归档文件导入文件库。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-file-library-directory-imports" href="/docs/current/api/core/files/endpoint-post-v1-file-library-directory-imports/"><span className="http-method" data-method="POST">POST</span><code>/v1/file-library/directory-imports</code><span className="api-operation-summary">将目录内容导入文件库。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-file-library-directory-imports" href="/docs/current/api/core/files/endpoint-post-v1-file-library-directory-imports/"><span className="http-method" data-method="POST">POST</span><code>/v1/core/file-library/directory-imports</code><span className="api-operation-summary">将目录内容导入文件库。</span></a>
 
 </div>
 
@@ -333,27 +315,27 @@ Core 提供 FPL 的公共能力。本页收录 **201 项 HTTP 操作**，对应�
 
 <a className="api-operation-link" id="endpoint-get-v1-integrations-skills-skill-id-versions-version-skill-md" href="/docs/current/api/core/integrations/endpoint-get-v1-integrations-skills-skill-id-versions-version-skill-md/"><span className="http-method" data-method="GET">GET</span><code>/v1/integrations/skills/&#123;skill_id&#125;/versions/&#123;version&#125;/skill-md</code><span className="api-operation-summary">读取指定版本的 SKILL.md 文档。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-integrations-external-connections" href="/docs/current/api/core/integrations/endpoint-get-v1-integrations-external-connections/"><span className="http-method" data-method="GET">GET</span><code>/v1/integrations/external-connections</code><span className="api-operation-summary">列出外部服务连接。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-integrations-external-connections" href="/docs/current/api/core/integrations/endpoint-get-v1-integrations-external-connections/"><span className="http-method" data-method="GET">GET</span><code>/v1/integrations/external-connections</code><span className="api-operation-summary">旧地址 · 列出外部服务连接。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-integrations-external-connections" href="/docs/current/api/core/integrations/endpoint-post-v1-integrations-external-connections/"><span className="http-method" data-method="POST">POST</span><code>/v1/integrations/external-connections</code><span className="api-operation-summary">创建外部服务连接。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-integrations-external-connections" href="/docs/current/api/core/integrations/endpoint-post-v1-integrations-external-connections/"><span className="http-method" data-method="POST">POST</span><code>/v1/integrations/external-connections</code><span className="api-operation-summary">旧地址 · 创建外部服务连接。</span></a>
 
-<a className="api-operation-link" id="endpoint-patch-v1-integrations-external-connections-connection-id" href="/docs/current/api/core/integrations/endpoint-patch-v1-integrations-external-connections-connection-id/"><span className="http-method" data-method="PATCH">PATCH</span><code>/v1/integrations/external-connections/&#123;connection_id&#125;</code><span className="api-operation-summary">修改外部服务连接配置。</span></a>
+<a className="api-operation-link" id="endpoint-patch-v1-integrations-external-connections-connection-id" href="/docs/current/api/core/integrations/endpoint-patch-v1-integrations-external-connections-connection-id/"><span className="http-method" data-method="PATCH">PATCH</span><code>/v1/integrations/external-connections/&#123;connection_id&#125;</code><span className="api-operation-summary">旧地址 · 修改外部服务连接配置。</span></a>
 
-<a className="api-operation-link" id="endpoint-delete-v1-integrations-external-connections-connection-id" href="/docs/current/api/core/integrations/endpoint-delete-v1-integrations-external-connections-connection-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/integrations/external-connections/&#123;connection_id&#125;</code><span className="api-operation-summary">删除外部服务连接。</span></a>
+<a className="api-operation-link" id="endpoint-delete-v1-integrations-external-connections-connection-id" href="/docs/current/api/core/integrations/endpoint-delete-v1-integrations-external-connections-connection-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/integrations/external-connections/&#123;connection_id&#125;</code><span className="api-operation-summary">旧地址 · 删除外部服务连接。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-integrations-external-connections-connection-id-check" href="/docs/current/api/core/integrations/endpoint-post-v1-integrations-external-connections-connection-id-check/"><span className="http-method" data-method="POST">POST</span><code>/v1/integrations/external-connections/&#123;connection_id&#125;/check</code><span className="api-operation-summary">检查外部服务连接是否可用。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-integrations-external-connections-connection-id-check" href="/docs/current/api/core/integrations/endpoint-post-v1-integrations-external-connections-connection-id-check/"><span className="http-method" data-method="POST">POST</span><code>/v1/integrations/external-connections/&#123;connection_id&#125;/check</code><span className="api-operation-summary">旧地址 · 检查外部服务连接是否可用。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-integrations-external-connections-connection-id-target-check" href="/docs/current/api/core/integrations/endpoint-post-v1-integrations-external-connections-connection-id-target-check/"><span className="http-method" data-method="POST">POST</span><code>/v1/integrations/external-connections/&#123;connection_id&#125;/target-check</code><span className="api-operation-summary">检查连接能否访问指定目标地址。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-integrations-external-connections-connection-id-target-check" href="/docs/current/api/core/integrations/endpoint-post-v1-integrations-external-connections-connection-id-target-check/"><span className="http-method" data-method="POST">POST</span><code>/v1/integrations/external-connections/&#123;connection_id&#125;/target-check</code><span className="api-operation-summary">旧地址 · 检查连接能否访问指定目标地址。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-integrations-dsh-adapters" href="/docs/current/api/core/integrations/endpoint-get-v1-integrations-dsh-adapters/"><span className="http-method" data-method="GET">GET</span><code>/v1/integrations/dsh-adapters</code><span className="api-operation-summary">列出可用的 DSH 交接适配器。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-integrations-dsh-adapters" href="/docs/current/api/core/integrations/endpoint-get-v1-integrations-dsh-adapters/"><span className="http-method" data-method="GET">GET</span><code>/v1/integrations/dsh-adapters</code><span className="api-operation-summary">旧地址 · 列出可用的 DSH 交接适配器。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-integrations-transfer-candidates" href="/docs/current/api/core/integrations/endpoint-get-v1-integrations-transfer-candidates/"><span className="http-method" data-method="GET">GET</span><code>/v1/integrations/transfer-candidates</code><span className="api-operation-summary">列出可参与资源交接的候选项。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-integrations-transfer-candidates" href="/docs/current/api/core/integrations/endpoint-get-v1-integrations-transfer-candidates/"><span className="http-method" data-method="GET">GET</span><code>/v1/integrations/transfer-candidates</code><span className="api-operation-summary">旧地址 · 列出可参与资源交接的候选项。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-integrations-transfers-preview" href="/docs/current/api/core/integrations/endpoint-post-v1-integrations-transfers-preview/"><span className="http-method" data-method="POST">POST</span><code>/v1/integrations/transfers/preview</code><span className="api-operation-summary">预览与 DSH 之间的资源交接。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-integrations-transfers-preview" href="/docs/current/api/core/integrations/endpoint-post-v1-integrations-transfers-preview/"><span className="http-method" data-method="POST">POST</span><code>/v1/integrations/transfers/preview</code><span className="api-operation-summary">旧地址 · 预览与 DSH 之间的资源交接。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-integrations-transfers-identity-apply" href="/docs/current/api/core/integrations/endpoint-post-v1-integrations-transfers-identity-apply/"><span className="http-method" data-method="POST">POST</span><code>/v1/integrations/transfers/&#123;identity&#125;/apply</code><span className="api-operation-summary">按选择结果执行已预览的资源交接。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-integrations-transfers-identity-apply" href="/docs/current/api/core/integrations/endpoint-post-v1-integrations-transfers-identity-apply/"><span className="http-method" data-method="POST">POST</span><code>/v1/integrations/transfers/&#123;identity&#125;/apply</code><span className="api-operation-summary">旧地址 · 按选择结果执行已预览的资源交接。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-integrations-transfers-identity" href="/docs/current/api/core/integrations/endpoint-get-v1-integrations-transfers-identity/"><span className="http-method" data-method="GET">GET</span><code>/v1/integrations/transfers/&#123;identity&#125;</code><span className="api-operation-summary">读取资源交接回执。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-integrations-transfers-identity" href="/docs/current/api/core/integrations/endpoint-get-v1-integrations-transfers-identity/"><span className="http-method" data-method="GET">GET</span><code>/v1/integrations/transfers/&#123;identity&#125;</code><span className="api-operation-summary">旧地址 · 读取资源交接回执。</span></a>
 
 <a className="api-operation-link" id="endpoint-post-v1-integrations-tool-apis-identity-call" href="/docs/current/api/core/integrations/endpoint-post-v1-integrations-tool-apis-identity-call/"><span className="http-method" data-method="POST">POST</span><code>/v1/integrations/tool-apis/&#123;identity&#125;/call</code><span className="api-operation-summary">调用指定工具 API 集成。</span></a>
 
@@ -381,7 +363,7 @@ Core 提供 FPL 的公共能力。本页收录 **201 项 HTTP 操作**，对应�
 
 <a className="api-operation-link" id="endpoint-get-v1-resource-library-imports" href="/docs/current/api/core/resources/endpoint-get-v1-resource-library-imports/"><span className="http-method" data-method="GET">GET</span><code>/v1/resource-library/imports</code><span className="api-operation-summary">列出资源库导入记录。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-resource-library-imports" href="/docs/current/api/core/resources/endpoint-post-v1-resource-library-imports/"><span className="http-method" data-method="POST">POST</span><code>/v1/resource-library/imports</code><span className="api-operation-summary">将选定资源导入本地资源库。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-resource-library-imports" href="/docs/current/api/core/resources/endpoint-post-v1-resource-library-imports/"><span className="http-method" data-method="POST">POST</span><code>/v1/resource-library/imports</code><span className="api-operation-summary">旧地址 · 将选定资源导入本地资源库。</span></a>
 
 </div>
 
@@ -389,13 +371,13 @@ Core 提供 FPL 的公共能力。本页收录 **201 项 HTTP 操作**，对应�
 
 <div className="api-operation-list">
 
-<a className="api-operation-link" id="endpoint-get-v1-fpl-connection" href="/docs/current/api/core/connections/endpoint-get-v1-fpl-connection/"><span className="http-method" data-method="GET">GET</span><code>/v1/fpl-connection</code><span className="api-operation-summary">读取应用与 FPL 的连接状态。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-fpl-connection" href="/docs/current/api/core/connections/endpoint-get-v1-fpl-connection/"><span className="http-method" data-method="GET">GET</span><code>/v1/fpl-connection</code><span className="api-operation-summary">旧地址 · 读取应用与 FPL 的连接状态。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-fpl-connection-login" href="/docs/current/api/core/connections/endpoint-post-v1-fpl-connection-login/"><span className="http-method" data-method="POST">POST</span><code>/v1/fpl-connection/login</code><span className="api-operation-summary">使用账号密码建立 FPL 连接。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-fpl-connection-login" href="/docs/current/api/core/connections/endpoint-post-v1-fpl-connection-login/"><span className="http-method" data-method="POST">POST</span><code>/v1/fpl-connection/login</code><span className="api-operation-summary">旧地址 · 使用账号密码建立 FPL 连接。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-fpl-connection-logout" href="/docs/current/api/core/connections/endpoint-post-v1-fpl-connection-logout/"><span className="http-method" data-method="POST">POST</span><code>/v1/fpl-connection/logout</code><span className="api-operation-summary">退出当前 FPL 连接。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-fpl-connection-logout" href="/docs/current/api/core/connections/endpoint-post-v1-fpl-connection-logout/"><span className="http-method" data-method="POST">POST</span><code>/v1/fpl-connection/logout</code><span className="api-operation-summary">旧地址 · 退出当前 FPL 连接。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-fpl-connection-change-password" href="/docs/current/api/core/connections/endpoint-post-v1-fpl-connection-change-password/"><span className="http-method" data-method="POST">POST</span><code>/v1/fpl-connection/change-password</code><span className="api-operation-summary">修改 FPL 连接账号的密码。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-fpl-connection-change-password" href="/docs/current/api/core/connections/endpoint-post-v1-fpl-connection-change-password/"><span className="http-method" data-method="POST">POST</span><code>/v1/fpl-connection/change-password</code><span className="api-operation-summary">旧地址 · 修改 FPL 连接账号的密码。</span></a>
 
 </div>
 
@@ -403,11 +385,11 @@ Core 提供 FPL 的公共能力。本页收录 **201 项 HTTP 操作**，对应�
 
 <div className="api-operation-list">
 
-<a className="api-operation-link" id="endpoint-get-v1-bridges" href="/docs/current/api/core/bridges/endpoint-get-v1-bridges/"><span className="http-method" data-method="GET">GET</span><code>/v1/bridges</code><span className="api-operation-summary">列出已建立的连接配对。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-bridges" href="/docs/current/api/core/bridges/endpoint-get-v1-bridges/"><span className="http-method" data-method="GET">GET</span><code>/v1/bridges</code><span className="api-operation-summary">进程内调用 · 列出已建立的连接配对。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-bridges" href="/docs/current/api/core/bridges/endpoint-post-v1-bridges/"><span className="http-method" data-method="POST">POST</span><code>/v1/bridges</code><span className="api-operation-summary">创建新的连接配对。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-bridges" href="/docs/current/api/core/bridges/endpoint-post-v1-bridges/"><span className="http-method" data-method="POST">POST</span><code>/v1/bridges</code><span className="api-operation-summary">进程内调用 · 创建新的连接配对。</span></a>
 
-<a className="api-operation-link" id="endpoint-delete-v1-bridges-identity" href="/docs/current/api/core/bridges/endpoint-delete-v1-bridges-identity/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/bridges/&#123;identity&#125;</code><span className="api-operation-summary">撤销指定连接配对。</span></a>
+<a className="api-operation-link" id="endpoint-delete-v1-bridges-identity" href="/docs/current/api/core/bridges/endpoint-delete-v1-bridges-identity/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/bridges/&#123;identity&#125;</code><span className="api-operation-summary">进程内调用 · 撤销指定连接配对。</span></a>
 
 </div>
 
@@ -415,33 +397,33 @@ Core 提供 FPL 的公共能力。本页收录 **201 项 HTTP 操作**，对应�
 
 <div className="api-operation-list">
 
-<a className="api-operation-link" id="endpoint-get-v1-creative-workshop-operations-operation-id" href="/docs/current/api/core/creative/endpoint-get-v1-creative-workshop-operations-operation-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/creative-workshop/operations/&#123;operation_id&#125;</code><span className="api-operation-summary">查询创作操作的处理状态。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-creative-workshop-operations-operation-id" href="/docs/current/api/core/creative/endpoint-get-v1-creative-workshop-operations-operation-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/creative-workshop/operations/&#123;operation_id&#125;</code><span className="api-operation-summary">旧地址 · 查询创作操作的处理状态。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-creative-workshop-items" href="/docs/current/api/core/creative/endpoint-get-v1-creative-workshop-items/"><span className="http-method" data-method="GET">GET</span><code>/v1/creative-workshop/items</code><span className="api-operation-summary">列出创作条目。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-creative-workshop-items" href="/docs/current/api/core/creative/endpoint-get-v1-creative-workshop-items/"><span className="http-method" data-method="GET">GET</span><code>/v1/creative-workshop/items</code><span className="api-operation-summary">旧地址 · 列出创作条目。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-creative-workshop-items" href="/docs/current/api/core/creative/endpoint-post-v1-creative-workshop-items/"><span className="http-method" data-method="POST">POST</span><code>/v1/creative-workshop/items</code><span className="api-operation-summary">创建创作条目。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-creative-workshop-items" href="/docs/current/api/core/creative/endpoint-post-v1-creative-workshop-items/"><span className="http-method" data-method="POST">POST</span><code>/v1/creative-workshop/items</code><span className="api-operation-summary">旧地址 · 创建创作条目。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-creative-workshop-items-from-integration" href="/docs/current/api/core/creative/endpoint-post-v1-creative-workshop-items-from-integration/"><span className="http-method" data-method="POST">POST</span><code>/v1/creative-workshop/items/from-integration</code><span className="api-operation-summary">从已有集成创建创作条目。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-creative-workshop-items-from-integration" href="/docs/current/api/core/creative/endpoint-post-v1-creative-workshop-items-from-integration/"><span className="http-method" data-method="POST">POST</span><code>/v1/creative-workshop/items/from-integration</code><span className="api-operation-summary">旧地址 · 从已有集成创建创作条目。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-creative-workshop-items-item-id" href="/docs/current/api/core/creative/endpoint-get-v1-creative-workshop-items-item-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/creative-workshop/items/&#123;item_id&#125;</code><span className="api-operation-summary">读取指定创作条目的详情。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-creative-workshop-items-item-id" href="/docs/current/api/core/creative/endpoint-get-v1-creative-workshop-items-item-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/creative-workshop/items/&#123;item_id&#125;</code><span className="api-operation-summary">旧地址 · 读取指定创作条目的详情。</span></a>
 
-<a className="api-operation-link" id="endpoint-patch-v1-creative-workshop-items-item-id" href="/docs/current/api/core/creative/endpoint-patch-v1-creative-workshop-items-item-id/"><span className="http-method" data-method="PATCH">PATCH</span><code>/v1/creative-workshop/items/&#123;item_id&#125;</code><span className="api-operation-summary">修改创作条目信息。</span></a>
+<a className="api-operation-link" id="endpoint-patch-v1-creative-workshop-items-item-id" href="/docs/current/api/core/creative/endpoint-patch-v1-creative-workshop-items-item-id/"><span className="http-method" data-method="PATCH">PATCH</span><code>/v1/creative-workshop/items/&#123;item_id&#125;</code><span className="api-operation-summary">旧地址 · 修改创作条目信息。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-creative-workshop-items-item-id-action" href="/docs/current/api/core/creative/endpoint-post-v1-creative-workshop-items-item-id-action/"><span className="http-method" data-method="POST">POST</span><code>/v1/creative-workshop/items/&#123;item_id&#125;/&#123;action&#125;</code><span className="api-operation-summary">对创作条目执行指定操作。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-creative-workshop-items-item-id-action" href="/docs/current/api/core/creative/endpoint-post-v1-creative-workshop-items-item-id-action/"><span className="http-method" data-method="POST">POST</span><code>/v1/creative-workshop/items/&#123;item_id&#125;/&#123;action&#125;</code><span className="api-operation-summary">旧地址 · 对创作条目执行指定操作。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-creative-workshop-items-item-id-cover" href="/docs/current/api/core/creative/endpoint-get-v1-creative-workshop-items-item-id-cover/"><span className="http-method" data-method="GET">GET</span><code>/v1/creative-workshop/items/&#123;item_id&#125;/cover</code><span className="api-operation-summary">读取创作条目的封面。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-creative-workshop-items-item-id-cover" href="/docs/current/api/core/creative/endpoint-get-v1-creative-workshop-items-item-id-cover/"><span className="http-method" data-method="GET">GET</span><code>/v1/creative-workshop/items/&#123;item_id&#125;/cover</code><span className="api-operation-summary">旧地址 · 读取创作条目的封面。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-creative-workshop-releases-release-id" href="/docs/current/api/core/creative/endpoint-get-v1-creative-workshop-releases-release-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/creative-workshop/releases/&#123;release_id&#125;</code><span className="api-operation-summary">读取指定发布版本的信息。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-creative-workshop-releases-release-id" href="/docs/current/api/core/creative/endpoint-get-v1-creative-workshop-releases-release-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/creative-workshop/releases/&#123;release_id&#125;</code><span className="api-operation-summary">旧地址 · 读取指定发布版本的信息。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-creative-workshop-releases-release-id-cover" href="/docs/current/api/core/creative/endpoint-get-v1-creative-workshop-releases-release-id-cover/"><span className="http-method" data-method="GET">GET</span><code>/v1/creative-workshop/releases/&#123;release_id&#125;/cover</code><span className="api-operation-summary">读取发布版本的封面。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-creative-workshop-releases-release-id-cover" href="/docs/current/api/core/creative/endpoint-get-v1-creative-workshop-releases-release-id-cover/"><span className="http-method" data-method="GET">GET</span><code>/v1/creative-workshop/releases/&#123;release_id&#125;/cover</code><span className="api-operation-summary">旧地址 · 读取发布版本的封面。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-creative-workshop-installations-preview" href="/docs/current/api/core/creative/endpoint-post-v1-creative-workshop-installations-preview/"><span className="http-method" data-method="POST">POST</span><code>/v1/creative-workshop/installations/preview</code><span className="api-operation-summary">预览创作内容的安装方案。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-creative-workshop-installations-preview" href="/docs/current/api/core/creative/endpoint-post-v1-creative-workshop-installations-preview/"><span className="http-method" data-method="POST">POST</span><code>/v1/creative-workshop/installations/preview</code><span className="api-operation-summary">旧地址 · 预览创作内容的安装方案。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-creative-workshop-installations" href="/docs/current/api/core/creative/endpoint-post-v1-creative-workshop-installations/"><span className="http-method" data-method="POST">POST</span><code>/v1/creative-workshop/installations</code><span className="api-operation-summary">安装选定的创作内容。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-creative-workshop-installations" href="/docs/current/api/core/creative/endpoint-post-v1-creative-workshop-installations/"><span className="http-method" data-method="POST">POST</span><code>/v1/creative-workshop/installations</code><span className="api-operation-summary">旧地址 · 安装选定的创作内容。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-creative-workshop-installations-installation-id" href="/docs/current/api/core/creative/endpoint-get-v1-creative-workshop-installations-installation-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/creative-workshop/installations/&#123;installation_id&#125;</code><span className="api-operation-summary">读取创作内容的安装回执。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-creative-workshop-installations-installation-id" href="/docs/current/api/core/creative/endpoint-get-v1-creative-workshop-installations-installation-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/creative-workshop/installations/&#123;installation_id&#125;</code><span className="api-operation-summary">旧地址 · 读取创作内容的安装回执。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-creative-workshop-installations-installation-id-stdio" href="/docs/current/api/core/creative/endpoint-post-v1-creative-workshop-installations-installation-id-stdio/"><span className="http-method" data-method="POST">POST</span><code>/v1/creative-workshop/installations/&#123;installation_id&#125;/stdio</code><span className="api-operation-summary">向已安装内容转发 stdio 协议消息。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-creative-workshop-installations-installation-id-stdio" href="/docs/current/api/core/creative/endpoint-post-v1-creative-workshop-installations-installation-id-stdio/"><span className="http-method" data-method="POST">POST</span><code>/v1/creative-workshop/installations/&#123;installation_id&#125;/stdio</code><span className="api-operation-summary">旧地址 · 向已安装内容转发 stdio 协议消息。</span></a>
 
 </div>
 
@@ -461,21 +443,21 @@ Core 提供 FPL 的公共能力。本页收录 **201 项 HTTP 操作**，对应�
 
 <div className="api-operation-list">
 
-<a className="api-operation-link" id="endpoint-get-v1-files" href="/docs/current/api/core/storage/endpoint-get-v1-files/"><span className="http-method" data-method="GET">GET</span><code>/v1/files</code><span className="api-operation-summary">列出可用文件。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-files" href="/docs/current/api/core/storage/endpoint-get-v1-files/"><span className="http-method" data-method="GET">GET</span><code>/v1/files</code><span className="api-operation-summary">工坊素材接口 · 列出可用文件。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-file-folders" href="/docs/current/api/core/storage/endpoint-get-v1-file-folders/"><span className="http-method" data-method="GET">GET</span><code>/v1/file-folders</code><span className="api-operation-summary">列出可用文件夹。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-file-folders" href="/docs/current/api/core/storage/endpoint-get-v1-file-folders/"><span className="http-method" data-method="GET">GET</span><code>/v1/file-folders</code><span className="api-operation-summary">工坊素材接口 · 列出可用文件夹。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-storage" href="/docs/current/api/core/storage/endpoint-get-v1-storage/"><span className="http-method" data-method="GET">GET</span><code>/v1/storage</code><span className="api-operation-summary">读取存储位置与使用状态。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-storage" href="/docs/current/api/core/storage/endpoint-get-v1-storage/"><span className="http-method" data-method="GET">GET</span><code>/v1/storage</code><span className="api-operation-summary">旧地址 · 读取存储位置与使用状态。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-storage-plans" href="/docs/current/api/core/storage/endpoint-post-v1-storage-plans/"><span className="http-method" data-method="POST">POST</span><code>/v1/storage/plans</code><span className="api-operation-summary">生成存储迁移方案。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-storage-plans" href="/docs/current/api/core/storage/endpoint-post-v1-storage-plans/"><span className="http-method" data-method="POST">POST</span><code>/v1/storage/plans</code><span className="api-operation-summary">旧地址 · 生成存储迁移方案。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-storage-migrations" href="/docs/current/api/core/storage/endpoint-post-v1-storage-migrations/"><span className="http-method" data-method="POST">POST</span><code>/v1/storage/migrations</code><span className="api-operation-summary">启动存储迁移任务。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-storage-migrations" href="/docs/current/api/core/storage/endpoint-post-v1-storage-migrations/"><span className="http-method" data-method="POST">POST</span><code>/v1/storage/migrations</code><span className="api-operation-summary">旧地址 · 启动存储迁移任务。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-storage-migrations-identity" href="/docs/current/api/core/storage/endpoint-get-v1-storage-migrations-identity/"><span className="http-method" data-method="GET">GET</span><code>/v1/storage/migrations/&#123;identity&#125;</code><span className="api-operation-summary">读取存储迁移任务状态。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-storage-migrations-identity" href="/docs/current/api/core/storage/endpoint-get-v1-storage-migrations-identity/"><span className="http-method" data-method="GET">GET</span><code>/v1/storage/migrations/&#123;identity&#125;</code><span className="api-operation-summary">旧地址 · 读取存储迁移任务状态。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-storage-migrations-identity-resume" href="/docs/current/api/core/storage/endpoint-post-v1-storage-migrations-identity-resume/"><span className="http-method" data-method="POST">POST</span><code>/v1/storage/migrations/&#123;identity&#125;/resume</code><span className="api-operation-summary">恢复中断的存储迁移任务。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-storage-migrations-identity-resume" href="/docs/current/api/core/storage/endpoint-post-v1-storage-migrations-identity-resume/"><span className="http-method" data-method="POST">POST</span><code>/v1/storage/migrations/&#123;identity&#125;/resume</code><span className="api-operation-summary">旧地址 · 恢复中断的存储迁移任务。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-storage-migrations-identity-cancel" href="/docs/current/api/core/storage/endpoint-post-v1-storage-migrations-identity-cancel/"><span className="http-method" data-method="POST">POST</span><code>/v1/storage/migrations/&#123;identity&#125;/cancel</code><span className="api-operation-summary">取消存储迁移任务。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-storage-migrations-identity-cancel" href="/docs/current/api/core/storage/endpoint-post-v1-storage-migrations-identity-cancel/"><span className="http-method" data-method="POST">POST</span><code>/v1/storage/migrations/&#123;identity&#125;/cancel</code><span className="api-operation-summary">旧地址 · 取消存储迁移任务。</span></a>
 
 </div>
 
@@ -483,17 +465,17 @@ Core 提供 FPL 的公共能力。本页收录 **201 项 HTTP 操作**，对应�
 
 <div className="api-operation-list">
 
-<a className="api-operation-link" id="endpoint-get-v1-llm-call-logs" href="/docs/current/api/core/logs/endpoint-get-v1-llm-call-logs/"><span className="http-method" data-method="GET">GET</span><code>/v1/llm-call-logs</code><span className="api-operation-summary">列出模型调用日志。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-llm-call-logs" href="/docs/current/api/core/logs/endpoint-get-v1-llm-call-logs/"><span className="http-method" data-method="GET">GET</span><code>/v1/llm-call-logs</code><span className="api-operation-summary">旧地址 · 列出模型调用日志。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-llm-call-logs-stats" href="/docs/current/api/core/logs/endpoint-get-v1-llm-call-logs-stats/"><span className="http-method" data-method="GET">GET</span><code>/v1/llm-call-logs/stats</code><span className="api-operation-summary">读取模型调用统计。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-llm-call-logs-stats" href="/docs/current/api/core/logs/endpoint-get-v1-llm-call-logs-stats/"><span className="http-method" data-method="GET">GET</span><code>/v1/llm-call-logs/stats</code><span className="api-operation-summary">旧地址 · 读取模型调用统计。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-llm-call-logs-batch-delete" href="/docs/current/api/core/logs/endpoint-post-v1-llm-call-logs-batch-delete/"><span className="http-method" data-method="POST">POST</span><code>/v1/llm-call-logs/batch-delete</code><span className="api-operation-summary">批量删除模型调用日志。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-llm-call-logs-batch-delete" href="/docs/current/api/core/logs/endpoint-post-v1-llm-call-logs-batch-delete/"><span className="http-method" data-method="POST">POST</span><code>/v1/llm-call-logs/batch-delete</code><span className="api-operation-summary">旧地址 · 批量删除模型调用日志。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-llm-call-logs-log-id" href="/docs/current/api/core/logs/endpoint-get-v1-llm-call-logs-log-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/llm-call-logs/&#123;log_id&#125;</code><span className="api-operation-summary">读取单次模型调用的日志详情。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-llm-call-logs-log-id" href="/docs/current/api/core/logs/endpoint-get-v1-llm-call-logs-log-id/"><span className="http-method" data-method="GET">GET</span><code>/v1/llm-call-logs/&#123;log_id&#125;</code><span className="api-operation-summary">旧地址 · 读取单次模型调用的日志详情。</span></a>
 
-<a className="api-operation-link" id="endpoint-delete-v1-llm-call-logs-log-id" href="/docs/current/api/core/logs/endpoint-delete-v1-llm-call-logs-log-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/llm-call-logs/&#123;log_id&#125;</code><span className="api-operation-summary">删除指定模型调用日志。</span></a>
+<a className="api-operation-link" id="endpoint-delete-v1-llm-call-logs-log-id" href="/docs/current/api/core/logs/endpoint-delete-v1-llm-call-logs-log-id/"><span className="http-method" data-method="DELETE">DELETE</span><code>/v1/llm-call-logs/&#123;log_id&#125;</code><span className="api-operation-summary">旧地址 · 删除指定模型调用日志。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-llm-call-logs-log-id-reproduction-bundle" href="/docs/current/api/core/logs/endpoint-get-v1-llm-call-logs-log-id-reproduction-bundle/"><span className="http-method" data-method="GET">GET</span><code>/v1/llm-call-logs/&#123;log_id&#125;/reproduction-bundle</code><span className="api-operation-summary">下载模型调用的复现材料。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-llm-call-logs-log-id-reproduction-bundle" href="/docs/current/api/core/logs/endpoint-get-v1-llm-call-logs-log-id-reproduction-bundle/"><span className="http-method" data-method="GET">GET</span><code>/v1/llm-call-logs/&#123;log_id&#125;/reproduction-bundle</code><span className="api-operation-summary">旧地址 · 下载模型调用的复现材料。</span></a>
 
 </div>
 
@@ -501,9 +483,9 @@ Core 提供 FPL 的公共能力。本页收录 **201 项 HTTP 操作**，对应�
 
 <div className="api-operation-list">
 
-<a className="api-operation-link" id="endpoint-get-v1-import-history" href="/docs/current/api/core/imports/endpoint-get-v1-import-history/"><span className="http-method" data-method="GET">GET</span><code>/v1/import-history</code><span className="api-operation-summary">列出有导入记录的数据集。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-import-history" href="/docs/current/api/core/imports/endpoint-get-v1-import-history/"><span className="http-method" data-method="GET">GET</span><code>/v1/import-history</code><span className="api-operation-summary">旧地址 · 列出有导入记录的数据集。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-import-history-dataset" href="/docs/current/api/core/imports/endpoint-get-v1-import-history-dataset/"><span className="http-method" data-method="GET">GET</span><code>/v1/import-history/&#123;dataset&#125;</code><span className="api-operation-summary">查询指定数据集的导入记录。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-import-history-dataset" href="/docs/current/api/core/imports/endpoint-get-v1-import-history-dataset/"><span className="http-method" data-method="GET">GET</span><code>/v1/import-history/&#123;dataset&#125;</code><span className="api-operation-summary">旧地址 · 查询指定数据集的导入记录。</span></a>
 
 </div>
 
@@ -511,17 +493,17 @@ Core 提供 FPL 的公共能力。本页收录 **201 项 HTTP 操作**，对应�
 
 <div className="api-operation-list">
 
-<a className="api-operation-link" id="endpoint-post-v1-rpc" href="/docs/current/api/core/runtime/endpoint-post-v1-rpc/"><span className="http-method" data-method="POST">POST</span><code>/v1/rpc</code><span className="api-operation-summary">按方法名和参数调用 Core RPC。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-rpc" href="/docs/current/api/core/runtime/endpoint-post-v1-rpc/"><span className="http-method" data-method="POST">POST</span><code>/v1/core/rpc</code><span className="api-operation-summary">宿主仅开放文件分段上传的开始、追加、查询、完成与中止操作。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-platform-local-models-model-id-actions" href="/docs/current/api/core/runtime/endpoint-post-v1-platform-local-models-model-id-actions/"><span className="http-method" data-method="POST">POST</span><code>/v1/platform/local-models/&#123;model_id&#125;/actions</code><span className="api-operation-summary">对本地模型执行指定管理操作。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-platform-local-models-model-id-actions" href="/docs/current/api/core/runtime/endpoint-post-v1-platform-local-models-model-id-actions/"><span className="http-method" data-method="POST">POST</span><code>/v1/platform/local-models/&#123;model_id&#125;/actions</code><span className="api-operation-summary">旧地址 · 对本地模型执行指定管理操作。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-setup-authorizations" href="/docs/current/api/core/runtime/endpoint-post-v1-setup-authorizations/"><span className="http-method" data-method="POST">POST</span><code>/v1/setup/authorizations</code><span className="api-operation-summary">创建安装流程的应用授权请求。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-setup-authorizations" href="/docs/current/api/core/runtime/endpoint-post-v1-setup-authorizations/"><span className="http-method" data-method="POST">POST</span><code>/v1/setup/authorizations</code><span className="api-operation-summary">安装授权入口 · 创建安装流程的应用授权请求。</span></a>
 
-<a className="api-operation-link" id="endpoint-get-v1-setup-authorizations-identity" href="/docs/current/api/core/runtime/endpoint-get-v1-setup-authorizations-identity/"><span className="http-method" data-method="GET">GET</span><code>/v1/setup/authorizations/&#123;identity&#125;</code><span className="api-operation-summary">读取安装授权请求的详情。</span></a>
+<a className="api-operation-link" id="endpoint-get-v1-setup-authorizations-identity" href="/docs/current/api/core/runtime/endpoint-get-v1-setup-authorizations-identity/"><span className="http-method" data-method="GET">GET</span><code>/v1/setup/authorizations/&#123;identity&#125;</code><span className="api-operation-summary">安装授权入口 · 读取安装授权请求的详情。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-setup-authorizations-identity-approve" href="/docs/current/api/core/runtime/endpoint-post-v1-setup-authorizations-identity-approve/"><span className="http-method" data-method="POST">POST</span><code>/v1/setup/authorizations/&#123;identity&#125;/approve</code><span className="api-operation-summary">批准安装授权请求。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-setup-authorizations-identity-approve" href="/docs/current/api/core/runtime/endpoint-post-v1-setup-authorizations-identity-approve/"><span className="http-method" data-method="POST">POST</span><code>/v1/setup/authorizations/&#123;identity&#125;/approve</code><span className="api-operation-summary">安装授权入口 · 批准安装授权请求。</span></a>
 
-<a className="api-operation-link" id="endpoint-post-v1-setup-authorizations-identity-exchange" href="/docs/current/api/core/runtime/endpoint-post-v1-setup-authorizations-identity-exchange/"><span className="http-method" data-method="POST">POST</span><code>/v1/setup/authorizations/&#123;identity&#125;/exchange</code><span className="api-operation-summary">使用校验凭证换取安装授权结果。</span></a>
+<a className="api-operation-link" id="endpoint-post-v1-setup-authorizations-identity-exchange" href="/docs/current/api/core/runtime/endpoint-post-v1-setup-authorizations-identity-exchange/"><span className="http-method" data-method="POST">POST</span><code>/v1/setup/authorizations/&#123;identity&#125;/exchange</code><span className="api-operation-summary">安装授权入口 · 使用校验凭证换取安装授权结果。</span></a>
 
 </div>
 

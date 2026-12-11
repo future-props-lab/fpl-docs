@@ -1,0 +1,21 @@
+---
+title: "播放与暂停录音"
+description: "播放位置和播放状态更新。"
+---
+
+**入口**　标注编辑器 · `本地交互`
+
+控制当前音频播放器。操作本身在浏览器内完成。
+
+```mermaid
+sequenceDiagram
+    participant U as 用户
+    participant E as 标注编辑器
+    U->>E: 播放与暂停录音
+    E->>E: 控制当前音频播放器
+    E-->>U: 播放位置和播放状态更新
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　[AudioAnnotationEditorPage.tsx](https://github.com/future-props-lab/audio-annotation/blob/adee40f6d06a3b6796e6f0a9db5d95999b4f657a/web/src/features/audio-annotation/AudioAnnotationEditorPage.tsx)

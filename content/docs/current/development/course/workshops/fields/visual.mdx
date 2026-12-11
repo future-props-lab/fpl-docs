@@ -3,84 +3,110 @@ title: 视觉工坊字段参考
 description: 按实际迁移核对字段、默认值、键、约束和索引。
 ---
 
-共 **31 张表、260 个字段**。依据 `visual-workshop/internal/schema/legacy.json`，将迁移顺序应用到临时 SQLite 后提取，不读取用户业务数据。
-
-<div className="document-link-list">
-<Card title="返回设计说明" href="../visual/index.mdx" description="画布、分镜与生成结果。" />
-<Card title="源码与版本依据" href="../sources.mdx" description="说明实现语言、迁移范围与字段提取方法。" />
-</div>
-
-<DocumentNote title="字段阅读约定">
-
-下表的“声明”只列 SQL 中的约束。未声明默认值不等于默认空字符串；SQLite 的非整数主键也不能一律推断为 `NOT NULL`。JSON 内部字段由文档 schema 约束，不是独立 SQL 列。
-
-</DocumentNote>
+当前工作区登记 **36 张表、293 个字段**。依据 `visual-workshop/internal/schema/registry.go` 的迁移顺序，在空 SQLite 库中建表后读取列、键和索引。下方的建表语句保留外键及检查约束。
 
 ## 表索引
 
-- [project_operation_receipts](#project_operation_receipts)
-- [visual_acceptance_asset_references](#visual_acceptance_asset_references)
-- [visual_acceptance_repair_drafts](#visual_acceptance_repair_drafts)
-- [visual_acceptance_runs](#visual_acceptance_runs)
-- [visual_acceptance_standard_versions](#visual_acceptance_standard_versions)
-- [visual_acceptance_standards](#visual_acceptance_standards)
-- [visual_acceptance_templates](#visual_acceptance_templates)
-- [visual_asset_cards](#visual_asset_cards)
-- [visual_canvas_documents](#visual_canvas_documents)
-- [visual_canvas_reference_mutations](#visual_canvas_reference_mutations)
-- [visual_card_cleanup_files](#visual_card_cleanup_files)
-- [visual_card_cleanups](#visual_card_cleanups)
-- [visual_certification_receipts](#visual_certification_receipts)
-- [visual_composition_dispatches](#visual_composition_dispatches)
-- [visual_creation_links](#visual_creation_links)
-- [visual_generation_batches](#visual_generation_batches)
-- [visual_generation_decisions](#visual_generation_decisions)
-- [visual_generation_dispatches](#visual_generation_dispatches)
-- [visual_generation_tasks](#visual_generation_tasks)
-- [visual_migration_receipts](#visual_migration_receipts)
-- [visual_node_acceptance_bindings](#visual_node_acceptance_bindings)
-- [visual_node_outputs](#visual_node_outputs)
-- [visual_previs_scenes](#visual_previs_scenes)
-- [visual_project_copies](#visual_project_copies)
-- [visual_project_settings](#visual_project_settings)
-- [visual_review_dispatches](#visual_review_dispatches)
-- [visual_scripts](#visual_scripts)
-- [visual_segment_handoffs](#visual_segment_handoffs)
-- [visual_snapshot_import_batches](#visual_snapshot_import_batches)
-- [visual_storyboards](#visual_storyboards)
-- [visual_workshop_projects](#visual_workshop_projects)
+[dispatch](#dispatch) · [integration_intent](#integration_intent) · [project_operation_receipts](#project_operation_receipts) · [visual_acceptance_asset_references](#visual_acceptance_asset_references) · [visual_acceptance_repair_drafts](#visual_acceptance_repair_drafts) · [visual_acceptance_runs](#visual_acceptance_runs) · [visual_acceptance_standard_versions](#visual_acceptance_standard_versions) · [visual_acceptance_standards](#visual_acceptance_standards) · [visual_acceptance_templates](#visual_acceptance_templates) · [visual_asset_cards](#visual_asset_cards) · [visual_canvas_documents](#visual_canvas_documents) · [visual_canvas_reference_mutations](#visual_canvas_reference_mutations) · [visual_card_cleanup_files](#visual_card_cleanup_files) · [visual_card_cleanups](#visual_card_cleanups) · [visual_certification_receipts](#visual_certification_receipts) · [visual_composition_dispatches](#visual_composition_dispatches) · [visual_creation_links](#visual_creation_links) · [visual_generation_batches](#visual_generation_batches) · [visual_generation_decisions](#visual_generation_decisions) · [visual_generation_dispatches](#visual_generation_dispatches) · [visual_generation_tasks](#visual_generation_tasks) · [visual_migration_receipts](#visual_migration_receipts) · [visual_native_generation_intakes](#visual_native_generation_intakes) · [visual_native_generation_uploads](#visual_native_generation_uploads) · [visual_native_project_removals](#visual_native_project_removals) · [visual_node_acceptance_bindings](#visual_node_acceptance_bindings) · [visual_node_outputs](#visual_node_outputs) · [visual_previs_scenes](#visual_previs_scenes) · [visual_project_copies](#visual_project_copies) · [visual_project_settings](#visual_project_settings) · [visual_review_dispatches](#visual_review_dispatches) · [visual_scripts](#visual_scripts) · [visual_segment_handoffs](#visual_segment_handoffs) · [visual_snapshot_import_batches](#visual_snapshot_import_batches) · [visual_storyboards](#visual_storyboards) · [visual_workshop_projects](#visual_workshop_projects)
+
+## dispatch
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `id` | `TEXT` | 主键第 1 列 | 未声明 |
+| `owner` | `TEXT` | NOT NULL | 未声明 |
+| `fingerprint` | `TEXT` | NOT NULL | 未声明 |
+| `status` | `TEXT` | NOT NULL | 未声明 |
+| `task_id` | `TEXT` | — | 未声明 |
+| `result` | `TEXT` | — | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE dispatch (id TEXT PRIMARY KEY, owner TEXT NOT NULL, fingerprint TEXT NOT NULL, status TEXT NOT NULL, task_id TEXT, result TEXT);
+```
+
+</details>
+
+## integration_intent
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `id` | `TEXT` | 主键第 1 列 | 未声明 |
+| `owner` | `TEXT` | NOT NULL | 未声明 |
+| `actor` | `TEXT` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE integration_intent (id TEXT PRIMARY KEY,owner TEXT NOT NULL,actor TEXT NOT NULL);
+```
+
+</details>
 
 ## project_operation_receipts
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `resource_kind` | `VARCHAR(40)` | NOT NULL；主键第 2 列 | 未声明 |
-| `resource_id` | `VARCHAR(64)` | NOT NULL；主键第 3 列 | 未声明 |
-| `request_id` | `VARCHAR(64)` | NOT NULL；主键第 4 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `resource_kind` | `VARCHAR(40)` | 主键第 2 列，NOT NULL | 未声明 |
+| `resource_id` | `VARCHAR(64)` | 主键第 3 列，NOT NULL | 未声明 |
+| `request_id` | `VARCHAR(64)` | 主键第 4 列，NOT NULL | 未声明 |
 | `fingerprint` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `result` | `JSON` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-检查约束：`resource_kind = 'visual'`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE project_operation_receipts (
+    owner_user_id VARCHAR(36) NOT NULL,
+    resource_kind VARCHAR(40) NOT NULL,
+    resource_id VARCHAR(64) NOT NULL,
+    request_id VARCHAR(64) NOT NULL,
+    fingerprint VARCHAR(64) NOT NULL,
+    result JSON NOT NULL,
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY (owner_user_id, resource_kind, resource_id, request_id),
+    CHECK (resource_kind = 'visual')
+);
+```
+
+</details>
 
 ## visual_acceptance_asset_references
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `asset_id` | `VARCHAR(36)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `asset_id` | `VARCHAR(36)` | 主键第 2 列，NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 
-外键：`project_id` → `visual_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_visual_acceptance_asset_references_project_id ON     visual_acceptance_asset_references (project_id)`。
+```sql
+CREATE TABLE visual_acceptance_asset_references (
+    owner_id VARCHAR(36) NOT NULL,
+    asset_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    PRIMARY KEY (owner_id, asset_id),
+    FOREIGN KEY(project_id) REFERENCES visual_workshop_projects (id) ON DELETE CASCADE
+);
+CREATE INDEX ix_visual_acceptance_asset_references_project_id ON
+    visual_acceptance_asset_references (project_id);
+```
+
+</details>
 
 ## visual_acceptance_repair_drafts
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `run_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
@@ -88,17 +114,33 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `revision` | `INTEGER` | NOT NULL | 未声明 |
 | `prompt_version_id` | `VARCHAR(64)` | — | 未声明 |
 
-外键：`run_id` → `visual_acceptance_runs.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-外键：`project_id` → `visual_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+```sql
+CREATE TABLE visual_acceptance_repair_drafts (
+    id VARCHAR(36) NOT NULL,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    run_id VARCHAR(36) NOT NULL,
+    text TEXT NOT NULL,
+    revision INTEGER NOT NULL,
+    prompt_version_id VARCHAR(64),
+    PRIMARY KEY (id),
+    FOREIGN KEY(project_id) REFERENCES visual_workshop_projects (id) ON DELETE CASCADE,
+    FOREIGN KEY(run_id) REFERENCES visual_acceptance_runs (id) ON DELETE CASCADE
+);
+CREATE INDEX ix_visual_acceptance_repair_drafts_owner_user_id ON visual_acceptance_repair_drafts
+    (owner_user_id);
+```
 
-索引：`CREATE INDEX ix_visual_acceptance_repair_drafts_owner_user_id ON visual_acceptance_repair_drafts     (owner_user_id)`。
+</details>
 
 ## visual_acceptance_runs
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `node_id` | `VARCHAR(64)` | NOT NULL | 未声明 |
@@ -121,81 +163,171 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`project_id` → `visual_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-外键：`output_id` → `visual_node_outputs.id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+```sql
+CREATE TABLE visual_acceptance_runs (
+    id VARCHAR(36) NOT NULL,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    node_id VARCHAR(64) NOT NULL,
+    output_id VARCHAR(36) NOT NULL,
+    standard_id VARCHAR(36) NOT NULL,
+    previous_run_id VARCHAR(36),
+    request_id VARCHAR(100) NOT NULL,
+    fingerprint VARCHAR(64) NOT NULL,
+    model_id VARCHAR(36),
+    scheme_id VARCHAR(64) NOT NULL,
+    execution_result JSON NOT NULL,
+    status VARCHAR(24) NOT NULL,
+    decision VARCHAR(24) NOT NULL,
+    snapshot JSON NOT NULL,
+    results JSON NOT NULL,
+    evidence JSON NOT NULL,
+    decisions JSON NOT NULL,
+    error_message TEXT,
+    revision INTEGER NOT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY(standard_id) REFERENCES visual_acceptance_standard_versions (id) ON DELETE RESTRICT,
+    FOREIGN KEY(output_id) REFERENCES visual_node_outputs (id) ON DELETE RESTRICT,
+    FOREIGN KEY(project_id) REFERENCES visual_workshop_projects (id) ON DELETE CASCADE,
+    UNIQUE (project_id, request_id, output_id)
+);
+CREATE INDEX ix_visual_acceptance_runs_owner_user_id ON visual_acceptance_runs (owner_user_id);
+CREATE INDEX ix_visual_acceptance_runs_project_id ON visual_acceptance_runs (project_id);
+```
 
-外键：`standard_id` → `visual_acceptance_standard_versions.id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
-
-索引：`CREATE INDEX ix_visual_acceptance_runs_project_id ON visual_acceptance_runs (project_id)`。
-
-索引：`CREATE INDEX ix_visual_acceptance_runs_owner_user_id ON visual_acceptance_runs (owner_user_id)`。
-
-唯一约束：`project_id, request_id, output_id`。
+</details>
 
 ## visual_acceptance_standard_versions
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `version` | `INTEGER` | NOT NULL | 未声明 |
 | `document` | `JSON` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`project_id` → `visual_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_visual_acceptance_standard_versions_owner_user_id ON     visual_acceptance_standard_versions (owner_user_id)`。
+```sql
+CREATE TABLE visual_acceptance_standard_versions (
+    id VARCHAR(36) NOT NULL,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    version INTEGER NOT NULL,
+    document JSON NOT NULL,
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY(project_id) REFERENCES visual_workshop_projects (id) ON DELETE CASCADE,
+    UNIQUE (project_id, version)
+);
+CREATE INDEX ix_visual_acceptance_standard_versions_owner_user_id ON
+    visual_acceptance_standard_versions (owner_user_id);
+```
 
-唯一约束：`project_id, version`。
+</details>
 
 ## visual_acceptance_standards
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `project_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `project_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `draft` | `JSON` | NOT NULL | 未声明 |
 | `published_version` | `INTEGER` | NOT NULL | 未声明 |
 | `required` | `BOOLEAN` | NOT NULL | 未声明 |
 | `revision` | `INTEGER` | NOT NULL | 未声明 |
 
-外键：`project_id` → `visual_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_visual_acceptance_standards_owner_user_id ON visual_acceptance_standards     (owner_user_id)`。
+```sql
+CREATE TABLE visual_acceptance_standards (
+    project_id VARCHAR(36) NOT NULL,
+    owner_user_id VARCHAR(36) NOT NULL,
+    draft JSON NOT NULL,
+    published_version INTEGER NOT NULL,
+    required BOOLEAN NOT NULL,
+    revision INTEGER NOT NULL,
+    PRIMARY KEY (project_id),
+    FOREIGN KEY(project_id) REFERENCES visual_workshop_projects (id) ON DELETE CASCADE
+);
+CREATE INDEX ix_visual_acceptance_standards_owner_user_id ON visual_acceptance_standards
+    (owner_user_id);
+```
+
+</details>
 
 ## visual_acceptance_templates
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `title` | `VARCHAR(120)` | NOT NULL | 未声明 |
 | `document` | `JSON` | NOT NULL | 未声明 |
 | `revision` | `INTEGER` | NOT NULL | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_visual_acceptance_templates_owner_user_id ON visual_acceptance_templates     (owner_user_id)`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE visual_acceptance_templates (
+    id VARCHAR(36) NOT NULL,
+    owner_user_id VARCHAR(36) NOT NULL,
+    title VARCHAR(120) NOT NULL,
+    document JSON NOT NULL,
+    revision INTEGER NOT NULL,
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY (id)
+);
+CREATE INDEX ix_visual_acceptance_templates_owner_user_id ON visual_acceptance_templates
+    (owner_user_id);
+```
+
+</details>
 
 ## visual_asset_cards
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | — | 未声明 |
 | `revision` | `INTEGER` | NOT NULL | 未声明 |
 | `data` | `JSON` | NOT NULL | 未声明 |
 | `media_projects` | `JSON` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_visual_asset_cards_owner_user_id ON visual_asset_cards(owner_user_id)`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE "visual_asset_cards" (
+    id VARCHAR(36) PRIMARY KEY NOT NULL,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36),
+    revision INTEGER NOT NULL,
+    data JSON NOT NULL,
+    media_projects JSON NOT NULL
+);
+CREATE INDEX ix_visual_asset_cards_owner_user_id ON visual_asset_cards(owner_user_id);
+```
+
+</details>
 
 ## visual_canvas_documents
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `project_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `project_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `nodes` | `JSON` | NOT NULL | 未声明 |
 | `edges` | `JSON` | NOT NULL | 未声明 |
 | `categories` | `JSON` | NOT NULL | 未声明 |
@@ -204,14 +336,30 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `groups` | `JSON` | NOT NULL | `'[]'` |
 | `project_card_ids` | `JSON` | NOT NULL | `'[]'` |
 
-外键：`project_id` → `visual_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE visual_canvas_documents (
+    project_id VARCHAR(36) NOT NULL,
+    nodes JSON NOT NULL,
+    edges JSON NOT NULL,
+    categories JSON NOT NULL,
+    revision INTEGER NOT NULL,
+    updated_at DATETIME NOT NULL, groups JSON NOT NULL DEFAULT '[]', project_card_ids JSON NOT NULL DEFAULT '[]',
+    PRIMARY KEY (project_id),
+    FOREIGN KEY(project_id) REFERENCES visual_workshop_projects (id) ON DELETE CASCADE
+);
+```
+
+</details>
 
 ## visual_canvas_reference_mutations
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `request_id` | `VARCHAR(128)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `request_id` | `VARCHAR(128)` | 主键第 2 列，NOT NULL | 未声明 |
 | `change_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `change` | `JSON` | NOT NULL | 未声明 |
 | `authority` | `TEXT` | NOT NULL | 未声明 |
@@ -223,39 +371,87 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_visual_canvas_reference_mutations_state     ON visual_canvas_reference_mutations (state)`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE visual_canvas_reference_mutations (
+    owner_user_id VARCHAR(36) NOT NULL,
+    request_id VARCHAR(128) NOT NULL,
+    change_sha256 VARCHAR(64) NOT NULL,
+    change JSON NOT NULL,
+    authority TEXT NOT NULL,
+    state VARCHAR(16) NOT NULL,
+    asset_intent_id VARCHAR(128),
+    resource_revision INTEGER,
+    deleted BOOLEAN NOT NULL,
+    delivered_result JSON,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY (owner_user_id, request_id)
+);
+CREATE INDEX ix_visual_canvas_reference_mutations_state
+    ON visual_canvas_reference_mutations (state);
+```
+
+</details>
 
 ## visual_card_cleanup_files
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `request_id` | `VARCHAR(36)` | NOT NULL；主键第 2 列 | 未声明 |
-| `asset_id` | `VARCHAR(36)` | NOT NULL；主键第 3 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `request_id` | `VARCHAR(36)` | 主键第 2 列，NOT NULL | 未声明 |
+| `asset_id` | `VARCHAR(36)` | 主键第 3 列，NOT NULL | 未声明 |
 | `revision` | `INTEGER` | NOT NULL | 未声明 |
 | `status` | `VARCHAR(16)` | NOT NULL | 未声明 |
 | `data` | `JSON` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_card_cleanup_reserved ON visual_card_cleanup_files(asset_id, status)`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE visual_card_cleanup_files (
+ owner_user_id VARCHAR(36) NOT NULL, request_id VARCHAR(36) NOT NULL,
+ asset_id VARCHAR(36) NOT NULL, revision INTEGER NOT NULL, status VARCHAR(16) NOT NULL, data JSON NOT NULL,
+ PRIMARY KEY(owner_user_id, request_id, asset_id)
+);
+CREATE INDEX ix_card_cleanup_reserved ON visual_card_cleanup_files(asset_id, status);
+```
+
+</details>
 
 ## visual_card_cleanups
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `request_id` | `VARCHAR(36)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `request_id` | `VARCHAR(36)` | 主键第 2 列，NOT NULL | 未声明 |
 | `fingerprint` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `deleted_card_ids` | `JSON` | NOT NULL | 未声明 |
 | `changed_cards` | `JSON` | NOT NULL | 未声明 |
 | `detached_documents` | `JSON` | NOT NULL | `'[]'` |
 | `reference_request_ids` | `JSON` | NOT NULL | `'[]'` |
 
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE visual_card_cleanups (
+ owner_user_id VARCHAR(36) NOT NULL, request_id VARCHAR(36) NOT NULL,
+ fingerprint VARCHAR(64) NOT NULL, deleted_card_ids JSON NOT NULL, changed_cards JSON NOT NULL, detached_documents JSON NOT NULL DEFAULT '[]', reference_request_ids JSON NOT NULL DEFAULT '[]',
+ PRIMARY KEY(owner_user_id, request_id)
+);
+```
+
+</details>
+
 ## visual_certification_receipts
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 2 列，NOT NULL | 未声明 |
 | `fingerprint` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `result` | `JSON` | NOT NULL | 未声明 |
 | `authority` | `VARCHAR(8192)` | — | 未声明 |
@@ -263,7 +459,26 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `audit_proof` | `VARCHAR(8192)` | — | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_visual_certification_receipts_pending     ON visual_certification_receipts (audit_event_id, created_at)`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE visual_certification_receipts (
+    owner_user_id VARCHAR(36) NOT NULL,
+    id VARCHAR(36) NOT NULL,
+    fingerprint VARCHAR(64) NOT NULL,
+    result JSON NOT NULL,
+    authority VARCHAR(8192),
+    audit_event_id VARCHAR(36),
+    audit_proof VARCHAR(8192),
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY (owner_user_id, id)
+);
+CREATE INDEX ix_visual_certification_receipts_pending
+    ON visual_certification_receipts (audit_event_id, created_at);
+```
+
+</details>
 
 ## visual_composition_dispatches
 
@@ -278,28 +493,56 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `pending_receipt_id` | `VARCHAR(128)` | — | 未声明 |
 | `checked_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`batch_id` → `visual_generation_batches.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-检查约束：`(pending_asset_id IS NULL) = (pending_receipt_id IS NULL)`。
+```sql
+CREATE TABLE visual_composition_dispatches (
+    batch_id VARCHAR(36) PRIMARY KEY REFERENCES visual_generation_batches(id) ON DELETE CASCADE,
+    owner_user_id VARCHAR(36) NOT NULL,
+    source_path TEXT NOT NULL,
+    assertion TEXT NOT NULL,
+    plan JSON NOT NULL,
+    pending_asset_id VARCHAR(36),
+    pending_receipt_id VARCHAR(128),
+    checked_at DATETIME NOT NULL,
+    CHECK((pending_asset_id IS NULL) = (pending_receipt_id IS NULL))
+);
+CREATE INDEX ix_visual_composition_dispatches_checked_at
+    ON visual_composition_dispatches(checked_at);
+```
 
-索引：`CREATE INDEX ix_visual_composition_dispatches_checked_at     ON visual_composition_dispatches(checked_at)`。
+</details>
 
 ## visual_creation_links
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `project_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `project_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `scenes` | `JSON` | NOT NULL | 未声明 |
 | `objects` | `JSON` | NOT NULL | 未声明 |
 | `revision` | `INTEGER` | NOT NULL | 未声明 |
 
-外键：`project_id` → `visual_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE visual_creation_links (
+    project_id VARCHAR(36) PRIMARY KEY NOT NULL
+        REFERENCES visual_workshop_projects(id) ON DELETE CASCADE,
+    scenes JSON NOT NULL,
+    objects JSON NOT NULL,
+    revision INTEGER NOT NULL
+);
+```
+
+</details>
 
 ## visual_generation_batches
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `batch_kind` | `VARCHAR(16)` | NOT NULL | 未声明 |
@@ -319,13 +562,42 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 | `completed_at` | `DATETIME` | — | 未声明 |
 
-外键：`project_id` → `visual_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_visual_generation_batches_status_updated ON visual_generation_batches (status,     updated_at)`。
+```sql
+CREATE TABLE visual_generation_batches (
+    id VARCHAR(36) NOT NULL,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    batch_kind VARCHAR(16) NOT NULL,
+    grid_size INTEGER NOT NULL,
+    grid_output VARCHAR(16) NOT NULL,
+    child_task_ids JSON NOT NULL,
+    source_items JSON NOT NULL,
+    status VARCHAR(16) NOT NULL,
+    completed_count INTEGER NOT NULL,
+    failed_count INTEGER NOT NULL,
+    cancelled_count INTEGER NOT NULL,
+    result_asset_id VARCHAR(36),
+    error_message TEXT,
+    generation_node_id VARCHAR(64),
+    revision INTEGER NOT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    completed_at DATETIME,
+    PRIMARY KEY (id),
+    FOREIGN KEY(project_id) REFERENCES visual_workshop_projects (id) ON DELETE CASCADE
+);
+CREATE INDEX ix_visual_generation_batches_owner_user_id ON visual_generation_batches
+    (owner_user_id);
+CREATE INDEX ix_visual_generation_batches_project_created ON visual_generation_batches
+    (project_id, created_at);
+CREATE INDEX ix_visual_generation_batches_status_updated ON visual_generation_batches (status,
+    updated_at);
+```
 
-索引：`CREATE INDEX ix_visual_generation_batches_project_created ON visual_generation_batches     (project_id, created_at)`。
-
-索引：`CREATE INDEX ix_visual_generation_batches_owner_user_id ON visual_generation_batches     (owner_user_id)`。
+</details>
 
 ## visual_generation_decisions
 
@@ -340,9 +612,26 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `source_assertion` | `TEXT` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-检查约束：`state IN (         'preparing', 'activate', 'abort', 'active', 'aborted'     )`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_visual_generation_decisions_state ON visual_generation_decisions(state, updated_at)`。
+```sql
+CREATE TABLE visual_generation_decisions (
+    id VARCHAR(36) PRIMARY KEY,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(128) NOT NULL,
+    plan_sha256 VARCHAR(64) NOT NULL,
+    state VARCHAR(16) NOT NULL CHECK(state IN (
+        'preparing', 'activate', 'abort', 'active', 'aborted'
+    )),
+    source_path TEXT NOT NULL,
+    source_assertion TEXT NOT NULL,
+    updated_at DATETIME NOT NULL
+);
+CREATE INDEX ix_visual_generation_decisions_state ON visual_generation_decisions(state, updated_at);
+```
+
+</details>
 
 ## visual_generation_dispatches
 
@@ -358,19 +647,32 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `retry_assertion` | `TEXT` | — | 未声明 |
 | `checked_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`plan_id` → `visual_generation_decisions.id`；删除规则 `RESTRICT`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-外键：`task_id` → `visual_generation_tasks.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+```sql
+CREATE TABLE visual_generation_dispatches (
+    task_id VARCHAR(36) PRIMARY KEY REFERENCES visual_generation_tasks(id) ON DELETE CASCADE,
+    owner_user_id VARCHAR(36) NOT NULL,
+    plan_id VARCHAR(36) NOT NULL REFERENCES visual_generation_decisions(id) ON DELETE RESTRICT,
+    provider_revision INTEGER NOT NULL,
+    pending_asset_id VARCHAR(36),
+    pending_receipt_id VARCHAR(128),
+    remote_output_sha256 VARCHAR(64),
+    retry_assertion TEXT,
+    checked_at DATETIME NOT NULL,
+    CHECK((pending_asset_id IS NULL) = (pending_receipt_id IS NULL))
+);
+CREATE INDEX ix_visual_generation_dispatches_checked ON visual_generation_dispatches(checked_at);
+```
 
-检查约束：`(pending_asset_id IS NULL) = (pending_receipt_id IS NULL)`。
-
-索引：`CREATE INDEX ix_visual_generation_dispatches_checked ON visual_generation_dispatches(checked_at)`。
+</details>
 
 ## visual_generation_tasks
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `provider_id` | `VARCHAR(36)` | — | 未声明 |
@@ -395,50 +697,211 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `completed_at` | `DATETIME` | — | 未声明 |
 | `input_revision` | `JSON` | — | 未声明 |
 
-外键：`project_id` → `visual_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_visual_generation_tasks_status_updated ON visual_generation_tasks (status,     updated_at)`。
+```sql
+CREATE TABLE visual_generation_tasks (
+    id VARCHAR(36) NOT NULL,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    provider_id VARCHAR(36),
+    model_id VARCHAR(36),
+    provider_kind VARCHAR(24) NOT NULL,
+    generation_kind VARCHAR(16) NOT NULL,
+    provider_name VARCHAR(120) NOT NULL,
+    model_slug VARCHAR(160) NOT NULL,
+    request_payload JSON NOT NULL,
+    canvas_node_id VARCHAR(64),
+    provider_task_id VARCHAR(255),
+    submitted_at DATETIME,
+    status VARCHAR(16) NOT NULL,
+    progress INTEGER NOT NULL,
+    execution_info JSON,
+    error_message TEXT,
+    result_url TEXT,
+    result_asset_id VARCHAR(36),
+    revision INTEGER NOT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    completed_at DATETIME, input_revision JSON,
+    PRIMARY KEY (id),
+    FOREIGN KEY(project_id) REFERENCES visual_workshop_projects (id) ON DELETE CASCADE
+);
+CREATE INDEX ix_visual_generation_tasks_owner_user_id ON visual_generation_tasks (owner_user_id);
+CREATE INDEX ix_visual_generation_tasks_project_canvas_node_created ON visual_generation_tasks
+    (project_id, canvas_node_id, created_at);
+CREATE INDEX ix_visual_generation_tasks_project_created ON visual_generation_tasks (project_id,
+    created_at);
+CREATE INDEX ix_visual_generation_tasks_provider ON visual_generation_tasks (provider_id, status);
+CREATE INDEX ix_visual_generation_tasks_status_updated ON visual_generation_tasks (status,
+    updated_at);
+```
 
-索引：`CREATE INDEX ix_visual_generation_tasks_provider ON visual_generation_tasks (provider_id, status)`。
-
-索引：`CREATE INDEX ix_visual_generation_tasks_project_created ON visual_generation_tasks (project_id,     created_at)`。
-
-索引：`CREATE INDEX ix_visual_generation_tasks_project_canvas_node_created ON visual_generation_tasks     (project_id, canvas_node_id, created_at)`。
-
-索引：`CREATE INDEX ix_visual_generation_tasks_owner_user_id ON visual_generation_tasks (owner_user_id)`。
+</details>
 
 ## visual_migration_receipts
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `run_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `dataset` | `VARCHAR(64)` | NOT NULL；主键第 2 列 | 未声明 |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 3 列 | 未声明 |
-| `batch_id` | `VARCHAR(36)` | NOT NULL；主键第 4 列 | 未声明 |
+| `run_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `dataset` | `VARCHAR(64)` | 主键第 2 列，NOT NULL | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 3 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(36)` | 主键第 4 列，NOT NULL | 未声明 |
 | `receipt` | `JSON` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE visual_migration_receipts (
+    run_id VARCHAR(36) NOT NULL,
+    dataset VARCHAR(64) NOT NULL,
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(36) NOT NULL,
+    receipt JSON NOT NULL,
+    PRIMARY KEY (run_id, dataset, owner_user_id, batch_id)
+);
+```
+
+</details>
+
+## visual_native_generation_intakes
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `id` | `TEXT` | 主键第 1 列，NOT NULL | 未声明 |
+| `owner_user_id` | `TEXT` | NOT NULL | 未声明 |
+| `project_id` | `TEXT` | NOT NULL | 未声明 |
+| `request_id` | `TEXT` | NOT NULL | 未声明 |
+| `input_sha256` | `TEXT` | NOT NULL | 未声明 |
+| `plan_sha256` | `TEXT` | NOT NULL | 未声明 |
+| `plan_json` | `TEXT` | NOT NULL | 未声明 |
+| `actor_json` | `TEXT` | NOT NULL | 未声明 |
+| `batch_json` | `TEXT` | NOT NULL | 未声明 |
+| `version` | `INTEGER` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE visual_native_generation_intakes (
+    id TEXT PRIMARY KEY NOT NULL REFERENCES visual_generation_decisions(id) ON DELETE CASCADE,
+    owner_user_id TEXT NOT NULL,
+    project_id TEXT NOT NULL,
+    request_id TEXT NOT NULL,
+    input_sha256 TEXT NOT NULL,
+    plan_sha256 TEXT NOT NULL,
+    plan_json TEXT NOT NULL,
+    actor_json TEXT NOT NULL,
+    batch_json TEXT NOT NULL,
+    version INTEGER NOT NULL CHECK(version=1),
+    UNIQUE(owner_user_id,request_id)
+);
+CREATE INDEX ix_visual_native_generation_intakes_project
+    ON visual_native_generation_intakes(owner_user_id,project_id);
+```
+
+</details>
+
+## visual_native_generation_uploads
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `id` | `TEXT` | 主键第 1 列，NOT NULL | 未声明 |
+| `owner_user_id` | `TEXT` | NOT NULL | 未声明 |
+| `input_sha256` | `TEXT` | NOT NULL | 未声明 |
+| `sequence` | `INTEGER` | NOT NULL | 未声明 |
+| `value` | `TEXT` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE visual_native_generation_uploads (
+    id TEXT PRIMARY KEY NOT NULL,
+    owner_user_id TEXT NOT NULL,
+    input_sha256 TEXT NOT NULL,
+    sequence INTEGER NOT NULL CHECK(sequence >= 0),
+    value TEXT NOT NULL
+);
+CREATE INDEX ix_visual_native_generation_uploads_owner
+    ON visual_native_generation_uploads(owner_user_id);
+```
+
+</details>
+
+## visual_native_project_removals
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `owner_user_id` | `TEXT` | 主键第 1 列，NOT NULL | 未声明 |
+| `project_id` | `TEXT` | 主键第 2 列，NOT NULL | 未声明 |
+| `confirmation` | `TEXT` | NOT NULL | 未声明 |
+| `expected_revision` | `INTEGER` | NOT NULL | 未声明 |
+| `canvas_revision` | `INTEGER` | NOT NULL | 未声明 |
+| `reference_request` | `TEXT` | NOT NULL | 未声明 |
+| `retained_assets` | `TEXT` | NOT NULL | 未声明 |
+| `choice_sha256` | `TEXT` | NOT NULL | 未声明 |
+| `state` | `TEXT` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE visual_native_project_removals (
+ owner_user_id TEXT NOT NULL,
+ project_id TEXT NOT NULL,
+ confirmation TEXT NOT NULL,
+ expected_revision INTEGER NOT NULL,
+ canvas_revision INTEGER NOT NULL,
+ reference_request TEXT NOT NULL,
+ retained_assets TEXT NOT NULL,
+ choice_sha256 TEXT NOT NULL,
+ state TEXT NOT NULL CHECK(state IN ('committed','done')),
+ PRIMARY KEY(owner_user_id,project_id)
+);
+```
+
+</details>
 
 ## visual_node_acceptance_bindings
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `node_id` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `scheme_id` | `VARCHAR(64)` | — | 未声明 |
 | `revision` | `INTEGER` | NOT NULL | 未声明 |
 
-外键：`project_id` → `visual_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_visual_node_acceptance_bindings_owner_user_id ON visual_node_acceptance_bindings     (owner_user_id)`。
+```sql
+CREATE TABLE visual_node_acceptance_bindings (
+    id VARCHAR(36) NOT NULL,
+    owner_user_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    node_id VARCHAR(64) NOT NULL,
+    scheme_id VARCHAR(64),
+    revision INTEGER NOT NULL,
+    PRIMARY KEY (id),
+    UNIQUE (project_id, node_id),
+    FOREIGN KEY(project_id) REFERENCES visual_workshop_projects (id) ON DELETE CASCADE
+);
+CREATE INDEX ix_visual_node_acceptance_bindings_owner_user_id ON visual_node_acceptance_bindings
+    (owner_user_id);
+```
 
-唯一约束：`project_id, node_id`。
+</details>
 
 ## visual_node_outputs
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `node_id` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `version` | `INTEGER` | NOT NULL | 未声明 |
@@ -454,21 +917,41 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 | `input_revision` | `JSON` | — | 未声明 |
 
-外键：`project_id` → `visual_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_visual_node_outputs_project_id ON visual_node_outputs (project_id)`。
+```sql
+CREATE TABLE visual_node_outputs (
+    id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(36) NOT NULL,
+    node_id VARCHAR(64) NOT NULL,
+    version INTEGER NOT NULL,
+    kind VARCHAR(16) NOT NULL,
+    asset_id VARCHAR(36),
+    inspection_asset_id VARCHAR(36),
+    text TEXT,
+    source VARCHAR(16) NOT NULL,
+    source_key VARCHAR(160) NOT NULL,
+    generation_task_id VARCHAR(36),
+    input_snapshot JSON NOT NULL,
+    is_final BOOLEAN NOT NULL,
+    created_at DATETIME NOT NULL, input_revision JSON,
+    PRIMARY KEY (id),
+    FOREIGN KEY(project_id) REFERENCES visual_workshop_projects (id) ON DELETE CASCADE,
+    UNIQUE (project_id, source_key),
+    UNIQUE (project_id, node_id, version)
+);
+CREATE INDEX ix_visual_node_outputs_node_id ON visual_node_outputs (node_id);
+CREATE INDEX ix_visual_node_outputs_project_id ON visual_node_outputs (project_id);
+```
 
-索引：`CREATE INDEX ix_visual_node_outputs_node_id ON visual_node_outputs (node_id)`。
-
-唯一约束：`project_id, node_id, version`。
-
-唯一约束：`project_id, source_key`。
+</details>
 
 ## visual_previs_scenes
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `title` | `VARCHAR(120)` | NOT NULL | 未声明 |
 | `format_version` | `INTEGER` | NOT NULL | 未声明 |
@@ -478,25 +961,55 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 | `script_source` | `JSON` | — | 未声明 |
 
-外键：`project_id` → `visual_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_visual_previs_scenes_project_id ON visual_previs_scenes(project_id)`。
+```sql
+CREATE TABLE visual_previs_scenes (
+    id VARCHAR(36) PRIMARY KEY NOT NULL,
+    project_id VARCHAR(36) NOT NULL REFERENCES visual_workshop_projects(id) ON DELETE CASCADE,
+    title VARCHAR(120) NOT NULL,
+    format_version INTEGER NOT NULL,
+    document JSON NOT NULL,
+    revision INTEGER NOT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL
+, script_source JSON);
+CREATE INDEX ix_visual_previs_scenes_project_id ON visual_previs_scenes(project_id);
+```
+
+</details>
 
 ## visual_project_copies
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `request_id` | `VARCHAR(36)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `request_id` | `VARCHAR(36)` | 主键第 2 列，NOT NULL | 未声明 |
 | `source_project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `batch_id` | `VARCHAR(32)` | NOT NULL | 未声明 |
 | `copy_scope` | `VARCHAR(24)` | NOT NULL | `'full'` |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE visual_project_copies (
+    owner_user_id VARCHAR(36) NOT NULL,
+    request_id VARCHAR(36) NOT NULL,
+    source_project_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(32) NOT NULL, copy_scope VARCHAR(24) NOT NULL DEFAULT 'full',
+    PRIMARY KEY (owner_user_id, request_id)
+);
+```
+
+</details>
 
 ## visual_project_settings
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `kind` | `VARCHAR(16)` | NOT NULL | 未声明 |
 | `title` | `VARCHAR(120)` | NOT NULL | 未声明 |
@@ -504,17 +1017,30 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `card_id` | `VARCHAR(36)` | — | 未声明 |
 | `revision` | `INTEGER` | NOT NULL | `0` |
 
-外键：`project_id` → `visual_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_visual_project_settings_card_id ON visual_project_settings(card_id)`。
+```sql
+CREATE TABLE visual_project_settings (
+    id VARCHAR(36) PRIMARY KEY NOT NULL,
+    project_id VARCHAR(36) NOT NULL REFERENCES visual_workshop_projects(id) ON DELETE CASCADE,
+    kind VARCHAR(16) NOT NULL,
+    title VARCHAR(120) NOT NULL,
+    design TEXT NOT NULL DEFAULT '',
+    card_id VARCHAR(36),
+    revision INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX ix_visual_project_settings_card_id ON visual_project_settings(card_id);
+CREATE INDEX ix_visual_project_settings_project_id ON visual_project_settings(project_id);
+```
 
-索引：`CREATE INDEX ix_visual_project_settings_project_id ON visual_project_settings(project_id)`。
+</details>
 
 ## visual_review_dispatches
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `run_id` | `TEXT` | NOT NULL；主键第 1 列 | 未声明 |
+| `run_id` | `TEXT` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `TEXT` | NOT NULL | 未声明 |
 | `assertion` | `TEXT` | NOT NULL | 未声明 |
 | `source_path` | `TEXT` | NOT NULL | 未声明 |
@@ -522,26 +1048,51 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `retention_receipt` | `TEXT` | NOT NULL | 未声明 |
 | `checked_at` | `DATETIME` | NOT NULL | 未声明 |
 
-外键：`run_id` → `visual_acceptance_runs.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_visual_review_dispatches_checked_at ON visual_review_dispatches(checked_at)`。
+```sql
+CREATE TABLE visual_review_dispatches (
+    run_id TEXT PRIMARY KEY NOT NULL REFERENCES visual_acceptance_runs(id) ON DELETE CASCADE,
+    owner_user_id TEXT NOT NULL,
+    assertion TEXT NOT NULL,
+    source_path TEXT NOT NULL,
+    executor JSON NOT NULL,
+    retention_receipt TEXT NOT NULL,
+    checked_at DATETIME NOT NULL
+);
+CREATE INDEX ix_visual_review_dispatches_checked_at ON visual_review_dispatches(checked_at);
+```
+
+</details>
 
 ## visual_scripts
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `project_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `project_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `episodes` | `JSON` | NOT NULL | 未声明 |
 | `revision` | `INTEGER` | NOT NULL | 未声明 |
 
-外键：`project_id` → `visual_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE visual_scripts (
+    project_id VARCHAR(36) PRIMARY KEY NOT NULL REFERENCES visual_workshop_projects(id) ON DELETE CASCADE,
+    episodes JSON NOT NULL,
+    revision INTEGER NOT NULL
+);
+```
+
+</details>
 
 ## visual_segment_handoffs
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `task_id` | `VARCHAR(36)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `task_id` | `VARCHAR(36)` | 主键第 2 列，NOT NULL | 未声明 |
 | `project_id` | `VARCHAR(128)` | NOT NULL | 未声明 |
 | `scope_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
@@ -549,42 +1100,89 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `result` | `JSON` | — | 未声明 |
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 
-检查约束：`state IN ('prepared','commit','published','aborting','aborted')`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_visual_segment_handoff_target     ON visual_segment_handoffs(owner_user_id, project_id, state)`。
+```sql
+CREATE TABLE visual_segment_handoffs (
+    owner_user_id VARCHAR(36) NOT NULL,
+    task_id VARCHAR(36) NOT NULL,
+    project_id VARCHAR(128) NOT NULL,
+    scope_sha256 VARCHAR(64) NOT NULL,
+    state VARCHAR(16) NOT NULL
+        CHECK(state IN ('prepared','commit','published','aborting','aborted')),
+    nodes JSON NOT NULL,
+    result JSON,
+    created_at DATETIME NOT NULL,
+    PRIMARY KEY (owner_user_id, task_id)
+);
+CREATE INDEX ix_visual_segment_handoff_target
+    ON visual_segment_handoffs(owner_user_id, project_id, state);
+```
+
+</details>
 
 ## visual_snapshot_import_batches
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `owner_user_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
-| `batch_id` | `VARCHAR(32)` | NOT NULL；主键第 2 列 | 未声明 |
+| `owner_user_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
+| `batch_id` | `VARCHAR(32)` | 主键第 2 列，NOT NULL | 未声明 |
 | `source_sha256` | `VARCHAR(64)` | NOT NULL | 未声明 |
 | `manifest_sha256` | `VARCHAR(64)` | — | 未声明 |
 | `result` | `JSON` | — | 未声明 |
 | `state` | `VARCHAR(16)` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-检查约束：`state IN ('staging', 'commit', 'abort', 'published', 'discarded')`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_visual_snapshot_import_batches_state     ON visual_snapshot_import_batches(state, updated_at)`。
+```sql
+CREATE TABLE visual_snapshot_import_batches (
+    owner_user_id VARCHAR(36) NOT NULL,
+    batch_id VARCHAR(32) NOT NULL,
+    source_sha256 VARCHAR(64) NOT NULL,
+    manifest_sha256 VARCHAR(64),
+    result JSON,
+    state VARCHAR(16) NOT NULL
+        CHECK(state IN ('staging', 'commit', 'abort', 'published', 'discarded')),
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY(owner_user_id, batch_id)
+);
+CREATE INDEX ix_visual_snapshot_import_batches_state
+    ON visual_snapshot_import_batches(state, updated_at);
+```
+
+</details>
 
 ## visual_storyboards
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
-| `project_id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `project_id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `shots` | `JSON` | NOT NULL | 未声明 |
 | `revision` | `INTEGER` | NOT NULL | 未声明 |
 
-外键：`project_id` → `visual_workshop_projects.id`；删除规则 `CASCADE`，更新规则 `NO ACTION`。
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE visual_storyboards (
+    project_id VARCHAR(36) PRIMARY KEY NOT NULL
+        REFERENCES visual_workshop_projects(id) ON DELETE CASCADE,
+    shots JSON NOT NULL,
+    revision INTEGER NOT NULL
+);
+```
+
+</details>
 
 ## visual_workshop_projects
 
 | 字段 | SQL 类型 | 声明 | 默认值 |
 | --- | --- | --- | --- |
 | `is_official` | `BOOLEAN` | NOT NULL | 未声明 |
-| `id` | `VARCHAR(36)` | NOT NULL；主键第 1 列 | 未声明 |
+| `id` | `VARCHAR(36)` | 主键第 1 列，NOT NULL | 未声明 |
 | `owner_user_id` | `VARCHAR(36)` | NOT NULL | 未声明 |
 | `title` | `VARCHAR(120)` | NOT NULL | 未声明 |
 | `kind` | `VARCHAR(16)` | NOT NULL | 未声明 |
@@ -593,6 +1191,25 @@ description: 按实际迁移核对字段、默认值、键、约束和索引。
 | `created_at` | `DATETIME` | NOT NULL | 未声明 |
 | `updated_at` | `DATETIME` | NOT NULL | 未声明 |
 
-索引：`CREATE INDEX ix_visual_workshop_projects_updated_at ON visual_workshop_projects (updated_at,     created_at)`。
+<details>
+<summary>建表与索引</summary>
 
-索引：`CREATE INDEX ix_visual_workshop_projects_owner_user_id ON visual_workshop_projects (owner_user_id)`。
+```sql
+CREATE TABLE visual_workshop_projects (
+    is_official BOOLEAN NOT NULL,
+    id VARCHAR(36) NOT NULL,
+    owner_user_id VARCHAR(36) NOT NULL,
+    title VARCHAR(120) NOT NULL,
+    kind VARCHAR(16) NOT NULL,
+    status VARCHAR(16) NOT NULL,
+    revision INTEGER NOT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    PRIMARY KEY (id)
+);
+CREATE INDEX ix_visual_workshop_projects_owner_user_id ON visual_workshop_projects (owner_user_id);
+CREATE INDEX ix_visual_workshop_projects_updated_at ON visual_workshop_projects (updated_at,
+    created_at);
+```
+
+</details>

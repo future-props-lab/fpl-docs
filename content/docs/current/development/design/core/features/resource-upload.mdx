@@ -1,0 +1,22 @@
+---
+title: "上传任务资源"
+description: "返回资源编号。"
+---
+
+**入口**　文件与资源 · `POST /v1/core/resources` · [接口参考](/docs/current/api/core/tasks/endpoint-post-v1-resources/)
+
+创建上传并逐块追加数据。按已接收长度完成上传。
+
+```mermaid
+sequenceDiagram
+    participant U as 文件与资源
+    participant H as 宿主与内嵌 Core
+    U->>H: 上传任务资源
+    H->>H: 创建上传并逐块追加数据
+    H->>H: 按已接收长度完成上传
+    H-->>U: 返回资源编号
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　`packages/go/apphost/core_media.go` · [工作区文件指纹](/course/design-source-baseline.json)

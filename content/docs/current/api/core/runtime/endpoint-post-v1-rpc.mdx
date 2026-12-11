@@ -1,7 +1,11 @@
 ---
-title: "POST /v1/rpc"
+title: "POST /v1/core/rpc"
 description: "FPL Core · 运行与配置"
 full: true
 ---
+
+宿主仅开放文件分段上传的开始、追加、查询、完成与中止操作。
+
+实现依据　`packages/go/apphost/file_browser_upload.go`，第 36 行。
 
 <OpenApiOperation owner="core" id="endpoint-post-v1-rpc" />

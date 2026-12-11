@@ -1,0 +1,22 @@
+---
+title: "合并相邻片段"
+description: "返回新快照并刷新编辑器版本。"
+---
+
+**入口**　标注编辑器 · `PUT /v1/audio-annotation/projects/{project_id}/document` · [接口参考](/docs/current/api/audio-annotation/projects/endpoint-put-v1-audio-annotation-projects-project-id-document/)
+
+在本地合并选中片段与下一个片段。数据库仅在版本匹配时保存。若另一窗口已提交更新，旧版本提交会收到冲突，原有数据得以保留。
+
+```mermaid
+sequenceDiagram
+    participant U as 标注编辑器
+    participant H as 录音标注服务
+    U->>H: 合并相邻片段
+    H->>H: 在本地合并选中片段与下一个片段
+    H->>H: 按预期版本更新整份标注文档
+    H-->>U: 返回新快照并刷新编辑器版本
+```
+
+[数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
+
+实现依据　[useAudioAnnotationEditorController.ts](https://github.com/future-props-lab/audio-annotation/blob/adee40f6d06a3b6796e6f0a9db5d95999b4f657a/web/src/features/audio-annotation/useAudioAnnotationEditorController.ts) · [api.ts](https://github.com/future-props-lab/audio-annotation/blob/adee40f6d06a3b6796e6f0a9db5d95999b4f657a/web/src/features/audio-annotation/api.ts) · `internal/storage/documents.go` · `internal/storage/documents_test.go` · [工作区文件指纹](/course/design-source-baseline.json)

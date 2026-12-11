@@ -22,15 +22,17 @@ for (const file of (await readdir(input)).filter(file => file.endsWith('.json'))
     assert(!operations.has(key), `${owner}: duplicate ${key}`);
     assert(!ids.has(entry.id), `${owner}: duplicate anchor ${entry.id}`);
     operations.add(key); ids.add(entry.id);
-    assert(document.paths[entry.path]?.[entry.method], `${owner}: missing operation ${key}`);
+    const active = !entry.availability || entry.availability === 'active';
+    if (active) assert(document.paths[entry.path]?.[entry.method], `${owner}: missing operation ${key}`);
     assert(overview.includes(`id="${entry.id}"`), `${owner}: lost old anchor ${entry.id}`);
     const summary = summaries[`${entry.method.toUpperCase()} ${entry.path}`];
     assert(typeof summary === 'string' && /[\u4e00-\u9fff]/.test(summary) && summary.trim().length >= 4, `${owner}: empty/non-Chinese summary for ${key}`);
-    assert(rows.get(entry.id)?.includes(`className="api-operation-summary">${summary}</span>`), `${owner}: summary missing from overview for ${key}`);
+    assert(rows.get(entry.id)?.includes(`${summary}</span>`), `${owner}: summary missing from overview for ${key}`);
     const pages = generated.filter(file => path.basename(file) === `${entry.id}.mdx`);
     assert.equal(pages.length, 1, `${owner}: duplicated/missing operation page`);
     const mdx = await readFile(path.join(output, owner, pages[0]), 'utf8');
-    assert(mdx.includes(`<OpenApiOperation owner="${owner}" id="${entry.id}" />`));
+    assert.equal(mdx.includes(`<OpenApiOperation owner="${owner}" id="${entry.id}" />`), active);
+    if (!active) assert.ok(entry.notice && mdx.includes(entry.notice), `Missing implementation status: ${key}`);
   }
   function visit(value) {
     if (!value || typeof value !== 'object') return;
