@@ -21,6 +21,12 @@ flowchart TD
 
 工坊通过 `module.definition` 提供标识、名称、图标和品牌图，通过 `module.shellConfig` 提供导航菜单。当前页面由 `page` 指定。选择菜单和返回分别调用 `navigate` 和 `onBack`。页面权限、加载提示及[离开保护](./navigation.mdx)由工坊处理。
 
+## 区分侧栏和应用外框
+
+`@fpl/core-ui/shell.css` 负责响应式侧栏。工坊在按需加载应用的入口显式引入 `@fpl/controls/workshop-shell.css`，按原有顺序叠加应用外框样式。使用单个控件不会自动引入这份全局样式。视觉工坊的素材选择与网格样式仍在视觉应用维护。
+
+参见 Core 的 `packages/js/design/controls/README.md` 和[应用样式加载顺序](./theme-preference.mdx)。
+
 ## 窗口和图片变化
 
 桌面折叠偏好按应用标识分别保存。窗口宽度不超过 1200 像素时，侧栏自动切换到图标模式，恢复宽屏后继续使用原来的桌面偏好。

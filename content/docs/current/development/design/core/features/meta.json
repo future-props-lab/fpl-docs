@@ -15,6 +15,7 @@
     "project-management",
     "shared-assistant-window",
     "model-catalog-access",
+    "model-history",
     "workshop-auth",
     "account-client",
     "assistant-controller",

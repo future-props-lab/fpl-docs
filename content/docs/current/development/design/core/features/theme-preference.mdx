@@ -30,6 +30,17 @@ flowchart TD
 
 其他同源页面修改或清空 `localStorage` 后，已挂载的控件通过 `storage` 事件更新。清除偏好后恢复跟随系统，`sessionStorage` 中的同名键不会改变主题。不同端口的工坊拥有各自的存储空间，切换外观不会同步账号或项目。
 
+## 应用如何安排全局样式
+
+六个工坊在入口按下列顺序引入样式。只用主题开关的页面不需要加载这一整套全局规则。
+
+1. `@fpl/theme/base.css` 包含颜色变量、页面基础样式和焦点提示。
+2. 工坊自己的 `@app/tailwind.css` 提供本应用生成的工具类。
+3. `@fpl/theme/studio.css` 提供通用页面、账号界面与减少动画设置。
+4. `@fpl/theme/independent.css` 处理独立工坊的更新提示和未找到页面。
+
+Core 的 `web/src/embedded.tsx` 先加载基础样式，再由应用样式引入 `studio.css`。工坊的紧凑工具区使用 `@fpl/theme/workshop-utilities` 导出的 `WorkshopUtilities`。布局样式见[组装工坊侧栏与返回入口](./workshop-shell.mdx)。
+
 ## 代码依据
 
 Core 的 `packages/js/design/theme/preference.ts` 读取偏好，`react.ts` 处理文档、存储和系统变化，`ThemeToggle.tsx` 提供开关。变量和控件样式分别在 `tokens.css`、`toggle.css`。

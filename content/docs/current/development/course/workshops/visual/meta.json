@@ -4,6 +4,7 @@
     "index",
     "architecture",
     "editing",
+    "script-analysis",
     "data",
     "runtime",
     "access"

@@ -19,4 +19,16 @@ Galgame 的 `getCatalog` 通过宿主 `fetchApiJson` 读取 `/v1/core/model-prov
 
 录音转录仍使用自身的选项接口。视觉生成流程的请求、恢复和模型参数接口继续由视觉工坊负责。先前从旧模型页面遗留的写入、上传和任务方法没有业务调用，清理这些函数不增加新的通用客户端，也不修改生成的 OpenAPI 文件。
 
+视觉工坊的[剧本分析](../../../course/workshops/visual/script-analysis.mdx)也从内嵌目录读取文本模型。只有用户选择模型并确认，才会提交任务。
+
+## 嵌入模型测试页读取参数声明
+
+模型测试页通过 `POST /v1/core/rpc` 读取本地参数声明。方法为 `model.generation-options`，显式传入空对象 `params`。宿主在读取前后复核浏览器身份和 `models.use` 权限。该方法不会向模型供应商发起生成请求，也不返回密钥或服务地址。
+
+图像和视频的选项按 `models` 中的标识与类型匹配。语音合成等参数按 `parameter_models` 中的标识与能力匹配。参数声明只决定可展示的选项，不能用来判断账号有哪些可用连接。任务状态见[区分模型任务历史与调用日志](./model-history.mdx)。
+
+## 代码依据
+
+Core 的 `web/src/features/models/conversation/ModelTestPage.tsx` 请求声明，`web/src/platform/embedded.ts` 映射路径，`packages/go/apphost/core_rpc.go` 限制方法和参数。宿主回归见 `packages/go/embedded/studio_http_test.go`。
+
 实现依据包括各工坊 `web/src/features/models` 和 Core 的 `packages/go/apphost/core_catalog.go`。回归分别验证宿主请求装配及真实内嵌路由的会话边界。
