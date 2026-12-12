@@ -1,9 +1,11 @@
 ---
 title: 将设定卡素材复制到总文件库
-description: 视觉工坊如何为设定卡保存独立原件，并核对相同操作编号的复制结果。
+description: 在设定库创建卡片，保存独立原件，处理复制回执和卡片版本冲突。
 ---
 
-保存设定卡时，采用图、语音或三维模型可能来自项目。需要放入总文件库时，工坊先复制所选原件，再把副本标识用于卡片保存。复制文件不发起模型生成。
+在「设定库」新建卡片时，工坊通过 `POST /v1/visual-workshop/asset-cards` 创建库卡，取得卡片标识和初始修订号。
+
+编辑时，采用图、语音或三维模型可能来自项目。需要放入总文件库时，工坊先复制所选原件，再把副本标识用于卡片保存。复制文件不发起模型生成。
 
 ```mermaid
 flowchart TD
@@ -15,19 +17,28 @@ flowchart TD
     E -->|匹配| G[取得副本标识]
     E -->|不匹配| H[提示核对文件库]
     F --> G
-    G --> I[继续保存设定卡]
+    G --> I{卡片修订号仍匹配吗}
+    I -->|是| J[保存并返回新修订号]
+    I -->|否| K[保留草稿并核对最新卡片]
 ```
 
 ## 复制范围
 
 `POST /v1/file-library/asset-imports` 从当前账号可写的来源项目复制素材，每次提交 1 至 100 个互不重复的素材编号。服务检查来源项目、所选原件和目标文件夹的归属。未指定目标时使用总文件库根目录。指定文件夹时，只能选择本人的总文件库目录。导入另一个项目请查看[跨项目导入](./project-assets.mdx)。
 
-## 结果不明时如何核对
+## 复制与保存分开核对
 
-调用方可通过 `X-FPL-Operation-ID` 标识一次复制。缺省时由服务生成，成功时回传。在同一份设定卡保存草稿中，手动重试相同来源的复制时应沿用操作编号。需要再次核对同一次操作时，保留操作编号、来源、素材顺序、名称和目标目录。服务按账号查找已有回执，并复核匹配的副本。输入或副本不匹配时，先检查总文件库，避免盲目重复复制。
+编辑器按来源项目分批复制。一次复制的副本元数据和有序回执在同一事务中保存。不同项目的批次与后续卡片保存各自提交。如果某一步失败，此前复制成功的原件仍可能留在总文件库。
 
-文件库在同一事务中记录副本元数据与有序回执。设定卡保存是后续请求。若卡片保存失败，已经复制的原件可能仍在文件库内。
+保存库卡时，`PUT /v1/visual-workshop/asset-cards/{card_id}` 携带 `expected_revision`。例如用初始修订号 0 保存成功后，修订号变为 1。再用 0 提交另一份修改会收到 409。保留草稿，通过 `GET /v1/visual-workshop/asset-cards` 读取最新卡片，核对差异后再修改。不要直接替换修订号重发旧草稿。
+
+## 结果不明时如何重试
+
+- **创建卡片**。先核对设定库。创建结果未确认时，保留账号、权限、项目和卡片类别，在同一创建界面手动提交相同内容，工坊会复用创建编号。
+- **复制素材**。先核对总文件库。在同一个仍打开的设定卡编辑器里，保持来源和选择顺序不变。再次保存时，已确认的副本会复用，未确认批次沿用原来的 `X-FPL-Operation-ID`。服务会核对输入与已有副本，顺序或目标改变可能引发冲突。
+
+这些编号只在当前操作上下文中保留。关闭界面、刷新页面或切换账号后，先核对已有结果，再决定是否重新操作。
 
 ## 代码依据
 
-视觉工坊的 `web/src/features/visual-workshop/creative/AssetCards.tsx` 处理设定卡的素材选择与保存。`internal/httpapi/project_assets.go` 注册路由，`internal/storage/library_import.go` 与 `library_import_receipt.go` 处理复制和结果复核。两层的 `library_import_test.go` 覆盖请求和存储边界。
+视觉工坊 `web/src/features/visual-workshop/creative/` 下，`useCardCreationOperations.ts` 维护创建编号，`useCardLibraryCopies.ts` 组装副本，`AssetCards.tsx` 处理保存。路由见 `internal/httpapi/creative_writes.go` 和 `project_assets.go`。存储校验见 `internal/storage/card_image_update.go` 和 `library_import_receipt.go`。回归见 `web/tests/card-creation.test.tsx`、`card-library-copies.test.tsx` 和 `internal/httpapi/card_library_test.go`。
