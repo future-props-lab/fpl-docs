@@ -20,6 +20,14 @@ flowchart TD
 
 文件选择器的实现位于 Core 的 `packages/js/design/file-picker`，直接使用 `@fpl/editor-session` 的公开会话接口。宿主应提供同一个会话上下文，避免传输和窗口关闭各自维护一套状态。它可以在独立前端中使用，无需启动 Core 看板。
 
+## 按当前账号选择文件
+
+录音标注、Galgame、剪辑、演示和思绪在 `web/src/shared/ui/LibraryAttachmentPicker.tsx` 中使用 `@fpl/core-ui/files` 提供的 `createLibraryAttachmentPicker`。宿主传入文件适配器、当前账号、写权限判断与服务地址。适配器提供 `forScope` 时，按账号和服务来源取得读取范围。
+
+工厂返回的 `ProductFilePicker` 只在账号有写权限时显示。已登录的只读用户仍可通过 `LibraryBrowser` 浏览获准读取的内容。切换账号时，组件重新挂载，清除原来的选择。
+
+`onSelect(items, signal, readFile)` 的第三个参数按当前适配器和取消信号读取所选文件。宿主决定把文件加入哪一份作品。已发出的写请求仍需核对服务端结果，停止读取不会撤销已完成的写入。
+
 ## 接入时检查什么
 
 先验证打开、选中和取消，再检查传输中离开页面的行为。取消或卸载后，迟到的传输结果应遵守取消信号，不能把文件写进已经离开的作品。应用提供的回调也需要检查信号。

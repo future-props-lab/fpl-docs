@@ -9,23 +9,26 @@ description: 各工坊怎样复用 Core 页面、布局和编辑组件。
 | --- | --- |
 | 查公共页面的导出与类型 | `packages/js/core-ui/package.json`、`index.d.ts` |
 | 查[恢复助手会话与运行](./design/core/features/assistant-runtime.mdx) | `packages/js/design/assistant-runtime` |
+| 查[工坊登录与切换账号](./design/core/features/workshop-auth.mdx) | `@fpl/core-ui/auth` |
 | 查[切换账号时清理面板](./design/core/features/account-panel.mdx) | `packages/js/design/account-ui` |
-| 查[项目认证与本地审计](./design/core/features/project-certification.mdx) | `@fpl/account-ui/project-certification` |
+| 查[项目认证与本地审计](./design/core/features/project-certification.mdx) | `@fpl/account-ui/project-certification` 和 `@fpl/account-ui/certification-action` |
 | 查[从视频或剪辑预览导出单帧](./design/core/features/frame-export.mdx) | `@fpl/frame-export` 和 `@fpl/frame-export/dialog` |
 | 查[搜索候选项与确认多选](./design/core/features/searchable-picker.mdx) | `@fpl/controls/searchable-picker` 和 `@fpl/controls/picker-keyboard` |
 | 查[复用选择器与弹窗](./design/core/features/controls.mdx) | `packages/js/design/controls` |
-| 查[离开编辑器前的草稿保护](./design/core/features/navigation.mdx) | `packages/js/design/navigation` |
+| 查[离开编辑器前的草稿保护](./design/core/features/navigation.mdx) | `@fpl/navigation` 和 `@fpl/navigation/draft` |
+| 查[页面出错后如何安全离开](./design/core/features/page-recovery.mdx) | `@fpl/controls/page-recovery` |
 | 查布局和[编辑会话的保存结果](./design/core/features/editor-session.mdx) | `packages/js/design/layout`、`packages/js/design/editor-session` |
 | 查[在编辑器里选择素材](./design/core/features/file-picker.mdx) | `packages/js/design/file-picker` |
 | 查[给助手选择项目上下文](./design/core/features/assistant-project-picker.mdx) | `@fpl/assistant-runtime` 的 `./project-picker` 和 `./page` 入口 |
 | 查[给助手引用页面元素](./design/core/features/assistant-source-host.mdx) | `@fpl/assistant-runtime` 的 `./page-bridge`、`./page`、`./elements` 和 `./source-host` 入口 |
 | 查[计算角色姿态与待机动作](./design/core/features/live2d-pose.mdx) | `packages/js/design/live2d-pose` |
-| 查[上传与下载的进度和取消](./design/core/features/transfer.mdx) | `packages/js/sdk/transfer` |
+| 查[上传与下载的进度和取消](./design/core/features/transfer.mdx) | `@fpl/transfer`、`@fpl/transfer/react` 和 `@fpl/transfer/workshop` |
 | 查[媒体读取](./design/core/features/media-reading.mdx)和[事件流](./design/core/features/sse-stream.mdx) | `packages/js/sdk/transfer` |
 | 查[助手控制器装配](./design/core/features/assistant-controller.mdx) | `@fpl/assistant-runtime/workshop` |
 | 查[独立账号请求](./design/core/features/account-client.mdx) | `packages/js/sdk/account-client` |
 | 查[模型设置入口](./design/core/features/model-settings-entry.mdx) | `web/src/features/models/catalog` |
 | 查[助手侧栏与独立窗口](./design/core/features/assistant-page-layout.mdx) | `@fpl/assistant-runtime/page-layout` |
+| 查[组装工坊侧栏与返回入口](./design/core/features/workshop-shell.mdx) | `@fpl/core-ui/shell` 或 `@fpl/layout` |
 | 查[工坊工具栏与只读列表](./design/core/features/workshop-chrome.mdx) | `@fpl/controls/workshop-chrome` 和 `@fpl/controls/read-only` |
 | 查[切换外观与同步主题偏好](./design/core/features/theme-preference.mdx) | `@fpl/theme` 的 `./preference`、`./react` 和 `./tokens.css` 入口 |
 | 查[公共助手窗口](./design/core/features/shared-assistant-window.mdx) | `@fpl/assistant-runtime/window` 和 `@fpl/core-ui/assistant-ui` |
@@ -34,7 +37,7 @@ description: 各工坊怎样复用 Core 页面、布局和编辑组件。
 | 查[模型目录读取边界](./design/core/features/model-catalog-access.mdx) | 工坊模型读取及 Core apphost |
 | 查[加载与首屏反馈](./design/core/features/loading-feedback.mdx) | `packages/js/design/loading` |
 | 查[响应式图片](./design/core/features/responsive-images.mdx) | `packages/js/design/responsive-image` |
-| 查[助手角色装配](./design/core/features/assistant-avatar.mdx) | `@fpl/assistant-runtime/avatar` |
+| 查[助手角色装配](./design/core/features/assistant-avatar.mdx) | `@fpl/assistant-runtime/avatar`、`/avatar-pixi` 和 `/avatar-static` |
 | 查客户端错误表示 | `packages/js/sdk/http-errors` |
 
 ## 从公开入口装配助手

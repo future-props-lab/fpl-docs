@@ -30,11 +30,19 @@ flowchart TD
 
 ## 哪些路由逻辑可以共用
 
-视觉、剪辑、演示、Galgame 和录音标注工坊使用 `@fpl/navigation` 的 `useApplicationNavigation(scope, ownsPath)`。各工坊在 `useWorkshopNavigation` 里传入自己的应用标识和路径判断函数。公共钩子负责更新浏览器历史，工坊保留页面、项目和文档如何转换为地址的规则。
+视觉、剪辑、演示、Galgame 和录音标注工坊从 `@fpl/navigation` 调用 `useWorkshopNavigation(module, appsPath)`。工坊提供路由模块和应用目录地址。公共钩子按应用标识区分历史记录，以模块的路径和 `matchPath` 判断哪些地址可以在当前文档内打开。普通目标交给工坊的 `pathFor` 构造，`apps` 使用传入的目录地址。
 
 例如剪辑工坊在浏览器中后退时，若编辑器要求等待，公共钩子会先把历史记录的游标移回原位。取消时保留原来的前进、后退记录，确认后才移到目标位置。
 
 思绪工坊保留自己的知识库和文档路由。它通过 `useNavigationProtection` 获取保护上下文，处理后退时调用 `protect`，切换文档时调用 `guardedNavigation`。这样各工坊可以共用草稿处理规则，同时保留不同的地址组织方式。
+
+## 何时允许放弃修改
+
+视觉画布和 Galgame 剧本用 `@fpl/navigation/draft` 的 `useUnsavedNavigation` 构造确认框参数。工坊提供项目范围 `scope`、未保存状态 `dirty` 与写入状态 `busy`。正在写入时不能放弃，写入完成后仍需确认才会继续跳转。
+
+取消、卸载、切换项目或发起新的跳转会使旧确认失效。切换账号时，调用方应重挂编辑器或将账号纳入范围。浏览器刷新和关闭保留原生离开提示。
+
+若页面渲染失败，编辑器可能已卸载。此时通过[恢复页](./page-recovery.mdx)单独确认是否继续。
 
 ## 如何判断保存成功
 
@@ -43,6 +51,6 @@ flowchart TD
 ## 代码依据
 
 - Core 的 `packages/js/design/navigation/index.js` 提供导航保护。编辑会话协调位于 `packages/js/design/editor-session/src/sessionController.ts`。
-- 剪辑工坊的 `web/src/app/routing/useWorkshopNavigation.ts` 传入应用范围和路径判断函数。
+- 剪辑工坊的 `web/src/app/entries/VideoApplication.tsx` 传入路由模块和目录地址。Core 的 `packages/js/design/navigation/draft.js` 负责草稿确认。
 - 思绪工坊的 `web/src/app/entries/ThoughtApplication.tsx` 组织知识库和文档导航。
 - 剪辑工坊的 `web/src/features/video-editor/VideoEditorSaveGuard.tsx` 和 `timelineSaveQueue.ts` 负责未保存操作的选择与写入结果。

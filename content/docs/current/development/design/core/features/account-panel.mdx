@@ -16,7 +16,9 @@ flowchart TD
 
 ## 如何接入
 
-每个窗口挂载一个 `@fpl/account-ui` 的 `AccountPanel`。工坊在 `web/src/features/accounts/AccountPanel.tsx` 提供会话、权限判断、请求命令、头像上传和进度提示。退出登录或同一账号切换服务实例时，应用应卸载旧面板。
+需要独立账号管理界面的应用可选用 `@fpl/account-ui` 的 `AccountPanel`。调用方提供会话、权限判断、请求命令、头像上传和进度提示。退出登录或同一账号切换服务实例时，应用应卸载旧面板。
+
+六个工坊的[登录入口](./workshop-auth.mdx)都不挂载这块面板。视觉和 Galgame 在项目列表中使用的是单独的[项目认证组件](./project-certification.mdx)。
 
 面板使用[导航保护](./navigation.mdx)协调未保存编辑。权限发生变化时按最新可写状态呈现操作，服务端继续检查授权和版本。
 

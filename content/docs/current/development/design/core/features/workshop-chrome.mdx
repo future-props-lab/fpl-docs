@@ -33,8 +33,14 @@ flowchart TD
 
 两个入口分别加载配套样式。`read-only` 只需要 React 19 和宿主传入的组件，`workshop-chrome` 还需要 `lucide-react`。从 `@fpl/controls` 根入口使用完整控件集时，还需按包声明安装 React DOM、Radix Tooltip 和 Lucide。
 
-权限校验、媒体请求、下载、返回导航以及剪辑时间线的尺寸规则仍归各工坊。隐藏编辑按钮不能替代服务端授权。
+## 只读素材如何预览
+
+`@fpl/controls/read-only` 还提供 `createReadOnlyMedia`。宿主注入 `useAccountId`、`useApiBlobUrl`、`LoadingState` 和 `ImagePreview`。视觉和录音使用单项 `ReadOnlyMedia`，剪辑和 Galgame 使用 `ReadOnlyAssetList`。
+
+图片使用宿主预览组件，并提供原图下载。音视频通过[媒体读取](./media-reading.mdx)取得临时地址后播放。未登录时隐藏预览，切换账号后清除选择。列表刷新时会重新检查素材标识、路径与类型，避免继续展示已经移除或被替换的素材。
+
+权限校验、媒体请求、返回导航以及剪辑时间线的尺寸规则仍归各工坊。隐藏编辑按钮不能替代服务端授权。
 
 ## 代码依据
 
-Core 的 `packages/js/design/controls/WorkshopAppChrome.tsx` 与 `ReadOnlyPage.tsx` 定义工厂。各工坊在 `web/src/shared/ui` 绑定主题、工具栏和[加载提示](./loading-feedback.mdx)。
+Core 的 `packages/js/design/controls/WorkshopAppChrome.tsx`、`ReadOnlyPage.tsx` 与 `ReadOnlyMedia.tsx` 定义工厂。各工坊在 `web/src/shared/ui` 绑定主题、工具栏和[加载提示](./loading-feedback.mdx)。

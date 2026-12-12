@@ -1,0 +1,45 @@
+---
+title: 工坊登录与切换账号
+description: 登录后如何装配编辑会话、隔离账号缓存，并在退出前检查保存结果。
+---
+
+六个工坊通过 Core 账号登录。各工坊仍有自己的应用会话、权限判断和项目数据。切换账号时，旧页面的请求结果不能直接交给新用户。
+
+```mermaid
+flowchart TD
+    A[进入工坊] --> B{有一次性登录票据吗}
+    B -->|有| C[交换应用会话]
+    B -->|没有| D[读取当前身份]
+    C --> D
+    D -->|有效| E[按账号挂载权限和编辑会话]
+    D -->|登录失效| F[显示登录入口]
+    E --> G[用户请求退出]
+    G --> H{保存和关闭成功吗}
+    H -->|否| I[保留编辑并提示处理]
+    H -->|是| J[请求撤销应用会话]
+```
+
+## 应用入口的职责
+
+在模块顶层调用 `@fpl/core-ui/auth` 的 `createWorkshopAuthGate<AuthMeOut>`。工坊传入应用标识、入口路径、名称、请求头函数、编辑器请求适配器和加载组件。需要自定义事件时可指定 `expiredEvent` 和 `permissionsEvent`。`AuthMeOut` 来自工坊自己的接口类型。
+
+在宿主的 `QueryClientProvider` 内挂载返回的 `StudioAuthGate`。子页面使用 `useStudioSession()` 取得当前身份、刷新和退出操作。`useAccountId()` 与 `useAccountPermission()` 没有账号上下文时分别返回 `null` 和 `false`。显示操作之前可以用这些结果判断权限，提交请求时仍由服务端校验。
+
+## 请求头和权限复核
+
+工坊在 `web/src/platform/api/studioAuth.ts` 中从同一入口调用 `createWorkshopSessionHeaders({ csrfCookie, application })`。宿主指定自己的 Cookie 名称，可选传入应用标识。返回的 `applySessionHeaders` 跳过 GET、HEAD 和 OPTIONS，其他请求每次读取当前令牌，有值时添加 `X-CSRF-Token`。指定应用且存在编辑会话时还会附带 `X-FPL-Editor-Session`。
+
+[工坊请求客户端](./transfer.mdx)收到权限不足的响应后可以发出权限变化通知。登录入口收到通知或窗口重新获得焦点时，会复核当前身份和权限。复核不会重发原来的写请求，也不能替代服务端授权。
+
+## 登录、切换与退出
+
+- 登录回调只交换一次[应用会话](./session.mdx)。恢复地址限于允许的应用或公共页面，其余地址回到声明的入口。
+- 身份变化后，入口清理宿主查询缓存并按新账号重新挂载页面。即使从账号 A 切到 B 再切回 A，第一次登录时取得的旧操作也会失效。
+- 主动退出时，多个并发请求等待同一次[编辑会话](./editor-session.mdx)保存和关闭。保存失败时先处理编辑问题。若会话撤销失败，恢复编辑器后可以重试。
+- 会话过期会使旧的身份读取和待执行的登录跳转失效。用户可以重新发起登录。过期本身不代表编辑已保存。
+
+[账号面板](./account-panel.mdx)是可选组件。登录入口无需挂载它，也不负责创建账号或替用户同意应用授权。
+
+## 代码依据
+
+Core 的 `web/src/shared/auth/WorkshopSession.tsx` 装配账号与编辑会话，`useApplicationSession.ts` 处理登录与退出，`navigation.ts` 校验返回地址。工坊在 `web/src/app/StudioAuthGate.tsx` 提供自身配置。

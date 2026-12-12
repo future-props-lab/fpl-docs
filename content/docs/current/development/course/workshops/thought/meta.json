@@ -3,6 +3,7 @@
   "pages": [
     "index",
     "save-intent",
+    "table-refresh",
     "architecture",
     "editing",
     "data",
