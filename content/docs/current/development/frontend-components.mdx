@@ -16,7 +16,14 @@ description: 各工坊怎样复用 Core 页面、布局和编辑组件。
 | 查[在编辑器里选择素材](./design/core/features/file-picker.mdx) | `packages/js/design/file-picker` |
 | 查[给助手选择项目上下文](./design/core/features/assistant-project-picker.mdx) | `packages/js/design/assistant-runtime` 的 `./project-picker` 入口 |
 | 查[给助手引用页面元素](./design/core/features/assistant-source-host.mdx) | `packages/js/design/assistant-runtime` 的 `./source-host` 入口 |
+| 查[计算角色姿态与待机动作](./design/core/features/live2d-pose.mdx) | `packages/js/design/live2d-pose` |
 | 查客户端错误表示 | `packages/js/sdk/http-errors` |
+
+## 从公开入口装配助手
+
+展示组件直接从 `@fpl/core-ui/assistant-ui` 导入，协议与引用规则从 `@fpl/core-ui/assistant-model` 导入。工坊的功能目录只保留有本地业务行为的适配器，例如头像资源、会话装配和项目请求。新增调用方应使用这些公开入口，避免为同一个公共组件再建立一层本地转导文件。
+
+复用会话和页面选取时，选用 `@fpl/assistant-runtime` 对应入口。应用仍需提供当前账号、请求和页面上下文。公共包与应用共同使用 React、导航和编辑会话时，应解析到同一个实例。
 
 [从新增模型连接追到宿主和存储](./design/core/features/provider-new.mdx)
 
@@ -27,3 +34,11 @@ description: 各工坊怎样复用 Core 页面、布局和编辑组件。
 <span id="产品自身的页面组件" />
 <span id="改接口时同步哪些文件" />
 <span id="可拆分的前端任务" />
+
+## 本地依赖的版本检查
+
+六工坊安装前，先用自身的 setup 脚本准备锁定的 Core 源码。本地 `file:` 依赖继续指向这份源码，`web/pnpm-workspace.yaml` 从选定的 Core 加载 `packages/js/pnpmfile.cjs`。
+
+该安装钩子将公共包自身的版本补入目录依赖的锁文件记录，再由 `pnpm peers check` 按声明的版本范围校验。需要重新解析锁时，先运行 `pnpm install --lockfile-only --no-frozen-lockfile`，再运行 `pnpm install --frozen-lockfile` 和 `pnpm peers check`。pnpm 12.15 在重新解析的当次安装缓存中可能暂时保留目录路径，冻结安装会同步补齐版本记录。版本不满足时仍应报错，不能通过放宽 peer 范围或忽略警告绕过。
+
+钩子使用 pnpm 的 [afterAllResolved 接口](https://pnpm.io/pnpmfile#hooksafterallresolvedlockfile-context-lockfile--promiselockfile)。它只读取选定 Core 的公共包元数据，不修改业务数据。

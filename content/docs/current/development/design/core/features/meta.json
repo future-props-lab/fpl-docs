@@ -103,6 +103,7 @@
     "file-picker",
     "assistant-project-picker",
     "assistant-source-host",
+    "live2d-pose",
     "assistant-runtime",
     "assistant-source-history",
     "assistant-conversations",
