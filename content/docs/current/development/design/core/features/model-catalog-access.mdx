@@ -1,0 +1,22 @@
+---
+title: 工坊读取模型目录的边界
+description: 删除无用模型请求，实际读取通过当前工坊的内嵌 Core。
+---
+
+模型设置页面和作品里的模型选择不是同一入口。设置由 Core 页面维护，作品只应读取自身工作流实际需要的目录和选项。
+
+```mermaid
+flowchart LR
+    A[Galgame音色工作流] --> B[宿主带身份的读取函数]
+    B --> C[内嵌Core目录路由]
+    C --> D[返回连接与模型]
+    E[录音片段转录] --> F[录音自身选项接口]
+```
+
+## 保留正在使用的请求
+
+Galgame 的 `getCatalog` 通过宿主 `fetchApiJson` 读取 `/v1/core/model-providers`，保留会话、构建观察和错误处理。旧的工坊 `/v1/model-providers` 与 `/v1/model-categories` 不作为运行回退地址，不能根据失败状态自动切换路径。
+
+录音转录仍使用自身的选项接口。视觉生成流程的请求、恢复和模型参数接口继续由视觉工坊负责。先前从旧模型页面遗留的写入、上传和任务方法没有业务调用，清理这些函数不增加新的通用客户端，也不修改生成的 OpenAPI 文件。
+
+实现依据包括各工坊 `web/src/features/models` 和 Core 的 `packages/go/apphost/core_catalog.go`。回归分别验证宿主请求装配及真实内嵌路由的会话边界。
