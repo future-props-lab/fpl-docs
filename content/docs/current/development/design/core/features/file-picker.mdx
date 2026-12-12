@@ -28,6 +28,12 @@ flowchart TD
 
 `onSelect(items, signal, readFile)` 的第三个参数按当前适配器和取消信号读取所选文件。宿主决定把文件加入哪一份作品。已发出的写请求仍需核对服务端结果，停止读取不会撤销已完成的写入。
 
+## 只读项目引用从哪里来
+
+[演示](../../../../workshops/presentation-workshop.mdx)和[思绪](../../../../workshops/thought-workshop.mdx)在各自的 `web/src/platform/fileBrowser.ts` 中为 `createFileBrowserAdapter` 设置 `projectFiles: "references"`。工坊服务按当前账号核对项目归属，通过 `GET /v1/app/file-projects/{project}/references` 返回 `asset_ids`。适配器按编号去重并读取文件信息。读取失败时显示错误，不会改为下载整份文稿或笔记。
+
+引用范围由各工坊的 `internal/storage/file_browser.go` 决定。需要原生项目目录或文件写入的工坊仍可单独提供目录与操作适配器。
+
 ## 共享文件浏览样式
 
 `@fpl/controls/asset-browser.css` 提供文件工具栏、网格、列表和集合布局。独立文件选择器在构建时将它内联，接着加载自身的文件库规则、下拉控件和局部样式。使用者无须再次导入这份样式。
