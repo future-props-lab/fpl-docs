@@ -1,6 +1,6 @@
 ---
 title: 联合开发工作区
-description: 获取经过固定的版本组合，开始跨仓库开发。
+description: 获取工作区固定的源码，核对 Core 与各工坊的版本，再验证跨工坊改动。
 ---
 
 <Steps>
@@ -9,37 +9,59 @@ description: 获取经过固定的版本组合，开始跨仓库开发。
 
 ## 获取代码
 
+准备好 Git 和 Python 3.10 或更高版本。首次克隆时，一并检出各个子模块的固定提交。
+
 ```sh title="终端"
-git clone --recurse-submodules https://github.com/future-props-lab/fpl-workspace.git
+git clone --recurse-submodules https://github.com/EmiyaredA/fpl-workspace.git
 cd fpl-workspace
-python3 scripts/workspace.py status
-python3 scripts/workspace.py check
 ```
 
-工作区管理脚本需要 Git 和 Python 3.10+。普通克隆后，可运行 `python3 scripts/workspace.py bootstrap` 初始化固定版本的直接子模块。
+如果克隆时没有带上子模块，可在根目录运行 `python3 scripts/workspace.py bootstrap` 初始化缺少的直接子模块。已检出的子模块版本不符或有未提交改动时，脚本会停止。
 
 </Step>
 
 <Step>
 
-## 了解目录职责
+## 核对工坊版本
 
-总仓库维护插件地图、架构与联动验收；Core 和各工坊拥有独立仓库，负责自己的实现、接口、测试和发布说明。
+在工作区根目录依次运行以下命令。
 
-`.gitmodules` 是直接子模块清单，gitlink 固定组合提交。`status` 查看相关版本，`check` 验证登记和固定版本；结构检查通过不代表业务功能已全部通过验收。
+```sh title="终端"
+python3 scripts/workspace.py status
+python3 scripts/workspace.py check
+python3 scripts/workspace.py check-pins
+```
+
+- `status` 显示当前检出的提交和本地改动。对照 `pinned`，可以看出子模块与总仓库暂存区记录的提交（gitlink）是否一致。
+- `check` 核对子模块登记、检出版本和工作区文档。
+- `check-pins` 从 gitlink 指向的本地提交读取版本锁。Core 在 `tests/integration/` 下的联动锁 `workshops.lock.json` 要与工作区选定的工坊和连接器提交一致。六个工坊的 `fpl-core.lock.json` 要指向同一个 Core 提交。该提交与联动使用的 Core 提交可以不同，但仅允许联动锁有差异。
+
+`check-pins` 是手动运行的只读检查。它不读取工作树中尚未提交的锁文件改动。缺少固定提交时会报错，不会自动下载或覆盖本地改动。
 
 </Step>
 
 <Step>
 
-## 修改代码之前
+## 核对公共依赖
 
-先阅读目标仓库的 `AGENTS.md` 和相关文档。联合开发 Core 时遵循提供方文档中的源码依赖方式，不把本地相邻目录依赖带入正式发布。
+修改工坊的依赖或生成器后，从工作区根目录进入 Core，核对六个工坊工作树中的包名、版本、生成器和公开依赖是否与各自锁定的 Core 一致。
+
+```sh title="终端"
+cd repos/fpl-core
+python3 tests/integration/scripts/check_core_pins.py --repos ../
+```
+
+</Step>
+
+<Step>
+
+## 验证改动
+
+先阅读目标仓库的 `AGENTS.md`，按各仓库的说明构建和测试。正式发布时不要依赖本机的相邻源码目录。版本核对通过后，跨工坊改动还需运行 Core 维护的[联动验收](https://github.com/future-props-lab/fpl-core/blob/main/tests/integration/README.md)，验证实际交接流程。
 
 - [使用选定的 Core 构建工坊](./design/core/features/workshop-build.mdx)
-- [完整工作区指南](https://github.com/future-props-lab/fpl-workspace/blob/main/docs/workspace-guide.md)
-- [开发流程与热加载](https://github.com/future-props-lab/fpl-workspace/blob/main/docs/development.md)
-- [联动验收入口](https://github.com/future-props-lab/fpl-workspace/blob/main/tests/integration/README.md)
+- [完整工作区指南](https://github.com/EmiyaredA/fpl-workspace/blob/main/docs/workspace-guide.md)
+- [开发流程与热加载](https://github.com/EmiyaredA/fpl-workspace/blob/main/docs/development.md)
 
 </Step>
 
