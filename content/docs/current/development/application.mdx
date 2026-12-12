@@ -21,7 +21,7 @@ description: 从明确职责到验证公共能力调用，逐步接入 FPL。
 | --- | --- |
 | 构建独立应用或桌面入口 | [Core 内嵌运行说明](https://github.com/future-props-lab/fpl-core/blob/main/docs/embedded.md) |
 | 通过 HTTP 使用公共能力 | [Core API](../api/core/index.mdx)，核对服务的 OpenAPI 定义 |
-| 为 DSH 登记应用与工具 | [连接器与集成](../api/connectors.mdx)，使用公开连接层 |
+| 为 DSH 登记应用与工具 | [离线生成并核对 DSH 工具](./design/core/integrations/dsh-generation.mdx) · [连接器与集成](../api/connectors.mdx) |
 
 独立应用需按照 Core 提供方的账号与应用授权流程接入。客户端密钥由应用后端保存；前端不持有密钥，也不直接访问其他账号的公共状态。
 

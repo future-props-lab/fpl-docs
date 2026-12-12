@@ -23,7 +23,9 @@ if err := apphost.Run(ctx, os.Args[1:], definition()); err != nil {
 | `init` | 在新目录准备配置、数据库和归属记录，完成后移入目标位置 |
 | `serve` | 检查已有目录、归属与版本，打开业务服务 |
 
-`serve` 不会把缺失的业务库当作首次运行而自动新建。这样，数据目录异常会明确报错。
+首次执行 `init` 时，`--data-root` 应指向尚不存在的目标目录。`initializeEmbedded` 在临时目录中准备数据。只有显式调用 `workshopschema.Initialize` 才会创建业务库，发现已有服务子目录时会拒绝初始化。
+
+每个工坊维护自己的数据和迁移清单。普通启动时，`workshopschema.Open` 只核对清单中对应服务的已有库。缺库或版本不符时，先停服、备份，按工坊说明执行升级或迁移。不要用 `init` 修补旧数据。
 
 ## 启动顺序
 
@@ -51,4 +53,20 @@ sequenceDiagram
 
 `127.0.0.1` 是本机回环地址。服务绑定端口后还要完成业务装配，绑定成功不等于已经就绪。`/ready` 和 `/health` 会检查 Core 是否可连接。
 
-源码：Core `packages/go/apphost/service.go` 的 `initialize / serve`；录音标注 `cmd/fpl-annotation/main.go`。
+## 重启后核对原件与文本预览
+
+在已准备好依赖的联合工作区根目录，用隔离的临时环境验证一个工坊。例如，验证视觉工坊时执行以下命令。
+
+```sh
+python3 scripts/verify_embedded_workshops.py --application visual-workshop
+```
+
+脚本上传一份跨过预览上限的测试文本，再用同一数据目录重启服务。重启前后都核对三件事。
+
+1. 登录后读取原件，字节与上传内容完全一致。
+2. 文本预览标记已截断，末尾保留完整的 UTF-8 字符。
+3. 未登录读取原件或预览都返回 `401`。
+
+这项检查不需要个人数据。若实际上传没有收到明确结果，先核对文件列表和原件，避免自动重发。
+
+实现依据　Core `packages/go/apphost/embedded.go`、`service.go`、`workshopschema/registry.go` 和 `tests/integration/scripts/verify_embedded_workshops.py`，录音标注 `cmd/fpl-annotation/main.go` 与 `internal/schema/registry.go`。

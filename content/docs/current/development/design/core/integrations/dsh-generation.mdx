@@ -1,0 +1,40 @@
+---
+title: 离线生成并核对 DSH 工具
+description: 在独立工坊仓库检查工具、允许调用的操作和服务归属。
+---
+
+在目标工坊的仓库根目录运行以下命令。生成脚本只用本机 Python 3 标准库，无需安装或启动 Core。仓库目录改名不改变工具的归属。
+
+```sh
+pnpm tools:generate
+git diff -- src/native-tools.json
+```
+
+只想核对现有清单时，运行 `python3 scripts/generate-native-tools.py --check`。它只比较结果，不写文件。
+
+没有修改输入时，生成结果应与仓库中保存的清单一致。若有差异，先检查工具名称、请求方法、路径和参数，不要直接修改生成文件。
+
+## 核对四份输入
+
+```mermaid
+flowchart TD
+    A[工具配置] --> C[核对方法与路径]
+    B[工坊允许的操作] --> C
+    D[服务归属] --> C
+    C --> F[核对请求参数]
+    E[接口定义] --> F
+    F --> G[写入工具清单]
+```
+
+| 工坊内的文件 | 检查内容 |
+| --- | --- |
+| `native-tools.config.json` | 逐项列出要提供的工具及其请求 |
+| `src/operations.json` | 限定工坊声明的业务操作 |
+| `contracts/ownership.json` | 确认请求方法和路径对应的服务 |
+| `contracts/source-openapi.json` | 获取操作的参数和请求体定义 |
+
+六个工坊合计声明 52 个工具，录音标注 9 个、Galgame 11 个、演示 5 个、思绪 7 个、剪辑 12 个、视觉 8 个。仅两项显式指定 `service=assets`，即录音上传 `POST /v1/files` 和剪辑读取 `GET /v1/files/{asset_id}/content`。其他接口即使出现在接口定义里，也不会自动成为工具。
+
+## 从生成到注册
+
+各工坊按锁定的 Core 提交，将 `packages/js/runtime/workshop-build/native_tools.py` 的源码同步到本仓库的 `scripts/generate-native-tools.py`。工坊脚本读取自己的四份输入并写入 `src/native-tools.json`。插件在运行时读取清单并[注册原生工具](./dsh-tools.mdx)。本地生成不会发布插件或授予调用权限。

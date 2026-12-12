@@ -3,6 +3,7 @@
   "pages": [
     "index",
     "dsh-register",
+    "dsh-generation",
     "dsh-tools",
     "dsh-upload",
     "dsh-read",
