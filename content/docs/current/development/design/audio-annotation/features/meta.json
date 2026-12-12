@@ -17,6 +17,7 @@
     "split",
     "merge",
     "speakers",
+    "speaker-import",
     "replace-document",
     "filter",
     "language",

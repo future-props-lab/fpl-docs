@@ -1,0 +1,40 @@
+---
+title: 编辑项目与导入导出快照
+description: 视觉、剪辑和 Galgame 如何复用项目列表操作，处理版本冲突并隔离账号切换前的结果。
+---
+
+视觉、剪辑和 Galgame 工坊的项目列表使用公共管理组件。它们各自负责项目查询、写入权限、快照格式和打开项目的路由。只需[项目卡片和封面预览](./project-library.mdx)时可继续使用根入口。录音标注工坊保留自己的分页和任务操作，没有在这里接入 ZIP 快照控件。
+
+```mermaid
+flowchart TD
+    A[打开项目编辑弹窗] --> B[按当前修订号提交]
+    B -->|成功| C[更新当前项目列表]
+    B -->|版本冲突| D[保留输入并读取最新项目]
+    D -->|项目可用| E[核对最新名称和版本]
+    E --> F[选择使用最新版本]
+    F --> G[再次确认保存或删除]
+    G --> B
+    D -->|项目不可用| H[重新加载列表]
+```
+
+## 编辑时如何处理版本变化
+
+从 `@fpl/project-library/management` 导入 `useProjectLibraryController` 和 `ProjectEditorDialog`。宿主提供列表查询、按修订号更新项目的请求、冲突判定、错误说明和打开项目的回调。管理入口还需要 `@fpl/controls` 和 `lucide-react`。
+
+列表中的项目有更新或服务端返回冲突时，弹窗保留正在输入的名称。核对新名称和修订号后，选择「使用最新版本」，再点击「保存名称」或「确认删除」。选择版本本身不会提交修改。如果无法取得有效版本，请先重新加载。
+
+视觉工坊使用独立删除流程，先检查关联设定卡、原件和替换主卡的影响。项目复制的操作票据和结果提示也由视觉工坊管理。
+
+## 快照与列表更新
+
+- `ProjectSnapshotImportButton` 选取 ZIP，宿主读取并导入快照。成功后更新列表并打开返回的项目。
+- `ProjectSnapshotCardActions` 提供快照导出和可选的文件夹入口。宿主负责授权、传输和文件内容。
+- `@fpl/project-library/collection` 无需 React。`upsertProject` 按标识去重并置顶，`removeProject` 移除指定条目。`downloadProjectSnapshot` 在浏览器使用宿主提供的文件内容和文件名，发起下载后释放临时地址。
+
+## 账号与操作范围
+
+工坊负责隔离不同账号和服务的查询缓存。单项操作使用 `useProjectAction`，在同一操作完成前忽略重复触发。切换账号、卸载页面或替换查询缓存条目后，旧结果不能再更新当前页面、打开项目或触发下载。已发出的写入仍可能成功，需要由宿主核对结果。
+
+## 代码依据
+
+Core 的 `packages/js/design/project-library` 提供 `management.ts` 与 `collection.ts`。三个工坊分别在 `VisualWorkshopProjectsPage.tsx`、`VideoEditorProjectsPage.tsx` 和 `GalgameWorkshopProjectsPage.tsx` 接入。视觉专属流程见 `ProjectDeletionDialog.tsx`、`useProjectCopy.ts`。

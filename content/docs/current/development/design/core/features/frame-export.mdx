@@ -34,9 +34,11 @@ flowchart TD
 
 ## 键盘操作与来源变化
 
-弹窗使用 `@fpl/controls/dialog-focus` 的 `useDrawerFocus`，Tab 和 Shift+Tab 在弹窗内循环移动焦点。点击遮罩关闭后，若原触发控件还在页面中，焦点会回到该控件。保存期间不能用遮罩或 Escape 关闭。
+弹窗使用 `@fpl/controls/dialog-focus` 的 `useDrawerFocus`，Tab 和 Shift+Tab 在弹窗内循环移动焦点。点击遮罩关闭后，若原触发控件还在页面中，焦点会回到该控件。保存期间焦点留在弹窗内，删除、撤销等快捷键不会传给下层编辑器，也不能用遮罩或 Escape 关闭弹窗。
 
 账号、项目或视频来源变化时，宿主应卸载弹窗或更换 `key`。剪辑工坊在项目、时间线修订号变化或失去写权限时关闭旧弹窗。视觉工坊按项目、节点和素材绑定弹窗，源视频元素被替换或移除时清除原选择。
+
+视觉工坊把上传图片和添加节点分成两次写入。上传前后都会检查源视频、素材和当前节点。上传成功后还要重新读取账号，确认仍是原用户且具有 `content.write` 权限，再复核来源并添加节点。若来源或权限已变化，文件可能已经上传，画布不会添加该图片节点。
 
 ## 取消与保存
 
@@ -46,7 +48,9 @@ flowchart TD
 
 只有宿主保存成功且弹窗仍挂载时，才触发浏览器下载。卸载会阻止迟到的下载，已提交的项目写入仍可能成功。弹窗不会自动重发写入请求。
 
+如果浏览器在启动下载时同步抛出异常，弹窗会保留已保存的文件，并显示「重新下载」。这次操作只重试本机下载，不会再次调用 `onSave`。文件是否最终写入磁盘由浏览器和用户决定。
+
 ## 代码依据
 
 - Core 的 `packages/js/design/frame-export/index.ts` 与 `FrameExportDialog.tsx` 负责取帧工具、编码和交互。
-- 视觉工坊的 `web/src/features/visual-workshop/canvas/VisualCanvasFrameExportDialog.tsx` 绑定视频，剪辑工坊的 `web/src/features/video-editor/VideoEditorPreview.tsx` 绑定节目帧读取和素材上传。
+- 视觉工坊的 `web/src/features/visual-workshop/canvas/VisualCanvasFrameExportDialog.tsx` 绑定视频，同目录的 `useCanvasFrameExport.ts` 核对来源、上传和画布写入。剪辑工坊的 `web/src/features/video-editor/VideoEditorPreview.tsx` 绑定节目帧读取和素材上传。

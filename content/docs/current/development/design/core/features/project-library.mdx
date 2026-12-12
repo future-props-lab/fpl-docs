@@ -15,6 +15,8 @@ flowchart TD
     E --> G[切换或卸载时清理对象地址]
 ```
 
+如果还需要重命名、版本冲突确认和 ZIP 操作，参阅[编辑项目与导入导出快照](./project-management.mdx)。
+
 ## 怎样接入
 
 从 `@fpl/project-library` 导入 `createProjectLibrary`，在模块级绑定 `useAccountId`、`readBlob` 和 `relativeTime`。应用提供同一 React 和 QueryClient 实例，保留项目查询、权限、品牌、打开路由及卡片中的操作。

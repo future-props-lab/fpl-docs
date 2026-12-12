@@ -16,11 +16,13 @@ flowchart TD
 
 ## 如何接入
 
-从 `@fpl/assistant-runtime/project-picker` 导入 `createProjectPicker`，在模块初始化时绑定工坊适配器。公共组件处理搜索、选择和加载状态。工坊提供项目目录与读取函数，例如思绪工坊列出知识库，演示工坊按页读取文稿。关闭选择器会取消尚未完成的读取，停止请求后续页。
+从 `@fpl/assistant-runtime/project-picker` 导入 `createWorkshopProjectPicker`，在模块顶层传入宿主的 `fetchApiJson`，即可复用工坊目录和读取方式。若要自定义目录、分页请求或行映射，可改用 `createProjectPicker`。公共组件处理搜索、选择和加载状态。
+
+`@fpl/core-ui/assistant-model` 提供的 `workshopProjects` 沿用九项声明，`list` 标明读取操作，`paginated` 标明是否分页。思绪工坊列出知识库，演示工坊按页读取文稿。目录条目只描述读取方式，实际可用范围取决于服务接入和当前账号权限。关闭选择器会取消尚未完成的读取，停止请求后续页。
 
 ## 怎样恢复选择
 
-六个工坊从 `@fpl/assistant-runtime/page` 导入 `createProjectSelection(workshopProjects)`。工厂返回 `useProjectSelection`、`selectedProjectContexts`、`projectKey` 和 `maxSelectedProjects`。同名项目可以来自不同工坊，合并时使用资源类型和项目标识，最多保留 20 个项目。
+工坊装配入口共用同一套选择规则。自行装配时，可从 `@fpl/assistant-runtime/page` 导入 `createProjectSelection`，将 `workshopProjects` 传给它。工厂返回 `useProjectSelection`、`selectedProjectContexts`、`projectKey` 和 `maxSelectedProjects`。同名项目可以来自不同工坊，合并时使用资源类型和项目标识，最多保留 20 个项目。
 
 手动选择和排除记录保存在当前标签页的 `sessionStorage` 中，按账号和对话区分。切换账号或对话后，旧回调不能覆盖新的选择。存储键不包含服务标识，同一来源下切换服务时不能依赖这个键区分服务。
 
@@ -30,4 +32,4 @@ flowchart TD
 
 ## 代码依据
 
-Core 的 `packages/js/design/assistant-runtime/ProjectPicker.tsx` 维护选择器交互。六工坊在 `web/src/features/amadeus/projectScope.ts` 绑定本应用的项目目录，在同目录的 `ProjectPicker.ts` 装配请求。[会话与运行恢复](./assistant-runtime.mdx)介绍发送和恢复阶段的分工。
+Core 的 `packages/js/design/assistant-runtime/ProjectPicker.tsx` 维护选择器交互。Core 的 `web/src/features/assistant/model/projectCatalog.ts` 维护项目声明。工坊在 `web/src/features/amadeus` 绑定带会话的请求。[会话与运行恢复](./assistant-runtime.mdx)介绍发送和恢复阶段的分工。
