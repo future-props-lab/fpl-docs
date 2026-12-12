@@ -27,6 +27,14 @@ if err := apphost.Run(ctx, os.Args[1:], definition()); err != nil {
 
 每个工坊维护自己的数据和迁移清单。普通启动时，`workshopschema.Open` 只核对清单中对应服务的已有库。缺库或版本不符时，先停服、备份，按工坊说明执行升级或迁移。不要用 `init` 修补旧数据。
 
+## 源码启动器怎样确认运行地址
+
+Go 的 `start` 可能复用同一数据目录下的运行实例。配置里的端口发生变化时，原实例仍可能在旧地址提供服务。六个工坊的源码启动器会核对服务标识、数据归属、运行状态与完整回环地址，并在返回入口前用 `status` 复核 `boot_id` 和配置。核对失败时不会自动停止服务或改用另一个地址。
+
+在工坊目录运行 `pnpm run status` 查看实际地址。录音等五方读取 `application.origin`，视觉读取 `visual.origin`。视觉遇到启动结果待确认时只轮询状态，从首次观察到的运行实例开始核对身份。需要更换端口时，按[端口冲突处理步骤](../../guides/faq.mdx)保存并正常停止。
+
+相关实现见 Core 的 `packages/js/runtime/desktop/local-source.mjs`、`packages/go/apphost/service_control.go` 和各工坊的 `scripts/local-source.mjs`。
+
 ## 启动顺序
 
 ```mermaid
