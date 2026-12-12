@@ -2,6 +2,9 @@
   "title": "界面功能",
   "pages": [
     "index",
+    "account-client",
+    "assistant-controller",
+    "model-settings-entry",
     "sse-stream",
     "media-reading",
     "transfer",
