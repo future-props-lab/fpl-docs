@@ -1,0 +1,28 @@
+---
+title: 装配项目认证确认框
+description: 视觉和 Galgame 工坊如何提供项目、权限和提交回调，以及当前后端缺口。
+---
+
+视觉和 Galgame 工坊的项目列表共用一个确认框，用于确认添加或撤销官方作品标记。账号、权限判断和提交请求都留在工坊。
+
+**当前集成限制**　两方生成的前端契约均声明了 `PATCH /v1/account/project-certification/{kind}/{project_id}`，但在当前 Go 服务中未找到对应处理器。以下流程只说明前端如何处理宿主回调，真实项目的标记写入尚未验证。
+
+```mermaid
+flowchart TD
+    A[宿主检查当前账号和权限] -->|有权限| B[显示项目认证按钮]
+    A -->|无权限| C[隐藏入口]
+    B --> D[确认作品名称与操作]
+    D --> E[调用宿主提交回调]
+    E -->|回调失败| F[保留弹窗并显示错误]
+    E -->|回调成功| G[关闭弹窗]
+```
+
+## 组件与请求如何配合
+
+从 `@fpl/account-ui/project-certification` 导入 `ProjectCertification` 和类型 `CertificationProject`。传入的 `project` 包含项目标识、名称、修订号和当前标记。组件调用 `onSubmit(): Promise<void>`，等待期间防止重复提交。项目、修订号或标记变化时重置确认状态。
+
+工坊只在当前账号同时具备 `projects.certify` 和 `content.write` 时挂载入口。提交时由工坊提供目标标记和预期修订号。只有提交成功且仍属于当前账号、权限和项目时，工坊才会让项目列表缓存失效。界面权限判断不能替代服务端授权。
+
+## 代码依据
+
+Core 的 `packages/js/design/account-ui/ProjectCertification.tsx` 维护确认框。视觉和 Galgame 工坊在 `web/src/features/accounts/ProjectCertification.tsx` 绑定权限、请求与缓存。此入口可独立于[账号面板](./account-panel.mdx)使用。

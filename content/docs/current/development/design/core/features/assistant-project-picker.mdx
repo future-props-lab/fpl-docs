@@ -3,24 +3,31 @@ title: 给助手选择项目上下文
 description: 项目列表、分页和选择交互怎样在公共组件与工坊之间配合。
 ---
 
-在助手里选择项目后，应用可以把有权访问的项目上下文带入对话。项目选择界面共用一份实现，各工坊继续决定怎样获取项目列表。
+助手可以从当前页面识别项目，也可以由你手动选择要带入对话的项目。移除自动选中的项目后，当前对话会记住这次排除。重新选中它，就能再次把它带入对话。
 
 ```mermaid
 flowchart TD
-    A[打开项目选择器] --> B[按当前账号读取各工坊项目]
-    B --> C[筛选并选择项目]
-    C --> D[工坊解析可用上下文]
-    D --> E[发送给助手]
-    B --> F{读取被取消了吗}
-    F -->|是| G[停止读取后续页]
+    A[当前页面识别出的项目] --> B[按当前对话排除已移除的项目]
+    C[手动选择或恢复的项目] --> D[按资源类型和项目标识去重]
+    B --> D
+    D --> E[工坊解析可用上下文]
+    E --> F[发送给助手]
 ```
 
 ## 如何接入
 
-从 `@fpl/assistant-runtime/project-picker` 导入 `createProjectPicker`，在模块初始化时绑定工坊适配器。工坊注入项目目录、读取函数和引用规则。思绪工坊使用知识库作为项目来源，演示工坊保留自己的分页读取方式。公共组件处理选择、搜索和加载状态，服务端核验访问权限。
+从 `@fpl/assistant-runtime/project-picker` 导入 `createProjectPicker`，在模块初始化时绑定工坊适配器。公共组件处理搜索、选择和加载状态。工坊提供项目目录与读取函数，例如思绪工坊列出知识库，演示工坊按页读取文稿。关闭选择器会取消尚未完成的读取，停止请求后续页。
 
-切换账号时，项目查询应使用新账号的范围。关闭选择器后，取消仍在进行的读取，避免继续翻页。选择完成后，工坊仍需解析当前可访问的上下文，不能把界面上曾经选中过当作授权。
+## 怎样恢复选择
+
+六个工坊从 `@fpl/assistant-runtime/page` 导入 `createProjectSelection(workshopProjects)`。工厂返回 `useProjectSelection`、`selectedProjectContexts`、`projectKey` 和 `maxSelectedProjects`。同名项目可以来自不同工坊，合并时使用资源类型和项目标识，最多保留 20 个项目。
+
+手动选择和排除记录保存在当前标签页的 `sessionStorage` 中，按账号和对话区分。切换账号或对话后，旧回调不能覆盖新的选择。存储键不包含服务标识，同一来源下切换服务时不能依赖这个键区分服务。
+
+没有保存记录时，助手会从上次运行的上下文中恢复项目。侧栏只恢复手动添加的项目，独立窗口还可恢复当时页面带入的项目。明确属于其他账号的上下文会被过滤。浏览器禁止存储时，仍可在当前页面选择项目。
+
+恢复的记录用于重建选择列表。发送前仍由工坊解析当前可用的上下文，服务端核验访问权限。页面上的具体元素通过[页面引用](./assistant-source-host.mdx)加入对话。
 
 ## 代码依据
 
-Core 的 `packages/js/design/assistant-runtime/ProjectPicker.tsx` 维护共用交互。六工坊的 `web/src/features/amadeus/ProjectPicker.ts` 负责请求装配，`projectScope.ts` 提供目录与引用规则。[会话与运行恢复](./assistant-runtime.mdx)介绍发送和恢复阶段的分工。
+Core 的 `packages/js/design/assistant-runtime/ProjectPicker.tsx` 维护选择器交互。六工坊在 `web/src/features/amadeus/projectScope.ts` 绑定本应用的项目目录，在同目录的 `ProjectPicker.ts` 装配请求。[会话与运行恢复](./assistant-runtime.mdx)介绍发送和恢复阶段的分工。

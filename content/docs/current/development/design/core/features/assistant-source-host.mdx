@@ -7,17 +7,24 @@ description: 页面选取、定位和更新提示怎样通过工坊适配器协�
 
 ```mermaid
 flowchart TD
-    A[助手请求选取元素] --> B[显示高亮和选取提示]
-    B --> C[工坊构造元素引用]
-    C --> D[加入当前对话]
-    B --> E{退出或离开页面了吗}
-    E -->|是| F[清除高亮并结束选取]
-    D --> G[按项目定位或刷新]
+    A[助手请求选取元素] --> B[当前账号的页面桥接]
+    B --> C[显示高亮和选取提示]
+    C --> D[工坊构造元素引用]
+    D --> E[加入当前对话]
+    C -->|退出或离开页面| F[清除高亮并结束选取]
+    E --> G[按项目定位或刷新]
 ```
 
-## 应用提供什么
+## 绑定当前账号的页面
 
-页面选取宿主通过 `@fpl/assistant-runtime/source-host` 使用。工坊提供助手桥接、项目来源、元素引用构造和项目刷新回调。公共层维护页面监听、选取高亮、定位反馈及清理，各工坊保留项目与编辑器的规则。
+工坊为当前登录账号创建独立的页面桥接实例，通过 React 上下文把它提供给助手窗口和编辑器。桥接负责传递选取命令、元素引用、定位请求和变更通知。账号切换时，工坊负责卸载旧实例对应的界面及订阅。
+
+- 只需要桥接逻辑时，从 `@fpl/assistant-runtime/page-bridge` 导入 `createPageBridge(owner, close, elementReference)`。这个入口不依赖 React，提供 `AmadeusPageBridge<Source>` 与 `ReferenceLocation` 类型。
+- 使用 React 时，从 `@fpl/assistant-runtime/page` 导入 `createAssistantPageContext(elementReference)`，在模块顶层绑定引用构造函数。返回的 `createPageBridge(owner, close)` 创建账号实例，`AmadeusPageContext` 和 `useAmadeusBridge` 供页面组件共享该实例。
+
+## 选取和定位元素
+
+从 `@fpl/assistant-runtime/source-host` 导入 `createSourceHost`，绑定桥接、项目来源、元素引用构造和项目刷新回调。公共组件处理页面监听、选取高亮、定位反馈及清理。工坊决定当前编辑器可提供哪些元素，以及如何刷新对应项目。
 
 普通文本输入和密码输入的内容不会作为控件值自动采集。应用显式提供的选区或元素数据仍由应用决定，接入时应检查哪些内容适合送入对话。
 
@@ -25,4 +32,4 @@ flowchart TD
 
 导航变化会清理选取状态。组件卸载时移除事件监听和临时节点。异步定位或刷新完成后，应核对当前页面和有效上下文，避免在已经离开的页面显示旧提示。
 
-Core 源码位于 `packages/js/design/assistant-runtime`。工坊接入文件为 `web/src/features/amadeus/SourceHost.tsx`，元素引用与项目刷新仍由工坊提供。当前源码与安装版本的差异以应用锁定的 Core 提交为准。
+Core 源码位于 `packages/js/design/assistant-runtime`。工坊的 `web/src/features/amadeus/PageContext.tsx` 绑定桥接，`PageProvider.tsx` 管理账号实例和窗口布局，`SourceHost.tsx` 绑定选取与刷新。项目范围由[项目选择](./assistant-project-picker.mdx)单独管理。
