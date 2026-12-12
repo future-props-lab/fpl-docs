@@ -102,6 +102,7 @@
     "---Amadeus 助手---",
     "file-picker",
     "assistant-project-picker",
+    "assistant-source-host",
     "assistant-runtime",
     "assistant-source-history",
     "assistant-conversations",
