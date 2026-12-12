@@ -19,11 +19,13 @@ flowchart TD
 
 ## 新建结果不明确时怎样处理
 
-`@fpl/project-library/management` 提供 `useProjectHome`，供思绪、演示、视觉、剪辑和 Galgame 的首页使用。视觉、剪辑和 Galgame 的项目页通过 `useProjectLibraryController` 接入相同的创建流程。宿主负责准备请求和打开项目，页面用 `ProjectCreateRecovery` 展示核对与重试操作。
+`@fpl/project-library/management` 提供 `useProjectHome`，供思绪、演示、视觉、剪辑和 Galgame 的首页使用。视觉、剪辑和 Galgame 的项目页通过 `useProjectLibraryController` 接入相同的创建流程。思绪的知识库顶栏和演示的文稿列表有自己的筛选和分页逻辑，可以单独使用 `useProjectCreate`。宿主负责准备请求和打开项目，页面用 `ProjectCreateRecovery` 展示核对与重试操作。
 
 1. 首次提交时，宿主在 `prepare` 中固定输入，把操作编号放入 `X-FPL-Operation-ID`。演示工坊只在此时生成一次初始文稿，保证重试时幻灯片和元素编号不变。
 2. 结果未知时刷新列表，等用户选择重试或放弃。手动重试沿用原请求。取得先前的回执后，先用 `reload` 读取同一项目的当前内容，避免用旧回执覆盖后续修改。
-3. 写入已确认后，读取暂时失败只允许重读。会话结束或项目删除后，旧回执可能失效。项目列表中原本可见的条目在重读期间被删除时，迟到的详情不能把它重新插入列表或打开编辑器。
+3. 写入已确认后，读取暂时失败只允许重读。会话结束或项目删除后，旧回执可能失效。使用完整列表核对时，项目列表中原本可见的条目在重读期间被删除，迟到的详情不能把它重新插入列表或打开编辑器。筛选结果或分页中缺少某一项，不能据此判断项目已删除。
+
+思绪在切换搜索条件时保留未确认的创建操作。收到成功结果或无法确认结果时，取消尚未完成的旧列表读取，再刷新知识库列表。演示在复制文稿时固定首次提交的内容，从模板或示例新建时固定来源标识、来源修订和标题。已建好的文稿有独立标识。重读时应核对目标文稿，即使来源发生变化，也不能用旧回执打开已删除的目标。
 
 重试记录只在当前页面、相同账号和有效权限下保留。写入权限被撤销后，即使后来恢复权限，也不再使用之前请求的迟到结果。放弃重试不会撤回已经发出的请求。录音标注的文件上传和任务创建有各自的操作编号，仍由录音工坊处理。
 
@@ -32,6 +34,8 @@ flowchart TD
 从 `@fpl/project-library/management` 导入 `useProjectLibraryController` 和 `ProjectEditorDialog`。宿主提供列表查询、按修订号更新项目的请求、冲突判定、错误说明和打开项目的回调。管理入口还需要 `@fpl/controls` 和 `lucide-react`。
 
 列表中的项目有更新或服务端返回冲突时，弹窗保留正在输入的名称。核对新名称和修订号后，选择「使用最新版本」，再点击「保存名称」或「确认删除」。选择版本本身不会提交修改。如果无法取得有效版本，请先重新加载。
+
+Galgame 改名或删除工程、演示保存文稿或套用模板时，服务端复核写入权限。按标识和修订号更新或删除时，如果没有命中目标记录，不能返回成功。演示文稿删除后，重试旧操作不能取回已删除的文稿。
 
 视觉工坊使用独立删除流程，先检查关联设定卡、原件和替换主卡的影响。项目复制的操作票据和结果提示也由视觉工坊管理。
 
@@ -47,4 +51,4 @@ flowchart TD
 
 ## 代码依据
 
-Core 的 `packages/js/design/project-library` 提供 `management.ts` 与 `collection.ts`，创建与重试逻辑见 `useProjectCreate.ts`。三个工坊分别在 `VisualWorkshopProjectsPage.tsx`、`VideoEditorProjectsPage.tsx` 和 `GalgameWorkshopProjectsPage.tsx` 接入。视觉专属流程见 `ProjectDeletionDialog.tsx`、`useProjectCopy.ts`。
+Core 的 `packages/js/design/project-library` 提供 `management.ts` 与 `collection.ts`，创建与重试逻辑见 `useProjectCreate.ts`。三个工坊分别在 `VisualWorkshopProjectsPage.tsx`、`VideoEditorProjectsPage.tsx` 和 `GalgameWorkshopProjectsPage.tsx` 接入。视觉专属流程见 `ProjectDeletionDialog.tsx`、`useProjectCopy.ts`。思绪顶栏见 `ThoughtWorkshopPage.tsx` 和 `useKnowledgeCreate.tsx`。演示文稿与模板列表见 `PresentationLibrary.tsx`、`master/TemplateLibrary.tsx`。

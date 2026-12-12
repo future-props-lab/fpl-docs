@@ -7,6 +7,8 @@ description: "返回导入的项目。"
 
 读取导入内容和音频素材。根据音频时长校验内容并创建项目。
 
+导入已有标注与[新建标注项目](./create.mdx)使用相同的操作编号规则。重试同一次导入时，保持文件内容、所选录音和标题不变。重新上传文件和重新提交导入请求是两项操作。
+
 ```mermaid
 sequenceDiagram
     participant U as 项目导入
@@ -19,4 +21,4 @@ sequenceDiagram
 
 [数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
 
-实现依据　`internal/httpapi/project_writes.go` · [工作区文件指纹](/course/design-source-baseline.json)
+实现依据　`internal/httpapi/project_writes.go` · `internal/storage/project_writes.go` · [工作区文件指纹](/course/design-source-baseline.json)

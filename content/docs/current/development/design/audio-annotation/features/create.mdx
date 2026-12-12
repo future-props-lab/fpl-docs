@@ -7,6 +7,10 @@ description: "返回项目概要。"
 
 检查音频素材归属与时长。创建项目并初始化标注文档。
 
+新建项目、[导入标注](./import.mdx)和[导入转录结果](./import-transcript.mdx)都可使用 `X-FPL-Operation-ID`。省略时服务生成编号。显式传入时只接受一个值，由 1 至 64 个英文字母、数字、下划线或连字符组成。文件上传与项目创建分别使用各自的编号。
+
+结果未知时，先查任务列表。需要重试时沿用原编号、标题、录音和标注内容。修改内容后再提交时，应使用新编号。重读回执前需要核对当前账号与权限，撤权后不能用旧编号取回标注内容。
+
 ```mermaid
 sequenceDiagram
     participant U as 新建项目
@@ -19,4 +23,4 @@ sequenceDiagram
 
 [数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
 
-实现依据　`internal/httpapi/project_writes.go` · [工作区文件指纹](/course/design-source-baseline.json)
+实现依据　`internal/httpapi/project_writes.go` · `internal/storage/project_writes.go` · [工作区文件指纹](/course/design-source-baseline.json)

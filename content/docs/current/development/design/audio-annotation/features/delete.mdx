@@ -5,7 +5,9 @@ description: "返回删除结果。"
 
 **入口**　项目管理 · `DELETE /v1/audio-annotation/projects/{project_id}` · [接口参考](/docs/current/api/audio-annotation/projects/endpoint-delete-v1-audio-annotation-projects-project-id/)
 
-核对项目版本和操作标识。删除项目并处理素材引用。
+核对项目版本和操作标识。删除项目及其素材引用，保留文件库中的录音原件。
+
+删除时再次检查账号权限和修订号。条件不匹配时不会报告删除成功。删除完成后，原[创建操作](./create.mdx)的编号不能恢复已删项目，也不能用来读取原标注。
 
 ```mermaid
 sequenceDiagram
@@ -19,4 +21,4 @@ sequenceDiagram
 
 [数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
 
-实现依据　`internal/httpapi/project_writes.go` · [工作区文件指纹](/course/design-source-baseline.json)
+实现依据　`internal/httpapi/project_writes.go` · `internal/storage/project_writes.go` · [工作区文件指纹](/course/design-source-baseline.json)
