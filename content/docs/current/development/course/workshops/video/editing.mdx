@@ -23,6 +23,12 @@ sequenceDiagram
     H-->>U: 编辑结果或冲突信息
 ```
 
+## 离开时间线
+
+[导航保护](../../../design/core/features/navigation.mdx)把继续跳转的操作交给剪辑工坊。保存仍在进行时，用户可以留在当前页。保存队列清空后，编辑器才继续尚未取消的跳转。若有操作失败，用户可以核对服务器版本或明确放弃未保存的操作。关闭应用时，编辑器仍须等待队列确认写入。
+
+实现依据（video-editor）　`web/src/features/video-editor/VideoEditorSaveGuard.tsx` · `web/src/features/video-editor/timelineSaveQueue.ts`
+
 [表与关联](./data.mdx) · [鉴权规则](./access.mdx)
 
 实现依据（video-editor）　`internal/httpapi/timeline.go` · `internal/storage/timeline_writes.go` · `internal/usecase/timeline/edit.go`

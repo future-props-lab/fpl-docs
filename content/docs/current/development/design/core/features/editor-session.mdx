@@ -1,22 +1,28 @@
 ---
 title: "维护编辑会话"
-description: "返回会话状态。"
+description: "宿主停止应用时，怎样确认各个编辑器已完成保存。"
 ---
 
 **入口**　编辑器 · `POST /v1/app/editor-session`
 
-确认浏览器账号和会话标识。维护编辑器会话，关闭时清理相关状态。
+默认情况下，窗口空闲时仍保留会话标识。这样即使刚输入文字、自动保存计时器还没触发，宿主也可以在停止应用时通知编辑器保存。
+
+[导航保护](./navigation.mdx)决定能否离开当前页面。宿主只依据本次停止操作对应的保存结果来判断写入是否完成。
 
 ```mermaid
 sequenceDiagram
     participant U as 编辑器
     participant H as 宿主与内嵌 Core
-    U->>H: 维护编辑会话
-    H->>H: 确认浏览器账号和会话标识
-    H->>H: 维护编辑器会话，关闭时清理相关状态
-    H-->>U: 返回会话状态
+    U->>H: 用窗口标识查询会话状态
+    H-->>U: 返回停止操作标识，要求保存
+    U->>U: 等待已登记的编辑器完成写入
+    alt 全部成功
+        U->>H: 回报本次操作已保存
+    else 存在冲突或写入失败
+        U->>H: 回报失败及原因
+    end
 ```
 
 [数据归属](../data/tables.mdx) · [鉴权规则](../access/identity.mdx)
 
-实现依据　`packages/go/apphost/editors.go` · [工作区文件指纹](/course/design-source-baseline.json)
+实现依据　`packages/js/design/editor-session/src/EditorSessionProvider.tsx` · `packages/js/design/editor-session/src/sessionController.ts` · `packages/go/apphost/editors.go` · [工作区文件指纹](/course/design-source-baseline.json)

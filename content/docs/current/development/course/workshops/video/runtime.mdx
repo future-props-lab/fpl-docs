@@ -23,3 +23,11 @@ sequenceDiagram
 提交、取消和移除使用各自的接口。处理器会检查相应执行组件是否已连接；创建导出任务的响应表示受理，下载还要等产物就绪。
 
 实现依据（video-editor）　`cmd/fpl-video/main.go` · `internal/httpapi/video_exports.go` · `internal/storage/video_exports_admission.go`
+
+## 分段交接后如何刷新目标列表
+
+把片段交给视觉工坊时，剪辑界面从自己的 `GET /v1/video-editor/visual-targets` 读取可用目标。项目列表按当前账号查询。用户在交接时新建了视觉项目，下一次选择目标时也需要看到它。
+
+当任务完成并返回 `targetProjectId`，剪辑界面应将对应的 `visualTargetQueryKey` 标记为过期。正在使用这份列表的界面可以重新读取目标。普通下载、取消或失败都不表示已经创建了目标项目。交接结果未确认时，应先核对原任务。
+
+实现依据（video-editor）　`internal/httpapi/visual_connection.go` · `internal/storage/segment_results.go` · `web/src/features/video-editor/visualConnectionApi.ts`

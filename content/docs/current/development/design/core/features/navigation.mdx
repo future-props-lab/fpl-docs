@@ -1,0 +1,48 @@
+---
+title: 离开编辑器前保护草稿
+description: 六个工坊怎样复用导航保护，何时继续跳转，何时保留当前编辑器。
+---
+
+在剪辑工坊编辑时间线后点击「返回」，如果最后一次保存还没完成，编辑器会先保留这次跳转。保存完成后可以继续。若用户选择「留在编辑器」，当前页面和未保存的操作都会保留。
+
+六个工坊使用同一套 React 导航保护机制。工坊决定哪些编辑需要拦截、如何保存，以及用户能否放弃修改。这里介绍当前源码的分工，发布版本以各工坊实际采用的 Core 版本为准。
+
+```mermaid
+flowchart TD
+    A[请求跳转] --> B{还有待检查的编辑器吗}
+    B -->|没有| C[由工坊路由执行跳转]
+    B -->|有| G{编辑器要求等待吗}
+    G -->|无需等待| B
+    G -->|需要等待| D[编辑器暂存继续操作]
+    D -->|取消或冲突未解决| E[保留当前编辑器]
+    D -->|已保存或用户明确放弃| F[调用一次继续操作]
+    F --> B
+```
+
+## 工坊与公共组件如何配合
+
+| 环节 | 谁来处理 |
+| --- | --- |
+| 挂载保护 | 应用入口挂载 `@fpl/navigation` 的 `NavigationProtection`。需要保护的编辑器和路由使用同一个上下文。 |
+| 登记草稿 | React 组件用 `useNavigationGuard` 注册判断函数。已有登记回调的编辑器可由入口通过 `useNavigationGuardRegistration` 接入。 |
+| 请求离开 | 路由把继续操作交给 `guardedNavigation`。编辑器需要等待时返回 `true`，处理完成后再调用继续操作。没有阻塞时由导航机制直接继续。 |
+| 发布路由变化 | 公共路由钩子更新站内路径后发送 `NAVIGATION_COMMITTED`。该事件只表示路径已经变化。 |
+
+## 哪些路由逻辑可以共用
+
+视觉、剪辑、演示、Galgame 和录音标注工坊使用 `@fpl/navigation` 的 `useApplicationNavigation(scope, ownsPath)`。各工坊在 `useWorkshopNavigation` 里传入自己的应用标识和路径判断函数。公共钩子负责更新浏览器历史，工坊保留页面、项目和文档如何转换为地址的规则。
+
+例如剪辑工坊在浏览器中后退时，若编辑器要求等待，公共钩子会先把历史记录的游标移回原位。取消时保留原来的前进、后退记录，确认后才移到目标位置。
+
+思绪工坊保留自己的知识库和文档路由。它通过 `useNavigationProtection` 获取保护上下文，处理后退时调用 `protect`，切换文档时调用 `guardedNavigation`。这样各工坊可以共用草稿处理规则，同时保留不同的地址组织方式。
+
+## 如何判断保存成功
+
+允许离开页面可能是因为用户放弃了修改。宿主停止应用时，需要另行通过[编辑会话](./editor-session.mdx)等待真实写入结果。例如剪辑工坊仍有失败操作时，保存队列会拒绝确认成功。
+
+## 代码依据
+
+- Core 的 `packages/js/design/navigation/index.js` 提供导航保护。编辑会话协调位于 `packages/js/design/editor-session/src/sessionController.ts`。
+- 剪辑工坊的 `web/src/app/routing/useWorkshopNavigation.ts` 传入应用范围和路径判断函数。
+- 思绪工坊的 `web/src/app/entries/ThoughtApplication.tsx` 组织知识库和文档导航。
+- 剪辑工坊的 `web/src/features/video-editor/VideoEditorSaveGuard.tsx` 和 `timelineSaveQueue.ts` 负责未保存操作的选择与写入结果。
