@@ -5,6 +5,7 @@ description: 核心表关系、字段用途与完整字段参考。
 
 | 数据 | 为什么这样保存 |
 | --- | --- |
+| `project_certification_events` | 官方标记和项目修订号与审计事件在同一事务中提交。历史认证回执单独保留。 |
 | `visual_workshop_projects` | 保存项目身份、账号、类型和项目状态 |
 | `nodes`、`edges`、`groups` | 当前画布的节点、连线和分组；一次编辑必须同时维持引用一致 |
 | `project_card_ids` | 画布关联的卡片 ID 列表；JSON 中的引用不等于 SQL 外键 |
@@ -44,7 +45,7 @@ erDiagram
 
 图只画实际 SQL 外键；可空声明见字段参考。没有连线不代表没有业务联系。
 
-视觉工坊当前业务库含 **36 张表、293 个字段**。完整的字段、默认值、外键、检查约束和索引见[字段参考](../fields/visual.mdx)。素材、渲染及派发数据见[公共数据组件](../shared-data.mdx)。
+视觉工坊当前业务库含 **37 张表、306 个字段**。完整的字段、默认值、外键、检查约束和索引见[字段参考](../fields/visual.mdx)。素材、渲染及派发数据见[公共数据组件](../shared-data.mdx)。
 
 <div className="document-link-list">
 <Card title="返回视觉工坊" href="./index.mdx" description="画布、分镜与生成结果。" />

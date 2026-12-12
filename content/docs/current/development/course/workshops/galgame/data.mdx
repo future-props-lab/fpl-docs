@@ -5,6 +5,7 @@ description: 核心表关系、字段用途与完整字段参考。
 
 | 数据 | 为什么这样保存 |
 | --- | --- |
+| `project_certification_events` | 官方标记和项目修订号与审计事件在同一事务中提交。历史认证回执单独保留。 |
 | `galgame_story_documents` | 每个项目最多一份当前剧情；结构内容位于 document |
 | `galgame_story_snapshots` | 用 story_revision、reason 和 document 记录特定时刻，不是当前编辑版本 |
 | `galgame_project_asset_references` | 记录当前剧情关联素材；快照中的素材也要继续保留 |
@@ -45,7 +46,7 @@ erDiagram
 
 图只画实际 SQL 外键；可空声明见字段参考。没有连线不代表没有业务联系。
 
-Galgame 工坊当前业务库含 **22 张表、199 个字段**。完整的字段、默认值、外键、检查约束和索引见[字段参考](../fields/galgame.mdx)。素材、渲染及派发数据见[公共数据组件](../shared-data.mdx)。
+Galgame 工坊当前业务库含 **23 张表、212 个字段**。完整的字段、默认值、外键、检查约束和索引见[字段参考](../fields/galgame.mdx)。素材、渲染及派发数据见[公共数据组件](../shared-data.mdx)。
 
 <div className="document-link-list">
 <Card title="返回Galgame 工坊" href="./index.mdx" description="剧情、角色、分支与快照。" />

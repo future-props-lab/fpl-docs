@@ -314,6 +314,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--core-accent); o
 .prose td code { white-space: normal; overflow-wrap: anywhere; }
 
 /* Keep course field names legible; the existing table wrapper scrolls locally. */
+.architecture-course h2 { overflow-wrap: anywhere; }
 .architecture-course th:first-child, .architecture-course td:first-child { min-width: 11rem; }
 
 /* API pages use the native schema/example layout without another card shell. */

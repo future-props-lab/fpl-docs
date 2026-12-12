@@ -3,11 +3,11 @@ title: Galgame 工坊字段参考
 description: 按实际迁移核对字段、默认值、键、约束和索引。
 ---
 
-当前工作区登记 **22 张表、199 个字段**。依据 `galgame-workshop/internal/schema/registry.go` 的迁移顺序，在空 SQLite 库中建表后读取列、键和索引。下方的建表语句保留外键及检查约束。
+当前工作区登记 **23 张表、212 个字段**。依据 `galgame-workshop/internal/schema/registry.go` 的迁移顺序，在空 SQLite 库中建表后读取列、键和索引。下方的建表语句保留外键及检查约束。
 
 ## 表索引
 
-[dispatch](#dispatch) · [galgame_annotation_authorizations](#galgame_annotation_authorizations) · [galgame_annotation_import_tasks](#galgame_annotation_import_tasks) · [galgame_asr_dispatches](#galgame_asr_dispatches) · [galgame_asset_metadata](#galgame_asset_metadata) · [galgame_asset_settings](#galgame_asset_settings) · [galgame_asset_transcription_tasks](#galgame_asset_transcription_tasks) · [galgame_certification_receipts](#galgame_certification_receipts) · [galgame_handoff_dispatches](#galgame_handoff_dispatches) · [galgame_migration_receipts](#galgame_migration_receipts) · [galgame_project_asset_references](#galgame_project_asset_references) · [galgame_snapshot_import_batches](#galgame_snapshot_import_batches) · [galgame_story_documents](#galgame_story_documents) · [galgame_story_reference_mutations](#galgame_story_reference_mutations) · [galgame_story_snapshots](#galgame_story_snapshots) · [galgame_upload_intakes](#galgame_upload_intakes) · [galgame_video_dispatches](#galgame_video_dispatches) · [galgame_video_editor_handoffs](#galgame_video_editor_handoffs) · [galgame_video_export_tasks](#galgame_video_export_tasks) · [galgame_workshop_projects](#galgame_workshop_projects) · [integration_intent](#integration_intent) · [project_operation_receipts](#project_operation_receipts)
+[dispatch](#dispatch) · [galgame_annotation_authorizations](#galgame_annotation_authorizations) · [galgame_annotation_import_tasks](#galgame_annotation_import_tasks) · [galgame_asr_dispatches](#galgame_asr_dispatches) · [galgame_asset_metadata](#galgame_asset_metadata) · [galgame_asset_settings](#galgame_asset_settings) · [galgame_asset_transcription_tasks](#galgame_asset_transcription_tasks) · [galgame_certification_receipts](#galgame_certification_receipts) · [galgame_handoff_dispatches](#galgame_handoff_dispatches) · [galgame_migration_receipts](#galgame_migration_receipts) · [galgame_project_asset_references](#galgame_project_asset_references) · [galgame_snapshot_import_batches](#galgame_snapshot_import_batches) · [galgame_story_documents](#galgame_story_documents) · [galgame_story_reference_mutations](#galgame_story_reference_mutations) · [galgame_story_snapshots](#galgame_story_snapshots) · [galgame_upload_intakes](#galgame_upload_intakes) · [galgame_video_dispatches](#galgame_video_dispatches) · [galgame_video_editor_handoffs](#galgame_video_editor_handoffs) · [galgame_video_export_tasks](#galgame_video_export_tasks) · [galgame_workshop_projects](#galgame_workshop_projects) · [integration_intent](#integration_intent) · [project_certification_events](#project_certification_events) · [project_operation_receipts](#project_operation_receipts)
 
 ## dispatch
 
@@ -761,6 +761,46 @@ CREATE INDEX ix_galgame_workshop_projects_updated_at ON galgame_workshop_project
 
 ```sql
 CREATE TABLE integration_intent (id TEXT PRIMARY KEY,owner TEXT NOT NULL,actor TEXT NOT NULL);
+```
+
+</details>
+
+## project_certification_events
+
+Go 迁移 `0011_galgame_project_certification_events` 追加这张本地业务审计表。历史 `galgame_certification_receipts` 保持原结构，不回填。计数仅包含业务表，不含迁移登记表 `_fpl_service_schema`。
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `owner_user_id` | `TEXT` | 主键第 1 列，NOT NULL | 未声明 |
+| `request_id` | `TEXT` | 主键第 2 列，NOT NULL | 未声明 |
+| `fingerprint` | `TEXT` | NOT NULL | 未声明 |
+| `actor_account_id` | `TEXT` | NOT NULL | 未声明 |
+| `actor_session_digest` | `TEXT` | NOT NULL | 未声明 |
+| `kind` | `TEXT` | NOT NULL | 未声明 |
+| `project_id` | `TEXT` | NOT NULL | 未声明 |
+| `event_type` | `TEXT` | NOT NULL | 未声明 |
+| `before_official` | `INTEGER` | NOT NULL | 未声明 |
+| `after_official` | `INTEGER` | NOT NULL | 未声明 |
+| `expected_revision` | `INTEGER` | NOT NULL | 未声明 |
+| `result_revision` | `INTEGER` | NOT NULL | 未声明 |
+| `created_at` | `TEXT` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE project_certification_events (
+ owner_user_id TEXT NOT NULL, request_id TEXT NOT NULL, fingerprint TEXT NOT NULL,
+ actor_account_id TEXT NOT NULL, actor_session_digest TEXT NOT NULL,
+ kind TEXT NOT NULL CHECK(kind IN ('visual','galgame')), project_id TEXT NOT NULL,
+ event_type TEXT NOT NULL CHECK(event_type='project.certification.updated'),
+ before_official INTEGER NOT NULL CHECK(before_official IN (0,1)),
+ after_official INTEGER NOT NULL CHECK(after_official IN (0,1)),
+ expected_revision INTEGER NOT NULL CHECK(expected_revision>=0),
+ result_revision INTEGER NOT NULL CHECK(result_revision=expected_revision+1),
+ created_at TEXT NOT NULL, PRIMARY KEY(owner_user_id,request_id)
+);
+CREATE INDEX project_certification_events_project ON project_certification_events(owner_user_id,kind,project_id,result_revision);
 ```
 
 </details>

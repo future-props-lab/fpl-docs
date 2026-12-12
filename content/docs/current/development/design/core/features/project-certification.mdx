@@ -1,28 +1,52 @@
 ---
-title: 装配项目认证确认框
-description: 视觉和 Galgame 工坊如何提供项目、权限和提交回调，以及当前后端缺口。
+title: 项目认证与本地审计
+description: 视觉和 Galgame 工坊怎样校验管理员会话、修改官方标记，并在提交结果不明时核对项目状态。
 ---
 
-视觉和 Galgame 工坊的项目列表共用一个确认框，用于确认添加或撤销官方作品标记。账号、权限判断和提交请求都留在工坊。
+视觉和 Galgame 工坊可以为项目添加或撤销官方作品标记。Core 提供确认框、HTTP 处理器和审计记录格式。两个工坊分别管理自己的项目库，标记变更和业务审计在同一笔 SQLite 事务中提交。
 
-**当前集成限制**　两方生成的前端契约均声明了 `PATCH /v1/account/project-certification/{kind}/{project_id}`，但在当前 Go 服务中未找到对应处理器。以下流程只说明前端如何处理宿主回调，真实项目的标记写入尚未验证。
+**升级前提**　已有数据库需要通过对应工坊的显式升级流程创建 `project_certification_events`。普通启动只检查数据库结构，不会自动升级。
 
 ```mermaid
 flowchart TD
-    A[宿主检查当前账号和权限] -->|有权限| B[显示项目认证按钮]
-    A -->|无权限| C[隐藏入口]
-    B --> D[确认作品名称与操作]
-    D --> E[调用宿主提交回调]
-    E -->|回调失败| F[保留弹窗并显示错误]
-    E -->|回调成功| G[关闭弹窗]
+    A[管理员确认项目和目标标记] --> B[核验浏览器会话与权限]
+    B --> C[按归属账号读取本工坊项目]
+    C --> D{已有相同操作吗}
+    D -->|是| E[核对原结果和当前修订号]
+    D -->|否| F[按预期修订号更新项目]
+    F --> G[在同一事务记录业务审计]
+    G --> H[提交并刷新项目列表]
+    G -->|提交结果不明| I[先刷新核对再决定是否重试]
 ```
 
-## 组件与请求如何配合
+## 确认框与写入权限
 
-从 `@fpl/account-ui/project-certification` 导入 `ProjectCertification` 和类型 `CertificationProject`。传入的 `project` 包含项目标识、名称、修订号和当前标记。组件调用 `onSubmit(): Promise<void>`，等待期间防止重复提交。项目、修订号或标记变化时重置确认状态。
+从 `@fpl/account-ui/project-certification` 导入 `ProjectCertification` 和类型 `CertificationProject`。工坊传入 `project` 和 `onSubmit(): Promise<void>`。确认框在等待期间阻止重复提交，项目、修订号或标记变化时重置。账号或项目类型切换后，工坊重新挂载组件，旧请求的结果不能刷新新账号的列表。
 
-工坊只在当前账号同时具备 `projects.certify` 和 `content.write` 时挂载入口。提交时由工坊提供目标标记和预期修订号。只有提交成功且仍属于当前账号、权限和项目时，工坊才会让项目列表缓存失效。界面权限判断不能替代服务端授权。
+工坊在项目列表中检查 `projects.certify` 和 `content.write`。服务端要求当前管理员的浏览器会话，两项权限缺一不可。公共处理器在接收请求时检查身份，工坊在写入事务中再次核验会话来源、目标应用、原会话、账号、角色及项目归属账号的映射。插件凭据和服务间调用凭据不能用于项目认证。
+
+## 提交和核对结果
+
+`PATCH /v1/account/project-certification/{kind}/{project_id}` 只处理当前工坊注册的类型。视觉使用 `visual`，Galgame 使用 `galgame`。请求体必须包含目标值 `is_official` 和项目的 `expected_revision`。成功响应返回项目标识、官方标记和新的项目修订号。
+
+工坊为一次操作提供稳定的 `X-FPL-Operation-ID`。省略该请求头时服务端生成标识，并在成功响应中回显。若客户端需要在响应丢失后核对原操作，应在首次提交前生成并保存标识。
+
+| 结果 | 如何处理 |
+| --- | --- |
+| 已提交且项目没有后续变化 | 同一归属账号下，同一操作者使用原标识和相同输入可取回原结果，不重复增加修订号或审计记录。 |
+| 修订号过期、项目后来发生变化，或同一标识对应不同输入 | 返回 `409`。重新读取项目，核对当前标记和修订号。 |
+| 提交阶段状态不明 | 返回 `503` 和 `project_certification_commit_unknown`。先刷新项目核对结果，避免直接换标识重发。 |
+
+网络中断或服务端错误也可能发生在写入之后。工坊会请求刷新仍属于当前操作的项目列表，不自动重发写请求。用户在原项目和修订号下重试时沿用原操作标识。
+
+## 审计记录归属
+
+工坊按归属账号、项目标识和预期修订号更新 `is_official`、`updated_at`，并将项目的 `revision` 加一。写入 `project_certification_events` 失败时，项目更新一并回滚。该表记录操作标识、请求摘要、操作者、会话摘要、标记前后值和修订号，保存在各自的业务库中。
+
+Core 的账号安全记录与这些业务事件分开管理。历史 `visual_certification_receipts` 和 `galgame_certification_receipts` 保持原样，不回填。新流程不生成旧协议的签名证明。
 
 ## 代码依据
 
-Core 的 `packages/js/design/account-ui/ProjectCertification.tsx` 维护确认框。视觉和 Galgame 工坊在 `web/src/features/accounts/ProjectCertification.tsx` 绑定权限、请求与缓存。此入口可独立于[账号面板](./account-panel.mdx)使用。
+- Core 的 `packages/go/apphost/projectcertification` 提供处理器、操作契约和审计格式，`packages/go/apphost/browser_write.go` 提供 `Principal.RefreshBrowserWrite`。
+- 两个工坊的 `internal/schema/registry.go` 登记迁移，`internal/storage/project_certification.go` 管理写入事务。表结构见[视觉工坊字段参考](../../../course/workshops/fields/visual.mdx#project_certification_events)和[Galgame 工坊字段参考](../../../course/workshops/fields/galgame.mdx#project_certification_events)。
+- Core 的 `packages/js/design/account-ui/ProjectCertification.tsx` 维护确认框。两个工坊的 `web/src/features/accounts/ProjectCertification.tsx` 绑定权限、提交与列表刷新。

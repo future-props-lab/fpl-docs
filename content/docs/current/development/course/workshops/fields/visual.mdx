@@ -3,11 +3,11 @@ title: 视觉工坊字段参考
 description: 按实际迁移核对字段、默认值、键、约束和索引。
 ---
 
-当前工作区登记 **36 张表、293 个字段**。依据 `visual-workshop/internal/schema/registry.go` 的迁移顺序，在空 SQLite 库中建表后读取列、键和索引。下方的建表语句保留外键及检查约束。
+当前工作区登记 **37 张表、306 个字段**。依据 `visual-workshop/internal/schema/registry.go` 的迁移顺序，在空 SQLite 库中建表后读取列、键和索引。下方的建表语句保留外键及检查约束。
 
 ## 表索引
 
-[dispatch](#dispatch) · [integration_intent](#integration_intent) · [project_operation_receipts](#project_operation_receipts) · [visual_acceptance_asset_references](#visual_acceptance_asset_references) · [visual_acceptance_repair_drafts](#visual_acceptance_repair_drafts) · [visual_acceptance_runs](#visual_acceptance_runs) · [visual_acceptance_standard_versions](#visual_acceptance_standard_versions) · [visual_acceptance_standards](#visual_acceptance_standards) · [visual_acceptance_templates](#visual_acceptance_templates) · [visual_asset_cards](#visual_asset_cards) · [visual_canvas_documents](#visual_canvas_documents) · [visual_canvas_reference_mutations](#visual_canvas_reference_mutations) · [visual_card_cleanup_files](#visual_card_cleanup_files) · [visual_card_cleanups](#visual_card_cleanups) · [visual_certification_receipts](#visual_certification_receipts) · [visual_composition_dispatches](#visual_composition_dispatches) · [visual_creation_links](#visual_creation_links) · [visual_generation_batches](#visual_generation_batches) · [visual_generation_decisions](#visual_generation_decisions) · [visual_generation_dispatches](#visual_generation_dispatches) · [visual_generation_tasks](#visual_generation_tasks) · [visual_migration_receipts](#visual_migration_receipts) · [visual_native_generation_intakes](#visual_native_generation_intakes) · [visual_native_generation_uploads](#visual_native_generation_uploads) · [visual_native_project_removals](#visual_native_project_removals) · [visual_node_acceptance_bindings](#visual_node_acceptance_bindings) · [visual_node_outputs](#visual_node_outputs) · [visual_previs_scenes](#visual_previs_scenes) · [visual_project_copies](#visual_project_copies) · [visual_project_settings](#visual_project_settings) · [visual_review_dispatches](#visual_review_dispatches) · [visual_scripts](#visual_scripts) · [visual_segment_handoffs](#visual_segment_handoffs) · [visual_snapshot_import_batches](#visual_snapshot_import_batches) · [visual_storyboards](#visual_storyboards) · [visual_workshop_projects](#visual_workshop_projects)
+[dispatch](#dispatch) · [integration_intent](#integration_intent) · [project_certification_events](#project_certification_events) · [project_operation_receipts](#project_operation_receipts) · [visual_acceptance_asset_references](#visual_acceptance_asset_references) · [visual_acceptance_repair_drafts](#visual_acceptance_repair_drafts) · [visual_acceptance_runs](#visual_acceptance_runs) · [visual_acceptance_standard_versions](#visual_acceptance_standard_versions) · [visual_acceptance_standards](#visual_acceptance_standards) · [visual_acceptance_templates](#visual_acceptance_templates) · [visual_asset_cards](#visual_asset_cards) · [visual_canvas_documents](#visual_canvas_documents) · [visual_canvas_reference_mutations](#visual_canvas_reference_mutations) · [visual_card_cleanup_files](#visual_card_cleanup_files) · [visual_card_cleanups](#visual_card_cleanups) · [visual_certification_receipts](#visual_certification_receipts) · [visual_composition_dispatches](#visual_composition_dispatches) · [visual_creation_links](#visual_creation_links) · [visual_generation_batches](#visual_generation_batches) · [visual_generation_decisions](#visual_generation_decisions) · [visual_generation_dispatches](#visual_generation_dispatches) · [visual_generation_tasks](#visual_generation_tasks) · [visual_migration_receipts](#visual_migration_receipts) · [visual_native_generation_intakes](#visual_native_generation_intakes) · [visual_native_generation_uploads](#visual_native_generation_uploads) · [visual_native_project_removals](#visual_native_project_removals) · [visual_node_acceptance_bindings](#visual_node_acceptance_bindings) · [visual_node_outputs](#visual_node_outputs) · [visual_previs_scenes](#visual_previs_scenes) · [visual_project_copies](#visual_project_copies) · [visual_project_settings](#visual_project_settings) · [visual_review_dispatches](#visual_review_dispatches) · [visual_scripts](#visual_scripts) · [visual_segment_handoffs](#visual_segment_handoffs) · [visual_snapshot_import_batches](#visual_snapshot_import_batches) · [visual_storyboards](#visual_storyboards) · [visual_workshop_projects](#visual_workshop_projects)
 
 ## dispatch
 
@@ -42,6 +42,46 @@ CREATE TABLE dispatch (id TEXT PRIMARY KEY, owner TEXT NOT NULL, fingerprint TEX
 
 ```sql
 CREATE TABLE integration_intent (id TEXT PRIMARY KEY,owner TEXT NOT NULL,actor TEXT NOT NULL);
+```
+
+</details>
+
+## project_certification_events
+
+Go 迁移 `0031_go_project_certification` 追加这张本地业务审计表。历史 `visual_certification_receipts` 保持原结构，不回填。计数仅包含业务表，不含迁移登记表 `_fpl_service_schema`。
+
+| 字段 | SQL 类型 | 声明 | 默认值 |
+| --- | --- | --- | --- |
+| `owner_user_id` | `TEXT` | 主键第 1 列，NOT NULL | 未声明 |
+| `request_id` | `TEXT` | 主键第 2 列，NOT NULL | 未声明 |
+| `fingerprint` | `TEXT` | NOT NULL | 未声明 |
+| `actor_account_id` | `TEXT` | NOT NULL | 未声明 |
+| `actor_session_digest` | `TEXT` | NOT NULL | 未声明 |
+| `kind` | `TEXT` | NOT NULL | 未声明 |
+| `project_id` | `TEXT` | NOT NULL | 未声明 |
+| `event_type` | `TEXT` | NOT NULL | 未声明 |
+| `before_official` | `INTEGER` | NOT NULL | 未声明 |
+| `after_official` | `INTEGER` | NOT NULL | 未声明 |
+| `expected_revision` | `INTEGER` | NOT NULL | 未声明 |
+| `result_revision` | `INTEGER` | NOT NULL | 未声明 |
+| `created_at` | `TEXT` | NOT NULL | 未声明 |
+
+<details>
+<summary>建表与索引</summary>
+
+```sql
+CREATE TABLE project_certification_events (
+ owner_user_id TEXT NOT NULL, request_id TEXT NOT NULL, fingerprint TEXT NOT NULL,
+ actor_account_id TEXT NOT NULL, actor_session_digest TEXT NOT NULL,
+ kind TEXT NOT NULL CHECK(kind IN ('visual','galgame')), project_id TEXT NOT NULL,
+ event_type TEXT NOT NULL CHECK(event_type='project.certification.updated'),
+ before_official INTEGER NOT NULL CHECK(before_official IN (0,1)),
+ after_official INTEGER NOT NULL CHECK(after_official IN (0,1)),
+ expected_revision INTEGER NOT NULL CHECK(expected_revision>=0),
+ result_revision INTEGER NOT NULL CHECK(result_revision=expected_revision+1),
+ created_at TEXT NOT NULL, PRIMARY KEY(owner_user_id,request_id)
+);
+CREATE INDEX project_certification_events_project ON project_certification_events(owner_user_id,kind,project_id,result_revision);
 ```
 
 </details>
