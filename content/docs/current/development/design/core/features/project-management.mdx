@@ -17,6 +17,10 @@ flowchart TD
     D -->|项目不可用| H[重新加载列表]
 ```
 
+## 首页最近列表的状态由谁决定
+
+剪辑、录音标注、Galgame、演示和思绪通过 `@fpl/core-ui` 的 `WorkshopHomeRecent` 展示最近条目。工坊负责选择和排序条目，按权限提供空列表文案，并传入查询状态与重试回调。已有卡片时，刷新失败会在卡片上方提示重试。没有卡片时，只有读取成功才显示空列表说明。视觉首页保留独立布局。
+
 ## 新建结果不明确时怎样处理
 
 `@fpl/project-library/management` 提供 `useProjectHome`，供思绪、演示、视觉、剪辑和 Galgame 的首页使用。视觉、剪辑和 Galgame 的项目页通过 `useProjectLibraryController` 接入相同的创建流程。思绪的知识库顶栏和演示的文稿列表有自己的筛选和分页逻辑，可以单独使用 `useProjectCreate`。宿主负责准备请求和打开项目，页面用 `ProjectCreateRecovery` 展示核对与重试操作。
@@ -33,7 +37,9 @@ flowchart TD
 
 从 `@fpl/project-library/management` 导入 `useProjectLibraryController` 和 `ProjectEditorDialog`。宿主提供列表查询、按修订号更新项目的请求、冲突判定、错误说明和打开项目的回调。管理入口还需要 `@fpl/controls` 和 `lucide-react`。
 
-列表中的项目有更新或服务端返回冲突时，弹窗保留正在输入的名称。核对新名称和修订号后，选择「使用最新版本」，再点击「保存名称」或「确认删除」。选择版本本身不会提交修改。如果无法取得有效版本，请先重新加载。
+同一列表正常刷新或服务端返回冲突时，弹窗保留正在输入的名称。核对新名称和修订号后，选择「使用最新版本」，再点击「保存名称」或「确认删除」。选择版本本身不会提交修改。如果无法取得有效版本，请先重新加载。
+
+切换账号、撤销写入权限，或清空缓存后重新建立列表查询时，原来的改名或删除弹窗会关闭。即使新列表里有同名项目，也要重新选择操作对象。
 
 Galgame 改名或删除工程、演示保存文稿或套用模板时，服务端复核写入权限。按标识和修订号更新或删除时，如果没有命中目标记录，不能返回成功。演示文稿删除后，重试旧操作不能取回已删除的文稿。
 
@@ -51,4 +57,4 @@ Galgame 改名或删除工程、演示保存文稿或套用模板时，服务端
 
 ## 代码依据
 
-Core 的 `packages/js/design/project-library` 提供 `management.ts` 与 `collection.ts`，创建与重试逻辑见 `useProjectCreate.ts`。三个工坊分别在 `VisualWorkshopProjectsPage.tsx`、`VideoEditorProjectsPage.tsx` 和 `GalgameWorkshopProjectsPage.tsx` 接入。视觉专属流程见 `ProjectDeletionDialog.tsx`、`useProjectCopy.ts`。思绪顶栏见 `ThoughtWorkshopPage.tsx` 和 `useKnowledgeCreate.tsx`。演示文稿与模板列表见 `PresentationLibrary.tsx`、`master/TemplateLibrary.tsx`。
+首页状态组件见 Core 的 `web/src/features/home/WorkshopHomeRecent.tsx`。Core 的 `packages/js/design/project-library` 提供 `management.ts` 与 `collection.ts`，创建与重试逻辑见 `useProjectCreate.ts`。三个工坊分别在 `VisualWorkshopProjectsPage.tsx`、`VideoEditorProjectsPage.tsx` 和 `GalgameWorkshopProjectsPage.tsx` 接入。视觉专属流程见 `ProjectDeletionDialog.tsx`、`useProjectCopy.ts`。思绪顶栏见 `ThoughtWorkshopPage.tsx` 和 `useKnowledgeCreate.tsx`。演示文稿与模板列表见 `PresentationLibrary.tsx`、`master/TemplateLibrary.tsx`。
