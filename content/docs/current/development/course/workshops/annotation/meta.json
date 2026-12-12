@@ -2,6 +2,7 @@
   "title": "录音标注工坊",
   "pages": [
     "index",
+    "transcription-service",
     "architecture",
     "editing",
     "data",

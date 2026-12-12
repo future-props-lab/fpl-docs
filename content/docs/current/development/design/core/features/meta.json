@@ -2,6 +2,8 @@
   "title": "界面功能",
   "pages": [
     "index",
+    "sse-stream",
+    "media-reading",
     "transfer",
     "---模型与连接---",
     "catalog",

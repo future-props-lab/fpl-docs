@@ -2,6 +2,7 @@
   "title": "演示工坊",
   "pages": [
     "index",
+    "pointer-gestures",
     "architecture",
     "editing",
     "data",
