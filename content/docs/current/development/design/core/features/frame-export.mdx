@@ -1,0 +1,52 @@
+---
+title: 从视频或剪辑预览导出单帧
+description: 视觉工坊和剪辑工坊如何取帧、编码图片，并在项目保存成功后触发下载。
+---
+
+在视觉画布上选择「导出当前视频帧」，图片会成为源视频右侧的新节点。在剪辑预览中选择「导出当前节目帧」，图片会加入当前剪辑的素材区。两处共用导出弹窗，取帧来源与保存位置由各自的工坊决定。
+
+```mermaid
+flowchart TD
+    A[选择时间点] --> B[工坊读取当前帧]
+    B --> C{仍是当前请求吗}
+    C -->|否| D[丢弃过期结果]
+    C -->|是| E[预览并选择图片格式]
+    E --> F[编码为图片文件]
+    F --> G[工坊保存到项目]
+    G -->|保存成功且弹窗仍挂载| H[触发本机下载]
+    G -->|失败| I[提示错误]
+```
+
+## 两种取帧来源
+
+| 工坊 | 如何取得预览 | 保存位置 |
+| --- | --- | --- |
+| 视觉 | 从画布中的视频元素截帧。关闭时暂停视频并恢复打开弹窗时的播放位置。 | 源视频右侧的图片节点 |
+| 剪辑 | 按项目、修订号、微秒时间和宽度请求精确节目帧。预览步长取自时间线帧率。 | 当前剪辑的素材区 |
+
+## 单独使用编码或弹窗
+
+`@fpl/frame-export` 的根入口提供纯 TypeScript 工具。宿主应先取得视频的访问权限，并确认画布能读取该视频。用 `captureVideoFrame` 从视频取得快照，用 `encodeFrameSnapshot` 编码为 PNG、JPEG 或 WebP。文件名可用 `sanitizeExportBaseName` 和 `buildFrameFileName` 处理。截帧与编码依赖浏览器媒体和画布能力，无需挂载 React 界面。
+
+使用弹窗时，从 `@fpl/frame-export/dialog` 导入 `createFrameExportDialog`，在模块顶层绑定 `LoadingScene`、`ResponsiveImage`。宿主提供初始时间、上限、步长、文件名和保存位置说明。弹窗以秒为单位调用 `loadSnapshot(time, signal)`，再把编码后的文件交给 `onSave(file)`，由 `onClose` 通知宿主关闭。
+
+使用弹窗时，按包声明安装 React 19、React DOM 19、`lucide-react`、`@fpl/controls` 和 `@radix-ui/react-tooltip`。它从 `@fpl/controls/select` 读取选择控件，显式载入 `@fpl/controls/custom-select.css` 和弹窗样式。该选择控件入口本身不引入 CSS，方便[文件选择器](./file-picker.mdx)在独立样式环境中使用。
+
+## 键盘操作与来源变化
+
+弹窗使用 `@fpl/controls/dialog-focus` 的 `useDrawerFocus`，Tab 和 Shift+Tab 在弹窗内循环移动焦点。点击遮罩关闭后，若原触发控件还在页面中，焦点会回到该控件。保存期间不能用遮罩或 Escape 关闭。
+
+账号、项目或视频来源变化时，宿主应卸载弹窗或更换 `key`。剪辑工坊在项目、时间线修订号变化或失去写权限时关闭旧弹窗。视觉工坊按项目、节点和素材绑定弹窗，源视频元素被替换或移除时清除原选择。
+
+## 取消与保存
+
+快速调整时间时，旧请求会取消，迟到的结果不能覆盖新预览。浏览器等待视频跳转最多 15 秒。读取失败时，不能继续导出上一张预览。
+
+卸载时，组件会取消等待中的读取和本地编码，释放预览对象地址和临时图像资源。
+
+只有宿主保存成功且弹窗仍挂载时，才触发浏览器下载。卸载会阻止迟到的下载，已提交的项目写入仍可能成功。弹窗不会自动重发写入请求。
+
+## 代码依据
+
+- Core 的 `packages/js/design/frame-export/index.ts` 与 `FrameExportDialog.tsx` 负责取帧工具、编码和交互。
+- 视觉工坊的 `web/src/features/visual-workshop/canvas/VisualCanvasFrameExportDialog.tsx` 绑定视频，剪辑工坊的 `web/src/features/video-editor/VideoEditorPreview.tsx` 绑定节目帧读取和素材上传。

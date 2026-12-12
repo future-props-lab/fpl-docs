@@ -1,0 +1,41 @@
+---
+title: 搜索候选项与确认多选
+description: 视觉和 Galgame 工坊怎样筛选候选项、复核选择，并防止重复提交。
+---
+
+视觉工坊选择设定卡、Galgame 工坊选择音频或其他媒体时，应用提供允许使用的候选项。选择弹窗在本地搜索，工坊负责媒体读取、权限和业务写入。
+
+```mermaid
+flowchart TD
+    A[工坊提供可用候选] --> B[按名称、详情和关键词搜索]
+    B --> C[选择一项或多项]
+    C --> D{仍可用且未超出上限吗}
+    D -->|否| E[调整选择]
+    E --> C
+    D -->|是| F[等待工坊确认]
+    F -->|失败| G[保留选择并显示错误]
+    G --> C
+    F -->|成功| H[关闭当前弹窗]
+```
+
+## 接入搜索弹窗
+
+从 `@fpl/controls/searchable-picker` 导入 `createSearchablePicker` 和类型 `PickerItem`。模块顶层传入 `ImagePreview`、`LoadingState`、`apiErrorMessage`，获得 `SearchablePickerDialog` 和 `SearchablePickerField`。该入口需要 React 19 和 Lucide，自带弹窗样式。
+
+每个候选项的标识在当前集合内必须唯一。搜索按名称、详情和关键词过滤，每次显示 48 项。单选确认使用最新候选，清除时传入 `null`。多选通过 `multi.onChoose` 提交，确认前重新检查候选、禁用状态和当前的 `multi.max`。
+
+## 搜索隐藏与候选失效
+
+本地搜索隐藏一项时，已经勾选的内容仍保留。若工坊从候选集合中移除了该项，默认不能再提交它。
+
+视觉工坊的 `DesignCardPicker` 切换设定卡类别后只传入当前类别。这里显式启用 `multi.allowHiddenSelection`，允许跨类别保留选择。提交时工坊按完整可用集合再次核对，避免引用已经失效的设定卡。
+
+确认期间禁止重复提交或关闭。失败时弹窗保留选择并显示错误。账号、项目或来源变化时，宿主通过 `key` 或卸载隔离旧实例，旧回调完成后不能关闭新弹窗。已提交的业务请求仍由宿主管理。
+
+## 弹窗与键盘
+
+打开时聚焦搜索框，关闭后尝试将焦点还给触发控件。在 Radix 弹窗里嵌套选择器时，父层可在 `onEscapeKeyDown` 调用 `@fpl/controls/picker-keyboard` 的 `keepPickerEscapeLocal`。输入法组合期间保留输入，其他情况下先处理内层选择器的退出。演示工坊只使用这个键盘入口，无需加载选择器组件或样式。
+
+## 代码依据
+
+Core 的 `packages/js/design/controls/SearchablePickerDialog.tsx` 和 `pickerKeyboard.ts` 提供两个入口。视觉和 Galgame 在 `web/src/shared/ui/SearchablePickerDialog.tsx` 绑定工坊组件。演示在 `web/src/features/presentation-workshop/dialogKeyboard.ts` 处理嵌套弹窗按键。

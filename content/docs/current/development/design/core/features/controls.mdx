@@ -19,6 +19,8 @@ flowchart LR
 - 确认操作用 `ConfirmDialog`，需要短文本时用 `TextInputDialog`。应用可以通过 `DialogLoadingContext` 注入自己的加载提示，未提供时显示状态文字。
 - 自定义抽屉可以使用 `useDrawerFocus` 和 `useBackdropDismiss` 管理焦点和遮罩交互。是否允许关闭由调用方决定，需要保留的编辑可接入[导航保护](./navigation.mdx)。
 
+候选项较多，需要搜索、预览或跨类别选择时，参阅[搜索候选项与确认多选](./searchable-picker.mdx)。
+
 ## 如何验证
 
 在 Core 仓库查看 `packages/js/design/controls`。用键盘打开选择器，按 Enter 确认一次，检查浮层保持关闭。再打开弹窗，检查 Tab 移动范围和关闭后的焦点位置。
