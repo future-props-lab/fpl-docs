@@ -17,6 +17,16 @@ flowchart TD
     D -->|项目不可用| H[重新加载列表]
 ```
 
+## 新建结果不明确时怎样处理
+
+`@fpl/project-library/management` 提供 `useProjectHome`，供思绪、演示、视觉、剪辑和 Galgame 的首页使用。视觉、剪辑和 Galgame 的项目页通过 `useProjectLibraryController` 接入相同的创建流程。宿主负责准备请求和打开项目，页面用 `ProjectCreateRecovery` 展示核对与重试操作。
+
+1. 首次提交时，宿主在 `prepare` 中固定输入，把操作编号放入 `X-FPL-Operation-ID`。演示工坊只在此时生成一次初始文稿，保证重试时幻灯片和元素编号不变。
+2. 结果未知时刷新列表，等用户选择重试或放弃。手动重试沿用原请求。取得先前的回执后，先用 `reload` 读取同一项目的当前内容，避免用旧回执覆盖后续修改。
+3. 写入已确认后，读取暂时失败只允许重读。回执已失效或项目已删除时提示核对列表，不打开旧项目。
+
+重试记录只在当前页面、相同账号和有效权限下保留。放弃重试不会撤回已经发出的请求。录音标注的文件上传和任务创建有各自的操作编号，仍由录音工坊处理。
+
 ## 编辑时如何处理版本变化
 
 从 `@fpl/project-library/management` 导入 `useProjectLibraryController` 和 `ProjectEditorDialog`。宿主提供列表查询、按修订号更新项目的请求、冲突判定、错误说明和打开项目的回调。管理入口还需要 `@fpl/controls` 和 `lucide-react`。
@@ -37,4 +47,4 @@ flowchart TD
 
 ## 代码依据
 
-Core 的 `packages/js/design/project-library` 提供 `management.ts` 与 `collection.ts`。三个工坊分别在 `VisualWorkshopProjectsPage.tsx`、`VideoEditorProjectsPage.tsx` 和 `GalgameWorkshopProjectsPage.tsx` 接入。视觉专属流程见 `ProjectDeletionDialog.tsx`、`useProjectCopy.ts`。
+Core 的 `packages/js/design/project-library` 提供 `management.ts` 与 `collection.ts`，创建与重试逻辑见 `useProjectCreate.ts`。三个工坊分别在 `VisualWorkshopProjectsPage.tsx`、`VideoEditorProjectsPage.tsx` 和 `GalgameWorkshopProjectsPage.tsx` 接入。视觉专属流程见 `ProjectDeletionDialog.tsx`、`useProjectCopy.ts`。
