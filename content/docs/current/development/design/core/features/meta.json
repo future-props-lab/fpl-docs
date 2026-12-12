@@ -2,6 +2,7 @@
   "title": "界面功能",
   "pages": [
     "index",
+    "transfer",
     "---模型与连接---",
     "catalog",
     "categories",

@@ -2,6 +2,7 @@
   "title": "Galgame 工坊",
   "pages": [
     "index",
+    "render-artifacts",
     "architecture",
     "editing",
     "data",

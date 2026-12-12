@@ -2,6 +2,7 @@
   "title": "思绪工坊",
   "pages": [
     "index",
+    "save-intent",
     "architecture",
     "editing",
     "data",
