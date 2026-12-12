@@ -1,0 +1,27 @@
+---
+title: 恢复助手会话与运行
+description: 助手如何隔离账号、恢复运行并避免重复提交。
+---
+
+刷新页面后，助手可以继续查询已知任务。若发送请求后断网，客户端无法仅凭超时判断服务端是否收到请求。此时保留输入，先查看[运行历史](./assistant-history.mdx)，避免重复发送。
+
+```mermaid
+flowchart TD
+    A[打开助手] --> B[按账号和工坊恢复草稿]
+    B --> C{有已知运行吗}
+    C -->|有| D[查询原任务进度]
+    C -->|没有| E[等待用户操作]
+    D --> F{切换账号了吗}
+    F -->|是| G[停止旧轮询并读取新会话]
+    F -->|否| H[更新当前会话]
+```
+
+## 如何接入
+
+工坊在 `web/src/features/amadeus/useAmadeusController.ts` 绑定当前账号、请求函数、可用智能体和选中的项目上下文。应用负责解析引用、确定操作完成后要刷新的页面。服务端校验模型和项目权限。
+
+`@fpl/assistant-runtime` 中的 `useAmadeusData` 管理会话读取和草稿，`useAmadeusCapabilities` 加载可用能力，`useAmadeusRun` 跟踪运行。切换账号会停止客户端轮询。要结束服务端任务，请使用[取消运行](./assistant-cancel.mdx)。
+
+## 如何验证
+
+在 Core 仓库查看 `packages/js/design/assistant-runtime`。演示工坊的 `web/tests/shared-assistant-runtime.test.tsx` 覆盖草稿恢复、提交结果未知和切换账号时的轮询。
