@@ -1,0 +1,34 @@
+---
+title: 使用选定的 Core 构建工坊
+description: 六个工坊如何保留各自的版本选择与安装锁，共用源码安装和前端构建步骤。
+---
+
+每个工坊通过自己的 `fpl-core.lock.json` 选择 Core 源码。安装与前端构建共用选定版本中的 `packages/js/runtime/workshop-build/`。这些工具只在构建时执行。
+
+```mermaid
+flowchart TD
+    A[进入目标工坊运行安装脚本] --> B[工坊加锁并选择源码]
+    B --> C{构建入口齐全吗}
+    C -->|否| D[停止并核对版本]
+    C -->|是| E[准备 Core 依赖与界面库]
+    E --> F[安装工坊依赖并刷新本地包]
+    F --> G[执行工坊自身的前端构建]
+    G --> H[放入应用图标与服务商资源]
+```
+
+## 安装时由谁选版本
+
+在工坊根目录运行 `python3 scripts/setup.py`。桌面安装加 `--desktop`。联合开发时可用 `--core-source <目录>` 指定本地 Core 源码。工坊负责校验缓存和构建入口，持有本工坊的安装锁，避免并发安装切换版本。
+
+选定源码后，安装脚本调用 `install.py` 的 `install_workshop`。先按锁安装 Core 并构建界面库，再按锁安装工坊、刷新本地文件依赖并构建 Web。任一步出现错误时停止。先看失败步骤，已经完成的步骤不会自动回滚。
+
+## 已准备好依赖时如何构建
+
+工坊的 `scripts/build-web.mjs` 从 `.runtime/core-source` 选定的版本导入 `buildWorkshopWeb`。构建阶段不会另选版本或自动安装依赖。
+
+- `pnpm build` 使用工坊的 TypeScript、Vite 和应用配置生成 `.runtime/web`。工坊的 `src/icon.svg` 生成 `app-icon.svg`。服务商图标放入 `providers` 和 `core-assets/providers`。
+- `pnpm build:local` 额外复制工坊与 Core 各自的本机品牌素材。缺少必要加载素材时，在 Vite 清空原产物前停止。
+
+## 代码依据
+
+各工坊维护 `scripts/setup.py` 和 `scripts/build-web.mjs`。Core 的 `packages/js/runtime/workshop-build/install.py` 与 `build-web.mjs` 提供公共步骤，`tests/integration/tests/test_workshop_build.py` 与 `test_core_pins.py` 检查选源和构建边界。

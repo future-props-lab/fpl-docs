@@ -1,0 +1,40 @@
+---
+title: 浏览项目素材与跨项目导入
+description: 视觉工坊如何按项目和权限装配素材库，隔离已经离开的页面与仍在处理的请求。
+---
+
+从侧栏进入「项目素材库」时，如果还没选择项目，先显示项目列表。选定项目后，页面依据当前账号的写权限显示文件、设定卡与导入操作。
+
+```mermaid
+flowchart TD
+    A[进入项目素材库] --> B{已选择项目吗}
+    B -->|否| C[选择项目]
+    C --> D{有写权限吗}
+    B -->|是| D
+    D -->|否| E[只读浏览文件与设定卡]
+    D -->|是| F[管理项目文件]
+    F --> G[打开跨项目标签]
+    G --> H[选择来源与素材]
+    H --> I[导入当前项目]
+    I --> J{仍在原来的导入页吗}
+    J -->|是| K[刷新目标列表并返回文件]
+    J -->|否| L[保持用户当前页面]
+```
+
+## 按权限进入页面
+
+- `/apps/visual-workshop/assets` 进入项目选择页。`/apps/visual-workshop/projects/{id}/assets` 打开具体项目，由路由传入项目标识。
+- 文件标签在有 `content.write` 时使用 `AssetBrowser`，否则使用 `ReadOnlyFiles`。文件夹和文件分别通过 `/v1/file-folders` 和 `/v1/files` 读取。预览能力见[查看项目文件原件](./file-preview.mdx)。
+- 浏览器样式来自[公共素材浏览规则](../../../design/core/features/file-picker.mdx)。视觉工坊保留项目查询、编辑弹窗和窄屏布局。仅需要上传或读取文件的模块从 `@features/files` 导入数据操作，素材页直接导入视图。
+
+## 导入时保持目标项目不变
+
+点击「跨项目」后才读取来源列表，排除目标项目。选择「全部」时按各来源项目的根目录和子目录汇总结果。来源列表读取失败、列表为空或已选项目不再可用，分别显示相应提示。
+
+点击「导入」后，用 `POST /v1/visual-workshop/projects/{project_id}/asset-imports` 将所选素材导入目标项目。服务端负责复核权限和素材归属。将设定卡素材存入总文件库走[另一条复制路径](./library-copy.mdx)。
+
+同一账号失去写权限时，跨项目视图立即退出并回到只读文件列表。切换来源、项目或离开导入页后，旧回执不能切走当前标签。上传队列随旧页面退出，不再启动后续文件。已发送的请求可能已生效，重新操作前先核对目标项目。
+
+## 代码依据
+
+视觉工坊的 `web/src/app/entries/VisualApplication.tsx` 选择项目入口，`web/src/features/visual-workshop/assets/VisualWorkshopAssetsPage.tsx` 处理权限与标签。文件操作位于 `web/src/features/files/useAssetBrowserController.ts`。服务路由见 `internal/httpapi/project_assets.go`。回归见 `web/tests/assets-browser.test.tsx`。

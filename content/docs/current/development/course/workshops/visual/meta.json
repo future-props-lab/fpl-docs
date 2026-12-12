@@ -5,6 +5,9 @@
     "architecture",
     "editing",
     "script-analysis",
+    "project-assets",
+    "file-preview",
+    "library-copy",
     "data",
     "runtime",
     "access"

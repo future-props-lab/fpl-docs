@@ -28,6 +28,12 @@ flowchart TD
 
 `onSelect(items, signal, readFile)` 的第三个参数按当前适配器和取消信号读取所选文件。宿主决定把文件加入哪一份作品。已发出的写请求仍需核对服务端结果，停止读取不会撤销已完成的写入。
 
+## 共享文件浏览样式
+
+`@fpl/controls/asset-browser.css` 提供文件工具栏、网格、列表和集合布局。独立文件选择器在构建时将它内联，接着加载自身的文件库规则、下拉控件和局部样式。使用者无须再次导入这份样式。
+
+视觉工坊的[项目素材库](../../../course/workshops/visual/project-assets.mdx)直接在 `web/src/features/files/files.css` 引入基础样式，然后叠加编辑弹窗和响应式规则。两方保留各自的浏览组件与请求装配。Core 独立包的顺序验证见 `web/e2e/file-picker-package.spec.ts`。
+
 ## 接入时检查什么
 
 先验证打开、选中和取消，再检查传输中离开页面的行为。取消或卸载后，迟到的传输结果应遵守取消信号，不能把文件写进已经离开的作品。应用提供的回调也需要检查信号。
