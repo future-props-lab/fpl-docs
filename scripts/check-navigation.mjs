@@ -8,6 +8,19 @@ import { apiScopes, getApiScope, contextualApiHref, sharedApiSourceSlugs, scopeW
 import { loadNavigationSource } from './navigation-source.mjs';
 
 const source = await loadNavigationSource();
+// Adding a new chapter requires an explicit scope decision. The historical
+// overview and the workshop comparison pages are shared across products.
+for (const {url} of source.getPages()) {
+  const chapter = /^\/docs\/current\/development\/course\/([^/]+)/.exec(url)?.[1];
+  if (chapter && !['11-workshops', 'workshops'].includes(chapter)) {
+    assert.equal(getDocumentationScope(url), 'audio-annotation', '请显式声明新增课程的产品归属或共享范围 ' + url);
+  }
+}
+const future = '/docs/current/development/course/new-chapter/';
+assert.equal(getDocumentationScope(future), 'core');
+assert.equal(getDocumentationScope(scopedDocumentationHref(future, 'video-editor')), 'video-editor');
+assert.equal(legacyScopeRedirect(['current', 'development', 'video-editor', 'course', 'new-chapter']), undefined);
+assert.equal(getDocumentationScope('/docs/current/development/course/storage/queries/'), 'audio-annotation');
 const tree = source.getPageTree();
 const original = JSON.stringify(tree);
 const commonPages = source.getPages().filter(p => /\/api\/conventions$/.test(p.url));

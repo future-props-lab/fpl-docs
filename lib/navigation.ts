@@ -1,11 +1,18 @@
 import type { Folder, Node, Root } from 'fumadocs-core/page-tree';
 import { findPath } from 'fumadocs-core/page-tree';
 
+const workshops = [
+  ['thought-workshop', '思绪工坊', 'thought'],
+  ['visual-workshop', '视觉创作工坊', 'visual'],
+  ['video-editor', '视频剪辑工坊', 'video'],
+  ['presentation-workshop', '演示工坊', 'presentation'],
+  ['galgame-workshop', 'Galgame 工坊', 'galgame'],
+  ['audio-annotation', '录音标注工坊', 'annotation'],
+] as const;
+
 export const apiScopes = [
-  ['core', 'FPL Core'], ['thought-workshop', '思绪工坊'],
-  ['visual-workshop', '视觉创作工坊'], ['video-editor', '视频剪辑工坊'],
-  ['presentation-workshop', '演示工坊'], ['galgame-workshop', 'Galgame 工坊'],
-  ['audio-annotation', '录音标注工坊'],
+  ['core', 'FPL Core'],
+  ...workshops.map(([id, title]) => [id, title] as const),
 ] as const;
 
 export const documentationScopes = apiScopes;
@@ -13,10 +20,23 @@ export type DocumentationScope = typeof documentationScopes[number][0];
 export type DocumentationSection = 'guides' | 'development' | 'api';
 export const sharedGuidePages = ['quick-start', 'faq', 'workflows'] as const;
 
-const workshopChapters = {
-  'thought-workshop': 'thought', 'visual-workshop': 'visual', 'video-editor': 'video',
-  'presentation-workshop': 'presentation', 'galgame-workshop': 'galgame', 'audio-annotation': 'annotation',
-} as const;
+function workshopChapter(id: Exclude<DocumentationScope, 'core'>) {
+  return workshops.find(([owner]) => owner === id)![2];
+}
+
+function chapterOwner(slug?: string) {
+  return workshops.find(([, , chapter]) => chapter === slug)?.[0];
+}
+
+// Only the original course uses the annotation project as its running example.
+// Keep numbered bookmarks and current chapters explicit so new chapters cannot
+// silently inherit this ownership or its legacy redirect rules.
+const annotationChapters = new Set([
+  '01-system', '02-runtime', '03-code', '04-identity', '05-api', '06-database',
+  '07-annotation-schema', '08-editing', '09-tasks', '10-resources-engines', '12-walkthrough',
+  'introduction', 'structure', 'architecture', 'startup', 'requests', 'storage', 'editing',
+  'identity', 'tasks', 'resources', 'practice', 'schema-reference', 'source-baseline',
+]);
 
 export function getDocumentationSection(pathname: string): DocumentationSection | undefined {
   const section = pathname.split('/')[3];
@@ -42,16 +62,14 @@ function articleOwner([, section, chapter, part, detail, field]: string[]): Docu
   if (chapter === 'course') {
     if (part === 'workshops') {
       const slug = detail === 'fields' ? field : detail;
-      return apiScopes.find(([id]) => id !== 'core' && workshopChapters[id] === slug)?.[0];
+      return chapterOwner(slug);
     }
-    // The original course follows the audio annotation application, including its storage subpages.
-    if (part && part !== '11-workshops') return 'audio-annotation';
+    if (annotationChapters.has(part)) return 'audio-annotation';
     return;
   }
   if (chapter === 'application-components') return 'visual-workshop';
   if (['core-components', 'model-architecture', 'resources-and-tasks', 'frontend-components'].includes(chapter)) return 'core';
-  const product = apiScopes.find(([id]) => id !== 'core' && chapter === workshopChapters[id] + '-components');
-  return product?.[0];
+  if (chapter?.endsWith('-components')) return chapterOwner(chapter.slice(0, -'-components'.length));
 }
 
 // Published URLs are the selection state, including on refresh and browser back.
@@ -62,7 +80,7 @@ export function documentationScopeHref(pathname: string, section: DocumentationS
     ? `${base}/guides/core/` : `${base}/workshops/${scope}/`) :
     scope === 'core' || scope === 'audio-annotation'
       ? `${base}/development/design/${scope}/`
-      : `${base}/development/course/workshops/${workshopChapters[scope]}/`;
+      : `${base}/development/course/workshops/${workshopChapter(scope)}/`;
   return scopedDocumentationHref(href, scope);
 }
 
@@ -143,7 +161,7 @@ export function legacyScopeRedirect(slug?: string[]) {
     const page = ({ structure: 'architecture', architecture: 'architecture', startup: 'architecture',
       requests: 'editing', editing: 'editing', storage: 'data', 'schema-reference': 'data',
       identity: 'access', tasks: 'runtime', resources: 'runtime' } as Record<string, string>)[topic];
-    return scopedDocumentationHref(`${base}/course/workshops/${workshopChapters[owner]}/${page ? page + '/' : ''}`, owner);
+    return scopedDocumentationHref(`${base}/course/workshops/${workshopChapter(owner)}/${page ? page + '/' : ''}`, owner);
   }
   return scopedDocumentationHref('/docs/' + canonical.join('/') + '/', target);
 }
@@ -169,7 +187,7 @@ export function organizeDocumentationTree(tree: Root): Root {
       return { ...node, index: core?.type === 'folder' ? core.index : node.index, children };
     }
     const apiOverview = children.find(item => item.type === 'page' &&
-      /\/api\/(core|thought-workshop|visual-workshop|video-editor|presentation-workshop|galgame-workshop|audio-annotation)\/?$/.test(item.url));
+      apiScopes.some(([id]) => item.url.replace(/\/$/, '').endsWith('/api/' + id)));
     if (apiOverview?.type === 'page') {
       return { ...node, index: apiOverview, children: children.filter(item => item !== apiOverview) };
     }
@@ -179,7 +197,7 @@ export function organizeDocumentationTree(tree: Root): Root {
       return { ...node, index: designOverview, children: children.filter(item => item !== designOverview) };
     }
     const workshopOverview = children.find((item) =>
-      item.type === 'page' && /\/course\/workshops\/(thought|visual|video|presentation|galgame|annotation)\/?$/.test(item.url));
+      item.type === 'page' && workshops.some(([, , slug]) => item.url.replace(/\/$/, '').endsWith('/course/workshops/' + slug)));
     if (workshopOverview?.type === 'page') {
       return { ...node, index: workshopOverview, children: children.filter((item) => item !== workshopOverview) };
     }
@@ -279,7 +297,7 @@ export function scopeWorkshopNavigation(tree: Root, pathname: string): Root {
       const workshops = node.children.find((item) => item.type === 'folder' &&
         /\/course\/workshops\/?$/.test(item.index?.url ?? ''));
       if (workshops?.type === 'folder') {
-        const activeSlug = owner !== 'core' ? workshopChapters[owner] : undefined;
+        const activeSlug = owner !== 'core' ? workshopChapter(owner) : undefined;
         const active = workshops.children.find((item) => item.type === 'folder' && item.index &&
           item.index.url.replace(/\/$/, '').split('/').at(-1) === activeSlug);
         const common = node.children.filter(item => item !== workshops &&
