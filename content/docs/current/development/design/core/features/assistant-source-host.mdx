@@ -17,7 +17,7 @@ flowchart TD
 
 ## 绑定当前账号的页面
 
-工坊为当前登录账号创建独立的页面桥接实例，通过 React 上下文把它提供给助手窗口和编辑器。桥接负责传递选取命令、元素引用、定位请求和变更通知。账号切换时，工坊负责卸载旧实例对应的界面及订阅。
+公共布局为当前登录账号创建独立的页面桥接实例，通过 React 上下文把它提供给助手窗口和编辑器。桥接负责传递选取命令、元素引用、定位请求和变更通知。账号切换时，布局重新挂载，旧实例对应的界面和订阅随之清理。
 
 - 只需要桥接逻辑时，从 `@fpl/assistant-runtime/page-bridge` 导入 `createPageBridge(owner, close, elementReference)`。这个入口不依赖 React，提供 `AmadeusPageBridge<Source>` 与 `ReferenceLocation` 类型。
 - 使用 React 时，从 `@fpl/assistant-runtime/page` 导入 `createAssistantPageContext(elementReference)`，在模块顶层绑定引用构造函数。返回的 `createPageBridge(owner, close)` 创建账号实例，`AmadeusPageContext` 和 `useAmadeusBridge` 供页面组件共享该实例。
@@ -32,4 +32,4 @@ flowchart TD
 
 导航变化会清理选取状态。组件卸载时移除事件监听和临时节点。异步定位或刷新完成后，应核对当前页面和有效上下文，避免在已经离开的页面显示旧提示。
 
-Core 源码位于 `packages/js/design/assistant-runtime`。工坊的 `web/src/features/amadeus/PageContext.tsx` 绑定桥接，`PageProvider.tsx` 管理账号实例和窗口布局，`SourceHost.tsx` 绑定选取与刷新。项目范围由[项目选择](./assistant-project-picker.mdx)单独管理。
+Core 源码位于 `packages/js/design/assistant-runtime`。工坊的 `web/src/features/amadeus/PageContext.tsx` 绑定桥接，`PageProvider.tsx` 装配[助手侧栏与独立窗口](./assistant-page-layout.mdx)，`SourceHost.tsx` 绑定选取与刷新。项目范围由[项目选择](./assistant-project-picker.mdx)单独管理。

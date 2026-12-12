@@ -1,0 +1,35 @@
+---
+title: 切换外观与同步主题偏好
+description: 按需使用颜色变量、主题读取和 React 开关，了解系统偏好和同源页面同步。
+---
+
+Core 与六个工坊沿用 `future_props_theme` 保存明暗选择。初次打开页面时，如果没有有效记录或无法读取存储，外观跟随系统。只有用户明确选择后才保存偏好。
+
+```mermaid
+flowchart TD
+    A[打开页面] --> B{有有效偏好吗}
+    B -->|有| C[应用已选主题]
+    B -->|无| D[跟随系统明暗变化]
+    C --> E[用户切换外观]
+    D --> E
+    E --> F[同步当前页面的开关]
+    E --> G{存储可写吗}
+    G -->|是| H[保存偏好并通知同源页面]
+    G -->|否| I[当前页面仍可切换]
+```
+
+## 按需接入
+
+| 入口 | 适用范围 |
+| --- | --- |
+| `@fpl/theme/preference` | 纯 TypeScript。用 `loadTheme()` 读取默认存储键，`readThemePreference(key)` 指定其他键，`systemTheme()` 只读取系统设置，不加载 React 或样式。 |
+| `@fpl/theme/tokens.css` | 显式引入明暗颜色变量。应用自行维护字体、页面背景和布局。 |
+| `@fpl/theme/react` | 使用 React 19 的 `ThemeToggle`、`useTheme` 或 `applyTheme`。开关自带控件样式，可注入[工坊工具栏](./workshop-chrome.mdx)。 |
+
+各应用保留 HTML 内联脚本，在 React 挂载前确定首屏外观。同一文档中的开关会一起更新。即使浏览器禁止读取存储或写入超出配额，本页也会保留临时选择，稍后挂载的开关仍能沿用。
+
+其他同源页面修改或清空 `localStorage` 后，已挂载的控件通过 `storage` 事件更新。清除偏好后恢复跟随系统，`sessionStorage` 中的同名键不会改变主题。不同端口的工坊拥有各自的存储空间，切换外观不会同步账号或项目。
+
+## 代码依据
+
+Core 的 `packages/js/design/theme/preference.ts` 读取偏好，`react.ts` 处理文档、存储和系统变化，`ThemeToggle.tsx` 提供开关。变量和控件样式分别在 `tokens.css`、`toggle.css`。

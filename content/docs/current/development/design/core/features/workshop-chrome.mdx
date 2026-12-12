@@ -1,0 +1,40 @@
+---
+title: 工坊工具栏与只读列表
+description: 组合工具栏、标题搜索和只读内容，保留工坊的授权、媒体读取与导航。
+---
+
+六个工坊共用工具栏。视觉、剪辑、录音标注和 Galgame 还复用只读页组件。工坊先判断访问权限，只把允许查看的内容传给列表。
+
+```mermaid
+flowchart TD
+    A[工坊检查权限并读取内容] --> B[只读列表]
+    B --> C{读取状态}
+    C -->|等待或失败| D[显示加载提示或错误]
+    C -->|成功| E[按标题筛选]
+    E --> F[选择一项]
+    F --> G[工坊根据标识打开内容]
+```
+
+## 只接入工具栏
+
+在模块顶层调用 `@fpl/controls/workshop-chrome` 的 `createWorkshopChrome(ThemeToggle)`，得到 `WorkshopAppChrome` 和 `WorkshopSearch`。宿主可以注入[主题开关](./theme-preference.mdx)，也可以自行实现。
+
+传入 `utilities` 后，工具栏以紧凑布局显示宿主工具区。没有工具区时默认显示外观开关，可用 `showThemeToggle={false}` 隐藏。搜索框由调用方传入标签、当前值和更新回调。
+
+## 加上只读内容
+
+从 `@fpl/controls/read-only` 调用 `createReadOnlyPages({ LoadingState, WorkshopAppChrome, WorkshopSearch })`。在组件外完成绑定，避免页面重新渲染时重建列表并丢失搜索词。
+
+| 组件 | 用途 |
+| --- | --- |
+| `ReadOnlyPage` | 显示内容、返回入口、加载状态和错误提示。 |
+| `ReadOnlyCollection` | 在收到的条目中按标题搜索，忽略大小写。点击卡片时将条目标识交给 `onOpen`。 |
+| `ReadOnlyWorkshopLibrary` | 把列表搜索放入工具栏，显示只读标记及工坊提供的操作。 |
+
+两个入口分别加载配套样式。`read-only` 只需要 React 19 和宿主传入的组件，`workshop-chrome` 还需要 `lucide-react`。从 `@fpl/controls` 根入口使用完整控件集时，还需按包声明安装 React DOM、Radix Tooltip 和 Lucide。
+
+权限校验、媒体请求、下载、返回导航以及剪辑时间线的尺寸规则仍归各工坊。隐藏编辑按钮不能替代服务端授权。
+
+## 代码依据
+
+Core 的 `packages/js/design/controls/WorkshopAppChrome.tsx` 与 `ReadOnlyPage.tsx` 定义工厂。各工坊在 `web/src/shared/ui` 绑定主题、工具栏和[加载提示](./loading-feedback.mdx)。
