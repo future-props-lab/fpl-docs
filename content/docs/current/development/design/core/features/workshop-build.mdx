@@ -39,7 +39,7 @@ flowchart TD
 安装脚本构建 Core 界面库和工坊页面，不会自动构建 DSH 宿主。按要验证的范围准备连接器。
 
 - **单个工坊**。在工坊根目录运行 `pnpm test:plugin`。视觉工坊先在本仓库运行 `pnpm build:connector`，生成增强连接器。单仓插件通过 `@dsh-plugin-fpl/dsh-core/dsh-runtime` 读取纯 JavaScript 实现，无需预先构建 Core 的 `lib/`。
-- **旧视觉插件兼容入口**。先在相邻的 `visual-workshop` 安装依赖并运行 `pnpm build:connector`。再到 `dsh-fpl` 运行 `pnpm install --frozen-lockfile`、`pnpm typecheck` 和 `pnpm test`。兼容包在本地通过 `pnpm-workspace.yaml` 的 `link:../visual-workshop` 解析视觉插件，使用公开的 `enhanced` 出口，不复制实现或安装应用服务。实际启用仍需满足宿主和视觉插件的 peer 版本要求。请勿同时启用两个视觉连接器。
+- **旧视觉插件兼容入口**。先在相邻的 `visual-workshop` 安装依赖并运行 `pnpm build:connector`。再到 `dsh-fpl` 运行 `pnpm install --frozen-lockfile`、`pnpm typecheck` 和 `pnpm test`。兼容包在本地通过 `pnpm-workspace.yaml` 的 `overrides` 将视觉插件解析到 `link:../visual-workshop`，使用公开的 `enhanced` 出口，不复制实现或安装应用服务。实际启用仍需满足宿主和视觉插件的 peer 版本要求。请勿同时启用两个视觉连接器。
 - **联合工作区生命周期**。按 [Core 联动验收说明](https://github.com/future-props-lab/fpl-core/blob/main/tests/integration/README.md) 准备六方前端、Go 依赖和媒体引擎。在 `fpl-core` 和 `visual-workshop` 根目录各运行一次 `pnpm build:connector`，然后回到联合工作区根目录运行 `node scripts/verify_plugin_lifecycle.mjs`。此命令检查隔离进程和插件生命周期，不包含插件发布。
 
 ## 代码依据

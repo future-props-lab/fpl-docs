@@ -3,7 +3,7 @@ title: 助手侧栏与独立窗口
 description: 区分独立窗口入口与页面侧栏，说明分屏条件、焦点恢复和账号切换。
 ---
 
-剪辑、演示、思绪、录音标注和 Galgame 工坊的常用助手按钮会在新窗口打开 `/v1/app/core?target=assistant`。视觉工坊没有这个按钮。页面侧栏另有保留的 `future-props:open-amadeus` 事件入口，六个工坊的常用按钮都不派发这个事件。
+剪辑、演示、思绪、录音标注和 Galgame 工坊的编辑器通过「AI 助手」打开当前页侧栏。编辑器保持挂载，草稿仍在原处。视觉工坊沿用自己的入口。六个工坊都支持在 `/amadeus` 打开独立会话，返回首页使用 `/core/`。
 
 ```mermaid
 flowchart TD
@@ -21,7 +21,9 @@ flowchart TD
 
 在工坊模块顶层调用 `@fpl/assistant-runtime/page-layout` 的 `createAssistantPageLayout`。工坊提供从会话读取账号的 `ownerOf`、服务标识、页面上下文和桥接工厂、元素上下文、来源组件、延迟加载的会话窗口、加载提示和宽度调节柄。视觉工坊还在来源组件中接入 DSH。工坊显式引入 `@fpl/core-ui/assistant-styles/sidebar.css`。
 
-工厂返回的 `AmadeusPageProvider` 包裹业务页面，`AmadeusWorkspace` 显示独立工作区。剪辑、演示、思绪和视觉的 `/amadeus` 路由传入 `workspaceOnly`，避免在工作区旁重复打开侧栏。
+`@fpl/assistant-runtime/workshop-entry` 的 `WorkshopAssistant` 用 `AmadeusPageProvider` 包裹工坊页面。独立路由传入 `workspaceOnly`，只渲染 `AmadeusWorkspace`，保留原来的侧栏偏好。两种入口都保留导航保护。
+
+五个编辑器通过 `createAssistantButton` 绑定工坊的权限检查。具有 `content.read` 权限时显示按钮，点击后发出 `future-props:open-amadeus` 事件，由当前页面打开侧栏。打开侧栏不会自动保存草稿。
 
 页面可以用 `useAssistantSplitMinimum(width)` 声明最小宽度。布局根据视口和实际可用宽度判断能否分屏，窄屏打开侧栏时用 `inert` 暂停背景交互。选取页面元素时暂时隐藏侧栏并恢复页面交互，完成后将焦点送回输入区。
 
@@ -31,5 +33,5 @@ flowchart TD
 
 ## 代码依据
 
-- Core 的 `packages/js/design/assistant-runtime/PageLayout.tsx` 管理布局、焦点和尺寸监听。
+- Core 的 `packages/js/design/assistant-runtime/WorkshopEntry.tsx` 选择页面并绑定助手按钮，`PageLayout.tsx` 管理布局、焦点和尺寸监听。
 - 各工坊的 `web/src/features/amadeus/PageProvider.tsx` 绑定宿主组件。[引用页面元素](./assistant-source-host.mdx)说明来源与定位，[公共助手窗口](./shared-assistant-window.mdx)说明会话内容展示。

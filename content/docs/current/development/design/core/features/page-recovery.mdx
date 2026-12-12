@@ -19,7 +19,7 @@ flowchart TD
 
 从 `@fpl/controls/page-recovery` 导入 `PageErrorBoundary`，在应用入口包裹页面。入口自带样式。用户可以展开错误摘要，摘要以纯文本显示，最长 500 个字符。错误缺少可显示的信息时仍提供离开操作。
 
-用户选择操作后，还需要点击「确认继续」。组件才会调用 `onRecover(home)`。传入 `false` 表示重新加载，传入 `true` 表示返回首页。取消确认会留在恢复页。
+用户选择操作后，还需要点击「确认继续」。组件才会调用 `onRecover(home)`。六个工坊将这个回调绑定到 `@fpl/navigation` 的 `recoverPage`。传入 `false` 时重新加载当前地址，保留查询参数和片段。传入 `true` 时返回首页 `/core/`。取消确认会留在恢复页。
 
 ## 恢复页与保存的区别
 
@@ -27,4 +27,4 @@ flowchart TD
 
 ## 代码依据
 
-Core 中的 `packages/js/design/controls/PageErrorBoundary.tsx` 管理错误摘要和二次确认。工坊在 `web/src/app/entries/` 装配页面，`web/src/app/recovery.ts` 处理刷新和返回首页。
+Core 中的 `packages/js/design/controls/PageErrorBoundary.tsx` 管理错误摘要和二次确认。工坊在 `web/src/app/entries/` 装配页面，Core 的 `packages/js/design/navigation/index.js` 处理刷新和返回首页。

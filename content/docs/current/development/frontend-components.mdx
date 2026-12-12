@@ -28,7 +28,7 @@ description: 各工坊怎样复用 Core 页面、布局和编辑组件。
 | 查[助手控制器装配](./design/core/features/assistant-controller.mdx) | `@fpl/assistant-runtime/workshop` |
 | 查[独立账号请求](./design/core/features/account-client.mdx) | `packages/js/sdk/account-client` |
 | 查[模型设置入口](./design/core/features/model-settings-entry.mdx) | `web/src/features/models/catalog` |
-| 查[助手侧栏与独立窗口](./design/core/features/assistant-page-layout.mdx) | `@fpl/assistant-runtime/page-layout` |
+| 查[助手侧栏与独立窗口](./design/core/features/assistant-page-layout.mdx) | `@fpl/assistant-runtime/workshop-entry` 和 `@fpl/assistant-runtime/page-layout` |
 | 查[组装工坊侧栏与返回入口](./design/core/features/workshop-shell.mdx) | `@fpl/core-ui/shell` 或 `@fpl/layout` |
 | 查[工坊工具栏与只读列表](./design/core/features/workshop-chrome.mdx) | `@fpl/controls/workshop-chrome` 和 `@fpl/controls/read-only` |
 | 查[切换外观与同步主题偏好](./design/core/features/theme-preference.mdx) | `@fpl/theme` 的 `./preference`、`./react` 和 `./tokens.css` 入口 |
@@ -60,7 +60,7 @@ description: 各工坊怎样复用 Core 页面、布局和编辑组件。
 
 ## 本地依赖的版本检查
 
-六工坊安装前，先用自身的 setup 脚本准备锁定的 Core 源码。插件在 `package.json` 中声明公开的 peer 版本范围，工坊根目录的 `pnpm-workspace.yaml` 在本地通过 `link:.runtime/core-source` 解析选定的 Core，详见[工坊构建与插件联调](./design/core/features/workshop-build.mdx)。以下版本检查在工坊的 `web/` 目录运行。前端公共包使用 `file:` 依赖，`web/pnpm-workspace.yaml` 从选定的 Core 加载 `packages/js/pnpmfile.cjs`。
+六工坊安装前，先用自身的 setup 脚本准备锁定的 Core 源码。插件在 `package.json` 中声明公开的 peer 版本范围，工坊根目录的 `pnpm-workspace.yaml` 通过 `overrides` 把 Core 解析到 `link:.runtime/core-source`，详见[工坊构建与插件联调](./design/core/features/workshop-build.mdx)。以下版本检查在工坊的 `web/` 目录运行。前端公共包使用 `file:` 依赖，`web/pnpm-workspace.yaml` 从选定的 Core 加载 `packages/js/pnpmfile.cjs`。
 
 该安装钩子将公共包自身的版本补入目录依赖的锁文件记录，再由 `pnpm peers check` 按声明的版本范围校验。需要重新解析锁时，先运行 `pnpm install --lockfile-only --no-frozen-lockfile`，再运行 `pnpm install --frozen-lockfile` 和 `pnpm peers check`。pnpm 12.15 在重新解析的当次安装缓存中可能暂时保留目录路径，冻结安装会同步补齐版本记录。版本不满足时仍应报错，不能通过放宽 peer 范围或忽略警告绕过。
 

@@ -16,10 +16,16 @@ flowchart TD
 
 如果要把预览画面保存为项目图片，参阅[从视频或剪辑预览导出单帧](./frame-export.mdx)。
 
+## 工坊如何提供缩略图
+
+剪辑、Galgame 和录音标注工坊通过 `GET /v1/files/{id}/thumbnail` 读取缩略图。工坊程序负责装配所选 Core 的媒体引擎，服务端检查素材访问权限。浏览器端的预览组件不生成这些缩略图。
+
+维护者应按[媒体引擎说明](https://github.com/future-props-lab/fpl-core/blob/main/engines/media/README.md)核对工坊启动环境。生成位图缩略图需要用 `FPL_MEDIA_ENGINE_PYTHON` 和 `FPL_MEDIA_ENGINE_SCRIPT` 分别指定引擎解释器和脚本的绝对路径。视频封面还需要用 `FPL_MEDIA_ENGINE_TOOL_DIRECTORY` 指定包含 ffmpeg 和 ffprobe 的工具目录绝对路径。缺少视频工具时，已配置的位图预览仍可用。
+
 ## 公共机制和宿主端口
 
 从 `@fpl/transfer/react` 使用媒体 Hook 工厂，绑定宿主的媒体读取函数。工坊继续处理身份、服务地址和错误反馈。公共层处理读取状态、取消、可见性及对象地址的创建和回收。
 
 视觉工坊还有素材就绪通知，读取失败后可用它触发重试。该通知由视觉宿主注入，其他应用不必模拟同一种事件。组件已切换素材或卸载时，不应重放旧读取的完成状态。
 
-Core 的上下文型媒体接口继续提供原有端口，内部使用同一套媒体机制。实现位于 `packages/js/sdk/transfer`，消费方保留自己的请求装配。
+Core 的上下文型媒体接口继续提供原有端口，内部使用同一套媒体机制。媒体引擎配置见 `packages/go/apphost/mediarender/environment.go`。前端读取实现位于 `packages/js/sdk/transfer`，消费方保留自己的请求装配。
