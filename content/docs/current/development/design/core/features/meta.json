@@ -2,6 +2,9 @@
   "title": "界面功能",
   "pages": [
     "index",
+    "assistant-avatar",
+    "responsive-images",
+    "loading-feedback",
     "project-library",
     "shared-assistant-window",
     "model-catalog-access",

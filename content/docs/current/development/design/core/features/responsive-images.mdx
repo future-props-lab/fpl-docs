@@ -1,0 +1,26 @@
+---
+title: 选择图片变体与预览回退
+description: 公共图片组件怎样使用宿主资源、鉴权读取和可选变体表。
+---
+
+同一张图片可能有多个宽度版本。公共组件负责选择和呈现，宿主负责图片归属、路径映射以及需要身份的读取。
+
+```mermaid
+flowchart TD
+    A[宿主提供路径与变体表] --> B[选择src和srcset]
+    B --> C[显示响应式图片]
+    C --> D{是否需要鉴权预览}
+    D -->|需要| E[宿主媒体Hook读取]
+    C --> F[加载失败时回退]
+    E --> F
+```
+
+## 按需要选用
+
+`@fpl/responsive-image` 提供 `createResponsiveImage` 和 `createImagePreview`。纯路径计算从 `./sources` 导入；已有工坊变体清单可从 `./workshop-variants` 显式选用。图片组件需要 React 和能处理 TSX、CSS 的构建工具。
+
+工坊注入基础地址、programAsset、变体表、授权媒体 Hook 和 LoadingState。视觉的素材就绪通知仍由视觉宿主提供。Core 看板现有图片组件有不同的错误处理规则，继续保留自己的实现。
+
+变体清单沿用六工坊原有生成快照，原生成器和图片资源未随包迁入，摘要及来源写在 README。选用清单不等于安装了对应品牌素材，应用可以提供自己的映射。
+
+测试覆盖路径选择、SSR、错误回退和鉴权预览的取消及 URL 清理。代码位于 `packages/js/design/responsive-image`。
