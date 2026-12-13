@@ -14,6 +14,12 @@ description: 思绪工坊 Go 服务的装配、业务数据和编辑流程。
 | 同一张表格在多处打开 | [跨标签页刷新](./course/workshops/thought/table-refresh.mdx) |
 | 核心表与关联 | [数据设计](./course/workshops/thought/data.mdx) |
 
+## 剪贴板图片编码边界
+
+思绪编辑器将图片字节、base64、MIME和文件名转换放在应用私有codec；DOM剪贴板、远端图片迁移、上传与Tiptap插入仍由协调器持有。转换模块不依赖账号服务，也不改变既有声明类型优先与识别回退规则。
+
+责任、支持范围与回归入口见[思绪剪贴板图片说明](https://github.com/future-props-lab/thought-workshop/blob/main/docs/clipboard-images.md#编码与文件信息)。实际粘贴须另外核对上传字节、正文保存和图片显示，不以字节单测代替系统剪贴板或人工体验。
+
 ## 一次编辑的调用顺序
 
 <ArchitectureDiagram id="thought-edit" />

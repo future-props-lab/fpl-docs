@@ -3,6 +3,12 @@ title: Core 组件与接口
 description: 公共组件在工坊进程内的职责与连接。
 ---
 
+## 模型调用日志的展示模型
+
+维护调用日志详情时，先查阅提供方的[消息视图与显示策略](https://github.com/future-props-lab/fpl-core/blob/main/docs/model-log-view.md#显示策略与事实来源)，核对消息顺序、附件和缺省值的事实来源。该说明链接私有展示模型与行为回归，面向 Core 前端维护；公开调用方式仍以正式接口文档为准。
+
+## 工坊组件连接
+
 工坊在自己的 `cmd/fpl-*/main.go` 中装配 `embedded.Provider`。业务组件通过 `runtime.Core` 访问有限的 SDK 方法。
 
 ```mermaid
