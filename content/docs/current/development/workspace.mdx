@@ -95,6 +95,18 @@ python3 scripts/audit_architecture.py --output .local/architecture-report-next -
 
 该命令仅报告，不设置阻断，也不表示已启用 CI 门禁。候选仍需结合职责和实际调用核对；报告不能替代构建、功能测试或跨工坊行为验收。完整口径与命令选项见[工作区开发流程](https://github.com/EmiyaredA/fpl-workspace/blob/main/docs/development.md)。
 
+### 区分验收结果与人工审阅
+
+交付时分别核对以下三种事实，并保留对应的运行编号（runID）、版本和验证局限：
+
+| 事实 | 如何理解 |
+| --- | --- |
+| 自动通过 | 已执行步骤满足相应自动断言；结论限于该次运行覆盖的场景。 |
+| 证据齐全 | 每条验收项的预期、实际步骤、逐件证据文件与 SHA 可核对；齐全不等于人工认可。 |
+| 人工认可 | 审阅者结合对应证据和局限，明确给出审阅结论。 |
+
+工作区提供只读的人工审阅清单导出，汇总已有验收项及其证据；导出不重跑验收，也不修改 `review` 状态。具体命令与逐项审阅方法见[验收人工审阅指南](https://github.com/EmiyaredA/fpl-workspace/blob/main/docs/acceptance-review.md)。实际运行材料保留在工作区 `.local/`，公开指南不附本机个人数据。清单生成成功不代表验收已获人工认可，也不表示正式版本已发布。
+
 - [使用选定的 Core 构建工坊](./design/core/features/workshop-build.mdx)
 - [完整工作区指南](https://github.com/EmiyaredA/fpl-workspace/blob/main/docs/workspace-guide.md)
 - [开发流程与热加载](https://github.com/EmiyaredA/fpl-workspace/blob/main/docs/development.md)
