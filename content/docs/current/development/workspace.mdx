@@ -77,6 +77,24 @@ uv sync --locked --project engines/media
 
 用于历史核对的冻结源码、旧锁和归档说明保留原有依据。判断当前运行依赖时，查当前提供方的入口、锁文件和实际引擎环境；归档中仍有某个依赖，不表示当前进程会加载它。
 
+### 持续检查架构变化
+
+准备 Python 3.10+ 和本机 Go 1.24+，在工作区根目录生成架构分析报告，复查跨仓重复与静态导入边界；分析无需联网：
+
+```sh title="工作区终端"
+python3 scripts/audit_architecture.py --output .local/architecture-report
+```
+
+输出目录须位于工作区 `.local/` 内，且为新建或空目录；命令不会覆盖旧报告。保留上一轮的 `report.json` 后，使用另一个输出目录比较变化：
+
+```sh title="工作区终端"
+python3 scripts/audit_architecture.py --output .local/architecture-report-next --baseline .local/architecture-report/report.json
+```
+
+报告记录各仓库的 HEAD、未提交状态和源码 SHA，并列出相对基线新增、消失的跨仓相同文件、Go 重复片段及静态导入边界变化。依赖、生成文件和测试不计入分析；Go 范围从六个业务 `main` 的静态导入可达源码展开，重复片段按报告的 token 窗口口径识别。前端只筛选至少 30 行、全文件完全相同的静态候选，不能由此推断运行时调用关系。
+
+该命令仅报告，不设置阻断，也不表示已启用 CI 门禁。候选仍需结合职责和实际调用核对；报告不能替代构建、功能测试或跨工坊行为验收。完整口径与命令选项见[工作区开发流程](https://github.com/EmiyaredA/fpl-workspace/blob/main/docs/development.md)。
+
 - [使用选定的 Core 构建工坊](./design/core/features/workshop-build.mdx)
 - [完整工作区指南](https://github.com/EmiyaredA/fpl-workspace/blob/main/docs/workspace-guide.md)
 - [开发流程与热加载](https://github.com/EmiyaredA/fpl-workspace/blob/main/docs/development.md)
