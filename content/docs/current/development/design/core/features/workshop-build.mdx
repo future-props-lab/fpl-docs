@@ -32,7 +32,9 @@ flowchart TD
 工坊的 `scripts/build-web.mjs` 从 `.runtime/core-source` 选定的版本导入 `buildWorkshopWeb`。构建阶段不会另选版本或自动安装依赖。
 
 - `pnpm build` 使用工坊的 TypeScript、Vite 和应用配置生成 `.runtime/web`。通用构建用工坊的 `src/icon.svg` 生成 `app-icon.svg`，显示品牌标记时直接使用这张内置图标。服务商图标放入 `providers` 和 `core-assets/providers`。
-- `pnpm build:local` 额外复制工坊与 Core 各自的本机品牌素材。缺少必要加载素材时，在 Vite 清空原产物前停止。
+- `pnpm build:local` 额外复制工坊与 Core 各自的本机品牌素材。工坊的构建入口声明自己的标识和额外必需文件；视觉与 Galgame 由各自入口声明剪影要求。公共构建步骤按声明检查，缺件时在 Vite 清空原产物前停止。通用构建不要求准备本机品牌资源。
+
+品牌选项与文件检查规则以 [Core 构建工具说明](https://github.com/future-props-lab/fpl-core/blob/main/packages/js/runtime/workshop-build/README.md)为准。应用选择自己的品牌与必需素材，公共工具不根据业务包名推断它们。
 
 ## 插件联调要先构建什么
 
