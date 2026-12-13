@@ -59,6 +59,12 @@ python3 tests/integration/scripts/check_core_pins.py --repos ../
 
 先阅读目标仓库的 `AGENTS.md`，按各仓库的说明构建和测试。正式发布时不要依赖本机的相邻源码目录。版本核对通过后，跨工坊改动还需运行 Core 维护的[联动验收](https://github.com/future-props-lab/fpl-core/blob/main/tests/integration/README.md)，验证实际交接流程。
 
+### 重启联合开发控制器
+
+更新源码不会自动替换已经运行的开发控制器。切换版本前，先保存各工坊中的改动，正常退出旧控制器，再按[工作区开发流程与热加载说明](https://github.com/EmiyaredA/fpl-workspace/blob/main/docs/development.md)启动新版本；继续使用原有命令与端口约定。
+
+启动仍在进行时，状态查询会标记 `starting`。此时普通停止或强制停止返回冲突，应保留当前运行归属，先核对启动结果再重试；发出停止请求不代表已经停止。控制器进入终止或收尾阶段后，不再启动新实例，也不能用强制停止去清扫另一实例。确认退出结果后再启动另一控制器，避免把仍在启动的工坊当作已退出。公共控制器机制与入口归属见 [Core 桌面开发控制器说明](https://github.com/future-props-lab/fpl-core/blob/main/packages/js/runtime/desktop/README.md)，具体产品与特殊启动适配仍由各入口声明。
+
 ### 准备专用引擎环境
 
 专用 Python 引擎各自维护 `pyproject.toml` 和 `uv.lock`，应从对应目录准备环境，并使用该环境的解释器。Core 的 `engines/agent`、`engines/media`，以及剪辑的 `engines/video`、演示的 `engines/presentation`、Galgame 的 `engines/rendering` 分别管理依赖。演示编解码与共享图片处理也使用两个独立环境。
