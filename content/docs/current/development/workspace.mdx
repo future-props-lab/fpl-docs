@@ -59,6 +59,10 @@ python3 tests/integration/scripts/check_core_pins.py --repos ../
 
 先阅读目标仓库的 `AGENTS.md`，按各仓库的说明构建和测试。正式发布时不要依赖本机的相邻源码目录。版本核对通过后，跨工坊改动还需运行 Core 维护的[联动验收](https://github.com/future-props-lab/fpl-core/blob/main/tests/integration/README.md)，验证实际交接流程。
 
+### 刷新本机共享依赖
+
+版本锁一致不代表工坊 Web 已安装的本机文件依赖包含最新产物。修改共享 UI 后，先按 Core 的说明构建该库，再在目标工坊的 Web 目录刷新本地依赖，最后重新构建工坊；仅重跑工坊构建不会重新安装依赖。构建前的快照检查只核对已编译包与安装内容，不证明共享源码已经重新编译；正在运行的页面和已封存的验收夹具也不会自动更新。独立安装、离线刷新命令与快照检查边界见 [Core 本地文件依赖快照说明](https://github.com/future-props-lab/fpl-core/blob/main/packages/js/runtime/workshop-build/README.md#本地文件依赖快照)。
+
 ### 重启联合开发控制器
 
 更新源码不会自动替换已经运行的开发控制器。切换版本前，先保存各工坊中的改动，正常退出旧控制器，再按[工作区开发流程与热加载说明](https://github.com/EmiyaredA/fpl-workspace/blob/main/docs/development.md)启动新版本；继续使用原有命令与端口约定。
