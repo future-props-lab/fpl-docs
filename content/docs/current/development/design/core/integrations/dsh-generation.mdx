@@ -38,3 +38,9 @@ flowchart TD
 ## 从生成到注册
 
 各工坊按锁定的 Core 提交，将 `packages/js/runtime/workshop-build/native_tools.py` 的源码同步到本仓库的 `scripts/generate-native-tools.py`。工坊脚本读取自己的四份输入并写入 `src/native-tools.json`。插件在运行时读取清单并[注册原生工具](./dsh-tools.mdx)。本地生成不会发布插件或授予调用权限。
+
+## 运行时操作说明的职责
+
+工坊连接器描述操作时，可选用 Core 的 `operation-description` 纯函数，整理宿主已经选定的操作及其可达的 schema 引用。该函数不读取本地规范、不查找操作、不执行 I/O 或启动服务，也不授予调用权限；规范来源、操作选择和授权仍由宿主负责。
+
+只有操作说明语义一致的适配器才共用此步骤，其他适配器继续保留自己的规则。正式纯函数入口与用法见 [Core 提供方说明](https://github.com/future-props-lab/fpl-core/blob/main/README.md#运行时操作说明)。操作说明生成正确，不等于对应工具已经执行或通过权限与业务验收。
