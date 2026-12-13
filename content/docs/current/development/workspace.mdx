@@ -65,6 +65,12 @@ python3 tests/integration/scripts/check_core_pins.py --repos ../
 
 启动仍在进行时，状态查询会标记 `starting`。此时普通停止或强制停止返回冲突，应保留当前运行归属，先核对启动结果再重试；发出停止请求不代表已经停止。控制器进入终止或收尾阶段后，不再启动新实例，也不能用强制停止去清扫另一实例。确认退出结果后再启动另一控制器，避免把仍在启动的工坊当作已退出。公共控制器机制与入口归属见 [Core 桌面开发控制器说明](https://github.com/future-props-lab/fpl-core/blob/main/packages/js/runtime/desktop/README.md)，具体产品与特殊启动适配仍由各入口声明。
 
+### 区分桌面启动失败与应用停止
+
+源码桌面窗口启动失败时，先核对调用方收到的错误及本次日志，再通过所属工坊的公开状态入口确认服务是否仍在运行。窗口未打开不代表服务已经停止，资源清理完成也不能当作启动成功。
+
+Core 的源码启动器会在同步错误、异步失败和正常启动后释放父进程持有的日志句柄；正常子进程继续写入继承的日志。具体机制与隔离回归范围见 [Core 源码桌面启动日志说明](https://github.com/future-props-lab/fpl-core/blob/main/packages/js/runtime/desktop/README.md#源码桌面启动日志)。文件句柄和合成子进程测试不能替代实际窗口、保存恢复或用户数据验收。
+
 ### 准备专用引擎环境
 
 专用 Python 引擎各自维护 `pyproject.toml` 和 `uv.lock`，应从对应目录准备环境，并使用该环境的解释器。Core 的 `engines/agent`、`engines/media`，以及剪辑的 `engines/video`、演示的 `engines/presentation`、Galgame 的 `engines/rendering` 分别管理依赖。演示编解码与共享图片处理也使用两个独立环境。
