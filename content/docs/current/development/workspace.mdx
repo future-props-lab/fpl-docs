@@ -71,6 +71,10 @@ python3 tests/integration/scripts/check_core_pins.py --repos ../
 
 Core 的源码启动器会在同步错误、异步失败和正常启动后释放父进程持有的日志句柄；正常子进程继续写入继承的日志。具体机制与隔离回归范围见 [Core 源码桌面启动日志说明](https://github.com/future-props-lab/fpl-core/blob/main/packages/js/runtime/desktop/README.md#源码桌面启动日志)。文件句柄和合成子进程测试不能替代实际窗口、保存恢复或用户数据验收。
 
+### 退役前核对公开入口的消费者
+
+清理运行库入口前，同时核对公开导出、实际分发包、固定组合及包外消费者。当前仓库没有生产引用，不代表可以删除已公开的接口。决定退役时，应明确破坏性版本边界，并一起调整消费者、导出、文档和相关测试。现有存储与交接入口的职责和保留依据见 [Core 公开入口说明](https://github.com/future-props-lab/fpl-core/blob/main/packages/js/runtime/desktop/README.md#公开存储与交接入口)；隔离目录与本机 HTTP 测试不代替实际桌面窗口或用户数据验收。
+
 ### 准备专用引擎环境
 
 专用 Python 引擎各自维护 `pyproject.toml` 和 `uv.lock`，应从对应目录准备环境，并使用该环境的解释器。Core 的 `engines/agent`、`engines/media`，以及剪辑的 `engines/video`、演示的 `engines/presentation`、Galgame 的 `engines/rendering` 分别管理依赖。演示编解码与共享图片处理也使用两个独立环境。
