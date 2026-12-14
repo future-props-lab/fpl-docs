@@ -3,6 +3,14 @@ title: Core 组件与接口
 description: 公共组件在工坊进程内的职责与连接。
 ---
 
+## 保存屏障与任务恢复的边界
+
+当前 Go 宿主的普通停止核对编辑器保存，不读取或等待所有任务账本清空。保存确认与任务完成分别核对；未知请求重开后先查询原回执，不能因重启自动重发。窗口是否停止后端由启动所有权决定，共用机制和源码回归见[Core 桌面生命周期说明](https://github.com/future-props-lab/fpl-core/blob/main/docs/desktop-lifecycle.md)。
+
+## 原生媒体工具的隔离验收
+
+录音元数据检查只需要原生媒体工具时，可显式选择工具目录，验收夹具不再要求完整视觉 Python 引擎；目录仍需同时包含可执行的 ffmpeg 和 ffprobe。视觉端和完整六端场景仍核对视觉引擎。选择范围与运行参数见[Core 联动验收说明](https://github.com/future-props-lab/fpl-core/blob/main/tests/integration/README.md#仅用原生媒体工具的验收)，执行成功与人工审阅分别记录。
+
 ## 模型调用日志的展示模型
 
 维护调用日志详情时，先查阅提供方的[消息视图与显示策略](https://github.com/future-props-lab/fpl-core/blob/main/docs/model-log-view.md#显示策略与事实来源)，核对消息顺序、附件和缺省值的事实来源。该说明链接私有展示模型与行为回归，面向 Core 前端维护；公开调用方式仍以正式接口文档为准。
