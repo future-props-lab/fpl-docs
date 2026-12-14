@@ -3,6 +3,10 @@ title: Core 组件与接口
 description: 公共组件在工坊进程内的职责与连接。
 ---
 
+## 验收输入与临时目录
+
+刷新自动证据时分别记录已提交 Go 快照、当前工作树和实际 Web 构建，不能只根据报告日期判断覆盖范围。夹具对新建临时目录使用规范绝对路径，避免系统目录别名造成 Go 工作区不匹配。候选包从独立检出构建，回执与产物根对应；临时 DSH profile 验证不等于正式安装。参数和记录方式见[Core 验收说明](https://github.com/future-props-lab/fpl-core/blob/main/tests/integration/README.md#刷新证据时固定输入与临时目录)。
+
 ## 保存屏障与任务恢复的边界
 
 当前 Go 宿主的普通停止核对编辑器保存，不读取或等待所有任务账本清空。保存确认与任务完成分别核对；未知请求重开后先查询原回执，不能因重启自动重发。窗口是否停止后端由启动所有权决定，共用机制和源码回归见[Core 桌面生命周期说明](https://github.com/future-props-lab/fpl-core/blob/main/docs/desktop-lifecycle.md)。
