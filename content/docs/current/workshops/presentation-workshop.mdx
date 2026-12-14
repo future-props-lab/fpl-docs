@@ -36,6 +36,10 @@ description: 编辑演示文稿，组织文字、图表与表格。
 
 换过模板背景后仍能看到旧图？文稿绑定模板时，清单会同时列出两版模板用到的素材，一版是绑定时保存的快照，另一版是当前文稿中修改后的模板。清单只供查看。要解除引用，请回到编辑器检查页面和模板，修改并保存文稿。
 
+## 文稿包跨工作区与 SVG 检查
+
+携带矢量素材交付时，在原工作区导出「可编辑文稿包」，在目标工作区选择「导入文稿」，核对预览后「创建新文稿」。页面、元素和素材使用新标识，原文稿保持。渐变、裁剪与蒙版导入后请保存刷新，并导出 PNG 检查静态效果；文字先转路径，滤镜和动画不在支持范围。详见[提供方操作说明](https://github.com/future-props-lab/presentation-workshop/blob/main/docs/usage-and-maintenance.md#把矢量素材带到另一个工作区)。
+
 ## SVG 导入后的保存与导出
 
 预览核对后点击「确认导入」，等待保存，再刷新核对矢量素材与配色。JSON 导出保留文稿结构，跨工作区交付素材请用「可编辑文稿包」；PNG 用于核对静态画面。SVG 内部路径不会拆成独立原生形状，详细操作见[提供方说明](https://github.com/future-props-lab/presentation-workshop/blob/main/docs/usage-and-maintenance.md#svg-导入后的保存与导出)。
