@@ -97,6 +97,10 @@ description: 编写对白与叙事分支，组织角色演出。
 
 试玩带主音轨的剧情时间轴时，连续定位以进度条最后一次位置为准。读取未完成时再次定位，不应叠加同一声音；暂停后迟到的读取或恢复不应自行播放。再主动点击「播放时间轴」，确认从当前进度开始，然后暂停核对声音与进度。操作边界见[Galgame 提供方说明](https://github.com/future-props-lab/galgame-workshop/blob/main/docs/usage-and-maintenance.md#定位主音频并核对暂停)。
 
+## 核对背景音定位与停止
+
+时间轴的背景音乐或环境音定位后应以当前进度为准。加载期间暂停、切换或停止通道，迟到结果不应恢复旧声音；主动播放时再核对当前指令。淡出只逐渐停止已有播放，不让尚未开始的旧声音启动。音效停止后也应保持停止。具体边界见[Galgame 提供方说明](https://github.com/future-props-lab/galgame-workshop/blob/main/docs/usage-and-maintenance.md#核对背景音定位与停止)。
+
 <a id="showcase"></a>
 
 </Tab>
