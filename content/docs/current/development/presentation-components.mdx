@@ -33,3 +33,5 @@ description: 演示工坊 Go 服务的装配、业务数据和编辑流程。
 文稿模板的章节与逐页映射初始化单独维护，保留章节顺序、已有章节引用以及空字符串与空值的区别。模板预览、CAS 保存与 React 初始化时机仍由面板负责。主文稿与模板设计的锁定和历史语义不同，不能直接合并。以上均为演示应用私有模型，不引入服务启动依赖。
 
 实现与核对步骤见[提供方模板编辑职责](https://github.com/future-props-lab/presentation-workshop/blob/main/docs/template-editing.md)。
+
+内置模板的四张原始 PNG 由演示应用自己的静态资源目录随构建提供，保存时转为当前账号的素材引用，不依赖旧项目运行目录。来源与图片加载、上传及保存刷新核对见[提供方内置模板素材](https://github.com/future-props-lab/presentation-workshop/blob/main/docs/template-editing.md#内置模板素材)。
