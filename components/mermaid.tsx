@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { useTheme } from 'next-themes';
 import { CodeBlock, Pre } from 'fumadocs-ui/components/codeblock';
 import { DiagramViewport } from './diagram-viewport';
@@ -17,6 +17,29 @@ export function Mermaid({ chart }: { chart: string }) {
   const [height, setHeight] = useState(480);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const section = useRef<HTMLElement>(null);
+  const userNavigated = useRef(false);
+  const anchorSettled = useRef(false);
+  useEffect(() => {
+    const stop = () => { userNavigated.current = true; };
+    const events = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
+    for (const event of events) window.addEventListener(event, stop, { capture: true, passive: true });
+    return () => { for (const event of events) window.removeEventListener(event, stop, true); };
+  }, []);
+  // Mermaid replaces its provisional height after navigation. Correct that one
+  // initial layout shift only; later theme changes and user scrolling own the view.
+  useLayoutEffect(() => {
+    if (!svg || anchorSettled.current) return;
+    anchorSettled.current = true;
+    if (userNavigated.current || !location.hash) return;
+    let id: string;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (target && section.current &&
+        (section.current.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }, [svg]);
   const title = chart.match(/^\s*accTitle:\s*(.+)$/m)?.[1] ?? 'UML 图';
 
   useEffect(() => {
@@ -80,7 +103,7 @@ export function Mermaid({ chart }: { chart: string }) {
     return () => { cancelled = true; };
   }, [chart, id, resolvedTheme, attempt]);
 
-  return <section className="uml-diagram not-prose" aria-label={title}>
+  return <section ref={section} className="uml-diagram not-prose" aria-label={title}>
     <DiagramViewport title={title} width={width} height={height}
       source={<CodeBlock><Pre><code>{chart}</code></Pre></CodeBlock>}>
       {svg ? <div className="mermaid-svg" dangerouslySetInnerHTML={{ __html: svg }} /> : <div className="mermaid-placeholder" role="status">
