@@ -123,6 +123,12 @@ python3 scripts/audit_architecture.py --output .local/architecture-report-next -
 
 该命令仅报告，不设置阻断，也不表示已启用 CI 门禁。候选仍需结合职责和实际调用核对；报告不能替代构建、功能测试或跨工坊行为验收。完整口径与命令选项见[工作区开发流程](https://github.com/EmiyaredA/fpl-workspace/blob/main/docs/development.md)。
 
+### 跟踪全项目剩余任务
+
+工作区的[统一剩余台账](https://github.com/EmiyaredA/fpl-workspace/blob/main/docs/refactoring-backlog.md)记录已确认问题的稳定编号、优先级、仓库、状态和验证入口，机器状态由同一JSON生成。自动待办、人工待审和未完成审查的范围增量分别统计；阻塞是自动剩余的子集，父分组不重复加总。每次汇报列出完成编号、剩余编号与数量，以及新增、合并或取消导致的数量变化。
+
+覆盖结论注明模块边界审查与实际动态验证的区别。源码或文档变更时复核原依据，保留历史失败和人工状态；未审查部分不显示为零。
+
 ### 区分验收结果与人工审阅
 
 交付时分别核对以下三种事实，并保留对应的运行编号（runID）、版本和验证局限：
@@ -142,3 +148,5 @@ python3 scripts/audit_architecture.py --output .local/architecture-report-next -
 </Step>
 
 </Steps>
+
+依赖维护按现行锁文件逐仓处理，并核对安装后的 peer 依赖与相关调用方验证；归档 Python 参考材料的告警单独标记适用范围，不能用冻结参考库的告警数量推断当前分发组合，也不能用锁文件审计通过代替运行验收或正式发布。

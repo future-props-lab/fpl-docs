@@ -1,517 +1,1762 @@
 {
   "audio-annotation/cmd/fpl-annotation/main.go": {
-    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
-    "matchesCommit": false,
-    "sha256": "6e12647817e352d6af05126123665c4f7ca823f074f012975b2075f5a68e430e"
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "b7f6cabcb2178c449eedf1dacb29251cc83da19fddc61bbb67954b565f636758"
+  },
+  "audio-annotation/contracts/ownership.json": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "a73ad70639bed76196cf5c51395681e7c4555626c3f0a08f07f6801900babf63"
+  },
+  "audio-annotation/contracts/source-openapi.json": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "590bd163b51547ac39c1ff0fb0e033564230cf8f999327e3751144b8b2402934"
   },
   "audio-annotation/internal/httpapi/annotation.go": {
-    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
-    "matchesCommit": false,
-    "sha256": "a6fc6928519a60b03a0bfb4ddffe6858de5fa6b502ca3aa2fb4fe49b1bcede04"
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "8c8ad4bac22039543cb4a15c0eefc33d1f6ab733f8f27d71e6c75c01ef74181e"
   },
   "audio-annotation/internal/httpapi/galgame_source.go": {
-    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
-    "matchesCommit": false,
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
     "sha256": "526b430e110ae498ea7d35780677f6e0cd2f1d1790c13b37a5198cb678c216a0"
   },
   "audio-annotation/internal/httpapi/galgame_source_test.go": {
-    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
-    "matchesCommit": false,
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
     "sha256": "1e74be0acd3f0abc08628091bb9964f4341f9b0c7a53b84cded3dd572a13ffa5"
   },
   "audio-annotation/internal/httpapi/models.go": {
-    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
-    "matchesCommit": false,
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
     "sha256": "0f27fc8c3af1c8fc975c38e22f924d008de734d9ce97d420fcb66c6a7ad4f820"
   },
   "audio-annotation/internal/httpapi/project_writes.go": {
-    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
-    "matchesCommit": false,
-    "sha256": "a2973118569dd55e30b0a1e09c4cf40d66a462d3d374f988ffca12416e5f2de2"
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "acfe6b5099d6788650009cdf36098fedf456224968a090ba19b2ade3c33495b5"
   },
   "audio-annotation/internal/httpapi/transcription.go": {
-    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
-    "matchesCommit": false,
-    "sha256": "d6b68b6d1b54e7d21aa9fa1d99c5dbe9855ab72a11e2bc7581d62820196a03e5"
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "016522ee63b2f6dedde7b566f89cb55509ec5cd72619d1e769eb80ab6cfbee01"
   },
   "audio-annotation/internal/httpapi/transcription_import.go": {
-    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
-    "matchesCommit": false,
-    "sha256": "b5d9c9afb607d31590a4ee04a85f1cbf93eb9850b234a17de46a06fbb71c459f"
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "9ef2e89a516ce26ab88b8705faab7232989250449eea263b1af30866be266252"
+  },
+  "audio-annotation/internal/schema/registry.go": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "06c8564decdfb11d0e4da9f645079ee44e19c3cbb77dc9c9b458b264a9a51084"
   },
   "audio-annotation/internal/storage/documents.go": {
-    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
-    "matchesCommit": false,
-    "sha256": "c1d3e28142818ec12e5f7c0116428aea0850206eac517618668bfa3769dd40a4"
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "108a4bab728a871acdd7c39d8cb78128b9a1b285b58875d86b01b26234df187b"
   },
   "audio-annotation/internal/storage/documents_test.go": {
-    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
-    "matchesCommit": false,
-    "sha256": "2c3fa4a7646cf193ba74c17c2eee00206e5f716c8c42139a04b480dc47b95e50"
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "7fc80e6e79107d5f646bdb19bc16fb489e6ff6098a17eb3d39bbbec0cb31fed4"
+  },
+  "audio-annotation/internal/storage/file_browser.go": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "df4f8b5bbfea4d1515f8cc47ab31ce34251fe37cb32fa3001191b1da64a1d1ff"
+  },
+  "audio-annotation/internal/storage/lifecycle.go": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "f5f599a389f980b77ecac0240d0c750823b9dbdfcb45e497f6f7d289d603c5ea"
+  },
+  "audio-annotation/internal/storage/project_writes.go": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "c1f6688ed61c4189c3cd8c0c9a46b8f4411ec31bea6f5dffe0e56f22de42b921"
   },
   "audio-annotation/internal/storage/projects.go": {
-    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "f437e18b2ad3358f269ef679c4381dcc7cf7cc751acb873f1180d47ce278022e"
+  },
+  "audio-annotation/internal/transcription/service.go": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
     "matchesCommit": false,
-    "sha256": "31d8622e32492525ecb950a7673a5bd3f8f4e71ab0ec871e292cb503faffa37a"
+    "sha256": "cf3ffcbb45c4b46c0aafc54f5a235abdf1929fa5e058ae001612a23bfbd0c1b8"
+  },
+  "audio-annotation/scripts/build-web.mjs": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "56f59bb7012d055fa07dffb6438a0516b6280c27733575c847056c3f075a9eec"
+  },
+  "audio-annotation/scripts/generate-native-tools.py": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "62972c58d7d56580cac2dc95565afa1d05ca43e31fefaf9d9fd9e16ea93fb1cf"
+  },
+  "audio-annotation/scripts/setup.py": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "e3a4e38beb516943d2fbdb5be7e5d38e28125a82fcccc9c5607cae719a283236"
   },
   "audio-annotation/src/index.mjs": {
-    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
-    "matchesCommit": false,
-    "sha256": "5ecbe49d310b5f0721bf36baadd5bd25d5da8cf147723da157da562599274f5f"
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "aaf278629cb1b05cd2a16e6c76126b6655f6263ca41901aba990f82081e4ad39"
+  },
+  "audio-annotation/src/native-tools.json": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "d0e35d48831ef76eaca8358450a2ed8754e3f445af98c3bdfaaeb6b5a6898509"
   },
   "audio-annotation/src/operations.json": {
-    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
     "matchesCommit": true,
     "sha256": "7710f7ba31ef40af4f57a4680e554b4527cfa10347634d6d6368e46fdf9ee31d"
   },
-  "audio-annotation/web/src/features/audio-annotation/AudioAnnotationEditorPage.tsx": {
-    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+  "audio-annotation/web/src/app/StudioAuthGate.tsx": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
     "matchesCommit": true,
-    "sha256": "17dad606b039bf173aca22144666796bfee5e1d418634e90b658fa3618e7a6e7"
+    "sha256": "a0bb3ca956d10f1446b4f49ac43e30ce3fb1863af6f0c526bccc9390d18b8dac"
+  },
+  "audio-annotation/web/src/app/entries/AnnotationApplication.tsx": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "1588081f2d995ec8cd94d0e56b86f401875ddbd13b20342e5d5f3480c39b68ff"
+  },
+  "audio-annotation/web/src/app/entries/core.tsx": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "f610d97ad3c1df3c6685c22952d935445896a28ac603b83efc4bec0d450dbfac"
+  },
+  "audio-annotation/web/src/app/integrations/galgameSpeakerImport.ts": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "e765bbb2c1ab4b9ea3c5f25c835f47ef1b529feea9cd61930b7087eb91142c85"
+  },
+  "audio-annotation/web/src/features/amadeus/Avatar.tsx": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "073823ed273eb328e30867dc3e4462ab59b818ebaded8c86e967f54e1fca3915"
+  },
+  "audio-annotation/web/src/features/amadeus/PageContext.tsx": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "814bef85ceb5e4f44abe88f86a0d0f38cd2aa290f484b1278619fd9aeab68c2e"
+  },
+  "audio-annotation/web/src/features/amadeus/PageProvider.tsx": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "0ed1c9ad27ea5bbc1ceba7d411e371ae0fcc22693b0963bf78dad367b6f12c5a"
+  },
+  "audio-annotation/web/src/features/amadeus/Window.tsx": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "9d6031e437621282e5814ae7da012071ec015ca93ced4f3850d34a354466c2ac"
+  },
+  "audio-annotation/web/src/features/amadeus/useAmadeusController.ts": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "ba21c2477ac8ef0914f26ea0f1bc7bbcddcf7398cdcc5baa94a86c708d2a5f84"
+  },
+  "audio-annotation/web/src/features/audio-annotation/AudioAnnotationEditorPage.tsx": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "c730701aea9190b4ca142707eb477ce220215db1b42d314d8c03990e18915b00"
   },
   "audio-annotation/web/src/features/audio-annotation/AudioAnnotationExportDialog.tsx": {
-    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
     "matchesCommit": true,
     "sha256": "e7eac6b759afa3fe96a0bdb7593cc350140e6ad3cab6e784b8edb0a71cc224d6"
   },
-  "audio-annotation/web/src/features/audio-annotation/api.ts": {
-    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+  "audio-annotation/web/src/features/audio-annotation/AudioAnnotationProjectDialog.tsx": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
     "matchesCommit": true,
-    "sha256": "499905404be696ff66afd1d68426b6ca9ed44aa2f3da2cca1522aee1a2116309"
+    "sha256": "95e471237059a851a8afd4d71e86b292b66c222ab17399770f6be2dd13f182f5"
+  },
+  "audio-annotation/web/src/features/audio-annotation/SpeakerImportPanel.tsx": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "ea4f05120b41565fae24eff71d17a2cb1851adfba06ea8b56dc0355da4a254ce"
+  },
+  "audio-annotation/web/src/features/audio-annotation/api.ts": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "efa672ca3a16ce849bba4abbd8e882f410ca302897c65e5480b9377717c2774a"
   },
   "audio-annotation/web/src/features/audio-annotation/model/portableFiles.ts": {
-    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
     "matchesCommit": true,
-    "sha256": "a2020b1daddac84e53c491e183f94e25f85a2cf8ad33934090a8979f0e2bc92f"
+    "sha256": "d0583f05723fa83fe126fba81d7c1b77fa2ad45cea1061a2a0199b8a59e9222b"
   },
   "audio-annotation/web/src/features/audio-annotation/segmentTranscription.tsx": {
-    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
     "matchesCommit": true,
-    "sha256": "739ac241ba5be05341a860660d5b52f3e8d3f082c339111c4784684ab057904c"
+    "sha256": "a52541b9d9a197a9a0e3219387ef616cece8b73b0e245c3d5d5abd74aac86be5"
+  },
+  "audio-annotation/web/src/features/audio-annotation/speakerImportFile.ts": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "8dde3423ce8af9245b0fd83355798c53412341c535dd3c1265c5a16f4d2c50f4"
   },
   "audio-annotation/web/src/features/audio-annotation/useAudioAnnotationEditorController.ts": {
-    "baseline": "adee40f6d06a3b6796e6f0a9db5d95999b4f657a",
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
     "matchesCommit": true,
-    "sha256": "e245ff3093c4a5575963cd338e4723f8cd99c884ca4715b6d18faa8beae6a311"
+    "sha256": "73be2e9d49202a75d593f61651ad0db39ebf71738959f19eece7c571812eb51b"
+  },
+  "audio-annotation/web/src/features/audio-annotation/useAudioProjectForm.ts": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "394228205b66ac83db5f0b79eb1b48e2a36472de42f8d06cb16dd69d736435fb"
+  },
+  "audio-annotation/web/src/platform/api/client.ts": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "9b5a8312055744f7c0705a2001fa7342f90e590881043e9596e8e7c70b902a8f"
+  },
+  "audio-annotation/web/src/platform/api/studioAuth.ts": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "a1af140e6b8378e197beb13f0f484ed56434f25b3b6f38c0993ced88dd93c317"
+  },
+  "audio-annotation/web/src/platform/fileBrowser.ts": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "56319650abc949deeffe0dce0d347ff8e0382300873f09f063b6a07bcd615223"
+  },
+  "audio-annotation/web/src/shared/ui/LibraryAttachmentPicker.tsx": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "970155a7f282b8a13a881281e5a83f6580d24f0ca7e98b4b8b909c9a8eb5fc31"
+  },
+  "audio-annotation/web/tests/project-dialog.test.tsx": {
+    "baseline": "557fa45fc32874158e846e25c9ce03e15f868e32",
+    "matchesCommit": true,
+    "sha256": "f687013d7d895867a9ba13d86dbef832e33794ed7ba5828b470300e10ca923f1"
+  },
+  "dsh-fpl/src/index.ts": {
+    "baseline": "85bbacd605f6747379c68100be5e0559a90db4c1",
+    "matchesCommit": true,
+    "sha256": "1a8fd8dc161c12a4da5958b12dc5ce157222bba698aa84e115f5eec0b3da66ce"
+  },
+  "dsh-ui-blocks/src/index.ts": {
+    "baseline": "4d978474834fe37824289fe124b85f101cee5e56",
+    "matchesCommit": true,
+    "sha256": "8fb2898a3acfe78cfe6562887681218970de970ae510d958b16e96793981e81a"
+  },
+  "fpl-core/README.md": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "98f834f23addc12004f8e0aeda43dc9ad3ddbd874528201b726a00ab39001bf5"
+  },
+  "fpl-core/docs/desktop-lifecycle.md": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "19ea6a1d76528d9dc6fec5c59caf8f46e090fd34627a7b0d13b98f71a33ac68b"
+  },
+  "fpl-core/engines/media/README.md": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "f73e43a8ff477ef774de9f13f11756df7e292a431ee3837ac89657060fb745fa"
   },
   "fpl-core/internal/assistant/conversations.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "8661c397e2232cd5ae7072879db5fa14507829db949f243490ab5dc4342d4fba"
   },
   "fpl-core/internal/assistant/dispatch.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "963266353ccc917d7acdfd2b171896a266beef367139d3468a9176ee3550baf6"
   },
   "fpl-core/internal/assistant/source-schema.json": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
     "matchesCommit": true,
     "sha256": "b8629c2b499261aab9c7be841baf066fa3e0632190f6931456fad18033672d28"
   },
   "fpl-core/internal/catalog/catalog.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
     "matchesCommit": true,
     "sha256": "d25c497f3db593414b3293b082c028d2f58e8855797a444e0d821ed9f61a96c6"
   },
   "fpl-core/internal/catalog/defaults.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
     "matchesCommit": true,
     "sha256": "61db4fe3c664001ac5bfb9d51faf5c664784ddd4642dfd544b1825100c23a73b"
   },
   "fpl-core/internal/catalog/exchange.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "7a33e08c755e7132df2523ecbc0069afd8bf01ecc1069f59d61fb85c058ab74a"
   },
   "fpl-core/internal/catalog/mutate.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
     "matchesCommit": true,
     "sha256": "8dce16dfce5f1302327c10a385bffc1ffe05f943abe12cbf3767ab5f584f4e85"
   },
   "fpl-core/internal/execution/broker.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
     "matchesCommit": false,
-    "sha256": "e5a51b870276442d0aa6b9641849894b814465c0350bafefb150adc43ba47fbe"
+    "sha256": "f617c0abb44e28a53569d71d9b69717e5718cc871a7dafa10ff86b06d417f0a4"
   },
   "fpl-core/internal/filebrowser/change.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "0c3f0b27935451c8a0424facb0713b6e8c59603fc369af7ec3bcea25864ad673"
   },
   "fpl-core/internal/filebrowser/import.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "880161d9c4deb7affa8836bbb30558baabbc29bf2833ac5cdaf0f37fe79e40b4"
   },
   "fpl-core/internal/filebrowserhttp/routes.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "4183d162bb109afe2c7593f755818ead1a89f72ad24fcd4d416a48afad1b2247"
   },
   "fpl-core/internal/httpapi/assistant_turns.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "d9228275611aaf2f8f146358415c23ad553d4633d22a09e6491fc8e5a25b3cae"
   },
   "fpl-core/internal/httpapi/resource_catalog.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "29f9252b4f801fd539c7c2ca5ab5bc8b317dc6432520dde28a1fbe4e3fd1dd11"
   },
   "fpl-core/internal/httpapi/tasks.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
-    "sha256": "0b68463961f4bebccb7b37397700e01479c3baf0eb74258c6d1fe9dd6db65579"
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "91d03b78a0671a6c6e6feb942e1adfe07e0ca507a1716508be030b61a2f6e2e6"
   },
   "fpl-core/internal/identity/application_password.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
     "matchesCommit": true,
     "sha256": "2d517db17c6f35b50c8b464b07b640b151a7b96bebc036cda61a40fda82a8a7e"
   },
   "fpl-core/internal/identity/migrations.json": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
     "matchesCommit": true,
     "sha256": "44b51b941061a5a2a76ef14b99533f835b8e01985c42801810b8b119c091ed15"
   },
   "fpl-core/internal/integrations/storage/source-schema.json": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
     "matchesCommit": true,
     "sha256": "f701cb0931807aea3600a8987ad801451bd480778c7139bbc190cf1d0f5393da"
   },
   "fpl-core/internal/taskstore/configs.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
     "matchesCommit": true,
     "sha256": "e559b818f4dd83bac272286ceb6e450a95d9905981703b69324d733d40e4a860"
   },
   "fpl-core/internal/taskstore/file_browser.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "8a98db15782f34a025ee8404fc5bee03796bc136b88a9ee99675816da8838c3a"
   },
   "fpl-core/internal/taskstore/recovery.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
     "matchesCommit": true,
     "sha256": "4a5fa8848f83aa29d93349a28678ea97e6306186cf747f88056cbd251e3bd46c"
   },
   "fpl-core/internal/taskstore/store.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
     "matchesCommit": false,
-    "sha256": "4a03e9c90e3c69e1a2dc89728073b2e0dbb26e58acbf91d4180e42b1c763c45d"
+    "sha256": "351abbde3027bac95a4ca47b2d0b3d18ae5062943deec6e87db93e6fbc1dd591"
   },
   "fpl-core/internal/tenants/manager.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "8b53904e1c01178338c2adbebf23c73b94394b1659bf9082a977e639ee21cee2"
   },
   "fpl-core/packages/go/apphost/application_password.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "990bcac9c4a5b3804c0349df9c80c568c4703b3e99e67ec095384084a7e15f4f"
   },
+  "fpl-core/packages/go/apphost/assetapi/preview.go": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "2e525ef9281a420aa44b5015b2d98755f13295be5deaa3187ffa37b64d0b83f7"
+  },
   "fpl-core/packages/go/apphost/assistant.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "8c6a36b7d9d7ee2c041e2ae651c4c35e08a3cee204eb0ed42f6f067161cad0e0"
   },
   "fpl-core/packages/go/apphost/assistant_action_stream.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "3441a0e7c77fb0378adc19d1c484c8a1d115aa1d86ed023475633eca211169e6"
   },
   "fpl-core/packages/go/apphost/assistant_files.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "b448d0f297135cf824ea876b3fa1707557398e28175663d227c44fc3391663d0"
   },
+  "fpl-core/packages/go/apphost/browser_write.go": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "b23c3b67da222edda1d2d4eb8f42e8ab20dedf4cf8a777623c753459466106a4"
+  },
   "fpl-core/packages/go/apphost/code_agents.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "e13e3038b84784bc1dc75e2b5393159f64f7c3400aec7260b55c6fcfbcb6435c"
   },
   "fpl-core/packages/go/apphost/core_catalog.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "3827ff12389f9e871d3d1b421f54bb687302c447f5a2e05587e53fdc2c26abe1"
   },
   "fpl-core/packages/go/apphost/core_media.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "5c51a5c1db069c3991fc0ccecec52d94f2ebb1cc0742b57ee1586056505a9517"
   },
+  "fpl-core/packages/go/apphost/core_rpc.go": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "917e33bf35a5580eacd85215b739862f04880470cb9bb9655968ec25d53d2086"
+  },
   "fpl-core/packages/go/apphost/core_tasks.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
     "matchesCommit": false,
-    "sha256": "e0af30db0959f0cb1f9e0bca46e7a152f6dcf82af776b05436c345b5b45d1c8f"
+    "sha256": "c7584a500655f5aa08fff41a075ce82a47b63d6b71d3bcd8f974f00c5ef1c95e"
   },
   "fpl-core/packages/go/apphost/core_ui.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
-    "sha256": "ff7d0b3af4a594724068b3b8f60b9f04e738ee90a2c068ccac62582cdcdf50d0"
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "3ccc94a85e3f8d748c96930fc0f115509d4ea52c2352256e5e895430ace68113"
+  },
+  "fpl-core/packages/go/apphost/editor_stop_test.go": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "53eb82f49daf382d2a99b64db0b7bf7a422c1291e00e97dd8b5b0d5d094811ff"
   },
   "fpl-core/packages/go/apphost/editors.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
-    "sha256": "54c8ff3b9d5a57a60e97ab4749d5602e1dd66bbfd6012898e815228c0950d0eb"
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "651f167348bfbc80548568eab818b56733b7d14672bf3554d36184eba97ff631"
   },
   "fpl-core/packages/go/apphost/file_browser.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
-    "sha256": "00e483382db278cd2345f8994ffdb42b244c8c19a9aef8c4a697600d4eb5ee00"
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "6bfdaf74efc8abb7aa8daf5539189e9bdc641a618d25786680b0026dfd8485cc"
   },
   "fpl-core/packages/go/apphost/file_browser_content.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "4941db7aea68bb9f323e5b6f0af1b65abd1115604bfca75ae49dd69505a9241a"
   },
   "fpl-core/packages/go/apphost/file_browser_export.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "6df0933fb9011a590e0aaa6f4c1394f87f74adf38ebb4ca36e933813f8fa9952"
   },
   "fpl-core/packages/go/apphost/file_browser_import.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "28427e51a02896f60f9f9356beb6d93c16c44419d8e22bd09b38ecbc82101071"
   },
   "fpl-core/packages/go/apphost/file_browser_upload.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
-    "sha256": "2c6c115c750bca925aeb75649270e14abb3922009a30d903888382fb2a88a2df"
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "af0aebed6fb1e76e90a77f8c98f2a756cdd0c6a8d608e5453fc85d6b5a4093e4"
   },
   "fpl-core/packages/go/apphost/file_browser_write.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "b1b88c23362d5a727637d234792a448e303fe9e01a2e6ee3e0b383a16d3ac25d"
   },
   "fpl-core/packages/go/apphost/host.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
     "matchesCommit": false,
-    "sha256": "dd9ecc17a38d5cc1916936448d4ef127d6427a2f761f57d1e94d61dc2aa3d8b7"
+    "sha256": "e53274b0c2ed7585b963ac0e230e818df714f665fa37279cb364fad83a0f41f1"
   },
   "fpl-core/packages/go/apphost/integration_configuration.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "a559ffbbb8739ae64fef68c8a688821796dd157a4d4ce2a14c28983faf323665"
   },
   "fpl-core/packages/go/apphost/integration_execution.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "8a0ee920ab55c4b9b4b133f6933db302cfba7b8d9d0efd55af78b48f849cb328"
   },
   "fpl-core/packages/go/apphost/integrations_ui.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "11d7a48564a80832122331b0cc77f393369b539bf9fe877b9fbb4e7cb9626f9b"
   },
   "fpl-core/packages/go/apphost/local_desktop.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
-    "sha256": "8991d7c1eba7e28934ba8d8f0dcc47702762df21c78d111868ab0241c1da19f6"
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "449ac0653c3cfaf18443726522a66b5b4e6e4ecb89b80c0ecd7a407118ee99fc"
+  },
+  "fpl-core/packages/go/apphost/mediarender/environment.go": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "9dd9bc3ad9b1d50e490b4def08585f67b8fcc8fe2ff5825314f8d32923824fe4"
   },
   "fpl-core/packages/go/apphost/model_config.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "a2a6dc82effb617b47e6dde93d535524960ce66b8d8b7768446ee3a8a91a4fdf"
   },
+  "fpl-core/packages/go/apphost/projectcertification/handler.go": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "9e7a3b11e0956258325262dc02c11a623d20a8d775ac029447d1e2a3756120ac"
+  },
+  "fpl-core/packages/go/apphost/projectcertification/records.go": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "1736a4166a4d58668167c5bf0d7dc6802ffa04ca9cb8a25c80c01bee9f153bba"
+  },
   "fpl-core/packages/go/apphost/resource_catalog.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "b24cdc87329aeab0a4c0489766af28fc1481b3f3ebee3752bb54c4ee049df4a7"
   },
   "fpl-core/packages/go/apphost/skill_archive.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "121d8dd6d92be125c4211e46611060e23fe3c1e5bc45e1e06ab40e68c70553c9"
   },
   "fpl-core/packages/go/apphost/skill_files.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "f124db94979e5da253af011fcf3c97b642cdd4b6072869a7d5c07d2f93bf8d51"
   },
   "fpl-core/packages/go/apphost/skill_upload.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "21924ff28d13dea7478e62c446e92765caab2cd3955d67a24b0d7e621ad8d37d"
   },
   "fpl-core/packages/go/core-client/application_password.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "a56ac99e2ffe1d120d5f4d17f3b2603e8f22e8a2c9bbe67a0b50b2deccbc7992"
   },
   "fpl-core/packages/go/core-client/assistant.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "91cae277b4cc12d94b15f704ede22bc4d507ef2eb53685450e6abceeb293de1e"
   },
   "fpl-core/packages/go/core-client/assistant_action_stream.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "906c04d5655fa21234c035aefdf2c6942e19ebbf1f484a7c2d1accea0fe9a383"
   },
   "fpl-core/packages/go/core-client/assistant_files.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "0c80738a9496731213e36508f6dc1ba8ea7609b1736130bd5a0c6f7c0a7f2ef7"
   },
   "fpl-core/packages/go/core-client/cancel_queued.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "ac365626f89a712d6266e4e33318e9e66195409518eebe4c32c436e111ba1ee2"
   },
   "fpl-core/packages/go/core-client/catalog.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "c18fc4acccae5ec7885322b056fdb735aa075b610673d8249002dc405adb5c33"
   },
   "fpl-core/packages/go/core-client/client.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "9cd1c56a1ec736f5f1c60e0bfdb8689c0aae92cc6e422897524fff3dfe2cecc9"
   },
   "fpl-core/packages/go/core-client/code_agents.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "1ae11b29cfad6b4e05bf245922542761bbf569692acb76226044f04fdd5dff61"
   },
   "fpl-core/packages/go/core-client/execution.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "06fc631972cfa396a4808a2f11b4f787a5a4cf9b3e33358ed2478b68bd252154"
   },
   "fpl-core/packages/go/core-client/file_browser.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "c5fd23ee41b2747e0ed0f88056c91c891dbed0c9c69a208be9128663aa19c22a"
   },
   "fpl-core/packages/go/core-client/file_browser_export.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "b8c3968255caa09ed514e34d2a7dc14f5b6aa5b73e6acc6afadf983a54e46471"
   },
   "fpl-core/packages/go/core-client/file_browser_import.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "8c682a63d61de08ef8558906d9fa2917d18cdd4b713a449bd192cbbec92b86ca"
   },
   "fpl-core/packages/go/core-client/file_browser_write.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "69f70f6bf242ef8cc3e2309ea36a43af9c326a62a7b1b8d9c3102cbb5d7ff007"
   },
   "fpl-core/packages/go/core-client/generation_model.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "19fabf9ec102d71ed28cb92c7c054c6a695838c427050f20cafd51a4eae6ecc5"
   },
   "fpl-core/packages/go/core-client/generation_options.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "d3dc63a358b082b195a698275304ef6dd6165f6d97e785fb96696a127d06a8db"
   },
   "fpl-core/packages/go/core-client/health.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "6cc134852d24010da78278fbf6c2799d22819cbb95c16199e216217c9a8294d2"
   },
   "fpl-core/packages/go/core-client/integration_configuration.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "4ae3f61d8263b5b90ca93283af634c12bd4c541735c9df13b06ac889a6ec331f"
   },
   "fpl-core/packages/go/core-client/integration_execution.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "58f5862750df31b7bce20d4e75e8340d652a8f78eed2afab1f0c85883d21d3e3"
   },
   "fpl-core/packages/go/core-client/integration_imports.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "1c5dff7beba4c1e6079efe03eb4bbaa5b34234e7cac3b0977d2086d0aa3e120c"
   },
   "fpl-core/packages/go/core-client/integrations_ui.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "4631e447b33aac18934ec52ae7272a68f41a053740b0d969ef54f412b46dcc81"
   },
   "fpl-core/packages/go/core-client/lifecycle.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "08960ff05afb15e33bb622f56754c6984c2422fb99daa1276d408c00c1ecb2f1"
   },
   "fpl-core/packages/go/core-client/local_desktop.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "8358d2c24b13cb726b2c72076d2c8684f904b3ff2685758dbbeb0fd7aec46139"
   },
   "fpl-core/packages/go/core-client/model_config.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "f4e1e20c07ca3e368bd9706eed8d7c9af7e28b854866e8c5f46eb98942952377"
   },
   "fpl-core/packages/go/core-client/peer.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "be0c13bad81f56ca29df39dde303831149affe37243fd1d8d29f186fdbe86587"
   },
   "fpl-core/packages/go/core-client/resource_catalog.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "674e26bb53f9793ff73dfea8705ccabe663e9072b5678bd12902cdb476db9c71"
   },
   "fpl-core/packages/go/core-client/resource_copy.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "31cdd183e5cd036f54248428d77e4868a7ecfb5d41bffd196fcfc84158b74250"
   },
   "fpl-core/packages/go/core-client/setup.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "e964513687d65f1df192b6d931a221f8ee426ed2231c7a606da2468d13a10f07"
   },
   "fpl-core/packages/go/core-client/skill_files.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "2b595e908556b7824cd3580f71a3e1a47a5bf0af505a7aa7a10b6941637c7ebf"
   },
   "fpl-core/packages/go/core-client/skill_upload.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "d8c89ea517cff560234a2a9007faeeaed7a2bf10427f8540bfa9e731c03e5ffe"
   },
   "fpl-core/packages/go/core-client/source_original.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "7d357603ba6d6eec9a1fbc1995639e2e508ee6f4e39e859955dd70cc2d1c42ec"
   },
   "fpl-core/packages/go/core-client/source_publication.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "2069493b9f9879e86cd5303b6daea4119940e034401b41fedf2ed23c7f552066"
   },
   "fpl-core/packages/go/core-client/transcription.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "ae05e4c44c72360215206fe0cbbe4b1bfd3e0ba12c2598db547ca490e148e23d"
   },
+  "fpl-core/packages/go/embedded/studio_http_test.go": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "5c2f34f7b93d4131d63882baf6c4f53087b0fe5878d5a8d7aceb47fe258be654"
+  },
   "fpl-core/packages/go/protocol/assistant_routes.go": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
-    "matchesCommit": false,
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "57bef83e20f4bc067672036fa070753815981255156fd61db2e90edf3351ea92"
   },
-  "fpl-core/src/index.ts": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+  "fpl-core/packages/js/design/account-ui/ProjectCertification.tsx": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "af3ac9c34af540ea6c3561c059d3c55c5f15e5717881558c6e44f93c6c92864f"
+  },
+  "fpl-core/packages/js/design/account-ui/README.md": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "e4fc0cef14339264c26d6563eebf83d0e1f5be7dfcf889cd2ec584eb4f509c51"
+  },
+  "fpl-core/packages/js/design/account-ui/package.json": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "838ff774ad1e936f4cdee6a763a5ccf96a50430767389d9de2823616def25566"
+  },
+  "fpl-core/packages/js/design/assistant-runtime/PageLayout.tsx": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "da363e2b174f7c17b3256d7fe0473b9747523675b87a287c0e8d1c75cc98721d"
+  },
+  "fpl-core/packages/js/design/assistant-runtime/ProjectPicker.tsx": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "a8761f090d90203b23cabbee288774b0d49c94e546b9420de77eaa4ba1a5f800"
+  },
+  "fpl-core/packages/js/design/assistant-runtime/README.md": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "4b2ad579a0db0b3e2d2e3274527d1489c61942db6bfdea2867e68f80c64f3eff"
+  },
+  "fpl-core/packages/js/design/assistant-runtime/WorkshopEntry.tsx": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "267e0a126f68fe8d6ac8c3a8af4d45a78a29ef3e2d55fc2d4f68baadc3c6a3cb"
+  },
+  "fpl-core/packages/js/design/assistant-runtime/WorkshopWindow.tsx": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "dbdc1805330d888054662135a190209dfeabf3d2abdd5c540339bd489bdce58f"
+  },
+  "fpl-core/packages/js/design/assistant-runtime/package.json": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "1231c5898846ee895ac019e3dae9bc7806d63ce0d39be29ea8311ce67f20698e"
+  },
+  "fpl-core/packages/js/design/assistant-runtime/pageBridge.ts": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "dd676bb80dd908e40fc25eca36c6c41410ea9ced9f1a7c936aba6a5656d25176"
+  },
+  "fpl-core/packages/js/design/assistant-runtime/projectSelection.ts": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "e203dbcc3bce3ef1b10e4fcfb62c0b4bd2c3d6c7c5904a314248b9bd7cba8974"
+  },
+  "fpl-core/packages/js/design/controls/PageErrorBoundary.tsx": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "224246e244266dce5b15f6704249613177a0825e65975e0a7242e2c0ef85e467"
+  },
+  "fpl-core/packages/js/design/controls/README.md": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "3f0efff6ec71d99a5e1d1429e4ce3674f45ec5bd57d397038a8c74d074224d8d"
+  },
+  "fpl-core/packages/js/design/controls/SearchablePickerDialog.tsx": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "02be3b2c2adf0f86b45548797fd3141e7280f22b69dcfdd7cb758de4455ee831"
+  },
+  "fpl-core/packages/js/design/controls/WorkshopAppChrome.tsx": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
     "matchesCommit": false,
+    "sha256": "af57185040721a27139599466d1bf73c897fd27d10c779abc9b3c363ef5df1b2"
+  },
+  "fpl-core/packages/js/design/controls/package.json": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "24f6ed494abb430bf637f4d9f01b330e313d74c3fd25293733e185038a12d1f3"
+  },
+  "fpl-core/packages/js/design/editor-session/package.json": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "114b9321a36dd7bbc42c400016fdf872dc6f44c5d328b2ff83a3c0d761de0483"
+  },
+  "fpl-core/packages/js/design/editor-session/src/EditorSessionProvider.tsx": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "1438d95d8e686cfa2eacbb900bde3748df1788539812c6a330717c17536f0793"
+  },
+  "fpl-core/packages/js/design/editor-session/src/sessionController.ts": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "92ae581255b94c8722a2cfc529caca5a16cb160011332a8bf16e2c7847c30341"
+  },
+  "fpl-core/packages/js/design/file-picker/README.md": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "534ec14cdf8b159c5adee15c7d2a920f0ad5fd274d694fa25ed2c99d16868766"
+  },
+  "fpl-core/packages/js/design/file-picker/package.json": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "e86f005cf0597f11569d44181fa7a70bdc5513e167daec1caf907d6fa96e7eae"
+  },
+  "fpl-core/packages/js/design/file-picker/vite.config.mjs": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "99854d9cf70cdf688b73973beea61706bb89fa3b07267c0a73f93fe2ed252cc2"
+  },
+  "fpl-core/packages/js/design/frame-export/README.md": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "4126725fd99162583d457b6206ccc35ae809b32674f2e596d1535bfb4f88d6bc"
+  },
+  "fpl-core/packages/js/design/frame-export/index.ts": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "a34d4a5b6957e88345cfc95bede5dcb8c752621dcb696b8a09bcf29074ef52bc"
+  },
+  "fpl-core/packages/js/design/frame-export/package.json": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "2df4ea682606a0a2e2ca1c3c3fc94d008fb9358874ae8371c2273ef8cf21e806"
+  },
+  "fpl-core/packages/js/design/layout/package.json": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "e9cc9125f1dfa502ae3523cb258dd6182ed925d70dc0140ee3e20b6063706f67"
+  },
+  "fpl-core/packages/js/design/layout/src/ResponsiveImage.tsx": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "f1f1b55ae3ac7d1a53f0e26bac321a3093bea1fdac007d117817f5875a3261c4"
+  },
+  "fpl-core/packages/js/design/layout/src/ResponsiveSidebar.tsx": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "ce867c165a982c2928cfb68b22eb02a27806c8c7f4d9d0a8bf838c1ee0530b42"
+  },
+  "fpl-core/packages/js/design/layout/src/WorkshopShell.tsx": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "eb4a075ecc79b33a519f92b3aa2215bc5b1733432780391a3149a32b1e9dfb16"
+  },
+  "fpl-core/packages/js/design/live2d-pose/README.md": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "397e558340e78a37b92bd0b3ecfa1f4ae1330c3f6bfe67ff040a562419b42e11"
+  },
+  "fpl-core/packages/js/design/live2d-pose/package.json": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "1c07ab60529239a485514570ab530c9c0a5f1966f4e1ea73f90cf913affaf958"
+  },
+  "fpl-core/packages/js/design/loading/README.md": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "f7fbbba52d25614dd5c1d6e96c56a723cbc6865aa59960341574ac488a4c53a3"
+  },
+  "fpl-core/packages/js/design/loading/package.json": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "1c5a02d0c38112f6def674b2567d47a3cb980128867ff6d7cc5f3fac823bc4b6"
+  },
+  "fpl-core/packages/js/design/navigation/draft.js": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "debd953e32182150a1d379ea0f696c85dcb112c9da24fb708b56fd694966e32f"
+  },
+  "fpl-core/packages/js/design/navigation/index.js": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "a6aaf813a0671afc26a033c7caf7d9ee2eaaa9a7af496438776f83893ba64b0f"
+  },
+  "fpl-core/packages/js/design/navigation/package.json": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "04a52b2971fc5ac87eaace4f1b75c28e3966ce5b59a2bcb081607acbd98b239f"
+  },
+  "fpl-core/packages/js/design/project-library/README.md": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "aff97bea959d0ee4b95aea4bc0576528ab210a926750602b0d3e71ff0d41aa61"
+  },
+  "fpl-core/packages/js/design/project-library/package.json": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "a7adce0f844f1b1ef79ee7a679c3008ad0a33045585c598f9b79b60c287710eb"
+  },
+  "fpl-core/packages/js/design/responsive-image/README.md": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "c961fa9b485cc8e9f6a12ccdb4b9a4c60fd070997136e6902faffb113d52d8ea"
+  },
+  "fpl-core/packages/js/design/responsive-image/package.json": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "86e206f0b636370332755ae17582f41cf3a7ffc6aa029453eacd1f759871382c"
+  },
+  "fpl-core/packages/js/design/theme/package.json": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "620e2859bdf56c00677b02769ca67548c56d14ebacbc77616a0eae6eeb9f1a1b"
+  },
+  "fpl-core/packages/js/design/theme/preference.ts": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "6f723d44593d4c4e8923c08af77e4c719ddaa9db61588f77527bf49d9c825c7e"
+  },
+  "fpl-core/packages/js/design/theme/react.ts": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "a916b25bee50dd2761a83c92a4685e5ffc9a2241fa12f6f3b3ab606b0d20f6ab"
+  },
+  "fpl-core/packages/js/runtime/dsh/README.md": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "8b3001ac8b87eb2b953e5a4f427ceaf9759a0ccbd95b87d7a4a2ffcdfc409c4b"
+  },
+  "fpl-core/packages/js/runtime/workshop-build/README.md": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "1cb693121c5956f40d2b3bdc63f7c41999c85472e503e9873101607237732564"
+  },
+  "fpl-core/packages/js/runtime/workshop-build/install.py": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "456f928667a4b0043ada06f78b91a5e84741538c98c5d70917540a3366f05602"
+  },
+  "fpl-core/packages/js/runtime/workshop-build/native_tools.py": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "62972c58d7d56580cac2dc95565afa1d05ca43e31fefaf9d9fd9e16ea93fb1cf"
+  },
+  "fpl-core/packages/js/sdk/account-client/README.md": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "bfb3c483cc78371e10df54d0c20a33682e34e8fd5da06791eb8f419fd06a0f07"
+  },
+  "fpl-core/packages/js/sdk/account-client/package.json": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "a42795890d6a84357c62d81b7a61b6de11be180a9913d53a197aa83cd7bd67ce"
+  },
+  "fpl-core/packages/js/sdk/transfer/README.md": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "8eb3933485be7c13b0c63e9ce0f69ceb005b9953ed1d2ee40ab1c20df1982e40"
+  },
+  "fpl-core/packages/js/sdk/transfer/package.json": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "2a57cb652f622fa704cb864defa6eef83f1a0dcc4ecd9987931d664a3c80f8ab"
+  },
+  "fpl-core/packages/js/sdk/transfer/workshop.ts": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "b2df575fa949445af81a669ced74a44d3a8156d9bf5a28e992b45d1e74cbb0b9"
+  },
+  "fpl-core/src/index.ts": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
     "sha256": "e83076784148b4bfec09d7ae0be9a727a26352228742b3f383777ea3c27a61bf"
   },
   "fpl-core/src/native-tools.ts": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
     "matchesCommit": true,
     "sha256": "11726367bf67cfba26d17023a7c4ae3b131b9e9ab10db8270db5618ae324c187"
   },
   "fpl-core/src/resource-store.ts": {
-    "baseline": "144a04e7a569a34093a1ab87200c744e0be8dc5b",
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
     "matchesCommit": true,
     "sha256": "69ae1051f7043271b7888feb9637cab4314f769adb64aaf09e209d3e415824f4"
+  },
+  "fpl-core/tests/account-client.test.mjs": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "c6caa4675ffad3daaee113c2288781cabc168ca1bb39ae7f78b844bf07e2f261"
+  },
+  "fpl-core/tests/application-ready.test.mjs": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "f0fad4f442c541729f94464d4cbe7eca6bd9b06709afd3b4b6fa9741abbff795"
+  },
+  "fpl-core/tests/assistant-avatar.test.mjs": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "5aec05038fa39cddf666e037cc44647453034a217718ce6e2c27df9155daa6b9"
+  },
+  "fpl-core/tests/frame-export-entry.test.mjs": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "5b0872eefd08f250b950e1cd25984101b778954727fa2e00080da20cf25dbd5e"
+  },
+  "fpl-core/tests/integration/README.md": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "13f445fbb3ef8d5e0013f0806ba14fd1bf1766431d83a9a95da156df9f3fc8ca"
+  },
+  "fpl-core/tests/live2d-pose.test.mjs": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "2922f0e9c6147d78a0f2344fdf92cdff7845bc6b56abec2953b6b3a569d1c255"
+  },
+  "fpl-core/tests/loading-boot.test.mjs": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "43402dd5ec36ed62adc8c659342fdfc069acc80b07ef80432cc748b4efe620c2"
+  },
+  "fpl-core/tests/operation-description.test.mjs": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "882667bdd36ab9fa7291d955ba365e3494bcd3e63feb2eb2687ffa5d146faaee"
+  },
+  "fpl-core/tests/responsive-image.test.mjs": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "d65518948d8dd95d787b11627af6bb7b65d10882d9ad987c7680ca9db1c37e51"
+  },
+  "fpl-core/tests/transfer-sse.test.mjs": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "f0fa61ecc70e805b6f9ed2ea4ecf7772d72986a82e557aef5b0052934262ae93"
+  },
+  "fpl-core/tests/transfer-workshop.test.mjs": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "350f8df3a7ba8a514f0e80afdf15e83e179beee854079452feb03f8562d88923"
+  },
+  "fpl-core/web/e2e/assistant-avatar.spec.ts": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "a6af5624cc0f7f64bb522ce27cd1ea8e997dc61283e8b1b6285b22ae034e7507"
+  },
+  "fpl-core/web/e2e/controls.spec.ts": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "bd9b9bf7dc44366bb9a0c2aadc8fa0a9e4f23f621386be83a166fcfa94458038"
+  },
+  "fpl-core/web/e2e/file-picker-package.spec.ts": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "9db7def6a87f8fb8c021391a8645e6992a31822509281ee8d29c26f4ea2d6643"
+  },
+  "fpl-core/web/e2e/model-history.spec.ts": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "eb65cce9d3117fb0f5920540c3d8673ecc34f3252e1ce4a8fa2fa9ea609b7a62"
+  },
+  "fpl-core/web/e2e/navigation.spec.ts": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "8f2b21d46205e2d1937941808c45f7be112c185ec67025b20deb11bd5ec7463f"
+  },
+  "fpl-core/web/e2e/project-creation.spec.ts": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "254db3220366583874b8a93a3aafcf6646008c016daaf7b33bd90a7532ac635b"
+  },
+  "fpl-core/web/e2e/project-library.spec.ts": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "f7e4529123a9d0019d0f2c1e1a93090470c636633649c6a1579cb1fd99f554e8"
+  },
+  "fpl-core/web/e2e/project-management.spec.ts": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "9a667dfc00598720032919327799bdc660a92cfee1c2a50442754cfe3559f8a3"
+  },
+  "fpl-core/web/src/embedded.tsx": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "a057d4a8eb2794f468147190e96c6574ee301846d7b1eb9b4e941a5be2f0f36f"
+  },
+  "fpl-core/web/src/features/assistant/model/projectCatalog.ts": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "29aaa819c787eec64e81b54806bd00466fb769aa25ee5407431fd200249fc010"
+  },
+  "fpl-core/web/src/features/home/WorkshopHomeRecent.tsx": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "e61312710cd5bbaa7dab1993a67760df373a438949170ce32f91ba300debcea9"
+  },
+  "fpl-core/web/src/features/models/api/history.ts": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "71bc3a471a1fb7f9299952fb51971fcd623810976122b101fadd994c9f295b10"
+  },
+  "fpl-core/web/src/features/models/conversation/ModelTestPage.tsx": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": false,
+    "sha256": "ed07d0f77e5c5eddd8fb9710cbc9073375616b5171b612bf3ca787cae1d09415"
+  },
+  "fpl-core/web/src/platform/api/client.ts": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "08c2782c46e6372f052227c47fff5f44fdaab73c695baf3186df506f8c1ae647"
+  },
+  "fpl-core/web/src/platform/api/studioAuth.ts": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "5eeab691f338153f79e0e52d816a9342cfe21a518939607e172d48f2aa42ffc3"
+  },
+  "fpl-core/web/src/platform/embedded.ts": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "6bc1bfe5ee1cbd6048f5a045f77e72f8c15468af1076bd551d43c4d3e747c42e"
+  },
+  "fpl-core/web/src/shared/auth/WorkshopSession.tsx": {
+    "baseline": "df76e8479065a0fd142288d6a2bfba96041e7b2f",
+    "matchesCommit": true,
+    "sha256": "2864cf3cd3e8381e7d3a91bda47f1731288358f83f6d3fd2eeb3a8ee6f1cc8b0"
+  },
+  "galgame-workshop/contracts/ownership.json": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "a73ad70639bed76196cf5c51395681e7c4555626c3f0a08f07f6801900babf63"
+  },
+  "galgame-workshop/contracts/source-openapi.json": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "27d8277e06e7128eabe837fc63018403920c65bb56c160efb56fc31a0e45aafa"
+  },
+  "galgame-workshop/internal/httpapi/projects.go": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "68858adf3aeb3e8de1fea0d53e8cdbea5e3863cf6b44f771abf79563b5907e66"
+  },
+  "galgame-workshop/internal/schema/registry.go": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "f9bf003d3c88322b5ed84bea7b492cb1c41a20490776876fd0bcc03248c2581d"
+  },
+  "galgame-workshop/internal/storage/file_browser.go": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "23c96d6775fc32a01768ab559c3203e381ae2426b1ba642943741996393d4df9"
+  },
+  "galgame-workshop/internal/storage/lifecycle.go": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "af1f4aeff1534be6a7b86064ce86cba700deacb2448ad4cb2b2cb1a01408c094"
+  },
+  "galgame-workshop/internal/storage/project_certification.go": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "01b2d6139025d3022666ca647c47af6131c2b717bcef4bbc29a011ba6866fb73"
+  },
+  "galgame-workshop/scripts/build-web.mjs": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "8eee7cd3742eb353a86130bf5ce8d98e721b670ab8e0d328e4340bcbcc87f25f"
+  },
+  "galgame-workshop/scripts/generate-native-tools.py": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "62972c58d7d56580cac2dc95565afa1d05ca43e31fefaf9d9fd9e16ea93fb1cf"
+  },
+  "galgame-workshop/scripts/setup.py": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "e3a4e38beb516943d2fbdb5be7e5d38e28125a82fcccc9c5607cae719a283236"
+  },
+  "galgame-workshop/src/native-tools.json": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "2dcfa705b63c2f90dd7a0259cefc695b08d82066363f1242f6affc25d7a69d07"
+  },
+  "galgame-workshop/src/operations.json": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "10db95220a144f0ab1c0a3278cedb594249b0a9cc9387cfcf6e3ad82bfd94ba1"
+  },
+  "galgame-workshop/web/src/app/StudioAuthGate.tsx": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "093513d83fcdc92998e6d79d34f4debf8bb76768db77f637cd395c6489e7bac8"
+  },
+  "galgame-workshop/web/src/app/entries/GalgameApplication.tsx": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "b277b0407ab99e6926e75db59e6b565529fb0beba9c0ea0bc8895705346356fc"
+  },
+  "galgame-workshop/web/src/app/entries/core.tsx": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "07e8bf52842322159f8099fe25fc1e0e20a523683dd9f5a37732314d589b4005"
+  },
+  "galgame-workshop/web/src/features/accounts/ProjectCertification.tsx": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "76437c5e06df6e26caba1e66985b0993b14d3e89a9952d0192260d5f5145e90f"
+  },
+  "galgame-workshop/web/src/features/amadeus/Avatar.tsx": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "073823ed273eb328e30867dc3e4462ab59b818ebaded8c86e967f54e1fca3915"
+  },
+  "galgame-workshop/web/src/features/amadeus/PageContext.tsx": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "814bef85ceb5e4f44abe88f86a0d0f38cd2aa290f484b1278619fd9aeab68c2e"
+  },
+  "galgame-workshop/web/src/features/amadeus/PageProvider.tsx": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "0ed1c9ad27ea5bbc1ceba7d411e371ae0fcc22693b0963bf78dad367b6f12c5a"
+  },
+  "galgame-workshop/web/src/features/amadeus/Window.tsx": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "9d6031e437621282e5814ae7da012071ec015ca93ced4f3850d34a354466c2ac"
+  },
+  "galgame-workshop/web/src/features/amadeus/useAmadeusController.ts": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "ba21c2477ac8ef0914f26ea0f1bc7bbcddcf7398cdcc5baa94a86c708d2a5f84"
+  },
+  "galgame-workshop/web/src/features/galgame-workshop/editor/CharacterListPanel.tsx": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "1f38701894a542baa09f792b2a6065ec59acfe4db9e8fa450d6bec7e9d5f05d3"
+  },
+  "galgame-workshop/web/src/platform/api/client.ts": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "121357f27c110047e35a509680d6f1b06e3f0cf3b3b7de13d6406b10d593fefd"
+  },
+  "galgame-workshop/web/src/platform/api/studioAuth.ts": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "f3e0f27e8e05d4603e7f97765376440148dfe322638ea4a2e646ab67bc5389ca"
+  },
+  "galgame-workshop/web/src/platform/fileBrowser.ts": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "9a57c2dd459a9781043bfe7a98fcd8ca1600098c5dc88a26177e344b5f113e20"
+  },
+  "galgame-workshop/web/src/shared/ui/LibraryAttachmentPicker.tsx": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "970155a7f282b8a13a881281e5a83f6580d24f0ca7e98b4b8b909c9a8eb5fc31"
+  },
+  "galgame-workshop/web/src/shared/ui/SearchablePickerDialog.tsx": {
+    "baseline": "4883c9cb5fd08c92021ae7628df2c17bea7517a7",
+    "matchesCommit": true,
+    "sha256": "c3142f892b24224bc319c9f2c19c9d0046143ef9083f5e1eee5406293a80358f"
+  },
+  "presentation-workshop/contracts/ownership.json": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "a73ad70639bed76196cf5c51395681e7c4555626c3f0a08f07f6801900babf63"
+  },
+  "presentation-workshop/contracts/source-openapi.json": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "8015c4d95ebe0240c4ffaf9279ecf01447daf8f01103b252adbd16309b0f27c7"
+  },
+  "presentation-workshop/internal/httpapi/projects.go": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "f375b01f449c316e03717954ad3bb5ad39ef888ecdbf24486b19c6e5bd666600"
+  },
+  "presentation-workshop/internal/schema/registry.go": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "06c8564decdfb11d0e4da9f645079ee44e19c3cbb77dc9c9b458b264a9a51084"
+  },
+  "presentation-workshop/internal/storage/file_browser.go": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "5ea82fabd659d4ef39a82d4045db262042583f10e0cb164b096c4050418db5a4"
+  },
+  "presentation-workshop/internal/storage/lifecycle.go": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "3d82dd3b3174622e4d67ec45416e435d61a560ab3e6b7a52ba120a5912036978"
+  },
+  "presentation-workshop/scripts/build-web.mjs": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "9a56862d48de18b7bf47790378658ae5b7790d515d1fbb5f24d11c0ba3fdf215"
+  },
+  "presentation-workshop/scripts/generate-native-tools.py": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "62972c58d7d56580cac2dc95565afa1d05ca43e31fefaf9d9fd9e16ea93fb1cf"
+  },
+  "presentation-workshop/scripts/setup.py": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "e3a4e38beb516943d2fbdb5be7e5d38e28125a82fcccc9c5607cae719a283236"
+  },
+  "presentation-workshop/src/native-tools.json": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "d756a8a76707eb0171be0ee138c0cdcbdd63d3d4812899141d580a069254eba8"
+  },
+  "presentation-workshop/src/operations.json": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "b7a27fc6785147f425fc5923da0e57cddc6e84af10f4be1c9562314594399d9a"
+  },
+  "presentation-workshop/web/src/app/StudioAuthGate.tsx": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "0d14b58397ff704fe78d9868363301689b0111bc2643f870622be69b983d3855"
+  },
+  "presentation-workshop/web/src/app/entries/core.tsx": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "e3a502680e17508d025f61da9e0accb678216e315aecb9288672a7d5d565d96c"
+  },
+  "presentation-workshop/web/src/features/amadeus/Avatar.tsx": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "073823ed273eb328e30867dc3e4462ab59b818ebaded8c86e967f54e1fca3915"
+  },
+  "presentation-workshop/web/src/features/amadeus/PageContext.tsx": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "814bef85ceb5e4f44abe88f86a0d0f38cd2aa290f484b1278619fd9aeab68c2e"
+  },
+  "presentation-workshop/web/src/features/amadeus/PageProvider.tsx": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "0ed1c9ad27ea5bbc1ceba7d411e371ae0fcc22693b0963bf78dad367b6f12c5a"
+  },
+  "presentation-workshop/web/src/features/amadeus/Window.tsx": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "9d6031e437621282e5814ae7da012071ec015ca93ced4f3850d34a354466c2ac"
+  },
+  "presentation-workshop/web/src/features/amadeus/useAmadeusController.ts": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "ece88d58a9b661e80497bf89e32977d36a80d0b649889e3339a9e6ae11616428"
+  },
+  "presentation-workshop/web/src/features/presentation-workshop/dialogKeyboard.ts": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "9469b4ba314ac9d853701695a9ef921cfa5e13845b89ff67b87e954f08a0cdd5"
+  },
+  "presentation-workshop/web/src/platform/api/client.ts": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "e63777fe2fdcff7d6e0ec734d4bbd608471085ef192540e5a143be86dcc9bd62"
+  },
+  "presentation-workshop/web/src/platform/api/studioAuth.ts": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "5bcb8b455de0cb298d4f6dfa18653702358d564e44d5ffe3339d054be8dbba91"
+  },
+  "presentation-workshop/web/src/platform/fileBrowser.ts": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "93997a588779cff982bee625b37777df2d7967a41715493f9fbdadaef0d59ec8"
+  },
+  "presentation-workshop/web/src/shared/ui/LibraryAttachmentPicker.tsx": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "d3235375dcfb094a1722fbe148c943cc2026a76ccd8f1783599911e8c8b69edb"
+  },
+  "presentation-workshop/web/tests/shared-account-panel.test.tsx": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "4e154fc8b1a1f452ffd80284cc65413b1574b5882efdc68ab2056ec3f2874243"
+  },
+  "presentation-workshop/web/tests/shared-assistant-runtime.test.tsx": {
+    "baseline": "fa19230a5dd1432a6b94b23e7dbe583f9f620392",
+    "matchesCommit": true,
+    "sha256": "f346b7f42c99a55547c51300ea898b7bdca1c0b1c164bd6812fede97274d2869"
+  },
+  "thought-workshop/contracts/ownership.json": {
+    "baseline": "4a2dcc83549e5838d4569865764e64d31e17aff2",
+    "matchesCommit": true,
+    "sha256": "a73ad70639bed76196cf5c51395681e7c4555626c3f0a08f07f6801900babf63"
+  },
+  "thought-workshop/contracts/source-openapi.json": {
+    "baseline": "4a2dcc83549e5838d4569865764e64d31e17aff2",
+    "matchesCommit": true,
+    "sha256": "2974cd438d69e4e77835db8be948ce9fd102157f7ccafefcbdae588aef0c9917"
+  },
+  "thought-workshop/internal/schema/registry.go": {
+    "baseline": "4a2dcc83549e5838d4569865764e64d31e17aff2",
+    "matchesCommit": true,
+    "sha256": "06c8564decdfb11d0e4da9f645079ee44e19c3cbb77dc9c9b458b264a9a51084"
+  },
+  "thought-workshop/internal/storage/file_browser.go": {
+    "baseline": "4a2dcc83549e5838d4569865764e64d31e17aff2",
+    "matchesCommit": true,
+    "sha256": "d84f176559a81b8e116c9825ce75066734b91cf6fb54d6d15703889daa0a237f"
+  },
+  "thought-workshop/internal/storage/lifecycle.go": {
+    "baseline": "4a2dcc83549e5838d4569865764e64d31e17aff2",
+    "matchesCommit": true,
+    "sha256": "89c8d88ae31ab81470a0ad41d4aad0151f87e1f076b8d77a70540851015cf8f7"
+  },
+  "thought-workshop/scripts/build-web.mjs": {
+    "baseline": "4a2dcc83549e5838d4569865764e64d31e17aff2",
+    "matchesCommit": true,
+    "sha256": "f28e6fc719d7916d6d81462036c7d0574d3485523f72c94b05c87d07e0005cc1"
+  },
+  "thought-workshop/scripts/generate-native-tools.py": {
+    "baseline": "4a2dcc83549e5838d4569865764e64d31e17aff2",
+    "matchesCommit": true,
+    "sha256": "62972c58d7d56580cac2dc95565afa1d05ca43e31fefaf9d9fd9e16ea93fb1cf"
+  },
+  "thought-workshop/scripts/setup.py": {
+    "baseline": "4a2dcc83549e5838d4569865764e64d31e17aff2",
+    "matchesCommit": true,
+    "sha256": "e3a4e38beb516943d2fbdb5be7e5d38e28125a82fcccc9c5607cae719a283236"
+  },
+  "thought-workshop/src/native-tools.json": {
+    "baseline": "4a2dcc83549e5838d4569865764e64d31e17aff2",
+    "matchesCommit": true,
+    "sha256": "b6d7bafa266d2b6929f332ee5dc2b725f2da4487db9ab63b8d1d73ae982fb0c7"
+  },
+  "thought-workshop/src/operations.json": {
+    "baseline": "4a2dcc83549e5838d4569865764e64d31e17aff2",
+    "matchesCommit": true,
+    "sha256": "cbe71fe9585ac8d1dd811db16ee54c0c5fc161da9138fbdd1570abe024d1e180"
+  },
+  "thought-workshop/web/src/app/StudioAuthGate.tsx": {
+    "baseline": "4a2dcc83549e5838d4569865764e64d31e17aff2",
+    "matchesCommit": true,
+    "sha256": "40afd7ac0124981e106ba347524b5e201eec60881f710d25dbd89d09e8904bc0"
+  },
+  "thought-workshop/web/src/app/entries/ThoughtApplication.tsx": {
+    "baseline": "4a2dcc83549e5838d4569865764e64d31e17aff2",
+    "matchesCommit": true,
+    "sha256": "b02251a1228ef5b71fc4476adc03a277b16f80b1acad47a6e44805e0b2087475"
+  },
+  "thought-workshop/web/src/app/entries/core.tsx": {
+    "baseline": "4a2dcc83549e5838d4569865764e64d31e17aff2",
+    "matchesCommit": true,
+    "sha256": "01fe76a224cc0057c03b2c4d1eed5cf66678080b33c8a23f171186febffbb254"
+  },
+  "thought-workshop/web/src/features/amadeus/Avatar.tsx": {
+    "baseline": "4a2dcc83549e5838d4569865764e64d31e17aff2",
+    "matchesCommit": true,
+    "sha256": "073823ed273eb328e30867dc3e4462ab59b818ebaded8c86e967f54e1fca3915"
+  },
+  "thought-workshop/web/src/features/amadeus/PageContext.tsx": {
+    "baseline": "4a2dcc83549e5838d4569865764e64d31e17aff2",
+    "matchesCommit": true,
+    "sha256": "814bef85ceb5e4f44abe88f86a0d0f38cd2aa290f484b1278619fd9aeab68c2e"
+  },
+  "thought-workshop/web/src/features/amadeus/PageProvider.tsx": {
+    "baseline": "4a2dcc83549e5838d4569865764e64d31e17aff2",
+    "matchesCommit": true,
+    "sha256": "0ed1c9ad27ea5bbc1ceba7d411e371ae0fcc22693b0963bf78dad367b6f12c5a"
+  },
+  "thought-workshop/web/src/features/amadeus/Window.tsx": {
+    "baseline": "4a2dcc83549e5838d4569865764e64d31e17aff2",
+    "matchesCommit": true,
+    "sha256": "9d6031e437621282e5814ae7da012071ec015ca93ced4f3850d34a354466c2ac"
+  },
+  "thought-workshop/web/src/features/amadeus/useAmadeusController.ts": {
+    "baseline": "4a2dcc83549e5838d4569865764e64d31e17aff2",
+    "matchesCommit": true,
+    "sha256": "ece88d58a9b661e80497bf89e32977d36a80d0b649889e3339a9e6ae11616428"
+  },
+  "thought-workshop/web/src/features/thought-workshop/knowledge-tools/ReadingPosition.ts": {
+    "baseline": "4a2dcc83549e5838d4569865764e64d31e17aff2",
+    "matchesCommit": true,
+    "sha256": "6c793b1ae9793dff48f7f24582def595f53475ba68895b93acbb9ccaa2e7555a"
+  },
+  "thought-workshop/web/src/platform/api/client.ts": {
+    "baseline": "4a2dcc83549e5838d4569865764e64d31e17aff2",
+    "matchesCommit": true,
+    "sha256": "9b5a8312055744f7c0705a2001fa7342f90e590881043e9596e8e7c70b902a8f"
+  },
+  "thought-workshop/web/src/platform/api/studioAuth.ts": {
+    "baseline": "4a2dcc83549e5838d4569865764e64d31e17aff2",
+    "matchesCommit": true,
+    "sha256": "302aec6372645f90f90eb55de4e4b510557135a681aa766ee03739570ad574f5"
+  },
+  "thought-workshop/web/src/platform/fileBrowser.ts": {
+    "baseline": "4a2dcc83549e5838d4569865764e64d31e17aff2",
+    "matchesCommit": true,
+    "sha256": "5de13c57723459c281bcdb362a728388223e461c9b8df2f06ea68a34e14fd3aa"
+  },
+  "thought-workshop/web/src/shared/ui/LibraryAttachmentPicker.tsx": {
+    "baseline": "4a2dcc83549e5838d4569865764e64d31e17aff2",
+    "matchesCommit": true,
+    "sha256": "bbce55d0c41cd9299fd5d6d4772100bc0e3a3a45972865231e0da46bd246fcf3"
+  },
+  "video-editor/contracts/ownership.json": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "a73ad70639bed76196cf5c51395681e7c4555626c3f0a08f07f6801900babf63"
+  },
+  "video-editor/contracts/source-openapi.json": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "865a5c590947139ac0527020dde0c08ebebe12868959145f2e4f5ef0faba7e91"
+  },
+  "video-editor/internal/httpapi/projects.go": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "e7ccd9f30a4a21af8c380ea2b805efa7e43a402214bb73f5f0a44079eb4c36e8"
+  },
+  "video-editor/internal/schema/registry.go": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "aa5cf42662a7a9095b0abcc75b1211ac1794039e553b727f889c35b4c951c237"
+  },
+  "video-editor/internal/storage/file_browser.go": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "e6dfc995a6f28d02e596f4f41fde76c278d706ab8c374dd998c9529aa2ce5952"
+  },
+  "video-editor/internal/storage/lifecycle.go": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "d4c4c2a6fadf1089602f77ae36399a4486af011d9dc3cffe0c283d06fbe71f53"
+  },
+  "video-editor/scripts/build-web.mjs": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "d7b38e237567b3e008a525ecaeec99259342b03d83230a5cacb73c4121669e44"
+  },
+  "video-editor/scripts/generate-native-tools.py": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "62972c58d7d56580cac2dc95565afa1d05ca43e31fefaf9d9fd9e16ea93fb1cf"
+  },
+  "video-editor/scripts/setup.py": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "e3a4e38beb516943d2fbdb5be7e5d38e28125a82fcccc9c5607cae719a283236"
+  },
+  "video-editor/src/native-tools.json": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "57f201c14e9da701addf3b17749954eba666355d4b2389ac2b057e38a65772cc"
+  },
+  "video-editor/src/operations.json": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "44209b58da6b30028320ef0b1d4c5ab32594d855f181cde7fe5d58b64ce7a5c3"
+  },
+  "video-editor/web/src/app/StudioAuthGate.tsx": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "707818d677af8016152faa4d19cfa20cd8304669259adb63a5edae73a2d6f4c4"
+  },
+  "video-editor/web/src/app/entries/VideoApplication.tsx": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "3a0d3e49e1d7ce95f549ddb336597eec6cfdf998322a482b82405a4a03698d68"
+  },
+  "video-editor/web/src/app/entries/core.tsx": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "ca67c61df0dcdec07fbd51e675b873ed53e6128eecd2522676a87f24bc07ee1f"
+  },
+  "video-editor/web/src/features/amadeus/Avatar.tsx": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "073823ed273eb328e30867dc3e4462ab59b818ebaded8c86e967f54e1fca3915"
+  },
+  "video-editor/web/src/features/amadeus/PageContext.tsx": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "814bef85ceb5e4f44abe88f86a0d0f38cd2aa290f484b1278619fd9aeab68c2e"
+  },
+  "video-editor/web/src/features/amadeus/PageProvider.tsx": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "0ed1c9ad27ea5bbc1ceba7d411e371ae0fcc22693b0963bf78dad367b6f12c5a"
+  },
+  "video-editor/web/src/features/amadeus/Window.tsx": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "9d6031e437621282e5814ae7da012071ec015ca93ced4f3850d34a354466c2ac"
+  },
+  "video-editor/web/src/features/amadeus/useAmadeusController.ts": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "ece88d58a9b661e80497bf89e32977d36a80d0b649889e3339a9e6ae11616428"
+  },
+  "video-editor/web/src/features/video-editor/VideoEditorPreview.tsx": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "e89b245f1b75ebe36c0c29f62ccc97374710603f722c66d6198a1d1a9e5b0d58"
+  },
+  "video-editor/web/src/features/video-editor/VideoEditorSaveGuard.tsx": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "b40636dfda379c6f29bef6e54461e582813193abbc51cee2a23a2d6a3698db7b"
+  },
+  "video-editor/web/src/platform/api/client.ts": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "afded00a539927b6fb8189ee80e5a34a3519f6852a9f5e563d3b526608b57bea"
+  },
+  "video-editor/web/src/platform/api/studioAuth.ts": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "34c93ba064bee20eb354eb73c023bca41acf039603d5b711acdc06f7f33cc3d0"
+  },
+  "video-editor/web/src/platform/fileBrowser.ts": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "bdb0d9c0b3b2385a08c4f6077d5f29d4d68e0c7af16e078c70d2437811d9a076"
+  },
+  "video-editor/web/src/shared/ui/LibraryAttachmentPicker.tsx": {
+    "baseline": "87a1ccf86a6f05daa479212cc325cb67b5710349",
+    "matchesCommit": true,
+    "sha256": "970155a7f282b8a13a881281e5a83f6580d24f0ca7e98b4b8b909c9a8eb5fc31"
+  },
+  "visual-workshop/contracts/ownership.json": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "6883d11f5c68ddd47556e8c99d028f5df883532b3234283149ba65bb118917cc"
+  },
+  "visual-workshop/contracts/source-openapi.json": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "0aa2cdb56bef89884d70be22e6fe2a45563bcb808aef9b2658a226577cde61a9"
+  },
+  "visual-workshop/internal/httpapi/projects.go": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "d1c0ca5ba50d108746fba64846b700d984f8ae424f13ee651cca1173e152c29e"
+  },
+  "visual-workshop/internal/schema/registry.go": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "9284a5d2b8de45f82122a64455d47fc0c95718b3a5ff58764d6f3dc297732b3a"
+  },
+  "visual-workshop/internal/storage/file_browser.go": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "c119636d81a8d8dca3e4945f8caee1b17ea670df4d6b9cb20aa558796f4c988c"
+  },
+  "visual-workshop/internal/storage/lifecycle.go": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "aa4c7d76999de52d8cddb3ffbab4eb1089b14ddb22b714ed204aa5afe0a97dbb"
+  },
+  "visual-workshop/internal/storage/project_certification.go": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "3d74ec2213bd73bce4a59a3db37a7aa829f80de86d32d5e073d1373b7986f7f5"
+  },
+  "visual-workshop/scripts/build-web.mjs": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "5d09e835b028a35a71cee48ed2175bdaf64643576876da525f5f89329a55b33b"
+  },
+  "visual-workshop/scripts/generate-native-tools.py": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "62972c58d7d56580cac2dc95565afa1d05ca43e31fefaf9d9fd9e16ea93fb1cf"
+  },
+  "visual-workshop/scripts/setup.py": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "e3a4e38beb516943d2fbdb5be7e5d38e28125a82fcccc9c5607cae719a283236"
+  },
+  "visual-workshop/src/native-tools.json": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "e12df1c4f137d8c773dcdce62c6631457c2307de2ea9852287d49b737c9e5ea4"
+  },
+  "visual-workshop/src/operations.json": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "64eb2c1d83d069224719463b81ff87399f566d7d2d91393ff9b130d52c931f24"
+  },
+  "visual-workshop/web/src/app/StudioAuthGate.tsx": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "f7ecf513bd2a415f2c0cead27ff8edac8b351e794ee7a367ccbdf841d7bb2a13"
+  },
+  "visual-workshop/web/src/app/entries/core.tsx": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "b4f9f6ff911a760c5a1818b17e6808bd88601c6c8d9c48711cc2ba474e914102"
+  },
+  "visual-workshop/web/src/features/accounts/ProjectCertification.tsx": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "a6234e29e428df11bcbfa5bb7e2b36a8a209f11265f3ba3513384bfbcf8d538d"
+  },
+  "visual-workshop/web/src/features/accounts/api.ts": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "c39f1adde1920fbe64069c06e8e0161d6a9663bfac4f8cdd986b6a7cc7a7d7dc"
+  },
+  "visual-workshop/web/src/features/amadeus/Avatar.tsx": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "073823ed273eb328e30867dc3e4462ab59b818ebaded8c86e967f54e1fca3915"
+  },
+  "visual-workshop/web/src/features/amadeus/PageContext.tsx": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "814bef85ceb5e4f44abe88f86a0d0f38cd2aa290f484b1278619fd9aeab68c2e"
+  },
+  "visual-workshop/web/src/features/amadeus/PageProvider.tsx": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "3e8300accc743c4b66541fd98c6426da3dbd2c68dd4c1013bdae6ee8bb4f7b68"
+  },
+  "visual-workshop/web/src/features/amadeus/Window.tsx": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "9d6031e437621282e5814ae7da012071ec015ca93ced4f3850d34a354466c2ac"
+  },
+  "visual-workshop/web/src/features/amadeus/useAmadeusController.ts": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "ece88d58a9b661e80497bf89e32977d36a80d0b649889e3339a9e6ae11616428"
+  },
+  "visual-workshop/web/src/features/files/files.css": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "272f1439886423d50bdd8eb51b672ea22cf9b0e6309a40f706bf149f61868f67"
+  },
+  "visual-workshop/web/src/features/visual-workshop/canvas/VisualCanvasFrameExportDialog.tsx": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "f64e5749821db6c96626f79d222137b73a2ab528bda4817526d11e20c49f0b12"
+  },
+  "visual-workshop/web/src/platform/api/client.ts": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "121357f27c110047e35a509680d6f1b06e3f0cf3b3b7de13d6406b10d593fefd"
+  },
+  "visual-workshop/web/src/platform/api/studioAuth.ts": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "e1d8a9668395e834866daf55f51e156138b0d5965f957023e4d7b33044b5766e"
+  },
+  "visual-workshop/web/src/platform/fileBrowser.ts": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "d0a78b6b2fee3f4f8e1bdb116fe9b1c620f5cbb38f8ef5a8769eeed06167c0ee"
+  },
+  "visual-workshop/web/src/shared/ui/SearchablePickerDialog.tsx": {
+    "baseline": "e56b781608dbbbf375b87d3e1d9ff24ae0fd75c4",
+    "matchesCommit": true,
+    "sha256": "c3142f892b24224bc319c9f2c19c9d0046143ef9083f5e1eee5406293a80358f"
   }
 }

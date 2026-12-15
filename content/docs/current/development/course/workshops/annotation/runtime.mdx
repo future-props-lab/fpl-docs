@@ -9,7 +9,7 @@ description: Core 转录、派发记录、字幕与跨工坊交接。
 
 ## 一次转录怎样关联到原请求
 
-`internal/httpapi/transcription.go` 的 `execute` 将片段参数、音频摘要和大小组成输入指纹，并按账号和操作标识定位派发记录。
+`internal/httpapi/transcription.go` 负责会话、文档版本和音频准备；`internal/transcription/service.go` 的 `Service.Execute` 将片段参数、音频摘要和大小组成输入指纹，并按账号和操作标识定位派发记录。
 
 已有记录复用原执行信息；新记录才解析模型选项与语言参数。随后由 `dispatch.Runner.Start / Wait / Complete` 管理提交、等待与结果登记。
 

@@ -7,18 +7,18 @@ description: 从片段转录理解模型选择、持久任务和未知结果。
 
 ## 片段怎样送去转录
 
-已保存片段使用 `POST .../projects/{project}/segments/{segment}/transcribe-saved`。接口检查文档版本、截取 WAV 音频，再调用 `Transcription.execute`。
+已保存片段使用 `POST .../projects/{project}/segments/{segment}/transcribe-saved`。HTTP 入口检查文档版本、截取 WAV 音频，再调用 `transcription.Service.Execute`；该服务负责请求指纹、模型解析与派发恢复。
 
 ```mermaid
 sequenceDiagram
     accTitle: 已保存片段的转录调用
     accDescr: 标注服务读取片段并裁剪音频，经 dispatch 保存调用阶段、上传资源和提交 Core 任务，完成后返回识别结果。
     participant A as Annotation
-    participant T as Transcription
+    participant T as transcription.Service
     participant R as dispatch.Runner
     participant C as Core
     A->>A: 校验文档 revision，裁剪片段
-    A->>T: execute(operationID, input, audio)
+    A->>T: Execute(session, operationID, input, audio)
     T->>C: ModelOptions、TranscriptionParameters
     C-->>T: 可用模型与解析后的参数
     T->>R: Start(固定输入与请求)
@@ -67,4 +67,4 @@ Core 任务和工坊调用位于不同数据库。上传或提交时断线，工
 
 Core 重启恢复则检查遗留任务：有上游任务号或结果地址的标为 `recoverable`，否则标为 `interrupted`。恢复扫描本身不重新提交任务。
 
-源码：录音标注 `internal/httpapi/transcription.go`；Core `apphost/dispatch/runner.go`、`internal/execution/broker.go`、`internal/taskstore/recovery.go`。
+源码：录音标注 `internal/httpapi/transcription.go`、`internal/transcription/service.go`；Core `apphost/dispatch/runner.go`、`internal/execution/broker.go`、`internal/taskstore/recovery.go`。

@@ -44,11 +44,10 @@ UML 类图只保留标注处理器中与本节有关的字段：
 ```mermaid
 classDiagram
     accTitle: 标注处理器的结构体依赖
-    accDescr: Annotation 保存 Store、Authority 和 Transcription；这些依赖由入口组装。
+    accDescr: Annotation 保存 Store 和 Transcription；宿主核验会话并通过请求上下文传递身份。
     class Annotation {
         +Store storage.Store
-        +Authority apphost.Authority
-        +Transcription Transcription
+        +Transcription transcription.Service
         +Install(mux)
     }
     class Store {
@@ -56,16 +55,11 @@ classDiagram
         +CreateProject()
         +EditDocument()
     }
-    class Authority {
-        <<interface>>
-        +Introspect()
-    }
     class Transcription {
         +Store dispatch.Store
-        +Core TranscriptionCore
+        +Core transcription.Core
     }
     Annotation --> Store : 使用
-    Annotation --> Authority : 核验会话
     Annotation --> Transcription : 执行转录
 ```
 

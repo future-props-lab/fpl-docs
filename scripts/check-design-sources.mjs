@@ -14,6 +14,10 @@ for (const [name, entry] of Object.entries(sources)) {
   assert.equal(digest, entry.sha256, `源码变化，请复核对应文档和图：${name}`);
 }
 
+// New feature pages record implementation evidence in the shared review ledger.
+const reviewRows = (await readFile(join(docs, '.agent-workbench/verification/current-content/pages.tsv'), 'utf8')).trimEnd().split('\n');
+const columns = reviewRows.shift().split('\t');
+const reviewed = new Map(reviewRows.map(line => { const fields = line.split('\t'); return [fields[columns.indexOf('page')], fields[columns.indexOf('source_files')]]; }));
 let featureCount = 0;
 let audioText = '';
 for (const product of ['core', 'audio-annotation']) {
@@ -24,7 +28,8 @@ for (const product of ['core', 'audio-annotation']) {
       if (!name.endsWith('.mdx') || name === 'index.mdx' || name === 'go-sdk.mdx') continue;
       const page = await readFile(join(dir, name), 'utf8');
       assert.ok(pages.includes(name.slice(0, -4)), `目录缺少 ${product}/${group}/${name}`);
-      assert.ok(page.includes('```mermaid') && page.includes('实现依据'), `流程或依据缺失：${name}`);
+      const evidence = reviewed.get(`current/development/design/${product}/${group}/${name}`);
+      assert.ok((page.includes('```mermaid') || page.includes('<ArchitectureDiagram')) && (page.includes('实现依据') || evidence), `流程或依据缺失：${name}`);
       if (product === 'audio-annotation') audioText += page + '\n';
       featureCount++;
     }

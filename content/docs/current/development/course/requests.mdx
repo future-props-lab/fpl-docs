@@ -12,12 +12,13 @@ description: 用创建标注项目串起前端、HTTP、业务校验与响应。
 ```ts
 return unwrap(
   await api.POST("/v1/audio-annotation/projects", {
+    ...projectWrite(options),
     body: { title, asset_id: assetId },
   }),
 );
 ```
 
-`POST` 表示创建操作，路径选择接口，`body` 是 JSON 请求体。示例输入：
+`projectWrite(options)` 携带当前操作编号和取消信号；同一次重试复用原编号。`POST` 表示创建操作，路径选择接口，`body` 是 JSON 请求体。示例输入：
 
 ```json
 {"title": "访谈标注", "asset_id": "audio-demo"}

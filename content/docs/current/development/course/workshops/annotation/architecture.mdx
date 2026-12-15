@@ -11,7 +11,8 @@ description: 组件职责、源码入口与依赖边界。
 | HTTP 入口 | `internal/httpapi/annotation.go` | 项目、文档、波形与导出请求 |
 | 标注规则 | `internal/document/edit.go` | 拆分、合并及文档变换 |
 | 文档存储 | `internal/storage/documents.go` | 账号过滤、规范化、版本与操作回执 |
-| 转录请求 | `internal/httpapi/transcription.go` | 通过 Core 提交转录并保存派发记录 |
+| 转录入口 | `internal/httpapi/transcription.go` | 核验原始会话与文档版本，读取、裁剪音频 |
+| 转录用例 | `internal/transcription/service.go` | 固定输入指纹，通过 Core 提交并恢复派发记录 |
 
 更细的组件端口和既有验证入口见[组件参考](../../../annotation-components.mdx)。
 

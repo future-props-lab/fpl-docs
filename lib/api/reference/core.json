@@ -10426,6 +10426,10 @@
             },
             "current_revision": {
               "type": "integer"
+            },
+            "log_id": {
+              "type": "string",
+              "description": "可选的私有错误记录编号；仅在宿主配置错误记录器时返回。"
             }
           }
         },

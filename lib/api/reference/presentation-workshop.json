@@ -413,7 +413,12 @@
                   }
                 }
               },
-              "description": "Successful Response"
+              "description": "Successful Response",
+              "headers": {
+                "X-FPL-Operation-ID": {
+                  "$ref": "#/components/headers/ProjectOperationID"
+                }
+              }
             },
             "422": {
               "content": {
@@ -424,11 +429,34 @@
                 }
               },
               "description": "请求未通过校验"
+            },
+            "401": {
+              "$ref": "#/components/responses/ProjectSessionRequired"
+            },
+            "403": {
+              "$ref": "#/components/responses/ProjectWriteForbidden"
+            },
+            "404": {
+              "$ref": "#/components/responses/ProjectResourceNotFound"
+            },
+            "409": {
+              "$ref": "#/components/responses/ProjectWriteConflict"
+            },
+            "410": {
+              "$ref": "#/components/responses/ProjectReceiptGone"
+            },
+            "503": {
+              "$ref": "#/components/responses/ProjectWriteUnavailable"
             }
           },
           "summary": "Create Import",
           "tags": [
             "presentation-workshop"
+          ],
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/ProjectOperationID"
+            }
           ]
         }
       },
@@ -877,6 +905,9 @@
                 "title": "Template Id",
                 "type": "string"
               }
+            },
+            {
+              "$ref": "#/components/parameters/ProjectOperationID"
             }
           ],
           "requestBody": {
@@ -898,7 +929,12 @@
                   }
                 }
               },
-              "description": "Successful Response"
+              "description": "Successful Response",
+              "headers": {
+                "X-FPL-Operation-ID": {
+                  "$ref": "#/components/headers/ProjectOperationID"
+                }
+              }
             },
             "422": {
               "content": {
@@ -909,6 +945,24 @@
                 }
               },
               "description": "请求未通过校验"
+            },
+            "401": {
+              "$ref": "#/components/responses/ProjectSessionRequired"
+            },
+            "403": {
+              "$ref": "#/components/responses/ProjectWriteForbidden"
+            },
+            "404": {
+              "$ref": "#/components/responses/ProjectResourceNotFound"
+            },
+            "409": {
+              "$ref": "#/components/responses/ProjectWriteConflict"
+            },
+            "410": {
+              "$ref": "#/components/responses/ProjectReceiptGone"
+            },
+            "503": {
+              "$ref": "#/components/responses/ProjectWriteUnavailable"
             }
           },
           "summary": "Create From Template",
@@ -981,6 +1035,9 @@
                 "title": "Project Id",
                 "type": "string"
               }
+            },
+            {
+              "$ref": "#/components/parameters/ProjectOperationID"
             }
           ],
           "requestBody": {
@@ -1002,7 +1059,12 @@
                   }
                 }
               },
-              "description": "Successful Response"
+              "description": "Successful Response",
+              "headers": {
+                "X-FPL-Operation-ID": {
+                  "$ref": "#/components/headers/ProjectOperationID"
+                }
+              }
             },
             "422": {
               "content": {
@@ -1013,6 +1075,24 @@
                 }
               },
               "description": "请求未通过校验"
+            },
+            "401": {
+              "$ref": "#/components/responses/ProjectSessionRequired"
+            },
+            "403": {
+              "$ref": "#/components/responses/ProjectWriteForbidden"
+            },
+            "404": {
+              "$ref": "#/components/responses/ProjectResourceNotFound"
+            },
+            "409": {
+              "$ref": "#/components/responses/ProjectWriteConflict"
+            },
+            "410": {
+              "$ref": "#/components/responses/ProjectReceiptGone"
+            },
+            "503": {
+              "$ref": "#/components/responses/ProjectWriteUnavailable"
             }
           },
           "summary": "Apply Template Change",
@@ -1330,6 +1410,9 @@
                 "title": "Example Id",
                 "type": "string"
               }
+            },
+            {
+              "$ref": "#/components/parameters/ProjectOperationID"
             }
           ],
           "requestBody": {
@@ -1351,7 +1434,12 @@
                   }
                 }
               },
-              "description": "Successful Response"
+              "description": "Successful Response",
+              "headers": {
+                "X-FPL-Operation-ID": {
+                  "$ref": "#/components/headers/ProjectOperationID"
+                }
+              }
             },
             "422": {
               "content": {
@@ -1362,6 +1450,24 @@
                 }
               },
               "description": "请求未通过校验"
+            },
+            "401": {
+              "$ref": "#/components/responses/ProjectSessionRequired"
+            },
+            "403": {
+              "$ref": "#/components/responses/ProjectWriteForbidden"
+            },
+            "404": {
+              "$ref": "#/components/responses/ProjectResourceNotFound"
+            },
+            "409": {
+              "$ref": "#/components/responses/ProjectWriteConflict"
+            },
+            "410": {
+              "$ref": "#/components/responses/ProjectReceiptGone"
+            },
+            "503": {
+              "$ref": "#/components/responses/ProjectWriteUnavailable"
             }
           },
           "summary": "Create From Example",
@@ -1457,7 +1563,12 @@
                   }
                 }
               },
-              "description": "Successful Response"
+              "description": "Successful Response",
+              "headers": {
+                "X-FPL-Operation-ID": {
+                  "$ref": "#/components/headers/ProjectOperationID"
+                }
+              }
             },
             "422": {
               "content": {
@@ -1468,11 +1579,31 @@
                 }
               },
               "description": "请求未通过校验"
+            },
+            "401": {
+              "$ref": "#/components/responses/ProjectSessionRequired"
+            },
+            "403": {
+              "$ref": "#/components/responses/ProjectWriteForbidden"
+            },
+            "409": {
+              "$ref": "#/components/responses/ProjectWriteConflict"
+            },
+            "410": {
+              "$ref": "#/components/responses/ProjectReceiptGone"
+            },
+            "503": {
+              "$ref": "#/components/responses/ProjectWriteUnavailable"
             }
           },
           "summary": "Create Project",
           "tags": [
             "presentation-workshop"
+          ],
+          "parameters": [
+            {
+              "$ref": "#/components/parameters/ProjectOperationID"
+            }
           ]
         }
       },
@@ -1528,6 +1659,9 @@
                 "title": "Project Id",
                 "type": "string"
               }
+            },
+            {
+              "$ref": "#/components/parameters/ProjectOperationID"
             }
           ],
           "requestBody": {
@@ -1549,7 +1683,12 @@
                   }
                 }
               },
-              "description": "Successful Response"
+              "description": "Successful Response",
+              "headers": {
+                "X-FPL-Operation-ID": {
+                  "$ref": "#/components/headers/ProjectOperationID"
+                }
+              }
             },
             "422": {
               "content": {
@@ -1560,6 +1699,24 @@
                 }
               },
               "description": "请求未通过校验"
+            },
+            "401": {
+              "$ref": "#/components/responses/ProjectSessionRequired"
+            },
+            "403": {
+              "$ref": "#/components/responses/ProjectWriteForbidden"
+            },
+            "404": {
+              "$ref": "#/components/responses/ProjectResourceNotFound"
+            },
+            "409": {
+              "$ref": "#/components/responses/ProjectWriteConflict"
+            },
+            "410": {
+              "$ref": "#/components/responses/ProjectReceiptGone"
+            },
+            "503": {
+              "$ref": "#/components/responses/ProjectWriteUnavailable"
             }
           },
           "summary": "Put Project",
@@ -1588,6 +1745,9 @@
                 "title": "Expected Revision",
                 "type": "integer"
               }
+            },
+            {
+              "$ref": "#/components/parameters/ProjectOperationID"
             }
           ],
           "responses": {
@@ -1607,7 +1767,12 @@
                   }
                 }
               },
-              "description": "Successful Response"
+              "description": "Successful Response",
+              "headers": {
+                "X-FPL-Operation-ID": {
+                  "$ref": "#/components/headers/ProjectOperationID"
+                }
+              }
             },
             "422": {
               "content": {
@@ -1618,6 +1783,24 @@
                 }
               },
               "description": "请求未通过校验"
+            },
+            "401": {
+              "$ref": "#/components/responses/ProjectSessionRequired"
+            },
+            "403": {
+              "$ref": "#/components/responses/ProjectWriteForbidden"
+            },
+            "404": {
+              "$ref": "#/components/responses/ProjectResourceNotFound"
+            },
+            "409": {
+              "$ref": "#/components/responses/ProjectWriteConflict"
+            },
+            "410": {
+              "$ref": "#/components/responses/ProjectReceiptGone"
+            },
+            "503": {
+              "$ref": "#/components/responses/ProjectWriteUnavailable"
             }
           },
           "summary": "Delete Project",
@@ -1670,6 +1853,24 @@
                 }
               },
               "description": "请求未通过校验"
+            },
+            "401": {
+              "$ref": "#/components/responses/ProjectSessionRequired"
+            },
+            "403": {
+              "$ref": "#/components/responses/ProjectWriteForbidden"
+            },
+            "404": {
+              "$ref": "#/components/responses/ProjectResourceNotFound"
+            },
+            "409": {
+              "$ref": "#/components/responses/ProjectWriteConflict"
+            },
+            "410": {
+              "$ref": "#/components/responses/ProjectReceiptGone"
+            },
+            "503": {
+              "$ref": "#/components/responses/ProjectWriteUnavailable"
             }
           },
           "summary": "Apply Presentation Operations",
@@ -5670,7 +5871,142 @@
             },
             "current_revision": {
               "type": "integer"
+            },
+            "log_id": {
+              "type": "string",
+              "description": "可选的私有错误记录编号；仅在宿主配置错误记录器时返回。"
             }
+          }
+        },
+        "ProjectAccessProblem": {
+          "type": "object",
+          "required": [
+            "code",
+            "detail"
+          ],
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "detail": {
+              "type": "string"
+            },
+            "status": {
+              "type": "integer"
+            }
+          }
+        },
+        "ProjectWriteProblem": {
+          "type": "object",
+          "required": [
+            "code",
+            "detail",
+            "status"
+          ],
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "detail": {
+              "type": "string"
+            },
+            "status": {
+              "type": "integer"
+            },
+            "expected_revision": {
+              "type": "integer"
+            },
+            "current_revision": {
+              "type": "integer"
+            },
+            "current": {}
+          }
+        }
+      },
+      "headers": {
+        "ProjectOperationID": {
+          "description": "The identifier used for this operation.",
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "responses": {
+        "ProjectResourceNotFound": {
+          "description": "The project or a required source is unavailable to this account.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectWriteProblem"
+              }
+            }
+          }
+        },
+        "ProjectSessionRequired": {
+          "description": "The current session is unavailable or expired.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectAccessProblem"
+              }
+            }
+          }
+        },
+        "ProjectWriteUnavailable": {
+          "description": "The write or its receipt could not be confirmed. Check the current state before retrying.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectWriteProblem"
+              }
+            }
+          }
+        },
+        "ProjectWriteConflict": {
+          "description": "The expected revision or operation input changed. Check the current state before retrying.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectWriteProblem"
+              }
+            }
+          }
+        },
+        "ProjectWriteForbidden": {
+          "description": "This account cannot perform the requested operation.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectAccessProblem"
+              }
+            }
+          }
+        },
+        "ProjectReceiptGone": {
+          "description": "The original result expired or its project was deleted. Check the current list before starting a new operation.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectWriteProblem"
+              }
+            }
+          }
+        }
+      },
+      "parameters": {
+        "ProjectOperationID": {
+          "name": "X-FPL-Operation-ID",
+          "in": "header",
+          "required": false,
+          "description": "Supply one identifier per operation. After a lost response, reuse the original identifier and input. Read the latest state after a replay.",
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "\\S"
           }
         }
       }
