@@ -2,8 +2,8 @@ file	sha256
 ../docs/acceptance-review.md	6b81c0148607abbcdee6a661e0c1318daf5b16762ab9426821c564ef2d147397
 ../docs/adding-plugins.md	46709f35ffe1963651fa70c5c02b43f71978c4b1cadfb0b21280f603cf551727
 ../docs/development.md	a25a383e7744286f7432f41df3ccf68903298c6f1b3024a3ab4cb7c395ef750d
-../docs/refactoring-backlog.json	fe8d00ebe7ddd5093f58fc653534f71784daf962f201055ac92aee6f3279148a
-../docs/refactoring-backlog.md	38cc0826fc2e8a1150c9d1c5f52def0199a3934a687cffa2af359a287fb56b8c
+../docs/refactoring-backlog.json	50a81e5f7fa02dd5564aad41498ab59fe92c3b9661d29f583e5cb625f5ca5075
+../docs/refactoring-backlog.md	0bef3884adb1202a74e17d64a3898cfccb56dae470cf0316b4b6258cb3e1c13b
 ../docs/workspace-guide.md	e825f26e646824e7f51e19c855a3a9118816e16ec657bb7f050860782b49061c
 ../scripts/audit_architecture.py	35805e7a2e40b203e755275e0807b15fd08a73a33b2084d9ecdc6ed64e28ab68
 ../scripts/workspace.py	7fad4c345f2ae510ec937bf9a5104016887fa65b5bdb5431fa6b43d11e2f48c8
